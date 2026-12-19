@@ -252,7 +252,7 @@
    "Shoot an arrow through the lit torch to melt the ice, then shoot one more arrow at the eye. In the falling ceiling room, watch the shadow and run between drops."
   ],
   "gets": [
-   "Keep [\"Small Key\"] and present the Floormaster first."
+   "Small Key"
   ],
   "remakeNote": "Melting the ice no longer flips the switch by itself; a second arrow is needed.",
   "confidence": "medium",
@@ -410,7 +410,7 @@
   "gets": [
    "Bolero of Fire"
   ],
-  "remakeNote": "There is no heat countdown anymore. Without the Goron Tunic you slowly lose a quarter heart every second in very hot places.",
+  "remakeNote": "There is no heat countdown anymore. Without the Goron Tunic you keep losing hearts in very hot places.",
   "confidence": "high",
   "sources": [
    "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
@@ -792,7 +792,7 @@
   "age": "adult",
   "area": "water",
   "kidTitle": "Middle water in the tower",
-  "kidSay": "Open the middle tower. Play Zelda's song inside to make the water half full.",
+  "kidSay": "Play Zelda's song in the middle tower. Then bomb the east wall and ride the water jet up to a key!",
   "icon": "water",
   "detail": "Use a key on the first-floor door of the central tower. Hookshot up inside and play Zelda's Lullaby on the Triforce: the water rises to the middle level. Then go to the east side of the second floor, bomb the cracked wall, cross the flooded passage, and shoot the switch to ride a water jet up to a Small Key.",
   "hints": [
@@ -878,7 +878,7 @@
   "kidTitle": "Get the big key",
   "kidSay": "Walk past the whirlpools with heavy boots. Pull a block for the last key.",
   "icon": "key",
-  "detail": "Add after 'Sink to 1F, take the north passage': 'Longshot up to the ledge and use your last Small Key on the locked door.' Keep the rest.",
+  "detail": "Set the water to the middle level. Wear the Iron Boots on the second floor, Longshot to the north side and pull the block to find the last Small Key. Then go to the first floor, use the key on the north door, and follow the rolling-boulder canal. The Boss Key is in the big chest at the end.",
   "hints": [
    "Whirlpools pull swimmers. Heavy boots keep you on the floor.",
    "To reach some spots you need middle water again. Go low first, then middle.",
@@ -1558,7 +1558,8 @@
    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-bosses-every-boss-and-how-to-beat-them/",
    "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-spirit-temple-walkthrough",
    "https://gameriv.com/the-legend-of-zelda-ocarina-of-time-remake-complete-walkthrough/"
-  ]
+  ],
+  "remakeNote": "The witches hit softer in the remake."
  },
  {
   "id": "a61",
@@ -1780,7 +1781,7 @@
   "kidTitle": "The last big battle!",
   "kidSay": "Hit his tail first. Then hit his glowing arms and the eye!",
   "icon": "boss",
-  "detail": "Ganon turns into a huge beast and knocks the Master Sword away. Use the Biggoron Sword or Megaton Hammer: stun him with a Light Arrow to the face and hit the glowing tail from behind. Zelda then gives the Master Sword back. Break the glowing spots on his forearms. When he charges dark energy he cannot be hurt; circle the edge. Next his third eye opens: shoot it with Light Arrows after he slams the ground, and when he falls to his knees, finish him with the Master Sword.",
+  "detail": "Ganon turns into a huge beast and knocks the Master Sword away. Use the Biggoron Sword or Megaton Hammer: stun him with a Light Arrow to the face and hit the glowing tail from behind. Zelda then gives the Master Sword back. Break the glowing spots on his forearms. When he charges dark energy he cannot be hurt; circle the edge. Next Zelda opens the eye on his forehead: shoot it with Light Arrows after he slams the ground. When he falls to his knees, slash him and press Y when the game tells you for the final blow.",
   "tips": [
    "The optional Biggoron Sword (from the adult trading quest) is strong here.",
    "Bring fairies in bottles."
@@ -1794,11 +1795,11 @@
     "Run behind him and hit his tail.",
     "When you get the Master Sword back, hit the glowing spots on his arms.",
     "When he glows dark, just run around the edge.",
-    "Shoot the eye on his head, then finish him with the sword."
+    "Shoot the eye on his forehead. When he kneels, slash him and press Y when the game tells you!"
    ]
   },
   "gets": [],
-  "remakeNote": "The remake adds new stages: forearm weak spots, a phase where he cannot be hurt, and a third eye you shoot before the final blow.",
+  "remakeNote": "The remake adds new stages: glowing spots on his arms, a time when he can't be hurt, and an eye on his forehead that Zelda opens.",
   "confidence": "high",
   "sources": [
    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/the-legend-of-zelda-ocarina-of-time-remake-final-boss-guide-ganondorf-ganon/",

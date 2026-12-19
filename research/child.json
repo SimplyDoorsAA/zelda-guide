@@ -273,21 +273,20 @@
   "area": "dekutree",
   "optional": false,
   "kidTitle": "Boss: Queen Gohma",
-  "kidSay": "Wait for her eye to turn red. Shoot it, then hit her with your sword!",
+  "kidSay": "Wait for her arms to slam and miss. Shoot the glowing eye, then hit her with your sword!",
   "icon": "boss",
-  "detail": "Look up to find Queen Gohma on the ceiling. In the remake, two arms on her head cover her eye. Wait until they move aside and the eye glows red, then shoot it with the slingshot. She falls over, so run in and slash her. If she climbs the walls, shoot her eye again to bring her down before she drops eggs.",
+  "detail": "Look up to find Queen Gohma on the ceiling. In the remake, two arms on her head guard her eye. Step back when she slams them down; when she misses, the eye opens and glows. Shoot it with the slingshot. She falls over, so run in and slash her. If she climbs the walls, shoot her eye again to bring her down before she drops eggs.",
   "tips": [
    "A Deku Nut thrown close up also stuns her.",
    "Take the Heart Container before stepping into the blue light."
   ],
   "boss": {
    "name": "Queen Gohma",
-   "weakness": "Her big eye when it glows red (Slingshot or Deku Nut, then sword)",
-   "kidTip": "Shoot the red eye, then slash!",
+   "weakness": "Her big eye when it opens and glows (Slingshot or Deku Nut, then sword)",
+   "kidTip": "Shoot the glowing eye, then slash!",
    "steps": [
     "Look up and stay back so you can see her head.",
-    "Wait until the arms move off her eye and it turns red.",
-    "Shoot the eye with the slingshot to stun her.",
+    "Step back when she slams her arms down. When she misses, her eye opens and glows. Shoot it then!",
     "Run in and hit her with your sword.",
     "Back away when she gets up and repeat.",
     "If she climbs up high, shoot her eye to knock her down before eggs hatch."
@@ -297,7 +296,7 @@
    "Heart Container",
    "Kokiri's Emerald"
   ],
-  "remakeNote": "Gohma now has arms that cover her eye. Only shoot when they move away.",
+  "remakeNote": "Gohma now has arms that guard her eye. Shoot the eye after she slams her arms and misses. Guides disagree on the eye's colour.",
   "confidence": "high",
   "sources": [
    "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
@@ -338,13 +337,13 @@
   "kidTitle": "Run to Castle Town",
   "kidSay": "Cross the big field. Go north to the town and castle.",
   "icon": "map",
-  "detail": "An owl greets you in Hyrule Field and points you north to Hyrule Castle Town. Cross the field and go over the drawbridge into the market. Most remake guides say the drawbridge now stays down at night. If you ever find it raised, wait outside until morning.",
+  "detail": "An owl greets you in Hyrule Field and points you north to Hyrule Castle Town. Cross the field and go over the drawbridge into the market. If the bridge is up at night, wait outside until morning.",
   "tips": [
    "Your Rupee wallet starts bigger in the remake (200).",
    "Lon Lon Ranch is in the middle of the field. You will visit it soon."
   ],
   "gets": [],
-  "remakeNote": "Some sources say the drawbridge no longer rises at night in the remake.",
+  "remakeNote": null,
   "confidence": "medium",
   "sources": [
    "https://zeldaspeedruns.com/articles/ocarina-of-time-walkthrough",
@@ -363,10 +362,9 @@
   "kidTitle": "Catch the bug",
   "kidSay": "Go into the Potion Shop. Catch the bug and get a bottle!",
   "icon": "star",
-  "detail": "Visit the Potion Shop in the market. The owner is scared of a bug that got loose. Say you will help and he hands you an Empty Bottle. Use the bottle near the bug on the floor to catch it, then talk to him again for a free Red Potion. You keep the bottle. This bottle is new in the remake, so there are now five bottles in total.",
+  "detail": "Visit the Potion Shop in the market. The owner is scared of a bug that got loose. Say you will help and he hands you an Empty Bottle. Use the bottle near the bug on the floor to catch it. You keep the bottle. This bottle is new in the remake, so there are now five bottles in total.",
   "gets": [
-   "Empty Bottle",
-   "Red Potion"
+   "Empty Bottle"
   ],
   "remakeNote": "New in the remake. There are now five bottles instead of four.",
   "confidence": "high",
@@ -650,7 +648,7 @@
    "Right, left, right, left, straight, left, right."
   ],
   "gets": [],
-  "remakeNote": "Music note marks now point the way. One remake source calls the end area the Sacred Grove, others still say Sacred Forest Meadow.",
+  "remakeNote": "In the remake this place is called the Sacred Grove (it used to be the Sacred Forest Meadow).",
   "confidence": "high",
   "sources": [
    "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",

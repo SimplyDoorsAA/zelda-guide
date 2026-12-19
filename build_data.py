@@ -19,7 +19,7 @@ AREAS = {
  'zorasdomain': ("Zora's Domain", "Zora's Domain", 920, 470, 'Home of the fish people, the Zoras.'),
  'zorasfountain': ("Zora's Fountain", 'Fountain', 900, 600, 'Lord Jabu-Jabu, the giant fish, lives here.'),
  'kokiri': ('Kokiri Forest', 'Kokiri Forest', 740, 600, 'Where Link starts. Home of the forest kids.'),
- 'lostwoods': ('Lost Woods', 'Lost Woods', 610, 540, 'Easy to get lost! Listen for music.'),
+ 'lostwoods': ('Lost Woods', 'Lost Woods', 590, 540, 'Easy to get lost! Listen for music.'),
  'meadow': ('Sacred Forest Meadow', 'Meadow', 590, 650, 'A quiet place deep in the woods.'),
  'lakehylia': ('Lake Hylia', 'Lake Hylia', 420, 640, 'A big lake with a lab and a fishing pond.'),
  'gerudovalley': ('Gerudo Valley', 'Gerudo Valley', 260, 380, 'A deep canyon with a broken bridge.'),
@@ -35,7 +35,7 @@ DUNGEONS = {
  'well': 'Bottom of the Well', 'shadow': 'Shadow Temple', 'spirit': 'Spirit Temple',
  'gtg': 'Gerudo Training Ground', 'ganon': "Ganon's Castle",
 }
-OFFSET = {'dekutree': [-50, -76], 'dodongo': [-80, -20], 'jabu': [-75, -45], 'forest': [62, -55], 'fire': [62, -10], 'ice': [62, -10], 'water': [-62, -45], 'well': [-62, -30], 'shadow': [75, -20], 'spirit': [70, 45], 'gtg': [75, -40], 'ganon': [-62, 10]}
+OFFSET = {'dekutree': [-70, -85], 'dodongo': [-80, -20], 'jabu': [-80, -60], 'forest': [62, -55], 'fire': [62, -10], 'ice': [62, -10], 'water': [-62, -45], 'well': [-62, -30], 'shadow': [75, -20], 'spirit': [70, 45], 'gtg': [75, -40], 'ganon': [-62, 10]}
 PATHS = [
  ['field','castletown'],['castletown','castle'],['castletown','templeoftime'],['field','lonlon'],
  ['field','kakariko'],['kakariko','graveyard'],['kakariko','dmtrail'],['dmtrail','goroncity'],['dmtrail','dmcrater'],['goroncity','dmcrater'],
@@ -88,7 +88,7 @@ def main():
             'skullNote': col.get('skullNote', ''),
             'skulltulaRewards': col.get('skulltulaRewards', []),
             'songs': col.get('songs', []), 'bottles': col.get('bottles', []),
-            'greatFairies': col.get('greatFairies', []), 'keyItems': col.get('keyItems', []),
+            'greatFairies': col.get('greatFairies', []), 'fairyNote': col.get('fairyNote', ''), 'keyItems': col.get('keyItems', []),
         },
         'changes': col.get('changes', []),
         'maps': [dict(m, what=m.get('what','').replace(' Loaded OK.','').replace('Loaded OK.','').strip()) for m in col.get('maps', [])],

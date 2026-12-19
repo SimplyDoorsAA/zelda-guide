@@ -5,7 +5,15 @@ An unofficial, kid-friendly guide for The Legend of Zelda: Ocarina of Time on Ni
 - `index.html` — the whole app
 - `data.js` — the guide content (built by `build_data.py` from the research files)
 - `sw.js` — keeps the app working offline
-- `tests/test_app.py` — automated checks (run `python3 tests/test_app.py`)
+- `tests/test_app.py` — automated checks (run `python3 tests/test_app.py`, needs Playwright browsers)
+- `tests/webkit/` — Safari-engine checks used for v1.1 (selenium + WebKitGTK; `mk_t.py` makes a test copy with a fake voice)
+
+## What's new in 1.1
+- Sticker book: a sticker for each part of the story and each full set, with a "New sticker!" party.
+- Play-time timer (grown-ups set it in Settings): warning at 5 minutes, chime and message at the end.
+- Search in Journey (grown-up mode).
+- Read-along: words light up as they are read out (kid mode, if the device supports it).
+- Many fixes: restore after "Start over", a clock set back no longer hides progress, safer saving, voice picks Enhanced/Premium voices, layout fixes for phones, landscape and big zoom, game info fixes.
 
 ## Rules for every update
 1. Never change or reuse a step id (`c01`, `a24`…). Add new ids instead. Progress is saved by id.
