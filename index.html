@@ -101,7 +101,7 @@ main{max-width:860px;margin:0 auto;padding:14px 14px calc(110px + var(--safeb))}
 .listrow .txt{flex:1}
 .listrow .txt small{display:block;color:var(--muted)}
 .pm{display:flex;align-items:center;gap:8px}
-.pm button{width:48px;height:48px;border-radius:14px;border:0;background:var(--chip);font-size:1.4em;font-weight:800}
+.pm button{width:48px;height:48px;border-radius:14px;border:0;background:var(--chip);color:var(--ink);font-size:1.4em;font-weight:800}
 .pm b{min-width:2.2em;text-align:center}
 h2.sec{color:#fff;font-size:1.15em;margin:18px 4px 10px;display:flex;align-items:center;gap:8px}
 h2.sec svg{width:28px;height:28px}
@@ -167,6 +167,46 @@ p.notes{display:block;padding:8px 10px;margin-left:64px}
 .coachtip{font-size:1.35em;font-weight:700;line-height:1.35;margin:8px 0 12px}
 .coachdots{display:flex;gap:6px;justify-content:center}.coachdots i{width:14px;height:14px;border-radius:50%;background:#d6dde2;display:block}.coachdots i.d{background:var(--green)}.coachdots i.c{background:var(--gold);box-shadow:0 0 0 3px #3a2600}
 .btn[disabled]{opacity:.45}
+.treasures{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-bottom:8px}
+.trs{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.75em;font-weight:700;text-align:center;padding:6px;border-radius:14px;background:var(--chip);color:var(--muted)}
+.trs svg{width:40px;height:40px}.trs b{font-size:1.8em;line-height:40px;color:var(--muted)}
+.bagic{width:44px;height:44px;flex:none}
+@media (max-width:360px){.bagic{width:32px;height:32px}}
+@media (min-width:700px){.treasures{grid-template-columns:repeat(9,minmax(0,1fr))}}
+.subsec{display:flex;align-items:center;gap:10px;margin:14px 0 8px;color:var(--ink)}.subsec svg{width:28px;height:28px}
+@media (max-height:600px){.coachtip{font-size:1.1em}}
+[data-act=night]{flex:1 1 0}
+.trs.got{background:#fff6d6;color:var(--ink);box-shadow:0 0 0 2px var(--gold)}
+.dlist{list-style:none;margin:8px 0 0;padding:0}
+.dlist li{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.dlist li:first-child{border-top:0}.dlist li svg{width:30px;height:30px;flex:none}
+.dlist li.k-sticker{font-weight:800}
+.gdiary summary{min-height:44px;display:flex;align-items:center}
+.stat{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;flex:none}
+.stat.ok{background:var(--green)}.stat.warn{background:#b26a00}.stat.info{background:#5b6770}
+html.night{background:#05101a;color-scheme:dark}
+body.night{color-scheme:dark;--bg:#05101a;--bg2:#0a1a28;--card:#16232e;--ink:#e6edf2;--muted:#a7b5bf;--line:#2c3e4c;--chip:#223442}
+body.night .note{background:#1d3342;color:#dbe7ee}
+body.night .hinttext,body.night .bulb{background:#3a3417;color:#f3ead0}
+body.night .bulb.on{background:#8a6a12}
+body.night .tick{background:#0f1a22;border-color:#8796a1}
+body.night .now .bigicon{background:radial-gradient(circle at 40% 35%,#9a8750,#5a4f2a)}
+body.night .hinttext .btn{background:#6b5a1e;color:#fff6d6}
+body.night .detail{color:#cfdbe3}
+body.night .step.cur{background:#26301f}
+body.night .chapter.done>summary{background:#1c3326}
+body.night .trs.got{background:#3a3417}
+body.night input[type=text],body.night input[type=number],body.night input[type=search],body.night select{background:#0f1a22;color:var(--ink);border-color:#6c7c88}
+body.night .searchbox input{background:#0f1a22;color:var(--ink)}
+body.night .mapwrap{background:#4f6b4a;filter:brightness(.85)}
+body.night a{color:#8cc8f0}
+body.night .tag{background:#223442;color:#c7d3db}
+body.night .scslots .slot{border-color:#6c7c88}
+body.night svg [fill="#37474f"],body.night svg [fill="#455a64"]{fill:#90a4ae}
+body.night svg [stroke="#37474f"],body.night svg [stroke="#455a64"]{stroke:#90a4ae}
+body.night .banner .btn{background:#2a2410;color:#f6e7b8}
+body.night .coachdots i.c{box-shadow:0 0 0 3px #f6e7b8}
+body.night .mapnote{fill:#e6edf2}
 @media (max-height:500px){.scbtn{width:60px;height:60px}.scbtn svg{width:48px;height:48px}.scpad{margin:4px 0}#dlgCard>p{margin:4px 0}}
 .counter .big,.counter .of{display:block}
 .now .chap svg{width:22px;height:22px;flex:none}
@@ -257,14 +297,14 @@ body.kid .pm button{width:60px;height:60px}
 <input type="file" id="photoIn" accept="image/*" class="hide">
 <input type="file" id="restoreIn" accept="application/json,.json" class="hide">
 <noscript><p style="color:#fff;padding:20px">This guide needs JavaScript turned on.</p></noscript>
-<script src="./data.js?v=3"></script>
+<script src="./data.js?v=4"></script>
 <script>
 'use strict';
 /* ================= Constants ================= */
 const P = 'ootq-taner';               // prefix for every key, database and cache (shared site address)
 const LS_KEY = P + ':state';
 const G = window.GUIDE || {steps:[],collect:{},tips:[],changes:[],maps:[],areas:{}};
-const APP_VERSION = '1.3.0';
+const APP_VERSION = '1.4.0';
 
 /* ================= Icons (original shapes) ================= */
 const IC = {
@@ -295,7 +335,7 @@ const IC = {
  moon:'<path d="M40 8a24 24 0 1 0 16 38A20 20 0 0 1 40 8z" fill="#fff59d" stroke="#c49000" stroke-width="3"/>',
  sun:'<circle cx="32" cy="32" r="12" fill="#ffca28"/><path d="M32 4v10M32 50v10M4 32h10M50 32h10M12 12l7 7M45 45l7 7M12 52l7-7M45 19l7-7" stroke="#ffa000" stroke-width="5" stroke-linecap="round"/>',
  check:'<path d="M12 34l12 12 28-28" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>',
- speaker:'<path d="M8 24h12l14-12v40L20 40H8z" fill="#37474f"/><path d="M42 22c6 6 6 14 0 20M48 16c10 10 10 22 0 32" fill="none" stroke="#37474f" stroke-width="4" stroke-linecap="round"/>',
+ speaker:'<path d="M8 24h12l14-12v40L20 40H8z" fill="currentColor"/><path d="M42 22c6 6 6 14 0 20M48 16c10 10 10 22 0 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
  bulb:'<path d="M32 6a18 18 0 0 0-10 33v7h20v-7A18 18 0 0 0 32 6z" fill="#ffe082" stroke="#b28704" stroke-width="3"/><rect x="24" y="48" width="16" height="8" rx="3" fill="#90a4ae"/>',
  camera:'<rect x="6" y="18" width="52" height="36" rx="6" fill="#455a64"/><rect x="22" y="10" width="20" height="10" rx="3" fill="#455a64"/><circle cx="32" cy="36" r="11" fill="#90caf9" stroke="#fff" stroke-width="3"/>',
  home:'<path d="M8 30L32 8l24 22v26H38V40H26v16H8z" fill="currentColor"/>',
@@ -510,9 +550,9 @@ async function applyWakeNow(){
 
 /* ================= UI shell ================= */
 let tab = 'now';
-const TABS_KID = [['now','home','Now'],['map','mapt','Map'],['stickers','sticker','Stickers'],['collect','bag','Collect'],['settings','gear','Grown-ups']];
+const TABS_KID = [['now','home','Now'],['map','mapt','Map'],['stickers','sticker','My stuff'],['collect','bag','Collect'],['settings','gear','Grown-ups']];
 const TABS_PARENT = [['now','home','Now'],['journey','list','Journey'],['map','mapt','Map'],['collect','bag','Collect'],['tips','tipst','Tips'],['settings','gear','Settings']];
-const TAB_NAMES = {now:'Now', journey:'Journey', map:'Map', stickers:'Stickers', collect:'Collect', tips:'Tips', settings:'Settings'};
+const TAB_NAMES = {now:'Now', journey:'Journey', map:'Map', stickers:'My stuff', collect:'Collect', tips:'Tips', settings:'Settings'};
 function renderTabs(){
   const t = kidMode() ? TABS_KID : TABS_PARENT;
   if (!t.find(x => x[0] === tab)) tab = 'now';
@@ -530,13 +570,14 @@ function render(){
   objURLs.splice(0).forEach(u => { try { URL.revokeObjectURL(u); } catch(e){} });
   const fk = focusNext || focusKey(document.activeElement); focusNext = null;
   const sel = fk === '#jsearch' && document.activeElement ? [document.activeElement.selectionStart, document.activeElement.selectionEnd] : null;
-  renderTabs();
+  renderTabs(); applyNight();
   const m = $('#main');
   const views = {now: viewNow, journey: viewJourney, map: viewMap, stickers: viewStickers, collect: viewCollect, tips: viewTips, settings: viewSettings};
   m.innerHTML = (saveFailed ? `<div class="banner" style="background:#ffd0c8">${icon('chest')}<span>This device could not save the last change. Ask a grown-up to save a backup in Settings.</span></div>` : '') + (updateReady ? `<div class="banner">${icon('star')}<span>A new version of the guide is ready. Your progress stays safe.</span><button class="btn small gold" data-act="update">Update now</button></div>` : '') + (views[tab] || viewNow)() + footer();
   m.querySelectorAll('h2.sec').forEach(h => h.tabIndex = -1);
   if (tab === 'map') wireMap();
   if (tab === 'journey') wireJourney();
+  if (tab === 'settings' && !kidMode()) offlineStatus();
   renderTimerChip();
   if (fk){ const el = document.querySelector(fk); if (el) try { el.focus({preventScroll:true}); if (sel && el.setSelectionRange) el.setSelectionRange(sel[0], sel[1]); } catch(e){} }
 }
@@ -544,6 +585,7 @@ function footer(){ return `<p class="foot">Unofficial fan guide made for Taner. 
 
 /* ================= Now view ================= */
 const hintState = {}; // stepId -> how many hints shown
+const moreHelp = {};
 let answerArmed = null;
 function hintsHTML(st){
   if (!st.hints || !st.hints.length) return '';
@@ -605,6 +647,7 @@ function viewNow(){
       <button class="btn" data-act="photo" data-id="${st.id}" aria-label="Add a photo to this step">${icon('camera')} Photo</button>
     </div>
     ${hintsHTML(st)}
+    ${kidMode() && !(st.hints && st.hints.length) && st.detail ? (moreHelp[st.id] ? `<div class="hinttext hintrow" id="moreHelp" tabindex="-1"><div style="flex:1"><b>More help:</b> ${esc(st.detail)}</div>${canSpeak ? `<button class="btn small" data-act="say" data-text="${esc(st.detail)}" aria-label="Read more help again">${icon('speaker')}</button>` : ''}</div>` : `<div class="row"><button class="btn" data-act="morehelp" data-id="${st.id}">${icon('bulb')} Stuck? More help</button></div>`) : ''}
     ${bossHTML(st)}
     ${!kidMode() && st.tips && st.tips.length ? `<div class="detail"><b>Tips:</b><ul>${st.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}
     <div class="photos" data-photos="${st.id}"></div>
@@ -624,7 +667,8 @@ function viewJourney(){
   const cur = currentStep();
   let out = `<h2 class="sec">${icon('list')} The whole journey</h2>
    <div class="card searchbox" role="search"><label for="jsearch" class="sr">Search the journey</label>${icon('search')}<input type="search" id="jsearch" placeholder="Search: boomerang, Saria, key…" value="${esc(jq)}" autocomplete="off" enterkeyhint="search"><button class="btn small" data-act="jclear" aria-label="Clear search" ${jq?'':'hidden'}>${icon('x')}</button></div>
-   <p id="jcount" class="progtxt" role="status" aria-live="polite"></p>`;
+   <p id="jcount" class="progtxt" role="status" aria-live="polite"></p>
+   <details class="card gdiary" ${diaryGrown?'open':''}><summary><b>${icon('list').replace('<svg','<svg style="width:24px;height:24px;vertical-align:middle"')} Adventure diary and bag</b></summary>${diaryGrown ? bagHTML(3) + diaryHTML(3) : ''}</details>`;
   CHAPTERS.forEach((c, ci) => {
     const main = c.steps.filter(s=>!s.optional), d = main.filter(s=>isDone('step:'+s.id)).length;
     const open = (cur ? c.steps.includes(cur) : false) || openChapters.has(ci);
@@ -652,7 +696,8 @@ function viewJourney(){
   return out;
 }
 
-let jq = '', SEARCH = null;
+let jq = '', SEARCH = null, diaryGrown = false;
+document.addEventListener('toggle', e => { const d = e.target; if (d.matches && d.matches('details.gdiary') && d.open !== diaryGrown){ diaryGrown = d.open; focusNext = 'details.gdiary summary'; const y = window.scrollY; render(); window.scrollTo(0, y); } }, true);
 function stepBlob(st){ return [st.kidTitle, st.kidSay, st.detail, st.chapter, areaName(st.area), (st.gets||[]).join(' '), (st.tips||[]).join(' '), (st.hints||[]).join(' '), st.boss && st.boss.name, st.remakeNote].filter(Boolean).join(' ').toLowerCase(); }
 function applySearch(){
   if (!SEARCH){ SEARCH = {}; for (const st of STEPS) SEARCH[st.id] = stepBlob(st); }
@@ -714,7 +759,7 @@ function viewMap(){
     svg += `<circle class="pulse" aria-hidden="true" cx="${hx}" cy="${hy}" r="16" fill="none" stroke="#c8463b" stroke-width="6"/>`;
     svg += `<g aria-hidden="true" transform="translate(${hx} ${hy - 60})"><path d="M0 46L-18 14a20 20 0 1 1 36 0z" fill="#c8463b" stroke="#fff" stroke-width="4"/><circle cx="0" cy="6" r="7" fill="#fff"/></g>`;
   }
-  svg += `<text aria-hidden="true" x="990" y="710" text-anchor="end" font-size="16" fill="#3b2f22" opacity=".7">Simple drawing, not to scale</text></svg>`;
+  svg += `<text aria-hidden="true" x="990" y="710" text-anchor="end" font-size="16" fill="#3b2f22" opacity=".7" class="mapnote">Simple drawing, not to scale</text></svg>`;
   let out = `<h2 class="sec">${icon('mapt')} Map of Hyrule</h2>${here?`<p style="color:#fff;margin:0 4px 6px;font-weight:800;display:flex;align-items:center;gap:8px"><svg viewBox="0 0 40 52" width="22" height="28" aria-hidden="true"><path d="M20 50L2 18a18 18 0 1 1 36 0z" fill="#c8463b" stroke="#fff" stroke-width="3"/><circle cx="20" cy="18" r="6" fill="#fff"/></svg> You are here: ${esc(areaName(here))}</p>`:''}<div class="row" style="justify-content:flex-start;margin:4px 0 8px"><button class="btn gold" data-act="hpfind">${icon('heart')} Find a heart piece near me</button></div><div id="hpFind"></div><p style="color:#cfe0ea;margin:0 4px 8px;font-size:.9em">Slide the map with your finger. Tap a place.</p><div class="mapwrap" id="mapwrap"><div class="mapinner">${svg}</div></div>
    <div class="legend"><span>● Place</span><span style="color:#c9a7ff">◆ Dungeon</span><span style="color:#8fe0a9">◆ Dungeon done</span><span>Dotted line = secret path</span></div>
    <div class="card"><h3 style="margin-top:0">Places</h3><div class="placelist">${Object.entries(A).filter(([id,a])=>!a.dungeon).map(([id,a])=>`<button class="btn small" data-act="area" data-id="${id}">${esc(a.name)}</button>`).join('')}</div><h3>Dungeons</h3><div class="placelist">${Object.keys(DUNGEON_AT).map(d=>`<button class="btn small" data-act="area" data-id="${d}">${esc(areaName(d))}${dungeonDone(d)?' ✓':''}</button>`).join('')}</div></div>
@@ -808,6 +853,10 @@ function viewSettings(){
     <label class="switch"><span><b>Read new steps out loud</b><br><small>After "I did it!", read the next step automatically (in both modes)</small></span><input type="checkbox" data-set="autoRead" ${S.settings.autoRead?'checked':''}></label>
     <label class="switch"><span><b>Keep screen on</b><br><small>Stops the iPad going to sleep by the TV${'wakeLock' in navigator?'':' (not supported on this device)'}</small></span><input type="checkbox" data-set="wake" ${S.settings.wake?'checked':''}></label>
   </div>
+  <div class="card"><h3 style="margin-top:0">${icon('moon').replace('<svg','<svg style="width:28px;height:28px;vertical-align:middle"')} Night colors</h3>
+    <p style="margin-top:0">Darker colors that are easier on the eyes in a dark room. Auto turns them on from 7pm to 7am.</p>
+    <div class="row" style="justify-content:flex-start" role="group" aria-label="Night colors" style="flex-wrap:nowrap">${[['off','Off'],['auto','Auto'],['on','Always']].map(([v, l]) => `<button class="btn small ${(S.settings.night||'off') === v ? 'gold' : ''}" data-act="night" data-m="${v}" aria-pressed="${(S.settings.night||'off') === v}">${l}</button>`).join('')}</div></div>
+  <div class="card"><h3 style="margin-top:0">${icon('home').replace('<svg','<svg style="width:28px;height:28px;vertical-align:middle;color:var(--ink)"')} Is his progress safe?</h3><div id="offStat" aria-live="polite"><p>Checking…</p></div></div>
   <div class="card"><h3 style="margin-top:0">${icon('clock').replace('<svg','<svg style="width:28px;height:28px;vertical-align:middle"')} Play-time timer</h3>
     ${timerLeft() > 0 ? `<p style="margin-top:0"><b>${Math.ceil(timerLeft()/60000)} minutes left.</b> Start a new time below to change it.</p>` : `<p style="margin-top:0">Pick how long Taner can play. He sees the minutes at the top. At 5 minutes left and at the end, the guide chimes and says it out loud.</p>`}
     <div class="row" style="justify-content:flex-start">${[15,30,45,60].map(m => `<button class="btn small gold" data-act="timer" data-m="${m}">${m} min</button>`).join('')}${timerLeft() > 0 ? `<button class="btn small red" data-act="timerstop">Stop timer</button>` : ''}</div>
@@ -878,7 +927,9 @@ function viewStickers(){
   return `<h2 class="sec">${icon('sticker').replace('<svg','<svg style="color:var(--gold)"')} My stickers</h2>
     <div class="card" style="text-align:center"><div class="big" style="font-size:2em;font-weight:800">${e.size} of ${n}</div><p style="margin:4px 0 0">Finish a part of the adventure to get a new sticker!</p>
     ${canSpeak?`<div class="row"><button class="btn blue" data-act="say" data-text="${esc(`You have ${e.size} of ${n} stickers. Finish a part of the adventure to get a new sticker!`)}">${icon('speaker')} Read it to me</button></div>`:''}</div>
-    <div class="card">${stickerGrid(true)}</div>`;
+    <div class="card">${stickerGrid(true)}</div>
+    <div class="row" style="justify-content:flex-start"><button class="btn small" data-act="jump" data-to="bag">${icon('bag')} My bag</button><button class="btn small" data-act="jump" data-to="diary">${icon('list')} My diary</button></div>
+    ${bagHTML()}${diaryHTML()}`;
 }
 function stickerInfo(k){
   const x = stickerDefs().find(s => s.k === k); if (!x) return;
@@ -1099,6 +1150,117 @@ function bossCoach(id, i){
   speak(tips[i]);
 }
 
+/* ================= My bag (items and treasures from finished story steps) ================= */
+const KEY_ITEM_NAME = {goron_tunic:'Goron Tunic', zora_tunic:'Zora Tunic', lens_of_truth:'Lenses of Truth', magic:'Magic Meter', adults_wallet:"Adult's Wallet", giants_wallet:"Giant's Wallet", bomb_bag_2:'Bigger Bomb Bag', bomb_bag_3:'Biggest Bomb Bag', quiver_2:'Bigger Quiver', quiver_3:'Biggest Quiver', seed_bag:'Bigger Seed Bag', deku_sticks:'More Deku Sticks', deku_nuts:'More Deku Nuts'};
+const SKIP_ITEM = /^(small key|boss key|dungeon map|compass|piece of heart|heart container|business scrub|halved damage)/i;
+function bagItems(){
+  const seen = new Map(); let bottles = 0;
+  for (const st of STEPS){ if (!isDone('step:' + st.id)) continue;
+    for (const g of (st.gets || [])){
+      const name = String(g);
+      if (SKIP_ITEM.test(name)) continue;
+      if ((G.collect.songs || []).some(s => s.name === name)) continue;
+      if (/bottle/i.test(name)) bottles++;
+      if (!seen.has(name)) seen.set(name, st);
+    }
+  }
+  for (const x of (G.collect.keyItems || [])) if (isDone('item:' + x.id)){ const n = KEY_ITEM_NAME[x.id] || String(x.name).replace(/ \(.*\)$/, ''); if (!seen.has(n)) seen.set(n, null); }
+  for (const x of (G.collect.greatFairies || [])) if (isDone('gf:' + x.id)) for (const n of String(x.reward).split(' + ')) if (!seen.has(n)) seen.set(n, null);
+  const T = G.treasures || {}, I = G.items || {};
+  const treasures = [...seen.keys()].filter(n => T[n]);
+  const items = [...seen.keys()].filter(n => !T[n] && I[n]);
+  return {treasures, items, bottles};
+}
+const hd = (lv, inner, attrs = '') => lv === 2 ? `<h2 class="sec"${attrs}>${inner}</h2>` : `<h${lv} class="subsec"${attrs}>${inner}</h${lv}>`;
+function bagHTML(lv = 2){
+  const {treasures, items} = bagItems(), T = G.treasures || {}, I = G.items || {};
+  const allT = Object.keys(T);
+  let h = hd(lv, `${icon('bag')} My bag`, ' id="bag"') + `<div class="card">`;
+  const tLabel = treasures.length ? `${treasures.length} of ${allT.length} treasures found: ${treasures.join(', ')}` : `No treasures found yet. There are ${allT.length} to find.`;
+  h += `<h${lv+1} style="margin-top:0">Treasures: ${treasures.length} of ${allT.length}</h${lv+1}><div class="treasures" role="img" aria-label="${esc(tLabel)}">${allT.map(n => { const got = treasures.includes(n);
+    return `<div class="trs ${got ? 'got' : ''}" aria-hidden="true">${got ? icon(T[n]) : '<b>?</b>'}<span>${esc(got ? n.replace(/ Medallion$/, '') : '???')}</span></div>`; }).join('')}</div>`;
+  if (!items.length) h += `<p style="margin-bottom:0">Your bag is empty. Things you find on the adventure show up here!</p>`;
+  else h += `<h${lv+1}>Things I have</h${lv+1}>` + items.map(n => `<div class="listrow"><div class="bagic">${icon(I[n].icon)}</div><div class="txt"><b>${esc(n)}</b><small>${esc(I[n].kid)}</small></div>${canSpeak ? `<button class="btn small" data-act="say" data-text="${esc(n + '. ' + I[n].kid)}" aria-label="Read ${esc(n)}">${icon('speaker')}</button>` : ''}</div>`).join('');
+  return h + `</div>`;
+}
+
+/* ================= Adventure diary (built from the time of each tick; nothing new is saved) ================= */
+const dayKey = t => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+const dayName = k => { const [y, m, d] = k.split('-').map(Number); const dt = new Date(y, m - 1, d), t = new Date(); const td = dayKey(t.getTime()), yd = dayKey(t.getTime() - 864e5);
+  return k === td ? 'Today' : k === yd ? 'Yesterday' : dt.toLocaleDateString(undefined, {weekday:'long', month:'long', day:'numeric'}); };
+function diaryDays(){
+  const C = G.collect || {}, days = {};
+  const add = (t, kind, text, ic) => { if (!(t > 0)) return; const k = dayKey(t); (days[k] = days[k] || []).push({t, kind, text, ic}); };
+  // story steps; a big batch with the same time (from "Where are we?" or an update) becomes one line
+  const batches = {};
+  for (const st of STEPS){ const v = S.ticks['step:' + st.id]; if (!v || !v.v) continue; (batches[v.t] = batches[v.t] || []).push(st); }
+  for (const [t, list] of Object.entries(batches)){
+    if (list.length > 4) add(+t, 'jump', `Caught up the guide: ${list.length} steps, up to "${list[list.length - 1].kidTitle}"`, 'map');
+    else list.forEach(st => add(+t, 'step', st.kidTitle, st.icon));
+  }
+  for (const x of (C.heartPieces || [])){ const v = S.ticks['hp:' + x.id]; if (v && v.v) add(v.t, 'hp', `Found a heart piece: ${x.kid || x.text}`, 'heart'); }
+  for (const x of (C.songs || [])){ const v = S.ticks['song:' + x.id]; if (v && v.v) add(v.t, 'song', `Learned ${x.name}`, 'song'); }
+  for (const x of (C.greatFairies || [])){ const v = S.ticks['gf:' + x.id]; if (v && v.v) add(v.t, 'gf', `Met a Great Fairy: ${x.reward}`, 'fairy'); }
+  for (const x of (C.bottles || [])){ const v = S.ticks['bottle:' + x.id]; if (v && v.v) add(v.t, 'bottle', 'Found a bottle', 'water'); }
+  for (const x of (C.skulltulasByArea || [])){ const v = S.counts['skull:' + x.area]; if (v && v.v > 0) add(v.t, 'sk', `Gold spiders in ${areaName(x.area)}: ${getCount('skull:' + x.area)} of ${x.count}`, 'skull'); }
+  // stickers: the day the last step of a part was ticked
+  const e = earnedKeys();
+  STORY_CH().forEach((c, i) => { if (!e.has('ch' + i)) return; const t = Math.max(...c.steps.filter(s => !s.optional).map(s => (S.ticks['step:' + s.id] || {}).t || 0)); add(t, 'sticker', `Got the "${c.name}" sticker!`, 'sticker'); });
+  for (const d of stickerDefs()){ if (d.k.startsWith('ch') || !e.has(d.k)) continue;
+    const pre = {songs:'song:', hp:'hp:', hc:'hc:', bot:'bottle:', gf:'gf:'}[d.k]; let t = 0;
+    if (pre){ for (const [k, v] of Object.entries(S.ticks)) if (k.startsWith(pre) && v && v.v) t = Math.max(t, v.t); }
+    else if (d.k === 'sk'){ for (const [k, v] of Object.entries(S.counts)) if (k.startsWith('skull:')) t = Math.max(t, v.t || 0); }
+    add(t, 'sticker', `Got the "${d.name}" sticker!`, 'sticker'); }
+  // many of the same kind at the same moment (a backup or a catch-up) become one line
+  const GROUP = {hp:['heart', n => `Found ${n} heart pieces`], song:['song', n => `Learned ${n} songs`], gf:['fairy', n => `Met ${n} Great Fairies`], bottle:['water', n => `Found ${n} bottles`], sk:['skull', n => `Counted gold spiders in ${n} places`]};
+  for (const k of Object.keys(days)){ const out = [], seen = {};
+    for (const x of days[k]){ if (!GROUP[x.kind]) { out.push(x); continue; } const g = x.kind + '@' + x.t; (seen[g] = seen[g] || []).push(x); if (seen[g].length === 1) out.push(seen[g]); }
+    days[k] = out.flatMap(x => !Array.isArray(x) ? [x] : x.length > 3 ? [{t: x[0].t, kind: x[0].kind, text: GROUP[x[0].kind][1](x.length), ic: GROUP[x[0].kind][0]}] : x); }
+  return Object.entries(days).sort((a, b) => b[0] < a[0] ? -1 : 1).map(([k, list]) => ({k, list: list.sort((a, b) => a.t - b.t)}));
+}
+let diaryOpen = 3;
+const sayJoin = list => list.map(x => /[.!?]$/.test(x) ? x : x + '.').join(' ');
+function diaryHTML(lv = 2){
+  const days = diaryDays();
+  let h = hd(lv, `${icon('list')} My adventure diary`, ' id="diary" tabindex="-1"');
+  if (!days.length) return h + `<div class="card"><p style="margin:0">Nothing here yet. Tap "I did it!" on the Now page and your adventure gets written here, day by day.</p></div>`;
+  h += days.slice(0, diaryOpen).map(({k, list}) => {
+    const say = sayJoin([dayName(k), ...list.map(x => x.text)]);
+    return `<div class="card diary"><div style="display:flex;align-items:center;gap:10px"><h${lv+1} style="margin:0;flex:1" id="day-${k}" tabindex="-1">${esc(dayName(k))}</h${lv+1}><span class="tag">${list.length} ${list.length === 1 ? 'thing' : 'things'}</span>${canSpeak ? `<button class="btn small" data-act="say" data-text="${esc(say)}" aria-label="Read ${esc(dayName(k))}">${icon('speaker')}</button>` : ''}</div>
+      <ul class="dlist">${list.map(x => `<li class="k-${x.kind}">${icon(x.ic)}<span>${esc(x.text)}</span></li>`).join('')}</ul>
+      <div class="photos" data-dayphotos="${k}"></div></div>`; }).join('');
+  if (days.length > diaryOpen) h += `<div class="row"><button class="btn small" data-act="diarymore">Show older days (${days.length - diaryOpen} more)</button></div>`;
+  setTimeout(fillDiaryPhotos, 0);
+  return h;
+}
+async function fillDiaryPhotos(){
+  const els = document.querySelectorAll('[data-dayphotos]'); if (!els.length) return;
+  let all = []; try { all = await idb('photos', 'readonly', s => s.getAll()) || []; } catch(e){ return; }
+  els.forEach(el => { const ps = all.filter(p => dayKey(p.created) === el.dataset.dayphotos).slice(0, 6);
+    const dn = dayName(el.dataset.dayphotos);
+    el.innerHTML = ps.map((p, i) => { const u = URL.createObjectURL(blobOf(p)); objURLs.push(u); return `<button data-act="viewphoto" data-pid="${p.id}" aria-label="Open photo ${i + 1} from ${esc(dn)}"><img src="${u}" alt=""></button>`; }).join(''); });
+}
+
+/* ================= Night colors ================= */
+function nightOn(){ const n = S.settings.night || 'off'; if (n === 'on') return true; if (n !== 'auto') return false; const h = new Date().getHours(); return h >= 19 || h < 7; }
+function applyNight(){ const on = nightOn(); document.body.classList.toggle('night', on); document.documentElement.classList.toggle('night', on); const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = on ? '#05101a' : '#14324a'; }
+setInterval(applyNight, 60000);
+
+/* ================= Offline / saving status for grown-ups ================= */
+async function offlineStatus(){
+  const el = $('#offStat'); if (!el) return;
+  let cached = false, persisted = null;
+  try { cached = !!navigator.serviceWorker && !!navigator.serviceWorker.controller && (await caches.keys()).some(k => k.startsWith('ootq-taner-')); } catch(e){}
+  try { if (navigator.storage && navigator.storage.persisted) persisted = await navigator.storage.persisted(); } catch(e){}
+  const last = S.lastBackup ? new Date(S.lastBackup).toLocaleDateString() : 'never';
+  const rows = [
+    [cached, cached ? 'Works with no internet on this device.' : 'Not ready for no-internet use yet. Open the guide once with internet, then close and reopen it.'],
+    [persisted === true ? true : persisted === null ? null : false, persisted === true ? 'This device has promised to keep his progress.' : persisted === null ? 'This device does not say whether it keeps saved data. Backups are the safe way.' : 'This device may clear saved data when space runs low. Add the guide to the Home Screen and save backups.'],
+    [!!S.lastBackup && now() - S.lastBackup < 14 * 864e5, `Last backup: ${last}.`],
+  ];
+  el.innerHTML = rows.map(([good, txt]) => `<div class="listrow"><span class="stat ${good ? 'ok' : good === null ? 'info' : 'warn'}" aria-hidden="true">${good ? '✓' : good === null ? 'i' : '!'}</span><div class="txt">${esc(txt)}</div></div>`).join('');
+}
+
 /* ================= Photos ================= */
 let photoFor = null;
 async function addPhoto(file, stepId){
@@ -1161,8 +1323,9 @@ async function restore(file){
     if (d.kind === 'ootq-taner-progress' && d.state && typeof d.state === 'object' && !Array.isArray(d.state)){
       // A restore only ADDS: every tick in the file comes back, even after "Start over". Nothing here is removed.
       const b = merge({}, d.state); let n = 0; const t = now();
-      for (const [k, v] of Object.entries(b.ticks)) if (v && v.v === true && !isDone(k)){ S.ticks[k] = {v:true, t}; n++; }
-      for (const [k, v] of Object.entries(b.counts)){ const c = Math.max(0, Math.min(Math.floor(+v.v) || 0, maxCount(k))); if (c > getCount(k)){ S.counts[k] = {v:c, t}; n++; } }
+      const keepT = v => (+v.t > 0 && +v.t <= t) ? +v.t : t; // keep when it happened, so the diary days stay right
+      for (const [k, v] of Object.entries(b.ticks)) if (v && v.v === true && !isDone(k)){ S.ticks[k] = {v:true, t: keepT(v)}; n++; }
+      for (const [k, v] of Object.entries(b.counts)){ const c = Math.max(0, Math.min(Math.floor(+v.v) || 0, maxCount(k))); if (c > getCount(k)){ S.counts[k] = {v:c, t: keepT(v)}; n++; } }
       S.knownIds = [...new Set([...(S.knownIds||[]), ...(b.knownIds||[])])];
       S.lastBackup = Math.max(S.lastBackup||0, b.lastBackup||0);
       const sc = String((b.settings||{}).scarecrow||''); if (/^[LRAYX]{8}$/.test(sc) && new Set(sc).size >= 2 && !scarecrowSaved()){ S.settings.scarecrow = sc; S.settings.t = now(); n++; }
@@ -1272,6 +1435,9 @@ document.addEventListener('click', async e => {
     case 'scclear': scDraft = ''; scarecrowModal('[data-act=scnote][data-n="L"]'); break;
     case 'scsave': { const d = scDraft; if (!(d.length === 8 && new Set(d.split('')).size >= 2)) break; setSetting('scarecrow', d); closeModal(); toast('Song saved! Write it down too.'); if (kidMode()) speak('Song saved! ' + scarecrowSay()); const y = window.scrollY; render(); window.scrollTo(0, y); break; }
     case 'coach': bossCoach(id, +b.dataset.i); break;
+    case 'night': setSetting('night', b.dataset.m); focusNext = `[data-act=night][data-m="${b.dataset.m}"]`; render(); break;
+    case 'diarymore': { const ks = diaryDays().map(d => d.k); diaryOpen += 5; focusNext = ks[diaryOpen - 5] ? '#day-' + ks[diaryOpen - 5] : '#diary'; const y = window.scrollY; render(); window.scrollTo(0, y); announce('More days shown'); break; }
+    case 'morehelp': { const st = STEPS.find(s => s.id === id); if (!st) break; moreHelp[id] = true; focusNext = '#moreHelp'; const y = window.scrollY; render(); window.scrollTo(0, y); speak(st.detail); break; }
     case 'hpfind': hpFindIdx = 0; showHeartFind(true); break;
     case 'hpnext': hpFindIdx++; showHeartFind(true); break;
     case 'hpundo': if (now() - toastAt < 700) break; setTick('hp:' + id, false); $('.toast') && $('.toast').remove(); hpFindIdx = 0; showHeartFind(true); announce('Undone'); break;
@@ -1281,7 +1447,7 @@ document.addEventListener('click', async e => {
     case 'timer': startTimer(+b.dataset.m); break;
     case 'timerstop': stopTimer(); toast('Timer stopped.'); focusNext = '[data-act=timer][data-m="15"]'; render(); break;
     case 'timerok': closeModal(); break;
-    case 'upto': { const ci = +$('#chapSel').value; const c = CHAPTERS[ci]; if (!c) break; if (!(await ask(`Tick every story step up to the end of "${c.name}"?`, 'Tick them'))) break; const last = STEPS.indexOf(c.steps[c.steps.length-1]); STEPS.forEach((s, i) => { if (i <= last && !s.optional && !isDone('step:'+s.id)) S.ticks['step:'+s.id] = {v:true, t:now()}; }); save(); toast('Done!'); render(); break; }
+    case 'upto': { const ci = +$('#chapSel').value; const c = CHAPTERS[ci]; if (!c) break; if (!(await ask(`Tick every story step up to the end of "${c.name}"?`, 'Tick them'))) break; const last = STEPS.indexOf(c.steps[c.steps.length-1]), t0 = now(); STEPS.forEach((s, i) => { if (i <= last && !s.optional && !isDone('step:'+s.id)) S.ticks['step:'+s.id] = {v:true, t:t0}; }); save(); toast('Done!'); render(); break; }
     case 'backup': await backup(); break;
     case 'backupphotos': await backupPhotos(); break;
     case 'restore': $('#restoreIn').value=''; $('#restoreIn').click(); break;

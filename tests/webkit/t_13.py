@@ -3,7 +3,7 @@ def tphone(w=390, h=844):
     xvfb(); d = driver(1000, 1000); d.get(U + f'_frame.html?w={w}&h={h}&src=_t.html'); time.sleep(1.5)
     d.switch_to.frame(d.find_element(By.TAG_NAME, 'iframe')); wait(d, '#nowTitle'); js(d, 'closeModal()'); return d
 d = tphone()
-ok('version 1.3', js(d, 'return APP_VERSION') == '1.3.0')
+ok('version >= 1.3', js(d, 'return APP_VERSION') >= '1.3.0')
 click(d, '[data-tab=collect]'); click(d, '[data-act=scmake]')
 ok('song maker opens', 'My scarecrow song' in js(d, 'return document.querySelector(".overlay")?.innerText||""'))
 ok('save off when empty', js(d, 'return document.querySelector("[data-act=scsave]").disabled'))

@@ -93,6 +93,7 @@ def main():
         'changes': col.get('changes', []),
         'maps': [dict(m, what=m.get('what','').replace(' Loaded OK.','').replace('Loaded OK.','').strip()) for m in col.get('maps', [])],
         'tips': extra.get('tips', []),
+        'items': extra.get('items', {}), 'treasures': extra.get('treasures', {}),
     }
     js = '/* Guide content. Written in our own words. Unofficial; not affiliated with Nintendo. */\nwindow.GUIDE = ' + json.dumps(guide, ensure_ascii=False, indent=1) + ';\n'
     with open(os.path.join(os.path.dirname(__file__), 'data.js'), 'w') as f: f.write(js)

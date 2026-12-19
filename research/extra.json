@@ -1,5 +1,5 @@
 {
- "contentVersion": 3,
+ "contentVersion": 4,
  "tips": [
   "Keep the game updated. Update 1.1.2 (Nov 25, 2026) fixed a bug that could get the Epona quest stuck.",
   "Link only jumps when you press the jump button in the Switch 2 version. Run, then press jump at the edge for long gaps.",
@@ -12,5 +12,238 @@
   "Stuck in a dungeon? Find the map and compass chests first. The map shows every room.",
   "Cut grass and break pots to find Rupees, hearts, seeds and arrows.",
   "Lost in a dungeon? Look for cracked walls (bombs), eye switches (shoot them) and block puzzles."
- ]
+ ],
+ "items": {
+  "Kokiri Sword": {
+   "icon": "sword",
+   "kid": "Your first sword. Swing it to fight monsters and cut grass."
+  },
+  "Deku Shield": {
+   "icon": "shield",
+   "kid": "A wooden shield. Hold it up to block attacks. It can burn in fire!"
+  },
+  "Fairy Slingshot": {
+   "icon": "star",
+   "kid": "Shoots seeds at far-away things, like eyes, switches and spiders on walls."
+  },
+  "Fairy Ocarina": {
+   "icon": "song",
+   "kid": "A little flute. Play songs to make magic happen."
+  },
+  "Ocarina of Time": {
+   "icon": "song",
+   "kid": "Zelda's special ocarina. It plays all your songs."
+  },
+  "Empty Bottle": {
+   "icon": "water",
+   "kid": "Catch fairies, bugs, fish and potions in it."
+  },
+  "Weird Egg": {
+   "icon": "star",
+   "kid": "A strange egg. Wait and it hatches into a chicken (a Cucco)."
+  },
+  "Cucco (from the egg)": {
+   "icon": "star",
+   "kid": "A loud chicken. Wake up the sleepy man at the castle with it."
+  },
+  "Zelda's Letter": {
+   "icon": "map",
+   "kid": "A note from Princess Zelda. Show it to the guards and to people who need it."
+  },
+  "Bottle (with Lon Lon Milk)": {
+   "icon": "water",
+   "kid": "Drink the milk to get hearts back. Then the bottle is yours to use."
+  },
+  "Goron's Bracelet": {
+   "icon": "bomb",
+   "kid": "Super strong hands! Pick up bomb flowers."
+  },
+  "Bomb Bag": {
+   "icon": "bomb",
+   "kid": "Carry bombs. Blow up cracked walls and rocks."
+  },
+  "Din's Fire": {
+   "icon": "fire",
+   "kid": "Magic fire all around you. Lights torches and burns webs. Uses magic."
+  },
+  "Magic Meter": {
+   "icon": "gem",
+   "kid": "The green bar for magic. Magic spells use it up."
+  },
+  "Silver Scale": {
+   "icon": "swim",
+   "kid": "Dive deeper under water."
+  },
+  "Golden Scale": {
+   "icon": "swim",
+   "kid": "Dive even deeper under water."
+  },
+  "Ruto's Letter (in a bottle)": {
+   "icon": "water",
+   "kid": "A letter for King Zora. Show it to him to get past."
+  },
+  "Fish": {
+   "icon": "water",
+   "kid": "A fish in a bottle. Jabu-Jabu the big fish wants to eat it!"
+  },
+  "Boomerang": {
+   "icon": "star",
+   "kid": "Throw it and it comes back. Stuns enemies and grabs small things, but not heart pieces."
+  },
+  "Master Sword": {
+   "icon": "sword",
+   "kid": "The legendary sword. Taking it out turns Link into a grown-up."
+  },
+  "Epona": {
+   "icon": "horse",
+   "kid": "Your horse! Play Epona's Song to call her (as a grown-up)."
+  },
+  "Hookshot": {
+   "icon": "hook",
+   "kid": "A chain that pulls you to special targets and grabs items."
+  },
+  "Longshot": {
+   "icon": "hook",
+   "kid": "A longer Hookshot that reaches much farther."
+  },
+  "Fairy Bow": {
+   "icon": "bow",
+   "kid": "Shoot arrows at eyes, switches and enemies far away."
+  },
+  "Fire Arrows": {
+   "icon": "fire",
+   "kid": "Arrows of fire. Melt ice and light torches far away. Uses magic."
+  },
+  "Ice Arrows": {
+   "icon": "water",
+   "kid": "Arrows of ice that freeze enemies. Uses magic."
+  },
+  "Light Arrows": {
+   "icon": "sun",
+   "kid": "Arrows of light, very strong against evil. Uses magic."
+  },
+  "Goron Tunic": {
+   "icon": "fire",
+   "kid": "Red clothes that keep you safe from heat."
+  },
+  "Zora Tunic": {
+   "icon": "water",
+   "kid": "Blue clothes that let you breathe under water."
+  },
+  "Megaton Hammer": {
+   "icon": "boss",
+   "kid": "A huge hammer. Smash rusty switches and big rocks."
+  },
+  "Blue Fire": {
+   "icon": "fire",
+   "kid": "Cold blue fire in a bottle. Melts red ice."
+  },
+  "Iron Boots": {
+   "icon": "boots",
+   "kid": "Heavy boots. Sink to the bottom of the water and walk there."
+  },
+  "Hover Boots": {
+   "icon": "boots",
+   "kid": "Floaty boots. Walk on air for a short moment."
+  },
+  "Lenses of Truth": {
+   "icon": "eye",
+   "kid": "Magic goggles. See hidden things, like fake walls and invisible enemies. Uses magic."
+  },
+  "Gerudo Pass": {
+   "icon": "map",
+   "kid": "Lets you go in and out of the Gerudo fortress."
+  },
+  "Bombchus": {
+   "icon": "bomb",
+   "kid": "Mouse bombs that run along floors and walls."
+  },
+  "Silver Gauntlets": {
+   "icon": "bomb",
+   "kid": "Super strong gloves. Lift and push big silver blocks."
+  },
+  "Golden Gauntlets": {
+   "icon": "bomb",
+   "kid": "The strongest gloves. Lift huge black pillars."
+  },
+  "Mirror Shield": {
+   "icon": "shield",
+   "kid": "A shiny shield. Bounce light and magic back."
+  },
+  "Hylian Shield": {
+   "icon": "shield",
+   "kid": "A big metal shield that does not burn."
+  },
+  "Giant's Knife": {
+   "icon": "sword",
+   "kid": "A huge sword you hold with two hands. Very strong."
+  },
+  "Biggoron's Sword": {
+   "icon": "sword",
+   "kid": "The strongest sword. Hold it with two hands."
+  },
+  "Adult's Wallet": {
+   "icon": "gem",
+   "kid": "A bigger wallet. Holds more rupees."
+  },
+  "Giant's Wallet": {
+   "icon": "gem",
+   "kid": "The biggest wallet. Holds lots of rupees."
+  },
+  "Bigger Bomb Bag": {
+   "icon": "bomb",
+   "kid": "Holds more bombs."
+  },
+  "Biggest Bomb Bag": {
+   "icon": "bomb",
+   "kid": "Holds even more bombs."
+  },
+  "Bigger Quiver": {
+   "icon": "bow",
+   "kid": "Holds more arrows."
+  },
+  "Biggest Quiver": {
+   "icon": "bow",
+   "kid": "Holds even more arrows."
+  },
+  "Bigger Seed Bag": {
+   "icon": "star",
+   "kid": "Holds more Slingshot seeds."
+  },
+  "More Deku Sticks": {
+   "icon": "star",
+   "kid": "You can carry more Deku Sticks."
+  },
+  "More Deku Nuts": {
+   "icon": "star",
+   "kid": "You can carry more Deku Nuts."
+  },
+  "Double Magic": {
+   "icon": "fairy",
+   "kid": "Your magic bar gets twice as long."
+  },
+  "Farore's Wind": {
+   "icon": "fairy",
+   "kid": "Magic that makes a warp spot in a dungeon, so you can come back to it later. Uses magic."
+  },
+  "Nayru's Love": {
+   "icon": "fairy",
+   "kid": "A magic shield. Enemies can't hurt you for a little while. Uses magic."
+  },
+  "Better Spin Attack": {
+   "icon": "sword",
+   "kid": "Your spin attack gets bigger and stronger."
+  }
+ },
+ "treasures": {
+  "Kokiri's Emerald": "gem",
+  "Goron's Ruby": "gem",
+  "Zora's Sapphire": "gem",
+  "Light Medallion": "sun",
+  "Forest Medallion": "fairy",
+  "Fire Medallion": "fire",
+  "Water Medallion": "water",
+  "Shadow Medallion": "moon",
+  "Spirit Medallion": "star"
+ }
 }
