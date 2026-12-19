@@ -153,6 +153,12 @@ a{color:#1b6aa5}
 html{scroll-padding-top:80px;scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 main:focus{outline:none;box-shadow:none}
 .counter{display:block;width:100%;font:inherit;color:var(--ink)}
+.notes{display:flex;flex-wrap:wrap;gap:3px;margin:2px 0 4px;align-items:center;flex-basis:100%;padding-left:64px}
+body.kid .notes{padding-left:72px}
+p.notes{display:block;padding:8px 10px;margin-left:64px}
+@media (max-width:340px){.notes,body.kid .notes{padding-left:0}p.notes{margin-left:0}}
+.notes svg{flex:none}
+.hpfind{border:4px solid #e53935}
 .counter .big,.counter .of{display:block}
 .now .chap svg{width:22px;height:22px;flex:none}
 .now .note{text-align:left}
@@ -242,14 +248,14 @@ body.kid .pm button{width:60px;height:60px}
 <input type="file" id="photoIn" accept="image/*" class="hide">
 <input type="file" id="restoreIn" accept="application/json,.json" class="hide">
 <noscript><p style="color:#fff;padding:20px">This guide needs JavaScript turned on.</p></noscript>
-<script src="./data.js?v=2"></script>
+<script src="./data.js?v=3"></script>
 <script>
 'use strict';
 /* ================= Constants ================= */
 const P = 'ootq-taner';               // prefix for every key, database and cache (shared site address)
 const LS_KEY = P + ':state';
 const G = window.GUIDE || {steps:[],collect:{},tips:[],changes:[],maps:[],areas:{}};
-const APP_VERSION = '1.1.0';
+const APP_VERSION = '1.2.0';
 
 /* ================= Icons (original shapes) ================= */
 const IC = {
@@ -700,7 +706,7 @@ function viewMap(){
     svg += `<g aria-hidden="true" transform="translate(${hx} ${hy - 60})"><path d="M0 46L-18 14a20 20 0 1 1 36 0z" fill="#c8463b" stroke="#fff" stroke-width="4"/><circle cx="0" cy="6" r="7" fill="#fff"/></g>`;
   }
   svg += `<text aria-hidden="true" x="990" y="710" text-anchor="end" font-size="16" fill="#3b2f22" opacity=".7">Simple drawing, not to scale</text></svg>`;
-  let out = `<h2 class="sec">${icon('mapt')} Map of Hyrule</h2>${here?`<p style="color:#fff;margin:0 4px 6px;font-weight:800;display:flex;align-items:center;gap:8px"><svg viewBox="0 0 40 52" width="22" height="28" aria-hidden="true"><path d="M20 50L2 18a18 18 0 1 1 36 0z" fill="#c8463b" stroke="#fff" stroke-width="3"/><circle cx="20" cy="18" r="6" fill="#fff"/></svg> You are here: ${esc(areaName(here))}</p>`:''}<p style="color:#cfe0ea;margin:0 4px 8px;font-size:.9em">Slide the map with your finger. Tap a place.</p><div class="mapwrap" id="mapwrap"><div class="mapinner">${svg}</div></div>
+  let out = `<h2 class="sec">${icon('mapt')} Map of Hyrule</h2>${here?`<p style="color:#fff;margin:0 4px 6px;font-weight:800;display:flex;align-items:center;gap:8px"><svg viewBox="0 0 40 52" width="22" height="28" aria-hidden="true"><path d="M20 50L2 18a18 18 0 1 1 36 0z" fill="#c8463b" stroke="#fff" stroke-width="3"/><circle cx="20" cy="18" r="6" fill="#fff"/></svg> You are here: ${esc(areaName(here))}</p>`:''}<div class="row" style="justify-content:flex-start;margin:4px 0 8px"><button class="btn gold" data-act="hpfind">${icon('heart')} Find a heart piece near me</button></div><div id="hpFind"></div><p style="color:#cfe0ea;margin:0 4px 8px;font-size:.9em">Slide the map with your finger. Tap a place.</p><div class="mapwrap" id="mapwrap"><div class="mapinner">${svg}</div></div>
    <div class="legend"><span>● Place</span><span style="color:#c9a7ff">◆ Dungeon</span><span style="color:#8fe0a9">◆ Dungeon done</span><span>Dotted line = secret path</span></div>
    <div class="card"><h3 style="margin-top:0">Places</h3><div class="placelist">${Object.entries(A).filter(([id,a])=>!a.dungeon).map(([id,a])=>`<button class="btn small" data-act="area" data-id="${id}">${esc(a.name)}</button>`).join('')}</div><h3>Dungeons</h3><div class="placelist">${Object.keys(DUNGEON_AT).map(d=>`<button class="btn small" data-act="area" data-id="${d}">${esc(areaName(d))}${dungeonDone(d)?' ✓':''}</button>`).join('')}</div></div>
    <div id="areaInfo" tabindex="-1"></div>`;
@@ -747,7 +753,7 @@ function viewCollect(){
     <button class="counter" data-act="jump" data-to="c-gf" style="border:0">${icon('fairy')}<span class="big">${cnt(gf,'gf:')}</span> <span class="of">of ${gf.length} Great Fairies</span></button>
     <button class="counter" data-act="jump" data-to="c-hc" style="border:0">${icon('boss')}<span class="big">${cnt(hc,'hc:')}</span> <span class="of">of ${hc.length} boss hearts</span></button>
   </div>`;
-  const tickRow = (pre, x, title, sub) => `<div class="listrow"><button class="tick" role="checkbox" aria-checked="${isDone(pre+x.id)}" data-act="tick" data-id="${pre+x.id}" aria-label="${esc(title)}">${icon('check')}</button><div class="txt"><b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:''}</div>${canSpeak && kidMode()?`<button class="btn small" data-act="say" data-text="${esc(title+'. '+(sub||''))}" aria-label="Read ${esc(title)}">${icon('speaker')}</button>`:''}</div>`;
+  const tickRow = (pre, x, title, sub, extra, sayTxt) => `<div class="listrow"><button class="tick" role="checkbox" aria-checked="${isDone(pre+x.id)}" data-act="tick" data-id="${pre+x.id}" aria-label="${esc(title)}">${icon('check')}</button><div class="txt"><b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:''}</div>${canSpeak && (kidMode() || sayTxt)?`<button class="btn small" data-act="say" data-text="${esc(sayTxt || (title+'. '+(sub||'')))}" aria-label="Read ${esc(title)}">${icon('speaker')}</button>`:''}${extra||''}</div>`;
   // Heart pieces grouped by area
   out += `<h2 class="sec" id="c-hp">${icon('heart')} Heart pieces</h2><div class="card">${C.heartNote?`<p class="note">${esc(C.heartNote)}</p>`:''}`;
   const byArea = {}; hp.forEach(x => (byArea[x.area] = byArea[x.area] || []).push(x));
@@ -756,7 +762,7 @@ function viewCollect(){
   out += `<h2 class="sec" id="c-sk">${icon('skull')} Gold spiders (Gold Skulltulas)</h2><div class="card">${C.skullNote?`<p class="note">${esc(C.skullNote)}</p>`:''}` + sk.map(x => `<div class="listrow">${canSpeak&&kidMode()?`<button class="btn small" data-act="say" data-text="${esc(areaName(x.area)+'. '+getCount('skull:'+x.area)+' of '+x.count+' gold spiders.')}" aria-label="Read ${esc(areaName(x.area))}">${icon('speaker')}</button>`:''}<div class="txt"><b>${esc(areaName(x.area))}</b>${!kidMode()&&x.note?`<small>${esc(x.note)}</small>`:''}</div><div class="pm"><button data-act="cnt" data-id="skull:${x.area}" data-d="-1" data-max="${x.count}" aria-label="One less in ${esc(areaName(x.area))}">−</button><b>${getCount('skull:'+x.area)}/${x.count}</b><button data-act="cnt" data-id="skull:${x.area}" data-d="1" data-max="${x.count}" aria-label="One more in ${esc(areaName(x.area))}">+</button></div></div>`).join('');
   if ((C.skulltulaRewards||[]).length) out += `<h3 style="font-size:1em">Rewards at the spider house in Kakariko</h3>` + C.skulltulaRewards.map(r => `<div class="listrow"><div class="txt"><b>${r.tokens} tokens:</b> ${esc(r.reward)}</div>${skHave>=r.tokens?icon('check').replace('<svg','<svg style="width:32px;height:32px;background:#2f9e5b;border-radius:8px"'):''}</div>`).join('');
   out += `</div>`;
-  out += `<h2 class="sec" id="c-song">${icon('song')} Songs</h2><div class="card">${songs.map(x => tickRow('song:', x, x.name, kidMode()? x.use : `${x.from} · ${x.age} · ${x.use}`)).join('')}</div>`;
+  out += `<h2 class="sec" id="c-song">${icon('song')} Songs</h2><div class="card">${C.songButtonsNote && !kidMode() ? `<p class="note">${esc(C.songButtonsNote)}</p>` : ''}${songs.map(x => tickRow('song:', x, x.name, kidMode()? x.use : `${x.from} · ${x.age} · ${x.use}`, songNotesHTML(x), songSay(x))).join('')}</div>`;
   out += `<h2 class="sec" id="c-bot">${icon('water')} Bottles</h2><div class="card">${bottles.map((x,i) => tickRow('bottle:', x, 'Bottle '+(i+1), x.text)).join('')}</div>`;
   out += `<h2 class="sec" id="c-gf">${icon('fairy')} Great Fairies</h2><div class="card">${C.fairyNote && !kidMode() ? `<p class="note">${esc(C.fairyNote)}</p>` : ''}${gf.map(x => tickRow('gf:', x, `${areaName(x.area)}: ${x.reward}`, kidMode()?'':x.text)).join('')}</div>`;
   out += `<h2 class="sec" id="c-hc">${icon('boss')} Boss hearts</h2><div class="card">${hc.map(x => tickRow('hc:', x, x.boss, areaName(x.dungeon))).join('')}</div>`;
@@ -945,6 +951,98 @@ function checkTimer(){
 }
 setInterval(checkTimer, 10000);
 
+/* ================= Ocarina buttons (original drawings of the controller buttons) ================= */
+// Note codes from the original game, mapped to the Switch 2 normal ocarina buttons (lowest to highest).
+const NOTE_BTN = {A:'L', D:'R', R:'A', L:'Y', U:'X'};
+const NOTE_COL = {L:'#1e88e5', R:'#e53935', A:'#43a047', Y:'#fb8c00', X:'#8e24aa'};
+function noteSVG(code, size){
+  const b = NOTE_BTN[code]; if (!b) return '';
+  const c = NOTE_COL[b];
+  if (b === 'L' || b === 'R') // shoulder button: a wide rounded bar
+    return `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true"><rect x="4" y="16" width="56" height="32" rx="16" fill="${c}" stroke="#1e2a33" stroke-width="3"/><text x="32" y="42" text-anchor="middle" font-size="24" font-weight="800" fill="#fff">${b}</text></svg>`;
+  // face button: big circle, with a little diamond showing where it sits (X top, A right, Y left)
+  const pos = {X:[52,6], A:[58,12], Y:[46,12]}[b];
+  return `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true"><circle cx="30" cy="34" r="24" fill="${c}" stroke="#1e2a33" stroke-width="3"/><text x="30" y="43" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">${b}</text>
+    <g fill="#c9d1d6"><circle cx="52" cy="6" r="3.5"/><circle cx="58" cy="12" r="3.5"/><circle cx="46" cy="12" r="3.5"/><circle cx="52" cy="18" r="3.5"/></g><circle cx="${pos[0]}" cy="${pos[1]}" r="4" fill="${c}" stroke="#1e2a33" stroke-width="1.5"/></svg>`;
+}
+function songNotesHTML(x){
+  const n = Array.isArray(x.notes) ? x.notes.filter(c => NOTE_BTN[c]) : [];
+  if (!n.length) return x.notesNote ? `<p class="note notes">${esc(x.notesNote)}</p>` : '';
+  const said = n.map(c => NOTE_BTN[c]).join(', ');
+  return `<div class="notes" role="img" aria-label="Press ${esc(said)}">${n.map(c => noteSVG(c, 38)).join('')}</div>`;
+}
+const songSay = x => { const n = (x.notes||[]).filter(c => NOTE_BTN[c]).map(c => NOTE_BTN[c] === 'A' ? 'A button' : NOTE_BTN[c]); const use = kidMode() && x.use ? ' ' + x.use : ''; return n.length ? `${x.name}.${use} Press ${n.join(', ')}.` : `${x.name}.${use} ${x.notesNote || ''}`; };
+
+/* ================= Find a heart piece near me ================= */
+// Counts the roads on the map between two places (dungeons count as the place they sit in).
+function placeOf(a){ return (typeof DUNGEON_AT !== 'undefined' && DUNGEON_AT[a]) || a; }
+function hops(from){
+  const g = {}; for (const [a, b] of (G.paths || [])){ (g[a] = g[a] || []).push(b); (g[b] = g[b] || []).push(a); }
+  const d = {[from]: 0}, q = [from];
+  while (q.length){ const x = q.shift(); for (const y of g[x] || []) if (d[y] == null){ d[y] = d[x] + 1; q.push(y); } }
+  return d;
+}
+let hpFindIdx = 0;
+// What Link has so far: items from finished story steps, plus ticked songs and items.
+function haveList(){
+  const C = G.collect || {}, have = [];
+  for (const st of STEPS) if (isDone('step:' + st.id)) for (const g of (st.gets || [])) have.push(String(g).toLowerCase());
+  for (const x of (C.songs || [])) if (isDone('song:' + x.id)) have.push(x.name.toLowerCase());
+  for (const x of (C.keyItems || [])) if (isDone('item:' + x.id)) have.push(String(x.name).toLowerCase());
+  return have;
+}
+// Which of a heart piece's needs Link doesn't have yet. Rupees, Cuccos and "helps" hints never block.
+function missingNeeds(h, have, age){
+  const C = G.collect || {}, out = [];
+  const sk = (C.skulltulasByArea || []).reduce((a, x) => a + getCount('skull:' + x.area), 0);
+  const songs = (C.songs || []).filter(x => isDone('song:' + x.id)).length;
+  const grown = STEPS.some(s => s.age === 'adult' && isDone('step:' + s.id));
+  const hasIt = n => { const w = n.toLowerCase().replace(/\s*\(.*\)\s*/g, '').replace(/s$/, '').trim(); return !w || have.some(x => x.includes(w) || (w.includes(x) && x.length > 3)); };
+  for (const n of (h.needs || [])){
+    if (/rupee|cucco|helps|summit/i.test(n) && !/or /i.test(n)) continue;
+    if (/visit as adult first/i.test(n)){ if (!grown) out.push('be a grown-up first'); continue; }
+    let m;
+    if ((m = n.match(/^(\d+) songs?$/i))){ if (songs < +m[1]) out.push(n); continue; }
+    if ((m = n.match(/^(\d+) tokens?$/i))){ if (sk < +m[1]) out.push(m[1] + ' gold spiders'); continue; }
+    if (n.split(/\s+or\s+/i).some(hasIt)) continue;
+    out.push(n);
+  }
+  return out;
+}
+function heartCandidates(){
+  const cur = currentStep(), age = cur ? cur.age : 'adult', here = cur ? placeOf(cur.area) : 'kokiri';
+  const d = hops(here), have = haveList();
+  return ((G.collect || {}).heartPieces || [])
+    .filter(h => !isDone('hp:' + h.id) && (h.age === 'either' || h.age === age))
+    .map(h => ({h, dist: d[placeOf(h.area)] != null ? d[placeOf(h.area)] : 99, miss: missingNeeds(h, have, age)}))
+    .sort((a, b) => ((a.miss.length ? 1 : 0) - (b.miss.length ? 1 : 0)) || (a.dist - b.dist) || (a.miss.length - b.miss.length));
+}
+function heartFindHTML(){
+  const list = heartCandidates();
+  const allHp = (G.collect || {}).heartPieces || [], allDone = allHp.length && allHp.every(h => isDone('hp:' + h.id));
+  if (!list.length) return `<div class="card hpfind"><h3 id="hpTitle" tabindex="-1" style="margin-top:0">${icon('heart').replace('<svg','<svg style="width:30px;height:30px;vertical-align:middle"')} ${allDone ? `All ${allHp.length} heart pieces found!` : 'No more heart pieces for now!'}</h3><p style="margin:0">${allDone ? 'Amazing, hero!' : kidMode() ? 'You found all the ones you can get right now. Great job!' : 'Every heart piece for this age is ticked. The rest need the other age.'}</p></div>`;
+  const {h, dist, miss} = list[hpFindIdx % list.length];
+  const far = dist === 0 ? 'Right where you are!' : dist >= 99 ? 'Somewhere else on the map.' : dist === 1 ? 'One place away.' : `${dist} places away.`;
+  const txt = kidMode() ? (h.kid || h.text) : h.text;
+  const later = miss.length ? `You need ${miss.join(', ')} first.` : '';
+  const say = `Heart piece in ${areaName(h.area)}. ${far} ${later} ${txt}`;
+  return `<div class="card hpfind"><h3 id="hpTitle" tabindex="-1" style="margin-top:0;display:flex;gap:10px;align-items:center">${icon('heart').replace('<svg','<svg style="width:34px;height:34px;flex:none"')} ${esc(areaName(h.area))}</h3>
+    <p style="margin:0 0 4px;font-weight:700">${esc(far)}</p>${later ? `<p class="note" style="margin:0 0 6px"><b>Later:</b> ${esc(later)}</p>` : ''}<p style="margin:0">${esc(txt)}</p>
+    ${!kidMode() && h.needs && h.needs.length ? `<p class="note">Needs: ${esc(h.needs.join(', '))}</p>` : ''}
+    <div class="row" style="justify-content:flex-start">
+      ${canSpeak ? `<button class="btn small blue" data-act="say" data-text="${esc(say)}" aria-label="Read it to me">${icon('speaker')}</button>` : ''}
+      <button class="btn small" data-act="area" data-id="${esc(h.area)}">${icon('map')} Show place</button>
+      <button class="btn small gold" data-act="hpgot" data-id="${esc(h.id)}">${icon('check').replace('stroke="#fff"','stroke="currentColor"')} Got it!</button>
+      ${list.length > 1 ? `<button class="btn small" data-act="hpnext">Another one</button>` : ''}
+    </div><p style="font-size:.8em;color:var(--muted);margin:4px 0 0">${list.length} left for ${(currentStep() || {age:'adult'}).age === 'child' ? 'kid' : 'grown-up'} Link · closest first</p></div>`;
+}
+function showHeartFind(focus){
+  const el = $('#hpFind'); if (!el) return;
+  el.innerHTML = heartFindHTML();
+  if (focus){ el.scrollIntoView({block:'nearest', behavior: smooth()}); const t = $('#hpTitle'); t && t.focus({preventScroll:true}); }
+  if (focus && kidMode()){ const b = el.querySelector('[data-act=say]'); b && speak(b.dataset.text); }
+}
+
 /* ================= Photos ================= */
 let photoFor = null;
 async function addPhoto(file, stepId){
@@ -1111,6 +1209,11 @@ document.addEventListener('click', async e => {
     case 'area': showArea(id); break;
     case 'jclear': { jq = ''; const i = $('#jsearch'); if (i){ i.value = ''; i.focus(); } applySearch(); render(); const j = $('#jsearch'); j && j.focus(); break; }
     case 'sticker': stickerInfo(b.dataset.k); break;
+    case 'hpfind': hpFindIdx = 0; showHeartFind(true); break;
+    case 'hpnext': hpFindIdx++; showHeartFind(true); break;
+    case 'hpundo': if (now() - toastAt < 700) break; setTick('hp:' + id, false); $('.toast') && $('.toast').remove(); hpFindIdx = 0; showHeartFind(true); announce('Undone'); break;
+    case 'hpgot': { const before = earnedKeys(); setTick('hp:' + id, true); hpFindIdx = 0; showHeartFind(true); toast('Heart piece ticked!', `<button class="btn small" data-act="hpundo" data-id="${esc(id)}">${icon('undo')} Undo</button>`);
+      const fresh = [...earnedKeys()].filter(k => !before.has(k)); if (fresh.length) celebrate(fresh); break; }
     case 'yay': closeCelebrate(); break;
     case 'timer': startTimer(+b.dataset.m); break;
     case 'timerstop': stopTimer(); toast('Timer stopped.'); focusNext = '[data-act=timer][data-m="15"]'; render(); break;
