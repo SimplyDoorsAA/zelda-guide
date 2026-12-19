@@ -971,7 +971,7 @@ function songNotesHTML(x){
   const said = n.map(c => NOTE_BTN[c]).join(', ');
   return `<div class="notes" role="img" aria-label="Press ${esc(said)}">${n.map(c => noteSVG(c, 38)).join('')}</div>`;
 }
-const songSay = x => { const n = (x.notes||[]).filter(c => NOTE_BTN[c]).map(c => NOTE_BTN[c]); return n.length ? `${x.name}. Press ${n.join(', ')}.` : `${x.name}. ${x.notesNote || ''}`; };
+const songSay = x => { const n = (x.notes||[]).filter(c => NOTE_BTN[c]).map(c => NOTE_BTN[c] === 'A' ? 'A button' : NOTE_BTN[c]); const use = kidMode() && x.use ? ' ' + x.use : ''; return n.length ? `${x.name}.${use} Press ${n.join(', ')}.` : `${x.name}.${use} ${x.notesNote || ''}`; };
 
 /* ================= Find a heart piece near me ================= */
 // Counts the roads on the map between two places (dungeons count as the place they sit in).
@@ -983,23 +983,51 @@ function hops(from){
   return d;
 }
 let hpFindIdx = 0;
+// What Link has so far: items from finished story steps, plus ticked songs and items.
+function haveList(){
+  const C = G.collect || {}, have = [];
+  for (const st of STEPS) if (isDone('step:' + st.id)) for (const g of (st.gets || [])) have.push(String(g).toLowerCase());
+  for (const x of (C.songs || [])) if (isDone('song:' + x.id)) have.push(x.name.toLowerCase());
+  for (const x of (C.keyItems || [])) if (isDone('item:' + x.id)) have.push(String(x.name).toLowerCase());
+  return have;
+}
+// Which of a heart piece's needs Link doesn't have yet. Rupees, Cuccos and "helps" hints never block.
+function missingNeeds(h, have, age){
+  const C = G.collect || {}, out = [];
+  const sk = (C.skulltulasByArea || []).reduce((a, x) => a + getCount('skull:' + x.area), 0);
+  const songs = (C.songs || []).filter(x => isDone('song:' + x.id)).length;
+  const grown = STEPS.some(s => s.age === 'adult' && isDone('step:' + s.id));
+  const hasIt = n => { const w = n.toLowerCase().replace(/\s*\(.*\)\s*/g, '').replace(/s$/, '').trim(); return !w || have.some(x => x.includes(w) || (w.includes(x) && x.length > 3)); };
+  for (const n of (h.needs || [])){
+    if (/rupee|cucco|helps|summit/i.test(n) && !/or /i.test(n)) continue;
+    if (/visit as adult first/i.test(n)){ if (!grown) out.push('be a grown-up first'); continue; }
+    let m;
+    if ((m = n.match(/^(\d+) songs?$/i))){ if (songs < +m[1]) out.push(n); continue; }
+    if ((m = n.match(/^(\d+) tokens?$/i))){ if (sk < +m[1]) out.push(m[1] + ' gold spiders'); continue; }
+    if (n.split(/\s+or\s+/i).some(hasIt)) continue;
+    out.push(n);
+  }
+  return out;
+}
 function heartCandidates(){
   const cur = currentStep(), age = cur ? cur.age : 'adult', here = cur ? placeOf(cur.area) : 'kokiri';
-  const d = hops(here);
+  const d = hops(here), have = haveList();
   return ((G.collect || {}).heartPieces || [])
     .filter(h => !isDone('hp:' + h.id) && (h.age === 'either' || h.age === age))
-    .map(h => ({h, dist: d[placeOf(h.area)] != null ? d[placeOf(h.area)] : 99}))
-    .sort((a, b) => (a.dist - b.dist) || ((a.h.needs||[]).length - (b.h.needs||[]).length));
+    .map(h => ({h, dist: d[placeOf(h.area)] != null ? d[placeOf(h.area)] : 99, miss: missingNeeds(h, have, age)}))
+    .sort((a, b) => ((a.miss.length ? 1 : 0) - (b.miss.length ? 1 : 0)) || (a.dist - b.dist) || (a.miss.length - b.miss.length));
 }
 function heartFindHTML(){
   const list = heartCandidates();
-  if (!list.length) return `<div class="card hpfind"><h3 id="hpTitle" tabindex="-1" style="margin-top:0">${icon('heart').replace('<svg','<svg style="width:30px;height:30px;vertical-align:middle"')} No more heart pieces for now!</h3><p style="margin:0">${kidMode() ? 'You found all the ones you can get right now. Great job!' : 'Every heart piece for this age is ticked. Some others need the other age.'}</p></div>`;
-  const {h, dist} = list[hpFindIdx % list.length];
+  const allHp = (G.collect || {}).heartPieces || [], allDone = allHp.length && allHp.every(h => isDone('hp:' + h.id));
+  if (!list.length) return `<div class="card hpfind"><h3 id="hpTitle" tabindex="-1" style="margin-top:0">${icon('heart').replace('<svg','<svg style="width:30px;height:30px;vertical-align:middle"')} ${allDone ? `All ${allHp.length} heart pieces found!` : 'No more heart pieces for now!'}</h3><p style="margin:0">${allDone ? 'Amazing, hero!' : kidMode() ? 'You found all the ones you can get right now. Great job!' : 'Every heart piece for this age is ticked. The rest need the other age.'}</p></div>`;
+  const {h, dist, miss} = list[hpFindIdx % list.length];
   const far = dist === 0 ? 'Right where you are!' : dist >= 99 ? 'Somewhere else on the map.' : dist === 1 ? 'One place away.' : `${dist} places away.`;
   const txt = kidMode() ? (h.kid || h.text) : h.text;
-  const say = `Heart piece in ${areaName(h.area)}. ${far} ${txt}`;
+  const later = miss.length ? `You need ${miss.join(', ')} first.` : '';
+  const say = `Heart piece in ${areaName(h.area)}. ${far} ${later} ${txt}`;
   return `<div class="card hpfind"><h3 id="hpTitle" tabindex="-1" style="margin-top:0;display:flex;gap:10px;align-items:center">${icon('heart').replace('<svg','<svg style="width:34px;height:34px;flex:none"')} ${esc(areaName(h.area))}</h3>
-    <p style="margin:0 0 4px;font-weight:700">${esc(far)}</p><p style="margin:0">${esc(txt)}</p>
+    <p style="margin:0 0 4px;font-weight:700">${esc(far)}</p>${later ? `<p class="note" style="margin:0 0 6px"><b>Later:</b> ${esc(later)}</p>` : ''}<p style="margin:0">${esc(txt)}</p>
     ${!kidMode() && h.needs && h.needs.length ? `<p class="note">Needs: ${esc(h.needs.join(', '))}</p>` : ''}
     <div class="row" style="justify-content:flex-start">
       ${canSpeak ? `<button class="btn small blue" data-act="say" data-text="${esc(say)}" aria-label="Read it to me">${icon('speaker')}</button>` : ''}
@@ -1183,7 +1211,8 @@ document.addEventListener('click', async e => {
     case 'sticker': stickerInfo(b.dataset.k); break;
     case 'hpfind': hpFindIdx = 0; showHeartFind(true); break;
     case 'hpnext': hpFindIdx++; showHeartFind(true); break;
-    case 'hpgot': { const before = earnedKeys(); setTick('hp:' + id, true); hpFindIdx = 0; showHeartFind(true); toast('Heart piece ticked!');
+    case 'hpundo': if (now() - toastAt < 700) break; setTick('hp:' + id, false); $('.toast') && $('.toast').remove(); hpFindIdx = 0; showHeartFind(true); announce('Undone'); break;
+    case 'hpgot': { const before = earnedKeys(); setTick('hp:' + id, true); hpFindIdx = 0; showHeartFind(true); toast('Heart piece ticked!', `<button class="btn small" data-act="hpundo" data-id="${esc(id)}">${icon('undo')} Undo</button>`);
       const fresh = [...earnedKeys()].filter(k => !before.has(k)); if (fresh.length) celebrate(fresh); break; }
     case 'yay': closeCelebrate(); break;
     case 'timer': startTimer(+b.dataset.m); break;
