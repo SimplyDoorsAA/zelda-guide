@@ -178,6 +178,28 @@ p.notes{display:block;padding:8px 10px;margin-left:64px}
 [data-act=night]{flex:1 1 0}
 .trs.got{background:#fff6d6;color:var(--ink);box-shadow:0 0 0 2px var(--gold)}
 .dlist{list-style:none;margin:8px 0 0;padding:0}
+.readbig{min-width:min(100%,320px)}
+.helpbox{margin-top:12px;padding:10px 12px;border-radius:18px;background:#fff8e1;border:2px dashed #e0c46c;text-align:center}
+.helph{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 4px;font-size:1em;color:var(--ink)}.helph svg{width:24px;height:24px}
+.helpbox .hints{margin-top:4px}.helpbox .route{background:var(--card)}
+.minor{margin-top:10px}.minor .btn{min-height:48px}
+body.kid .minor .btn{min-height:52px}
+.stuffmenu{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:2px 0 12px}
+.stuffmenu .btn{flex-direction:column;gap:2px;padding:6px 4px;font-size:.85em}.stuffmenu .btn svg{width:26px;height:26px}
+.todo-h{margin:14px 0 6px;font-size:.95em;color:var(--muted)}
+.stickers.todo{grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}.stickers.todo .sticker{font-size:.8em;min-height:0}
+.who{display:inline-block;margin:0 0 6px;padding:4px 14px;border-radius:999px;font-weight:900;color:#fff;background:#1f6fb2}
+.who-ela{background:#a8357f}
+body.p-ela .now{border-color:#c04fa0}
+@media (max-height:500px){body.kid .now .btn,body.kid .tabs button{min-height:60px}}
+body.couch .boss p{font-size:1.4em}
+.welcome{padding:12px 14px}.welcome .dlist li{border:0;padding:2px 0}
+body.couch .now .chap,body.couch .now .bigicon,body.couch .now .photos,body.couch .now .minor,body.couch .nextst{display:none}
+body.couch .now h2{font-size:2.6em;line-height:1.15}
+body.couch .now .say{font-size:1.7em;line-height:1.35}
+body.couch .now .readbig{font-size:1.3em;min-height:76px}
+body.couch .now .did{font-size:1.6em;min-height:92px}
+body.night .helpbox{background:#2a2410;border-color:#6b5a1e}
 .stars{font-size:3em;letter-spacing:6px;line-height:1.1}.stars span{color:#7d8a93}.stars span.on{color:#f2b632;text-shadow:0 2px 0 #b07d00}
 .pnotes{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:4px 0 6px}
 .pn{border-radius:12px;padding:2px;opacity:.45;border:3px solid transparent}.pn.ok{opacity:1;background:#d9f2e2}.pn.next{opacity:1;border-color:var(--gold)}.pn.hear{opacity:1;background:#fff3cf;transform:scale(1.12)}
@@ -221,7 +243,7 @@ body.night input[type=checkbox]{accent-color:#f2b632}
 .dlist li.k-sticker{font-weight:800}
 .gdiary summary{min-height:44px;display:flex;align-items:center}
 .stat{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;flex:none}
-.stat.ok{background:var(--green)}.stat.warn{background:#b26a00}.stat.info{background:#5b6770}
+.stat.ok{background:#1f7a44}.stat.warn{background:#8a5200}.stat.info{background:#5b6770}
 html.night{background:#05101a;color-scheme:dark}
 body.night{color-scheme:dark;--bg:#05101a;--bg2:#0a1a28;--card:#16232e;--ink:#e6edf2;--muted:#a7b5bf;--line:#2c3e4c;--chip:#223442}
 body.night .note{background:#1d3342;color:#dbe7ee}
@@ -324,7 +346,7 @@ body.kid .pm button{width:60px;height:60px}
 <body>
 <header class="top">
   <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#f2b632"/><path d="M32 8l6 18 18 6-18 6-6 18-6-18-18-6 18-6z" fill="#14324a"/><circle cx="32" cy="32" r="5" fill="#f2b632"/></svg>
-  <h1>Taner's Quest Guide</h1>
+  <h1 id="appTitle">Taner's Quest Guide</h1>
   <span class="timer hide" id="timerChip"></span>
   <span class="mode" id="modeTag">Kid mode</span>
 </header>
@@ -340,9 +362,21 @@ body.kid .pm button{width:60px;height:60px}
 'use strict';
 /* ================= Constants ================= */
 const P = 'ootq-taner';               // prefix for every key, database and cache (shared site address)
-const LS_KEY = P + ':state';
+// Players: Taner's progress keeps the original keys, so nothing of his moves. Other players get keys of their own.
+const PLAYERS = {taner: {name: 'Taner'}, ela: {name: 'Ela'}};
+const PLAYER_KEY = P + ':player';
+const isPlayer = x => typeof x === 'string' && Object.prototype.hasOwnProperty.call(PLAYERS, x);
+let PLAYER = 'taner'; try { const v = localStorage.getItem(PLAYER_KEY); if (isPlayer(v)) PLAYER = v; } catch(e){}
+// More than one player on this device? Then the screens say whose turn it is.
+const MULTI = (() => { if (PLAYER !== 'taner') return true; try { return Object.keys(PLAYERS).some(pl => pl !== 'taner' && localStorage.getItem(P + ':state:' + pl)); } catch(e){ return false; } })();
+const NAME = PLAYERS[PLAYER].name;
+const lsKeyOf = pl => pl === 'taner' ? P + ':state' : P + ':state:' + pl;
+const idbKeyOf = pl => pl === 'taner' ? 'state' : 'state:' + pl;
+const LS_KEY = lsKeyOf(PLAYER), IDB_KEY = idbKeyOf(PLAYER);
+const his = () => PLAYER === 'taner' ? 'his' : NAME + "'s";      // Taner's texts stay as they were
+const He = () => PLAYER === 'taner' ? 'He' : NAME;
 const G = window.GUIDE || {steps:[],collect:{},tips:[],changes:[],maps:[],areas:{}};
-const APP_VERSION = '1.7.0';
+const APP_VERSION = '1.9.0';
 
 /* ================= Icons (original shapes) ================= */
 const IC = {
@@ -462,8 +496,8 @@ function save(){
 function mirror(json){
   db().then(d => {
     try {
-      const t = d.transaction('kv', 'readwrite'), st = t.objectStore('kv'), r = st.get('state');
-      r.onsuccess = () => { try { st.put(r.result ? merge(repairClock(r.result), JSON.parse(json)) : JSON.parse(json), 'state'); } catch(e){} };
+      const t = d.transaction('kv', 'readwrite'), st = t.objectStore('kv'), r = st.get(IDB_KEY);
+      r.onsuccess = () => { try { st.put(r.result ? merge(repairClock(r.result), JSON.parse(json)) : JSON.parse(json), IDB_KEY); } catch(e){} };
     } catch(e){}
   }).catch(()=>{});
 }
@@ -480,14 +514,16 @@ async function load(){
   let ls = null, ib = null, raw = null;
   try { raw = localStorage.getItem(LS_KEY); ls = JSON.parse(raw || 'null'); } catch(e){}
   // One-time safety copy of the saved progress from before version 1.1 (never deleted by the app).
-  try { if (raw && !localStorage.getItem(LS_KEY + ':pre-1.1')) localStorage.setItem(LS_KEY + ':pre-1.1', raw); } catch(e){}
+  try { if (PLAYER === 'taner' && raw && !localStorage.getItem(LS_KEY + ':pre-1.1')) localStorage.setItem(LS_KEY + ':pre-1.1', raw); } catch(e){}
   let late = false;
-  const ibp = idb('kv','readonly', s => s.get('state'));
+  const ibp = idb('kv','readonly', s => s.get(IDB_KEY));
   try { ib = await Promise.race([ibp, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 1500))]); }
   catch(e){ late = true; }
   // If the device copy answered too slowly, add it in when it does arrive.
   if (late) ibp.then(v => { if (v){ S = merge(S, repairClock(v)); save(); render(); } }).catch(() => { dbp = null; });
   S = merge(repairClock(ls || {}), repairClock(ib || {}));
+  // A new player starts with the grown-up's settings (voice, speed, colors), but none of the progress.
+  if (PLAYER !== 'taner' && !ls && !ib){ try { const t = JSON.parse(localStorage.getItem(lsKeyOf('taner')) || 'null'); if (t && t.settings){ S.settings = Object.assign({}, t.settings, {scarecrow: '', mode: 'kid', t: 1}); /* t:1 so her own saved settings always win if they turn up late */ } } catch(e){} }
   // A guide update that adds a story step BEFORE where Taner already is: tick it so "Now" doesn't jump back.
   const known = new Set(S.knownIds || []);
   if (known.size){
@@ -598,7 +634,7 @@ function renderTabs(){
   $('#modeTag').textContent = kidMode() ? 'Kid mode' : 'Grown-up';
   document.body.classList.toggle('big', !!S.settings.big);
   document.body.classList.toggle('kid', kidMode());
-  document.title = (TAB_NAMES[tab] || 'Now') + " · Taner's Quest Guide";
+  document.title = (TAB_NAMES[tab] || 'Now') + ` · ${NAME}'s Quest Guide`; { const h = $('#appTitle'); if (h && h.textContent !== `${NAME}'s Quest Guide`) h.textContent = `${NAME}'s Quest Guide`; }
 }
 const smooth = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 function go(t){ stopSpeak(); tab = t; render(); window.scrollTo(0,0); const h = $('#main h2.sec, #main #nowTitle'); (h || $('#main')).focus({preventScroll:true}); }
@@ -608,7 +644,7 @@ function render(){
   objURLs.splice(0).forEach(u => { try { URL.revokeObjectURL(u); } catch(e){} });
   const fk = focusNext || focusKey(document.activeElement); focusNext = null;
   const sel = fk === '#jsearch' && document.activeElement ? [document.activeElement.selectionStart, document.activeElement.selectionEnd] : null;
-  renderTabs(); applyNight();
+  renderTabs(); applyNight(); document.body.classList.toggle('couch', couchOn() && tab === 'now'); document.body.classList.toggle('p-' + PLAYER, PLAYER !== 'taner');
   const m = $('#main');
   const views = {now: viewNow, journey: viewJourney, map: viewMap, stickers: viewStickers, collect: viewCollect, tips: viewTips, settings: viewSettings};
   m.innerHTML = (saveFailed ? `<div class="banner" style="background:#ffd0c8">${icon('chest')}<span>This device could not save the last change. Ask a grown-up to save a backup in Settings.</span></div>` : '') + (updateReady ? `<div class="banner">${icon('star')}<span>A new version of the guide is ready. Your progress stays safe.</span><button class="btn small gold" data-act="update">Update now</button></div>` : '') + (views[tab] || viewNow)() + footer();
@@ -619,12 +655,23 @@ function render(){
   renderTimerChip();
   if (fk){ const el = document.querySelector(fk); if (el) try { el.focus({preventScroll:true}); if (sel && el.setSelectionRange) el.setSelectionRange(sel[0], sel[1]); } catch(e){} }
 }
-function footer(){ return `<p class="foot">Unofficial fan guide made for Taner. Not made by or connected to Nintendo. All words and pictures here are original. Version ${APP_VERSION} · guide ${esc(G.contentVersion||'?')}</p>`; }
+function footer(){ return `<p class="foot">Unofficial fan guide made for ${MULTI ? Object.values(PLAYERS).map(x => x.name).join(' and ') : 'Taner'}. Not made by or connected to Nintendo. All words and pictures here are original. Version ${APP_VERSION} · guide ${esc(G.contentVersion||'?')}</p>`; }
 
 /* ================= Now view ================= */
 const hintState = {}; // stepId -> how many hints shown
 const moreHelp = {};
 let answerArmed = null;
+// Everything that helps when he is stuck lives in one place, so the card isn't a wall of buttons.
+let helpOpen = false;
+function helpBoxHTML(st){
+  const more = kidMode() && !(st.hints && st.hints.length) && st.detail && !st.boss ? (moreHelp[st.id] ? `<div class="hinttext hintrow" id="moreHelp" tabindex="-1"><div style="flex:1"><b>More help:</b> ${esc(st.detail)}</div>${canSpeak ? `<button class="btn small" data-act="say" data-text="${esc(st.detail)}" aria-label="Read more help again">${icon('speaker')}</button>` : ''}</div>` : `<div class="row"><button class="btn" data-act="morehelp" data-id="${st.id}">${icon('bulb')} Stuck? More help</button></div>`) : '';
+  const couch = couchOn();
+  const inner = (couch ? bossHTML(st) : '') + hintsHTML(st) + more + routeHTML(st) + (couch ? keysHTML(st) : '');
+  if (!inner) return '';
+  if (couch && !helpOpen) return `<div class="row"><button class="btn" data-act="helpopen">${icon('bulb')} Need help?</button></div>`;
+  return `<div class="helpbox" id="helpbox" tabindex="-1" role="group" aria-labelledby="helpH"><h3 id="helpH" class="helph">${icon('bulb')} Need help?</h3>${inner}${couch ? `<div class="row"><button class="btn small" data-act="helpclose">${icon('x')} Hide help</button></div>` : ''}</div>`;
+}
+const couchOn = () => kidMode() && S.settings.couch === 'on';
 function hintsHTML(st){
   if (!st.hints || !st.hints.length) return '';
   const shown = hintState[st.id] || 0;
@@ -653,19 +700,19 @@ function confTag(st){ if (kidMode()) return ''; if (st.confidence === 'low') ret
 function viewNow(){
   let out = '';
   // Add to Home Screen nudge (iPhone/iPad, not installed)
-  if (isIOS && !isStandalone() && !kidMode() && !updateReady && !saveFailed) out += `<div class="banner">${icon('home')}<span>Add this guide to the Home Screen so his progress is kept safe.</span><button class="btn small gold" data-act="homeguide">Show me how</button></div>`;
+  if (isIOS && !isStandalone() && !kidMode() && !updateReady && !saveFailed) out += `<div class="banner">${icon('home')}<span>Add this guide to the Home Screen so ${his()} progress is kept safe.</span><button class="btn small gold" data-act="homeguide">Show me how</button></div>`;
   // Backup nudge (parent)
   if (!kidMode()){
     const doneCh = STORY_CH().filter(chapterDone).length;
     if (!out && !updateReady && !saveFailed && doneCh > 0 && (now() - (S.lastBackup||0)) > 3*864e5 && !(S.backupNudge['ch'+doneCh] && S.backupNudge['ch'+doneCh].v))
-      out += `<div class="banner">${icon('chest')}<span>Chapter finished! Save a backup of Taner's progress.</span><button class="btn small gold" data-act="backup">Save backup</button><button class="btn small" data-act="nudgeoff" data-k="ch${doneCh}">Later</button></div>`;
+      out += `<div class="banner">${icon('chest')}<span>Chapter finished! Save a backup of ${NAME}'s progress.</span><button class="btn small gold" data-act="backup">Save backup</button><button class="btn small" data-act="nudgeoff" data-k="ch${doneCh}">Later</button></div>`;
   }
-  out += welcomeHTML();
+  if (!couchOn() && !(kidMode() && innerHeight < 700)) out += welcomeHTML();
   // Chapter progress
   const cur = currentStep();
   out += `<div class="prog" aria-hidden="true">${STORY_CH().map(c => `<i class="${chapterDone(c)?'d':(cur && c.steps.includes(cur)?'c':'')}"></i>`).join('')}</div>`;
-  out += `<div class="progtxt">${STORY_CH().filter(chapterDone).length} of ${STORY_CH().length} chapters done</div>`;
-  out += nextStickerHTML(cur);
+  if (kidMode()) out += nextStickerHTML(cur);
+  else out += `<div class="progtxt">${STORY_CH().filter(chapterDone).length} of ${STORY_CH().length} chapters done</div>` + nextStickerHTML(cur);
   if (!STEPS.length){ return out + `<div class="card now"><h2>Guide is loading…</h2><p>If this stays, reload the page.</p></div>`; }
   if (!cur){
     return out + `<section class="card now"><div class="bigicon">${icon('star')}</div><h2>You beat the game!</h2><p class="say">Amazing job, hero! Now hunt for hearts and spiders in Collect.</p>${canSpeak?`<div class="row"><button class="btn blue" data-act="say" data-text="You beat the game! Amazing job, hero! Now hunt for hearts and spiders in Collect.">${icon('speaker')} Read it to me</button></div>`:''}<button class="did" data-act="tab" data-t="collect">${icon('heart')} Go collecting</button></section>`;
@@ -674,6 +721,7 @@ function viewNow(){
   const text = kidMode() ? `${norm(st.kidTitle)}. ${norm(st.kidSay)}` : `${st.kidTitle}. ${st.detail || st.kidSay}`;
   const kt = norm(st.kidTitle);
   out += `<section class="card now" aria-labelledby="nowTitle">
+    ${MULTI ? `<div class="who who-${PLAYER}">${esc(NAME)}'s turn</div>` : ''}
     <div class="chap">${icon(st.age==='adult'?'adult':'child')} ${esc(st.chapter)}${areaName(st.area) !== st.chapter ? ' · ' + esc(areaName(st.area)) : ''}</div>
     <div class="bigicon">${icon(st.icon)}</div>
     <h2 id="nowTitle" tabindex="-1">${kidMode() ? wordsHTML(kt, 0) : esc(st.kidTitle)}</h2>
@@ -681,23 +729,18 @@ function viewNow(){
     ${!kidMode() && st.detail ? `<p class="detail">${esc(st.detail)}</p>` : ''}
     ${!kidMode() && st.remakeNote ? `<p class="note"><b>Switch 2 change:</b> ${esc(st.remakeNote)}</p>` : ''}
     ${confTag(st)}
-    <div class="row">
-      ${canSpeak ? `<button class="btn blue" data-act="say" ${kidMode()?'data-hl="1"':''} data-text="${esc(text)}">${icon('speaker')} Read it to me</button>` : ''}
-      <button class="btn" data-act="tab" data-t="map">${icon('map')} Map</button>
-      <button class="btn" data-act="photo" data-id="${st.id}" aria-label="Add a photo to this step">${icon('camera')} Photo</button>
-    </div>
-    ${routeHTML(st)}
-    ${keysHTML(st)}
-    ${hintsHTML(st)}
-    ${kidMode() && !(st.hints && st.hints.length) && st.detail ? (moreHelp[st.id] ? `<div class="hinttext hintrow" id="moreHelp" tabindex="-1"><div style="flex:1"><b>More help:</b> ${esc(st.detail)}</div>${canSpeak ? `<button class="btn small" data-act="say" data-text="${esc(st.detail)}" aria-label="Read more help again">${icon('speaker')}</button>` : ''}</div>` : `<div class="row"><button class="btn" data-act="morehelp" data-id="${st.id}">${icon('bulb')} Stuck? More help</button></div>`) : ''}
-    ${bossHTML(st)}
+    ${canSpeak ? `<div class="row"><button class="btn blue readbig" data-act="say" ${kidMode()?'data-hl="1"':''} data-text="${esc(text)}">${icon('speaker')} Read it to me</button></div>` : ''}
+    ${couchOn() ? '' : bossHTML(st)}
+    ${helpBoxHTML(st)}
+    ${couchOn() ? '' : keysHTML(st)}
     ${!kidMode() && st.tips && st.tips.length ? `<div class="detail"><b>Tips:</b><ul>${st.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}
     <div class="photos" data-photos="${st.id}"></div>
     <div style="margin-top:14px"><button class="did" data-act="did" data-id="${st.id}">${icon('check')} I did it!</button></div>
+    <div class="row minor">${routeOpen[st.id] && stepRoute(st) ? '' : `<button class="btn small" data-act="tab" data-t="map">${icon('map')} Map</button>`}<button class="btn small" data-act="photo" data-id="${st.id}" aria-label="Add a photo to this step">${icon('camera')} Photo</button></div>
   </section>`;
   // what's next preview
   const nxt = mainSteps().filter(s => !isDone('step:'+s.id))[1];
-  if (nxt) out += `<div class="card" style="display:flex;gap:12px;align-items:center"><div style="width:48px;height:48px">${icon(nxt.icon)}</div><div style="flex:1"><small style="color:var(--muted)">After that</small><div style="font-weight:700">${esc(nxt.kidTitle)}</div></div>${canSpeak?`<button class="btn small" data-act="say" data-text="${esc('After that: '+nxt.kidTitle)}" aria-label="Read what comes after">${icon('speaker')}</button>`:''}</div>`;
+  if (nxt && !couchOn()) out += `<div class="card" style="display:flex;gap:12px;align-items:center"><div style="width:48px;height:48px">${icon(nxt.icon)}</div><div style="flex:1"><small style="color:var(--muted)">After that</small><div style="font-weight:700">${esc(nxt.kidTitle)}</div></div>${canSpeak?`<button class="btn small" data-act="say" data-text="${esc('After that: '+nxt.kidTitle)}" aria-label="Read what comes after">${icon('speaker')}</button>`:''}</div>`;
   setTimeout(() => fillPhotos(st.id), 0);
   return out;
 }
@@ -895,29 +938,35 @@ function viewSettings(){
   const ch = CHAPTERS.map((c,i) => `<option value="${i}">${esc(c.name)}</option>`).join('');
   return `<h2 class="sec">${icon('gear')} Settings</h2>
   <div class="card">
-    <div class="switch"><span><b>Kid mode</b><br><small>Big buttons and few words for Taner</small></span><button class="btn gold small" data-act="kid">Switch to kid mode</button></div>
+    <div class="switch"><span><b>Kid mode</b><br><small>Big buttons and few words for ${NAME}</small></span><button class="btn gold small" data-act="kid">Switch to kid mode</button></div>
     <label class="switch"><span><b>Bigger text</b></span><input type="checkbox" data-set="big" ${S.settings.big?'checked':''}></label>
     <label class="switch"><span><b>Read new steps out loud</b><br><small>After "I did it!", read the next step automatically (in both modes)</small></span><input type="checkbox" data-set="autoRead" ${S.settings.autoRead?'checked':''}></label>
     <label class="switch"><span><b>Keep screen on</b><br><small>Stops the iPad going to sleep by the TV${'wakeLock' in navigator?'':' (not supported on this device)'}</small></span><input type="checkbox" data-set="wake" ${S.settings.wake?'checked':''}></label>
   </div>
+  <div class="card"><h3 style="margin-top:0">${icon('child').replace('<svg','<svg style="width:28px;height:28px;vertical-align:middle"')} Who's playing?</h3>
+    <p style="margin-top:0">Each player has their own progress, stickers, bag, diary and photos. Switching never changes the other player's progress.</p>
+    <div class="row" style="justify-content:flex-start" role="group" aria-label="Who's playing?">${Object.entries(PLAYERS).map(([k, v]) => `<button class="btn small ${k === PLAYER ? 'gold' : ''}" data-act="player" data-p="${k}" aria-pressed="${k === PLAYER}" style="flex:1 1 auto">${esc(v.name)}</button>`).join('')}</div></div>
+  <div class="card"><h3 style="margin-top:0">${icon('eye').replace('<svg','<svg style="width:28px;height:28px;vertical-align:middle"')} Couch mode</h3>
+    <p style="margin-top:0">Extra-big words on the kid Now page, for reading from the couch. Help and the other buttons fold away under "Need help?".</p>
+    <div class="row" style="justify-content:flex-start" role="group" aria-label="Couch mode">${[['off','Off'],['on','On']].map(([v, l]) => `<button class="btn small ${(S.settings.couch||'off') === v ? 'gold' : ''}" data-act="couch" data-m="${v}" aria-pressed="${(S.settings.couch||'off') === v}">${l}</button>`).join('')}</div></div>
   <div class="card"><h3 style="margin-top:0">${icon('speaker').replace('<svg','<svg style="width:28px;height:28px;vertical-align:middle"')} Reading speed</h3>
     <div class="row" style="justify-content:flex-start" role="group" aria-label="Reading speed">${[['slow','Slower'],['normal','Normal'],['fast','Faster']].map(([v, l]) => `<button class="btn small ${(S.settings.rate||'normal') === v ? 'gold' : ''}" data-act="rate" data-m="${v}" aria-pressed="${(S.settings.rate||'normal') === v}" style="flex:1 1 auto">${l}</button>`).join('')}</div>
     <p style="margin:10px 0 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="flex:1">Sounds (notes, chimes and quiz sounds)</span><span class="row" style="margin:0;flex-wrap:nowrap" role="group" aria-label="Sounds">${[['on','On'],['off','Off']].map(([v, l]) => `<button class="btn small ${(S.settings.sounds||'on') === v ? 'gold' : ''}" data-act="sounds" data-m="${v}" aria-pressed="${(S.settings.sounds||'on') === v}">${l}</button>`).join('')}</span></p></div>
-  <div class="card"><h3 style="margin-top:0">${icon('camera').replace('<svg','<svg style="width:28px;height:28px;vertical-align:middle"')} Share his progress</h3><p style="margin-top:0">Makes a picture of his stickers, chapters, heart pieces, songs and gold spiders to send to family.</p><button class="btn gold" data-act="shareprog">${icon('camera')} Make the picture</button></div>
+  <div class="card"><h3 style="margin-top:0">${icon('camera').replace('<svg','<svg style="width:28px;height:28px;vertical-align:middle"')} Share ${his()} progress</h3><p style="margin-top:0">Makes a picture of ${his()} stickers, chapters, heart pieces, songs and gold spiders to send to family.</p><button class="btn gold" data-act="shareprog">${icon('camera')} Make the picture</button></div>
   <div class="card"><h3 style="margin-top:0">${icon('moon').replace('<svg','<svg style="width:28px;height:28px;vertical-align:middle"')} Night colors</h3>
     <p style="margin-top:0">Darker colors that are easier on the eyes in a dark room. Auto turns them on from 7pm to 7am.</p>
     <div class="row" style="justify-content:flex-start" role="group" aria-label="Night colors" style="flex-wrap:nowrap">${[['off','Off'],['auto','Auto'],['on','Always']].map(([v, l]) => `<button class="btn small ${(S.settings.night||'off') === v ? 'gold' : ''}" data-act="night" data-m="${v}" aria-pressed="${(S.settings.night||'off') === v}">${l}</button>`).join('')}</div></div>
-  <div class="card"><h3 style="margin-top:0">${icon('home').replace('<svg','<svg style="width:28px;height:28px;vertical-align:middle;color:var(--ink)"')} Is his progress safe?</h3><div id="offStat" aria-live="polite"><p>Checking…</p></div></div>
+  <div class="card"><h3 style="margin-top:0">${icon('home').replace('<svg','<svg style="width:28px;height:28px;vertical-align:middle;color:var(--ink)"')} Is ${his()} progress safe?</h3><div id="offStat" aria-live="polite"><p>Checking…</p></div></div>
   <div class="card"><h3 style="margin-top:0">${icon('clock').replace('<svg','<svg style="width:28px;height:28px;vertical-align:middle"')} Play-time timer</h3>
-    ${timerLeft() > 0 ? `<p style="margin-top:0"><b>${Math.ceil(timerLeft()/60000)} minutes left.</b> Start a new time below to change it.</p>` : `<p style="margin-top:0">Pick how long Taner can play. He sees the minutes at the top. At 5 minutes left and at the end, the guide chimes and says it out loud.</p>`}
+    ${timerLeft() > 0 ? `<p style="margin-top:0"><b>${Math.ceil(timerLeft()/60000)} minutes left.</b> Start a new time below to change it.</p>` : `<p style="margin-top:0">Pick how long ${NAME} can play. ${He()} sees the minutes at the top. At 5 minutes left and at the end, the guide chimes and says it out loud.</p>`}
     <div class="row" style="justify-content:flex-start">${[15,30,45,60].map(m => `<button class="btn small gold" data-act="timer" data-m="${m}">${m} min</button>`).join('')}${timerLeft() > 0 ? `<button class="btn small red" data-act="timerstop">Stop timer</button>` : ''}</div>
     <p style="font-size:.85em;color:var(--muted)">Leave the guide open on the screen. The screen stays on while the timer runs (if this device allows it). On iPhone, the chime is quiet when the silent switch is on, but the message still shows.</p></div>
   <div class="card"><h3 style="margin-top:0">${icon('speaker').replace('<svg','<svg style="width:28px;height:28px;vertical-align:middle"')} Reading voice</h3>
     ${canSpeak ? `<select id="voiceSel" aria-label="Voice"><option value="">Automatic${autoV?` (${esc(autoV.name)})`:''}</option>${vs.map(v => `<option ${S.settings.voice===v.name?'selected':''} value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select>
-    <div class="row" style="justify-content:flex-start"><button class="btn small blue" data-act="say" data-text="Hi Taner! Let's go on an adventure.">Test the voice</button><button class="btn small" data-act="reloadvoices">Refresh voice list</button></div>
+    <div class="row" style="justify-content:flex-start"><button class="btn small blue" data-act="say" data-text="Hi ${NAME}! Let's go on an adventure.">Test the voice</button><button class="btn small" data-act="reloadvoices">Refresh voice list</button></div>
     <p style="font-size:.85em;color:var(--muted)">More voices: on iPhone/iPad go to Settings → Accessibility → Spoken Content → Voices → English, and download one (e.g. Ava Enhanced). They work without internet.</p>` : `<p>This browser can't read aloud.</p>`}
   </div>
-  <div class="card"><h3 style="margin-top:0">Where are we in the game?</h3><p style="margin-top:0">If Taner already played some, pick the last chapter he <b>finished</b>. Everything up to it gets ticked.</p>
+  <div class="card"><h3 style="margin-top:0">Where are we in the game?</h3><p style="margin-top:0">If ${NAME} already played some, pick the last chapter ${PLAYER === 'taner' ? 'he' : NAME} <b>finished</b>. Everything up to it gets ticked.</p>
     <select id="chapSel" aria-label="Last finished chapter">${ch}</select><div class="row" style="justify-content:flex-start"><button class="btn small gold" data-act="upto">Tick up to here</button></div></div>
   <div class="card"><h3 style="margin-top:0">${icon('chest').replace('<svg','<svg style="width:28px;height:28px;vertical-align:middle"')} Backups</h3>
     <p style="margin-top:0">Progress lives on this device only. A backup file is the only sure way to keep it if the phone clears website data. ${S.lastBackup ? 'Last backup: ' + new Date(S.lastBackup).toLocaleDateString() : '<b>No backup yet.</b>'}</p>
@@ -969,17 +1018,25 @@ function stickerGrid(big){
   return `<div class="stickers ${big?'big':''}">${stickerDefs().map(x => { const g = e.has(x.k);
     return `<button class="sticker ${g?'got':''}" data-act="sticker" data-k="${x.k}" aria-label="${esc(g ? 'Sticker: ' + x.name : 'Not yet: ' + x.how)}">${stickerSVG(x, g, big ? 84 : 56)}<span>${esc(g ? x.name : '???')}</span></button>`; }).join('')}</div>`;
 }
+// His stickers big; the ones still to find small and grey underneath, so his real ones stand out.
+function stickerGridSplit(){
+  const e = earnedKeys(), defs = stickerDefs(), got = defs.filter(x => e.has(x.k)), todo = defs.filter(x => !e.has(x.k));
+  const btn = (x, g, sz) => `<button class="sticker ${g?'got':''}" data-act="sticker" data-k="${x.k}" aria-label="${esc(g ? 'Sticker: ' + x.name : 'Not yet: ' + x.how)}">${stickerSVG(x, g, sz)}<span>${esc(g ? x.name : '???')}</span></button>`;
+  return (got.length ? `<div class="stickers big">${got.map(x => btn(x, true, 84)).join('')}</div>` : `<p style="margin:0 0 6px;text-align:center">No stickers yet. Your first one is coming!</p>`)
+    + (todo.length ? `<h3 class="todo-h">Still to find: ${todo.length}</h3><div class="stickers todo">${todo.map(x => btn(x, false, 44)).join('')}</div>` : '');
+}
 function stickerStrip(){
   const e = earnedKeys(), got = stickerDefs().filter(x => e.has(x.k));
-  return `<div class="card"><h3 style="margin-top:0">Taner's stickers: ${e.size} of ${stickerDefs().length}</h3>${got.length ? `<div class="stickers">${got.map(x => `<button class="sticker got" data-act="sticker" data-k="${x.k}" aria-label="Sticker: ${esc(x.name)}">${stickerSVG(x, true, 48)}<span>${esc(x.name)}</span></button>`).join('')}</div>` : `<p style="margin:0">He gets one for each part of the story he finishes, and for full sets of things. His sticker book is in kid mode.</p>`}</div>`;
+  return `<div class="card"><h3 style="margin-top:0">${NAME}'s stickers: ${e.size} of ${stickerDefs().length}</h3>${got.length ? `<div class="stickers">${got.map(x => `<button class="sticker got" data-act="sticker" data-k="${x.k}" aria-label="Sticker: ${esc(x.name)}">${stickerSVG(x, true, 48)}<span>${esc(x.name)}</span></button>`).join('')}</div>` : `<p style="margin:0">${He()} gets one for each part of the story ${PLAYER === 'taner' ? 'he finishes' : NAME + ' finishes'}, and for full sets of things. ${PLAYER === 'taner' ? 'His' : NAME + "'s"} sticker book is in kid mode.</p>`}</div>`;
 }
 function viewStickers(){
   const e = earnedKeys(), n = stickerDefs().length;
-  return `<h2 class="sec">${icon('sticker').replace('<svg','<svg style="color:var(--gold)"')} My stickers</h2>
+  const menu = [['stickers-top','sticker','Stickers'],['bag','bag','Bag'],['quiz','star','Quiz'],['diary','list','Diary']];
+  return `<nav class="stuffmenu" aria-label="My stuff">${menu.map(([to, ic, l]) => `<button class="btn small" data-act="jump" data-to="${to}">${icon(ic)} ${l}</button>`).join('')}</nav>
+    <h2 class="sec" id="stickers-top" tabindex="-1">${icon('sticker').replace('<svg','<svg style="color:var(--gold)"')} My stickers</h2>
     <div class="card" style="text-align:center"><div class="big" style="font-size:2em;font-weight:800">${e.size} of ${n}</div><p style="margin:4px 0 0">Finish a part of the adventure to get a new sticker!</p>
     ${canSpeak?`<div class="row"><button class="btn blue" data-act="say" data-text="${esc(`You have ${e.size} of ${n} stickers. Finish a part of the adventure to get a new sticker!`)}">${icon('speaker')} Read it to me</button></div>`:''}</div>
-    <div class="card">${stickerGrid(true)}</div>
-    <div class="row" style="justify-content:flex-start"><button class="btn small" data-act="jump" data-to="bag">${icon('bag')} My bag</button><button class="btn small" data-act="jump" data-to="diary">${icon('list')} My diary</button></div>
+    <div class="card">${stickerGridSplit()}</div>
     ${bagHTML()}${quizCardHTML()}${diaryHTML()}`;
 }
 function stickerInfo(k){
@@ -1228,7 +1285,7 @@ const hd = (lv, inner, attrs = '') => lv === 2 ? `<h2 class="sec"${attrs}>${inne
 function bagHTML(lv = 2){
   const {treasures, items} = bagItems(), T = G.treasures || {}, I = G.items || {};
   const allT = Object.keys(T);
-  let h = hd(lv, `${icon('bag')} My bag`, ' id="bag"') + `<div class="card">`;
+  let h = hd(lv, `${icon('bag')} My bag`, ' id="bag" tabindex="-1"') + `<div class="card">`;
   const tLabel = treasures.length ? `${treasures.length} of ${allT.length} treasures found: ${treasures.join(', ')}` : `No treasures found yet. There are ${allT.length} to find.`;
   h += `<h${lv+1} style="margin-top:0">Treasures: ${treasures.length} of ${allT.length}</h${lv+1}><div class="treasures" role="img" aria-label="${esc(tLabel)}">${allT.map(n => { const got = treasures.includes(n);
     return `<div class="trs ${got ? 'got' : ''}" aria-hidden="true">${got ? icon(T[n]) : '<b>?</b>'}<span>${esc(got ? n.replace(/ Medallion$/, '') : '???')}</span></div>`; }).join('')}</div>`;
@@ -1289,7 +1346,7 @@ function diaryHTML(lv = 2){
 async function fillDiaryPhotos(){
   const els = document.querySelectorAll('[data-dayphotos]'); if (!els.length) return;
   let all = []; try { all = await idb('photos', 'readonly', s => s.getAll()) || []; } catch(e){ return; }
-  els.forEach(el => { const ps = all.filter(p => dayKey(p.created) === el.dataset.dayphotos).slice(0, 6);
+  els.forEach(el => { const ps = all.filter(p => myPhoto(p) && dayKey(p.created) === el.dataset.dayphotos).slice(0, 6);
     const dn = dayName(el.dataset.dayphotos);
     el.innerHTML = ps.map((p, i) => { const u = URL.createObjectURL(blobOf(p)); objURLs.push(u); return `<button data-act="viewphoto" data-pid="${p.id}" aria-label="Open photo ${i + 1} from ${esc(dn)}"><img src="${u}" alt=""></button>`; }).join(''); });
 }
@@ -1308,7 +1365,7 @@ async function offlineStatus(){
   const last = S.lastBackup ? new Date(S.lastBackup).toLocaleDateString() : 'never';
   const rows = [
     [cached, cached ? 'Works with no internet on this device.' : 'Not ready for no-internet use yet. Open the guide once with internet, then close and reopen it.'],
-    [persisted === true ? true : persisted === null ? null : false, persisted === true ? 'This device has promised to keep his progress.' : persisted === null ? 'This device does not say whether it keeps saved data. Backups are the safe way.' : 'This device may clear saved data when space runs low. Add the guide to the Home Screen and save backups.'],
+    [persisted === true ? true : persisted === null ? null : false, persisted === true ? `This device has promised to keep ${his()} progress.` : persisted === null ? 'This device does not say whether it keeps saved data. Backups are the safe way.' : 'This device may clear saved data when space runs low. Add the guide to the Home Screen and save backups.'],
     [!!S.lastBackup && now() - S.lastBackup < 14 * 864e5, `Last backup: ${last}.`],
   ];
   el.innerHTML = rows.map(([good, txt]) => `<div class="listrow"><span class="stat ${good ? 'ok' : good === null ? 'info' : 'warn'}" aria-hidden="true">${good ? '✓' : good === null ? 'i' : '!'}</span><div class="txt">${esc(txt)}</div></div>`).join('');
@@ -1360,14 +1417,14 @@ function welcomeHTML(){
   let anyT = 0; for (const v of Object.values(S.ticks)) if (v && v.v && v.t > anyT) anyT = v.t; for (const v of Object.values(S.counts)) if (v && v.t > anyT) anyT = v.t;
   if (now() - Math.max(lp, anyT) < 4 * 3600e3 || welcomeGone === day.k + lp) return '';
   const nonSt = day.list.filter(x => x.kind !== 'sticker'), st = day.list.filter(x => x.kind === 'sticker');
-  const howMany = innerHeight < 600 ? 1 : 3;
+  const howMany = innerHeight < 600 || kidMode() ? 1 : 3;
   const pick = (st.length && howMany > 1 ? nonSt.slice(-(howMany - 1)).concat(st.slice(-1)) : nonSt.slice(-howMany));
   const shown = pick.length ? pick : day.list.slice(-howMany);
   const last = shown.map(x => x.text);
   const when = dayName(day.k).toLowerCase(), ago = when === 'today' ? 'earlier today' : when === 'yesterday' ? 'yesterday' : 'on ' + dayName(day.k);
   const say = sayJoin([`Welcome back, hero! Last time, ${ago}, you did this`, ...last]);
   return `<div class="card welcome"><div style="display:flex;gap:10px;align-items:center"><h2 style="margin:0;flex:1;font-size:1.15em">Welcome back, hero!</h2><button class="btn small" data-act="welcomeoff" data-k="${day.k + lp}" aria-label="Hide welcome back">${icon('x')}</button></div>
-    <p style="margin:6px 0">Last time (${esc(ago)}) you did this:</p><ul class="dlist">${shown.map(x => `<li>${icon(x.ic)}<span>${esc(x.text)}</span></li>`).join('')}</ul>
+    <p style="margin:4px 0">Last time (${esc(ago)}):</p><ul class="dlist">${shown.map(x => `<li>${icon(x.ic)}<span>${esc(x.text)}</span></li>`).join('')}</ul>
     ${canSpeak ? `<div class="row" style="justify-content:flex-start"><button class="btn small" data-act="say" data-text="${esc(say)}" aria-label="Read welcome back">${icon('speaker')} Read it to me</button></div>` : ''}</div>`;
 }
 function todaySummary(){
@@ -1496,7 +1553,7 @@ function quizPick(n){
 }
 function quizCardHTML(){
   const n = Math.min(quizPool().length, quizPool().filter(quizAskable).length + 2);
-  return `<div class="card"><h3 style="margin-top:0">${icon('star').replace('<svg','<svg style="width:28px;height:28px;vertical-align:middle"')} Item quiz</h3>${n >= 3
+  return `<div class="card" id="quiz" tabindex="-1"><h3 style="margin-top:0">${icon('star').replace('<svg','<svg style="width:28px;height:28px;vertical-align:middle"')} Item quiz</h3>${n >= 3
     ? `<p style="margin-top:0">Hear a clue and pick the right thing from your bag.</p><button class="btn gold" data-act="quiz">${icon('star')} Play the quiz</button>`
     : `<p style="margin:0">Find ${3 - n} more ${3 - n === 1 ? 'thing' : 'things'} for your bag to play the quiz!</p>`}</div>`;
 }
@@ -1512,7 +1569,7 @@ function nextStickerHTML(cur){
 /* ================= Dungeon key counter ================= */
 const KEY_DUNGEONS = (() => { const out = new Set(); for (const st of STEPS){ if (!DUNGEON_AT[st.area]) continue; const t = `${st.kidSay} ${st.detail || ''} ${(st.gets || []).join(' ')}`; if (/\bkeys?\b/i.test(t)) out.add(st.area); } return out; })();
 function keysHTML(st){
-  const d = st && st.area; if (!d || !KEY_DUNGEONS.has(d)) return '';
+  const d = st && st.area; if (!d || !KEY_DUNGEONS.has(d) || st.boss) return '';
   const n = getCount('keys:' + d), bk = isDone('bosskey:' + d), nm = areaName(d);
   return `<div class="keybox" role="group" aria-label="My keys in ${esc(nm)}">
     <div class="keyrow"><span class="kic">${icon('key')}</span><b style="flex:1">Small keys</b>
@@ -1532,7 +1589,7 @@ async function progressPicture(){
   const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
   const grad = g.createLinearGradient(0, 0, 0, H); grad.addColorStop(0, '#14324a'); grad.addColorStop(1, '#0f2536'); g.fillStyle = grad; g.fillRect(0, 0, W, H);
   const font = (w, s) => `${w} ${s}px ui-rounded, "SF Pro Rounded", system-ui, -apple-system, sans-serif`;
-  g.fillStyle = '#f2b632'; g.font = font(800, 64); g.textAlign = 'center'; g.fillText("Taner's Quest", W / 2, 110);
+  g.fillStyle = '#f2b632'; g.font = font(800, 64); g.textAlign = 'center'; g.fillText(`${NAME}'s Quest`, W / 2, 110);
   g.fillStyle = '#cfe0ea'; g.font = font(600, 34); g.fillText(new Date().toLocaleDateString(undefined, {month: 'long', day: 'numeric', year: 'numeric'}), W / 2, 162);
   const C = G.collect || {}, chs = STORY_CH(), doneCh = chs.filter(chapterDone).length;
   const hp = (C.heartPieces || []).filter(x => isDone('hp:' + x.id)).length, songs = (C.songs || []).filter(x => isDone('song:' + x.id)).length;
@@ -1550,11 +1607,11 @@ async function progressPicture(){
 async function shareProgress(){
   let blob = null; try { blob = await progressPicture(); } catch(e){}
   if (!blob){ toast("Sorry, the picture didn't work on this device."); return; }
-  const file = new File([blob], 'taners-quest.png', {type: 'image/png'});
-  try { if (navigator.canShare && navigator.canShare({files: [file]})){ await navigator.share({files: [file], title: "Taner's Quest"}); return; } } catch(e){ if (e && e.name === 'AbortError') return; }
+  const file = new File([blob], `${PLAYER}-quest.png`, {type: 'image/png'});
+  try { if (navigator.canShare && navigator.canShare({files: [file]})){ await navigator.share({files: [file], title: `${NAME}'s Quest`}); return; } } catch(e){ if (e && e.name === 'AbortError') return; }
   const u = URL.createObjectURL(blob); objURLs.push(u);
-  modal(`<h2 id="dlgTitle" style="margin-top:0">His progress picture</h2><p style="margin-top:0">Press and hold the picture to save or share it.</p><img src="${u}" alt="Picture of Taner's progress: stickers, chapters, heart pieces, songs and gold spiders" style="width:100%;border-radius:14px">
-    <div class="row"><a class="btn small" href="${u}" download="taners-quest.png">${icon('camera')} Save picture</a><button class="btn small" data-act="close">Close</button></div>`);
+  modal(`<h2 id="dlgTitle" style="margin-top:0">${esc(NAME)}'s progress picture</h2><p style="margin-top:0">Press and hold the picture to save or share it.</p><img src="${u}" alt="Picture of ${esc(NAME)}'s progress: stickers, chapters, heart pieces, songs and gold spiders" style="width:100%;border-radius:14px">
+    <div class="row"><a class="btn small" href="${u}" download="${PLAYER}-quest.png">${icon('camera')} Save picture</a><button class="btn small" data-act="close">Close</button></div>`);
 }
 
 /* ================= Photos ================= */
@@ -1571,13 +1628,14 @@ async function addPhoto(file, stepId){
     const blob = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.82));
     if (!blob) throw new Error('no blob');
     const buf = await blob.arrayBuffer();
-    await idb('photos','readwrite', s => s.put({id: P+'-'+now()+'-'+Math.random().toString(36).slice(2,7), stepId, buf, type: 'image/jpeg', created: now()}));
+    await idb('photos','readwrite', s => s.put({id: P+'-'+now()+'-'+Math.random().toString(36).slice(2,7), stepId, buf, type: 'image/jpeg', created: now(), player: PLAYER}));
     photoPack = null; toast('Photo saved!');
     fillPhotos(stepId);
   } catch(e){ toast('Could not add that photo.'); }
 }
 const blobOf = p => p.blob || new Blob([p.buf], {type: p.type || 'image/jpeg'});
-async function photosFor(stepId){ try { const all = await idb('photos','readonly', s => s.getAll()); return (all||[]).filter(p => p.stepId === stepId).sort((a,b)=>a.created-b.created); } catch(e){ return []; } }
+const myPhoto = p => (p.player || 'taner') === PLAYER;
+async function photosFor(stepId){ try { const all = await idb('photos','readonly', s => s.getAll()); return (all||[]).filter(p => p.stepId === stepId && myPhoto(p)).sort((a,b)=>a.created-b.created); } catch(e){ return []; } }
 const objURLs = [];
 async function fillPhotos(stepId){
   const el = document.querySelector(`[data-photos="${CSS.escape(stepId)}"]`); if (!el) return;
@@ -1598,7 +1656,9 @@ async function shareOrDownload(name, text){
   return true;
 }
 async function backup(){
-  const data = {kind:'ootq-taner-progress', app: APP_VERSION, made: now(), state: S};
+  const players = {};
+  for (const pl of Object.keys(PLAYERS)){ if (pl === PLAYER){ players[pl] = S; continue; } try { const v = JSON.parse(localStorage.getItem(lsKeyOf(pl)) || 'null'); if (v) players[pl] = v; } catch(e){} }
+  const data = {kind:'ootq-taner-progress', app: APP_VERSION, made: now(), player: PLAYER, state: S, players};
   const ok = await shareOrDownload(`taner-quest-progress-${new Date().toISOString().slice(0,10)}.json`, JSON.stringify(data));
   if (ok){ S.lastBackup = now(); save(); toast('Backup made!'); render(); }
 }
@@ -1609,29 +1669,47 @@ async function backupPhotos(){
   let all = []; try { all = await idb('photos','readonly', s => s.getAll()) || []; } catch(e){}
   if (!all.length){ toast('No photos yet.'); return; }
   toast('Getting photos ready…');
-  const photos = []; for (const p of all) photos.push({id:p.id, stepId:p.stepId, created:p.created, data: await b64(blobOf(p))});
+  const photos = []; for (const p of all) photos.push({id:p.id, stepId:p.stepId, created:p.created, player: p.player || 'taner', data: await b64(blobOf(p))});
   photoPack = {name: `taner-quest-photos-${new Date().toISOString().slice(0,10)}.json`, text: JSON.stringify({kind:'ootq-taner-photos', made: now(), photos})};
   render(); toast('Ready! Tap "Share photos backup".');
+}
+// Add one player's backup into a state: ticks come back, counts only go up (keys only fill in an empty dungeon).
+function addFrom(dst, b){
+  let n = 0; const t = now();
+  const keepT = v => (+v.t > 0 && +v.t <= t) ? +v.t : t; // keep when it happened, so the diary days stay right
+  const done = k => !!(dst.ticks[k] && dst.ticks[k].v), cnt = k => Math.max(0, Math.min(+((dst.counts[k] && dst.counts[k].v) || 0) || 0, maxCount(k)));
+  for (const [k, v] of Object.entries(b.ticks)) if (v && v.v === true && !done(k)){ dst.ticks[k] = {v:true, t: keepT(v)}; n++; }
+  for (const [k, v] of Object.entries(b.counts)){ const c = Math.max(0, Math.min(Math.floor(+v.v) || 0, maxCount(k))); if (k.startsWith('keys:') ? (!dst.counts[k] && c > 0) : c > cnt(k)){ /* keys go down as they get used, so a restore only fills in a dungeon with no count yet */ dst.counts[k] = {v:c, t: keepT(v)}; n++; } }
+  dst.knownIds = [...new Set([...(dst.knownIds||[]), ...(b.knownIds||[])])];
+  dst.lastBackup = Math.max(dst.lastBackup||0, b.lastBackup||0);
+  const sc = String((b.settings||{}).scarecrow||''), cur = String((dst.settings||{}).scarecrow||'');
+  if (/^[LRAYX]{8}$/.test(sc) && new Set(sc).size >= 2 && !(/^[LRAYX]{8}$/.test(cur) && new Set(cur).size >= 2)){ dst.settings.scarecrow = sc; dst.settings.t = now(); n++; }
+  return n;
 }
 async function restore(file){
   try {
     const d = JSON.parse(await file.text());
     if (d.kind === 'ootq-taner-progress' && d.state && typeof d.state === 'object' && !Array.isArray(d.state)){
       // A restore only ADDS: every tick in the file comes back, even after "Start over". Nothing here is removed.
-      const b = merge({}, d.state); let n = 0; const t = now();
-      const keepT = v => (+v.t > 0 && +v.t <= t) ? +v.t : t; // keep when it happened, so the diary days stay right
-      for (const [k, v] of Object.entries(b.ticks)) if (v && v.v === true && !isDone(k)){ S.ticks[k] = {v:true, t: keepT(v)}; n++; }
-      for (const [k, v] of Object.entries(b.counts)){ const c = Math.max(0, Math.min(Math.floor(+v.v) || 0, maxCount(k))); if (k.startsWith('keys:') ? (!S.counts[k] && c > 0) : c > getCount(k)){ /* keys go down as he uses them, so a restore only fills in a dungeon with no count yet */ S.counts[k] = {v:c, t: keepT(v)}; n++; } }
-      S.knownIds = [...new Set([...(S.knownIds||[]), ...(b.knownIds||[])])];
-      S.lastBackup = Math.max(S.lastBackup||0, b.lastBackup||0);
-      const sc = String((b.settings||{}).scarecrow||''); if (/^[LRAYX]{8}$/.test(sc) && new Set(sc).size >= 2 && !scarecrowSaved()){ S.settings.scarecrow = sc; S.settings.t = now(); n++; }
-      save(); toast(n ? `Restored ${n} ${n===1?'tick':'ticks'}!` : 'Nothing new in that backup.'); render(); }
+      // Each player's progress goes back to that player. A backup from before players existed is Taner's.
+      const ok = o => o && typeof o === 'object' && !Array.isArray(o);
+      const sets = {}; if (ok(d.players)) for (const pl of Object.keys(PLAYERS)) if (Object.prototype.hasOwnProperty.call(d.players, pl) && ok(d.players[pl])) sets[pl] = d.players[pl];
+      const own = isPlayer(d.player) ? d.player : 'taner'; if (!sets[own]) sets[own] = d.state;
+      let n = 0, mine = 0;
+      for (const [pl, st] of Object.entries(sets)){
+        if (pl === PLAYER){ mine = addFrom(S, merge({}, st)); n += mine; continue; }
+        let other = null; try { other = JSON.parse(localStorage.getItem(lsKeyOf(pl)) || 'null'); } catch(e){}
+        const o = merge(repairClock(other || {}), {}); const k = addFrom(o, merge({}, st)); n += k;
+        if (k){ o.updated = now(); const json = JSON.stringify(o); try { localStorage.setItem(lsKeyOf(pl), json); } catch(e){}
+          db().then(dd => { try { const tx = dd.transaction('kv', 'readwrite'), os = tx.objectStore('kv'), r = os.get(idbKeyOf(pl)); r.onsuccess = () => { try { os.put(r.result ? merge(repairClock(r.result), JSON.parse(json)) : JSON.parse(json), idbKeyOf(pl)); } catch(e){} }; } catch(e){} }).catch(() => {}); }
+      }
+      save(); toast(n ? `Restored ${n} ${n===1?'tick':'ticks'}${Object.keys(sets).length > 1 ? ' for ' + Object.keys(sets).map(pl => PLAYERS[pl].name).join(' and ') : ''}!` : 'Nothing new in that backup.'); render(); }
     else if (d.kind === 'ootq-taner-photos' && Array.isArray(d.photos)){
       let good = 0, bad = 0;
       for (const p of d.photos){
         try { if (typeof p.data !== 'string' || !p.data.startsWith('data:image/') || typeof p.id !== 'string') throw 0;
           const r = await fetch(p.data); if (!r.ok) throw 0; const buf = await r.arrayBuffer(); if (!buf.byteLength) throw 0;
-          await idb('photos','readwrite', s => s.put({id:p.id, stepId:String(p.stepId), created:+p.created||now(), buf, type:'image/jpeg'})); good++; } catch(e){ bad++; }
+          await idb('photos','readwrite', s => s.put({id:p.id, stepId:String(p.stepId), created:+p.created||now(), buf, type:'image/jpeg', player: isPlayer(p.player) ? p.player : 'taner'})); good++; } catch(e){ bad++; }
       }
       photoPack = null; toast(good + (good === 1 ? ' photo' : ' photos') + ' restored' + (bad ? ', ' + bad + ' skipped' : '') + '!'); render();
     } else toast('That file is not a Quest Guide backup.');
@@ -1670,7 +1748,7 @@ function ask(msg, okLabel, typeWord){
 function homeGuide(){
   S.homeSeen = now(); save();
   modal(`<h2 style="margin-top:0">Add to Home Screen</h2>
-   <p>This keeps Taner's progress safe and lets the guide open with no internet.</p>
+   <p>This keeps ${NAME}'s progress safe and lets the guide open with no internet.</p>
    <ol style="font-size:1.05em;line-height:1.6"><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (square with an arrow up).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. Then open the guide from the new icon.</li></ol>
    <p class="note">Ticks made here in Safari don't move to the Home Screen app by themselves. If you already ticked some, tap "Save progress backup" in Settings first, then "Restore" inside the new app.</p>
    <div class="row"><button class="btn gold" data-act="close">Got it</button></div>`);
@@ -1690,7 +1768,7 @@ document.addEventListener('click', async e => {
   switch (act){
     case 'tab': go(b.dataset.t); break;
     case 'say': speak(b.dataset.text, {hl: b.dataset.hl ? b.closest('.now') : null}); break;
-    case 'did': {
+    case 'did': { helpOpen = false;
       { const c = currentStep(); if (!c || c.id !== id || now() - lastDid < 800) break; } lastDid = now();
       const before = earnedKeys();
       stopSpeak(); setTick('step:'+id, true); delete hintState[id]; answerArmed = null; focusNext = '#nowTitle'; render(); window.scrollTo({top:0, behavior: smooth()});
@@ -1747,6 +1825,10 @@ document.addEventListener('click', async e => {
     case 'rate': setSetting('rate', b.dataset.m); focusNext = `[data-act=rate][data-m="${b.dataset.m}"]`; render(); speak('This is how fast I will read to you.'); break;
     case 'sounds': setSetting('sounds', b.dataset.m); focusNext = `[data-act=sounds][data-m="${b.dataset.m}"]`; render(); if (b.dataset.m === 'on'){ unlockAudio(); tone('R', 0, .3); } break;
     case 'shareprog': shareProgress(); break;
+    case 'player': { const pl = b.dataset.p; if (!isPlayer(pl) || pl === PLAYER) break; save(); try { localStorage.setItem(PLAYER_KEY, pl); } catch(e){ toast("Couldn't switch on this device."); break; } if (canSpeak) try { speechSynthesis.cancel(); } catch(e){} location.reload(); break; }
+    case 'couch': setSetting('couch', b.dataset.m); focusNext = `[data-act=couch][data-m="${b.dataset.m}"]`; render(); break;
+    case 'helpclose': helpOpen = false; focusNext = '[data-act=helpopen]'; { const y = window.scrollY; render(); window.scrollTo(0, y); } break;
+    case 'helpopen': helpOpen = true; focusNext = '#helpbox'; { const y = window.scrollY; render(); window.scrollTo(0, y); } break;
     case 'night': setSetting('night', b.dataset.m); focusNext = `[data-act=night][data-m="${b.dataset.m}"]`; render(); break;
     case 'diarymore': { const ks = diaryDays().map(d => d.k); diaryOpen += 5; focusNext = ks[diaryOpen - 5] ? '#day-' + ks[diaryOpen - 5] : '#diary'; const y = window.scrollY; render(); window.scrollTo(0, y); announce('More days shown'); break; }
     case 'morehelp': { const st = STEPS.find(s => s.id === id); if (!st) break; moreHelp[id] = true; focusNext = '#moreHelp'; const y = window.scrollY; render(); window.scrollTo(0, y); speak(st.detail); break; }
@@ -1768,7 +1850,7 @@ document.addEventListener('click', async e => {
     case 'reloadvoices': render(); break;
     case 'update': doUpdate(); break;
     case 'reset': {
-      if (await ask("This removes ALL of Taner's ticks on this device. Make a backup first!", 'Start over', 'RESET')){ const t = now(); for (const k of Object.keys(S.ticks)) S.ticks[k] = {v:false, t}; for (const k of Object.keys(S.counts)) S.counts[k] = {v:0, t}; S.updated = t; save(); toast('Started over.'); render(); }
+      if (await ask(`This removes ALL of ${NAME}'s ticks on this device. Other players keep theirs. Make a backup first!`, 'Start over', 'RESET')){ const t = now(); for (const k of Object.keys(S.ticks)) S.ticks[k] = {v:false, t}; for (const k of Object.keys(S.counts)) S.counts[k] = {v:0, t}; S.updated = t; save(); toast('Started over.'); render(); }
       break; }
   }
 });
@@ -1780,7 +1862,7 @@ document.addEventListener('change', e => {
   if (t.id === 'restoreIn' && t.files[0]) restore(t.files[0]);
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape'){ if ($('.overlay.celebrate')) closeCelebrate(); else if (askResolve){ const r = askResolve; askResolve = null; closeModal(); r(false); } else closeModal(); } if (e.key === 'Enter' && e.target && e.target.id === 'gateIn'){ e.preventDefault(); const g = document.querySelector('[data-act=gate]'); g && g.click(); } });
-window.addEventListener('storage', e => { if (e.key === TKEY){ renderTimerChip(); applyWake(); } if (e.key === LS_KEY && e.newValue){ try { S = merge(S, repairClock(JSON.parse(e.newValue))); const y = window.scrollY; render(); window.scrollTo(0, y); } catch(_){} } });
+window.addEventListener('storage', e => { if (e.key === PLAYER_KEY && (e.newValue || 'taner') !== PLAYER){ location.reload(); return; } if (e.key === TKEY){ renderTimerChip(); applyWake(); } if (e.key === LS_KEY && e.newValue){ try { S = merge(S, repairClock(JSON.parse(e.newValue))); const y = window.scrollY; render(); window.scrollTo(0, y); } catch(_){} } });
 
 /* ================= Updates (service worker) ================= */
 let updateReady = false, swReg = null;
