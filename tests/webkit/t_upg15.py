@@ -1,0 +1,31 @@
+from common import *
+import shutil
+B = 'http://localhost:8768/'
+xvfb(); d = driver(1000, 1000); d.get(B); time.sleep(2)
+fr = lambda: None
+fr(); wait(d, '#nowTitle'); time.sleep(2)
+for i in range(5): js(d, 'document.querySelector("#main button.did").click()'); time.sleep(0.9)
+js(d, 'S.counts["skull:kokiri"]={v:2,t:Date.now()}; save()')
+n0 = js(d, 'return Object.values(S.ticks).filter(v=>v.v).length'); print('old ticks', n0, js(d,'return APP_VERSION'))
+ok('old version controlled by sw', js(d, 'return !!navigator.serviceWorker.controller'))
+# deploy new version
+for f in ['index.html','data.js','sw.js']: shutil.copy('/home/user/zelda-guide/'+f, '/tmp/upg/'+f)
+d.get(B); time.sleep(4); wait(d, '#nowTitle')
+print('after reload', js(d, 'return APP_VERSION'))
+ok('update banner shows', wait(d, '[data-act=update]', 8))
+js(d, 'document.querySelector("[data-act=update]").click()'); time.sleep(4)
+wait(d, '#nowTitle')
+ok('now running 1.5', js(d, 'return APP_VERSION') == '1.5.0', js(d, 'return APP_VERSION'))
+n1 = js(d, 'return Object.values(S.ticks).filter(v=>v.v).length')
+ok('ticks kept across update', n1 == n0, (n0, n1)); ok('counts kept', js(d, 'return getCount("skull:kokiri")') == 2)
+ok('kid tabs incl stickers', js(d, 'return !!document.querySelector("[data-tab=stickers]")'))
+ok('sticker for finished chapter shown as earned, no popup on start', js(d, 'return earnedKeys().size') >= 1 and not js(d, 'return !!document.querySelector(".overlay.celebrate")'))
+d.quit(); summary()
+import subprocess
+d = driver(1000, 1000); d.get(B); time.sleep(3); wait(d, '#nowTitle')
+subprocess.run(['pkill', '-f', 'http.server 876[8]'])
+time.sleep(1); d.get(B); time.sleep(2)
+ok('offline: app loads from saved copy', wait(d, '#nowTitle', 5) and js(d, 'return APP_VERSION') == '1.5.0')
+d.get(B + 'README.md'); time.sleep(1)
+ok('offline: other files not answered with the app', not js(d, 'return !!document.querySelector("#nowTitle")'))
+d.quit(); summary()
