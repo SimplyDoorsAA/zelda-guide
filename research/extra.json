@@ -173,6 +173,66 @@
   "Hylian Shield": {
    "icon": "shield",
    "kid": "A big metal shield that does not burn."
+  },
+  "Giant's Knife": {
+   "icon": "sword",
+   "kid": "A huge sword you hold with two hands. Very strong."
+  },
+  "Biggoron's Sword": {
+   "icon": "sword",
+   "kid": "The strongest sword. Hold it with two hands."
+  },
+  "Adult's Wallet": {
+   "icon": "gem",
+   "kid": "A bigger wallet. Holds more rupees."
+  },
+  "Giant's Wallet": {
+   "icon": "gem",
+   "kid": "The biggest wallet. Holds lots of rupees."
+  },
+  "Bigger Bomb Bag": {
+   "icon": "bomb",
+   "kid": "Holds more bombs."
+  },
+  "Biggest Bomb Bag": {
+   "icon": "bomb",
+   "kid": "Holds even more bombs."
+  },
+  "Bigger Quiver": {
+   "icon": "bow",
+   "kid": "Holds more arrows."
+  },
+  "Biggest Quiver": {
+   "icon": "bow",
+   "kid": "Holds even more arrows."
+  },
+  "Bigger Seed Bag": {
+   "icon": "star",
+   "kid": "Holds more Slingshot seeds."
+  },
+  "More Deku Sticks": {
+   "icon": "star",
+   "kid": "You can carry more Deku Sticks."
+  },
+  "More Deku Nuts": {
+   "icon": "star",
+   "kid": "You can carry more Deku Nuts."
+  },
+  "Double Magic": {
+   "icon": "fairy",
+   "kid": "Your magic bar gets twice as long."
+  },
+  "Farore's Wind": {
+   "icon": "fairy",
+   "kid": "Magic that makes a warp spot in a dungeon, so you can come back to it later. Uses magic."
+  },
+  "Nayru's Love": {
+   "icon": "fairy",
+   "kid": "A magic shield. Enemies can't hurt you for a little while. Uses magic."
+  },
+  "Better Spin Attack": {
+   "icon": "sword",
+   "kid": "Your spin attack gets bigger and stronger."
   }
  },
  "treasures": {
