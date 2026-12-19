@@ -1,0 +1,12 @@
+from common import *
+xvfb(); d = driver(1000, 1000); d.get(U + '_frame.html?w=844&h=390&src=_t.html'); time.sleep(1.5)
+d.switch_to.frame(d.find_element(By.TAG_NAME, 'iframe')); wait(d, '#nowTitle')
+js(d, 'closeModal(); celebrate(["ch0"])'); time.sleep(1.5); shot(d, 'land-celebrate')
+ok('yay reachable in landscape', js(d, 'const c=document.querySelector("#dlgCard"); c.scrollTop=9999; const r=document.querySelector("[data-act=yay]").getBoundingClientRect(); return r.bottom <= innerHeight'))
+js(d, 'timerPut({end:Date.now()-1000,warned:true}); checkTimer()'); time.sleep(0.3)
+ok('time-up wins over celebration', 'take a break' in js(d, 'return document.querySelector(".overlay")?.textContent||""'))
+js(d, 'closeModal(); ask("x","Yes")'); js(d, 'timerPut({end:Date.now()-1000,warned:true}); checkTimer()')
+ok('held behind question', js(d, 'return !!timerGet() && timerGet().held'))
+js(d, 'document.querySelector("[data-act=askno]").click()'); js(d, 'checkTimer()')
+ok('shown after question closes', 'take a break' in js(d, 'return document.querySelector(".overlay")?.textContent||""'))
+ok('no errors', not js(d, 'return __errs'), js(d, 'return __errs')); d.quit(); summary()

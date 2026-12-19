@@ -168,7 +168,8 @@ main:focus{outline:none;box-shadow:none}
 .sticker{background:none;border:0;padding:4px;border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink);font-size:.78em;font-weight:700;line-height:1.2;min-height:60px;text-align:center}
 .sticker:not(.got){color:var(--muted)}
 .sticker.got svg{filter:drop-shadow(0 3px 3px #0003)}
-.overlay.celebrate .card{position:relative;overflow:hidden}
+.overlay.celebrate .card{position:relative;overflow:hidden auto}
+@media (max-height:500px){.newst svg{max-width:96px;max-height:96px}}
 .newst{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0}
 .newst svg{animation:pop .6s ease-out}
 @keyframes pop{0%{transform:scale(.2) rotate(-30deg)}70%{transform:scale(1.12) rotate(6deg)}100%{transform:scale(1) rotate(0)}}
@@ -513,6 +514,7 @@ let focusNext = null;
 function render(){
   objURLs.splice(0).forEach(u => { try { URL.revokeObjectURL(u); } catch(e){} });
   const fk = focusNext || focusKey(document.activeElement); focusNext = null;
+  const sel = fk === '#jsearch' && document.activeElement ? [document.activeElement.selectionStart, document.activeElement.selectionEnd] : null;
   renderTabs();
   const m = $('#main');
   const views = {now: viewNow, journey: viewJourney, map: viewMap, stickers: viewStickers, collect: viewCollect, tips: viewTips, settings: viewSettings};
@@ -521,7 +523,7 @@ function render(){
   if (tab === 'map') wireMap();
   if (tab === 'journey') wireJourney();
   renderTimerChip();
-  if (fk){ const el = document.querySelector(fk); if (el) try { el.focus({preventScroll:true}); } catch(e){} }
+  if (fk){ const el = document.querySelector(fk); if (el) try { el.focus({preventScroll:true}); if (sel && el.setSelectionRange) el.setSelectionRange(sel[0], sel[1]); } catch(e){} }
 }
 function footer(){ return `<p class="foot">Unofficial fan guide made for Taner. Not made by or connected to Nintendo. All words and pictures here are original. Version ${APP_VERSION} · guide ${esc(G.contentVersion||'?')}</p>`; }
 
@@ -924,14 +926,15 @@ function renderTimerChip(){
 function checkTimer(){
   const t = timerGet(); if (!t){ renderTimerChip(); return; }
   const left = t.end - now();
-  if (left < -10 * 60000 || left > 61 * 60000){ timerPut(null); renderTimerChip(); applyWake(); return; } // old or broken timer: forget it quietly
+  if ((left < -10 * 60000 && !t.held) || left < -6 * 3600000 || left > 61 * 60000){ timerPut(null); renderTimerChip(); applyWake(); return; } // old or broken timer: forget it quietly
   if (left > 0 && left <= 5 * 60000 && !t.warned){
     t.warned = true; timerPut(t);
     const msg = 'Five minutes left. Find a save spot soon.';
     toast(msg); chime(); speak(msg, {queue: true});
   }
   if (left <= 0){
-    if ($('#layer').innerHTML) return; // something else is showing; try again in a few seconds
+    if ($('.overlay.celebrate')){ closeModal(); const f = celebrateAfter; celebrateAfter = null; f && f(); }
+    if ($('#layer').innerHTML){ if (!t.held){ t.held = true; timerPut(t); chime(); } return; } // a grown-up question is open; show it right after
     timerPut(null); applyWake();
     chime(); setTimeout(chime, 1500);
     modal(`<div style="text-align:center"><div style="width:96px;height:96px;margin:0 auto 8px">${icon('clock')}</div><h2 id="dlgTitle" style="margin:0 0 8px">Time to save and take a break!</h2>
@@ -1028,13 +1031,15 @@ function modal(html, cls){
   if (!$('#layer').innerHTML) modalReturn = document.activeElement;
   $('#layer').innerHTML = `<div class="overlay ${cls||''}" role="dialog" aria-modal="true" aria-labelledby="dlgTitle"><div class="card" tabindex="-1" id="dlgCard">${html}</div></div>`;
   if (!$('#dlgTitle')){ const h = $('#dlgCard h2') || document.createElement('span'); h.id = 'dlgTitle'; if (!h.parentNode){ h.className='sr'; h.textContent='Picture'; $('#dlgCard').prepend(h);} }
-  for (const el of [$('main'), $('#tabs'), $('.top')]) el && el.setAttribute('inert','');
+  for (const el of [$('main'), $('#tabs'), $('.top'), $('.toast')]) el && el.setAttribute('inert','');
   const c = $('#dlgCard'); c.scrollTop = 0; const first = $('#askIn'); (first || c).focus({preventScroll:true});
 }
-function closeModal(){ if (!$('#layer').innerHTML) return; $('#layer').innerHTML = ''; for (const el of [$('main'), $('#tabs'), $('.top')]) el && el.removeAttribute('inert'); if (modalReturn && document.contains(modalReturn)) try { modalReturn.focus(); } catch(e){} modalReturn = null; }
+function closeModal(){ if (!$('#layer').innerHTML) return; $('#layer').innerHTML = ''; for (const el of [$('main'), $('#tabs'), $('.top'), $('.toast')]) el && el.removeAttribute('inert'); if (modalReturn && document.contains(modalReturn)) try { modalReturn.focus(); } catch(e){} modalReturn = null; }
 let toastT = null, toastAt = 0, lastDid = 0;
 function toast(msg, actionHTML){
-  const old = $('.toast'); if (old) old.remove();
+  const old = $('.toast');
+  if (old && !actionHTML && old.querySelector('[data-act=undo]') && now() - toastAt < 10000){ announce(msg); return; } // don't push Undo away
+  if (old) old.remove();
   const t = document.createElement('div'); t.className = 'toast'; announce(msg); t.innerHTML = `<span>${esc(msg)}</span>${actionHTML||''}`;
   document.body.insertBefore(t, $('#main')); toastAt = now(); clearTimeout(toastT);
   const gone = () => { if (t.contains(document.activeElement)) { toastT = setTimeout(gone, 3000); return; } t.remove(); };
@@ -1108,7 +1113,7 @@ document.addEventListener('click', async e => {
     case 'sticker': stickerInfo(b.dataset.k); break;
     case 'yay': closeCelebrate(); break;
     case 'timer': startTimer(+b.dataset.m); break;
-    case 'timerstop': stopTimer(); toast('Timer stopped.'); render(); break;
+    case 'timerstop': stopTimer(); toast('Timer stopped.'); focusNext = '[data-act=timer][data-m="15"]'; render(); break;
     case 'timerok': closeModal(); break;
     case 'upto': { const ci = +$('#chapSel').value; const c = CHAPTERS[ci]; if (!c) break; if (!(await ask(`Tick every story step up to the end of "${c.name}"?`, 'Tick them'))) break; const last = STEPS.indexOf(c.steps[c.steps.length-1]); STEPS.forEach((s, i) => { if (i <= last && !s.optional && !isDone('step:'+s.id)) S.ticks['step:'+s.id] = {v:true, t:now()}; }); save(); toast('Done!'); render(); break; }
     case 'backup': await backup(); break;

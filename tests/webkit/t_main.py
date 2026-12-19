@@ -51,7 +51,7 @@ click(d, '[data-act=jclear]'); ok('clear search', js(d, 'return document.querySe
 click(d, '[data-tab=settings]'); click(d, '[data-act=timer][data-m="15"]')
 ok('timer chip shows', js(d, 'return document.querySelector("#timerChip").textContent') == '15 min')
 js(d, 'const t=timerGet(); t.end=Date.now()+4*60000; t.warned=false; timerPut(t); checkTimer()')
-ok('5 min warning', 'Five minutes' in js(d, 'return document.querySelector(".toast")?.textContent || ""'))
+ok('5 min warning', 'Five minutes' in js(d, 'return JSON.stringify(__said)'))
 js(d, 'const t=timerGet(); t.end=Date.now()-1000; timerPut(t); checkTimer()')
 ok('time up overlay', 'take a break' in js(d, 'return document.querySelector(".overlay")?.textContent || ""')); shot(d, 'timeup')
 click(d, '[data-act=timerok]'); ok('timer gone', not js(d, 'return !!timerGet()') and js(d, 'return document.querySelector("#timerChip").classList.contains("hide")'))
