@@ -4,7 +4,7 @@ def tphone(w=390, h=844):
     d.switch_to.frame(d.find_element(By.TAG_NAME, 'iframe')); wait(d, '#nowTitle'); js(d, 'closeModal()'); return d
 ov = lambda d: js(d, 'return document.querySelector(".overlay")?.innerText || ""')
 d = tphone()
-ok('version 2.1', js(d, 'return APP_VERSION') == '2.1.0')
+ok('version 2.1', js(d, 'return APP_VERSION') >= '2.1.0')
 js(d, 'go("stickers")'); time.sleep(0.3)
 ok('hero card', 'Make your very own adventurer' in js(d, 'return document.querySelector("#main").innerText'))
 ok('menu has Games', js(d, 'return [...document.querySelectorAll(".stuffmenu .btn")].map(b=>b.dataset.to).join()') == 'stickers-top,bag,games,diary')
@@ -21,10 +21,10 @@ ok('cancel keeps hero', js(d, 'return S.settings.hero.hat') == 2)
 shot(d, 'hero-card')
 # echo game
 click(d, '.stuffmenu [data-to=games]'); time.sleep(0.5)
-ok('games section', js(d, 'return document.querySelectorAll(".gamebtn").length') == 3)
-click(d, '[data-act=echo]'); time.sleep(0.3)
-ok('echo opens', 'Ocarina echo' in ov(d) and 'Tune 1 of 6' in ov(d))
-for rnd in range(6):
+ok('games section', js(d, 'return document.querySelectorAll(".gamebtn").length') >= 3)
+js(d, 'echoStart("easy")'); time.sleep(0.3)
+ok('echo opens', 'Ocarina echo' in ov(d) and 'Tune 1 of 5' in ov(d))
+for rnd in range(5):
     seq = js(d, 'return echo.seq.slice()')
     if rnd == 1:
         wrong = [c for c in 'ADRLU' if c != seq[0]][0]
@@ -37,11 +37,11 @@ for rnd in range(6):
     for c in seq: js(d, f'document.querySelector("[data-act=enote][data-n=\\"{c}\\"]").click()')
     time.sleep(0.15)
     if rnd == 0: ok('round 2 is longer', js(d, 'return echo.seq.length') == 3 and js(d, 'return echo.round') == 2)
-ok('echo done 3 stars', 'You copied all 6 tunes' in ov(d) and js(d, 'return document.querySelector(".overlay .stars").getAttribute("aria-label")') == '3 of 3 stars', ov(d)[:150])
+ok('echo done 3 stars', 'You copied all 5 tunes' in ov(d) and js(d, 'return document.querySelector(".overlay .stars").getAttribute("aria-label")') == '3 of 3 stars', ov(d)[:150])
 shot(d, 'echo-done'); click(d, '.overlay [data-act=close]')
 ok('closing clears echo', js(d, 'return echo') is None)
 # dash
-click(d, '[data-act=dash]'); time.sleep(0.2)
+js(d, 'dashStart(0, "easy")'); time.sleep(0.2)
 ok('dash opens', 'Dungeon dash' in ov(d) and js(d, 'return !!document.querySelector(".dashmap")'))
 click(d, '[data-act=move][data-d=up]'); ok('wall bump', 'Bump' in ov(d) and js(d, 'return document.activeElement.dataset.d') == 'up')
 # solve all levels with BFS in page
@@ -53,12 +53,12 @@ for lvl in range(3):
     if lvl < 2: click(d, '[data-act=dashnext]'); time.sleep(0.1)
 ok('final message', 'beat every maze' in ov(d))
 shot(d, 'dash-done')
-click(d, '[data-act=dash]')
+js(d, 'dashStart(0, "easy")')
 js(d, 'dash.pos = [dash.door[0]-1, dash.door[1]]')
 js(d, 'dashMove("down")'); ok('locked door is a wall', 'locked' in ov(d) and js(d, 'return dash.pos[0]') == js(d, 'return dash.door[0]-1'))
 ok('maze label says ways', 'You can go' in js(d, 'return document.querySelector(".dashmap").getAttribute("aria-label")'))
 # echo listen resets
-click(d, '.overlay [data-act=close]'); click(d, '[data-act=echo]'); time.sleep(0.2)
+click(d, '.overlay [data-act=close]'); js(d, 'echoStart("easy")'); time.sleep(0.2)
 js(d, 'echo.busy=false; echo.i=1'); click(d, '[data-act=elisten]'); ok('listen again resets', js(d, 'return echo.i') == 0 and js(d, 'return echo.busy'))
 shot(d, 'dash')
 click(d, '.overlay [data-act=close]')

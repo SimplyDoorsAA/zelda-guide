@@ -203,7 +203,10 @@ body[style*="--pcolor"] .now{border-color:var(--pcolor)}
 .findrow .fname{overflow-wrap:normal;min-width:0}
 @media (max-width:360px){.findrow{flex-wrap:wrap}.findrow .fwhere{flex-basis:100%;max-width:none;text-align:left;padding-left:52px}}
 .dashmap{max-height:min(360px,calc(100vh - 380px));max-height:min(360px,calc(100dvh - 380px));min-height:160px;width:auto;aspect-ratio:1}
-@media (orientation:landscape) and (max-height:520px){.dashbox{display:flex;gap:12px;align-items:center;justify-content:center}.dashbox .dashmap{max-height:calc(100dvh - 140px);min-height:0;margin:0}.dashside{flex:none}}
+@media (orientation:landscape) and (max-height:520px){.dashbox{display:flex;gap:12px;align-items:center;justify-content:center}.dashbox .dashmap{max-height:calc(100dvh - 140px);min-height:0;margin:0}.dashside{flex:0 1 240px;min-width:0}.dashbox .dashmap,.dashbox .pushmap{flex:none;height:calc(100vh - 150px);height:calc(100dvh - 150px);width:auto;max-width:none}}
+@media (max-height:600px) and (orientation:portrait){.dashmap,.pushmap{min-height:120px;max-height:calc(100vh - 400px);max-height:calc(100dvh - 400px)}.dpad{grid-template-rows:repeat(2,54px)}}
+.lvltag{white-space:nowrap}
+body.night .dashmap,body.night .pushmap{outline:2px solid #9aa7af;outline-offset:-1px}
 body.night .gic svg, body.night .pick svg, body.night #dlgTitle svg{filter:drop-shadow(0 0 1.5px #fff)}
 .hrow{margin:8px 0}.hrow>b{display:block;margin-bottom:4px}.hrow .lookrow{justify-content:flex-start;gap:6px}
 .swatch.sm{width:46px;height:46px}.swatch.sm svg{width:22px;height:22px}
@@ -214,6 +217,7 @@ body.night .gic svg, body.night .pick svg, body.night #dlgTitle svg{filter:drop-
 .mcard{aspect-ratio:3/4;min-height:56px;border-radius:12px;border:3px solid #283593;background:#5c6bc0;display:grid;place-items:center;padding:6px}
 .mcard svg{width:100%;max-width:56px;height:auto}.mcard.up{background:#fff}.mcard.got{background:#e8f5e9;border-color:#2e7d32}
 .mback{color:#fff;font-weight:900;font-size:1.6em}
+@media (orientation:landscape) and (max-height:560px){#dlgCard:has(.mgrid){max-width:min(800px,96vw);width:96vw}.mgrid{gap:6px;margin:4px 0}.mcard{min-height:0;aspect-ratio:auto;height:calc((100vh - 200px) / 2);height:calc((100dvh - 200px) / 2);padding:4px}.mcard svg{height:100%;width:auto}}
 .spotbox{display:grid;gap:8px}.spotpic{display:block;width:100%;max-width:420px;margin:0 auto;border-radius:12px;border:3px solid var(--line)}.spotpic.tap{cursor:pointer;border-color:#e6a100}
 @media (orientation:landscape) and (max-height:520px){.spotbox{grid-template-columns:1fr 1fr}}
 .gamebtn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;min-height:130px;border-radius:18px;border:3px solid var(--line);background:var(--card);color:var(--ink);text-align:center}
@@ -249,7 +253,7 @@ body.night .gamebtn .medal,body.night .lvlbtn .medal{color:#ffd54f}
 .dashmap{display:block;width:100%;max-width:360px;margin:6px auto;border-radius:12px;image-rendering:auto}
 .dpad{display:grid;grid-template-columns:repeat(3,72px);grid-template-rows:repeat(2,64px);gap:6px;justify-content:center;margin:6px 0}
 .dbtn{border:0;border-radius:16px;background:var(--chip);color:var(--ink);font-size:1.6em;font-weight:900}
-.d-up{grid-column:2;grid-row:1}.d-left{grid-column:1;grid-row:2}.d-down{grid-column:2;grid-row:2}.d-right{grid-column:3;grid-row:2}
+.d-up{grid-column:2;grid-row:1}.d-undo{grid-column:1;grid-row:1}.d-reset{grid-column:3;grid-row:1}.dpad .dsm{border:0;border-radius:14px;background:var(--chip);color:var(--ink);font:inherit;font-size:.8em;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:2px}.dpad .dsm svg{width:22px;height:22px}.dpad .dsm[disabled]{opacity:.45}.d-left{grid-column:1;grid-row:2}.d-down{grid-column:2;grid-row:2}.d-right{grid-column:3;grid-row:2}
 body.night .scbtn.lit{background:#3a3417}
 .findrow{display:flex;align-items:center;gap:12px;min-height:60px;padding:6px 12px;border-radius:16px;border:2px dashed #9aa7af;background:var(--chip);color:var(--ink);text-align:left;font-weight:800}
 .findrow .fic{width:40px;height:40px;flex:none;opacity:.8}.findrow .fname{flex:1}.findrow .fwhere{font-weight:600;font-size:.8em;color:var(--muted);text-align:right;max-width:40%}
@@ -504,7 +508,7 @@ function defaultState(){
 function merge(a, b){
   a = a || {}; b = b || {};
   const out = defaultState();
-  for (const k of ['ticks','counts','backupNudge','games']){
+  for (const k of ['ticks','counts','backupNudge']){
     const ka = a[k] || {}, kb = b[k] || {};
     // Any entry with a real time stamp is kept, even one "from the future" (iPad clock set back). Never drop progress.
     const okv = v => v && typeof v === 'object' && Number.isFinite(v.t);
@@ -514,6 +518,13 @@ function merge(a, b){
       if (!x && !y) continue;
       out[k][id] = !x ? y : !y ? x : ((y.t||0) > (x.t||0) ? y : x);
     }
+  }
+  // best game scores: the better one wins (not the newer one), so a restore or another copy never lowers a score
+  const ga = a.games && typeof a.games === 'object' ? a.games : {}, gb = b.games && typeof b.games === 'object' ? b.games : {}; out.games = {};
+  for (const k of new Set([...Object.keys(ga), ...Object.keys(gb)])){
+    if (k === '__proto__' || k === 'constructor') continue;
+    const x = ga[k] && Number.isFinite(+ga[k].v) ? ga[k] : null, y = gb[k] && Number.isFinite(+gb[k].v) ? gb[k] : null;
+    if (!x && !y) continue; out.games[k] = !x ? y : !y ? x : (+y.v === +x.v ? ((y.t||0) > (x.t||0) ? y : x) : ((typeof GAME_LOW !== 'undefined' && GAME_LOW.includes(k)) === (+y.v < +x.v) ? y : x));
   }
   const sa = a.settings || {}, sb = b.settings || {};
   out.settings = Object.assign({}, defaultState().settings, (sb.t||0) > (sa.t||0) ? sb : sa);
@@ -547,6 +558,7 @@ async function idb(store, mode, fn){
 let S = defaultState();
 let saveWarned = false;
 let saveFailed = false;
+const tAt = v => (v && +v.at > 0 ? +v.at : v && +v.t > 0 ? +v.t : 0); // when a tick really happened (a restore keeps it in "at")
 function save(){
   try { const disk = JSON.parse(localStorage.getItem(LS_KEY) || 'null'); if (disk && (disk.updated||0) > (S.updated||0)) S = merge(repairClock(disk), S); } catch(e){}
   S.updated = now();
@@ -568,7 +580,7 @@ function mirror(json){
 // so a clock that was set back doesn't make old ticks win over every new tap.
 function repairClock(s){
   const lim = now(), fix = o => { for (const k of Object.keys(o || {})) { const v = o[k]; if (v && Number.isFinite(v.t) && v.t > lim) v.t = lim - 1; } };
-  fix(s.ticks); fix(s.counts); fix(s.backupNudge);
+  fix(s.ticks); fix(s.counts); fix(s.backupNudge); fix(s.games);
   if (s.settings && s.settings.t > lim) s.settings.t = lim - 1;
   if ((s.updated||0) > lim) s.updated = lim - 1;
   return s;
@@ -1375,22 +1387,22 @@ function diaryDays(){
   const add = (t, kind, text, ic) => { if (!(t > 0)) return; const k = dayKey(t); (days[k] = days[k] || []).push({t, kind, text, ic}); };
   // story steps; a big batch with the same time (from "Where are we?" or an update) becomes one line
   const batches = {};
-  for (const st of STEPS){ const v = S.ticks['step:' + st.id]; if (!v || !v.v) continue; (batches[v.t] = batches[v.t] || []).push(st); }
+  for (const st of STEPS){ const v = S.ticks['step:' + st.id]; if (!v || !v.v) continue; (batches[tAt(v)] = batches[tAt(v)] || []).push(st); }
   for (const [t, list] of Object.entries(batches)){
     if (list.length > 4) add(+t, 'jump', `Caught up the guide: ${list.length} steps, up to "${list[list.length - 1].kidTitle}"`, 'map');
     else list.forEach(st => add(+t, 'step', st.kidTitle, st.icon));
   }
-  for (const x of (C.heartPieces || [])){ const v = S.ticks['hp:' + x.id]; if (v && v.v) add(v.t, 'hp', `Found a heart piece: ${x.kid || x.text}`, 'heart'); }
-  for (const x of (C.songs || [])){ const v = S.ticks['song:' + x.id]; if (v && v.v) add(v.t, 'song', `Learned ${x.name}`, 'song'); }
-  for (const x of (C.greatFairies || [])){ const v = S.ticks['gf:' + x.id]; if (v && v.v) add(v.t, 'gf', `Met a Great Fairy: ${x.reward}`, 'fairy'); }
-  for (const x of (C.bottles || [])){ const v = S.ticks['bottle:' + x.id]; if (v && v.v) add(v.t, 'bottle', 'Found a bottle', 'water'); }
+  for (const x of (C.heartPieces || [])){ const v = S.ticks['hp:' + x.id]; if (v && v.v) add(tAt(v), 'hp', `Found a heart piece: ${x.kid || x.text}`, 'heart'); }
+  for (const x of (C.songs || [])){ const v = S.ticks['song:' + x.id]; if (v && v.v) add(tAt(v), 'song', `Learned ${x.name}`, 'song'); }
+  for (const x of (C.greatFairies || [])){ const v = S.ticks['gf:' + x.id]; if (v && v.v) add(tAt(v), 'gf', `Met a Great Fairy: ${x.reward}`, 'fairy'); }
+  for (const x of (C.bottles || [])){ const v = S.ticks['bottle:' + x.id]; if (v && v.v) add(tAt(v), 'bottle', 'Found a bottle', 'water'); }
   for (const x of (C.skulltulasByArea || [])){ const v = S.counts['skull:' + x.area]; if (v && v.v > 0) add(v.t, 'sk', `Gold spiders in ${areaName(x.area)}: ${getCount('skull:' + x.area)} of ${x.count}`, 'skull'); }
   // stickers: the day the last step of a part was ticked
   const e = earnedKeys();
-  STORY_CH().forEach((c, i) => { if (!e.has('ch' + i)) return; const t = Math.max(...c.steps.filter(s => !s.optional).map(s => (S.ticks['step:' + s.id] || {}).t || 0)); add(t, 'sticker', `Got the "${c.name}" sticker!`, 'sticker'); });
+  STORY_CH().forEach((c, i) => { if (!e.has('ch' + i)) return; const t = Math.max(...c.steps.filter(s => !s.optional).map(s => tAt(S.ticks['step:' + s.id]))); add(t, 'sticker', `Got the "${c.name}" sticker!`, 'sticker'); });
   for (const d of stickerDefs()){ if (d.k.startsWith('ch') || !e.has(d.k)) continue;
     const pre = {songs:'song:', hp:'hp:', hc:'hc:', bot:'bottle:', gf:'gf:'}[d.k]; let t = 0;
-    if (pre){ for (const [k, v] of Object.entries(S.ticks)) if (k.startsWith(pre) && v && v.v) t = Math.max(t, v.t); }
+    if (pre){ for (const [k, v] of Object.entries(S.ticks)) if (k.startsWith(pre) && v && v.v) t = Math.max(t, tAt(v)); }
     else if (d.k === 'sk'){ for (const [k, v] of Object.entries(S.counts)) if (k.startsWith('skull:')) t = Math.max(t, v.t || 0); }
     add(t, 'sticker', `Got the "${d.name}" sticker!`, 'sticker'); }
   // many of the same kind at the same moment (a backup or a catch-up) become one line
@@ -1502,7 +1514,7 @@ function welcomeHTML(){
 function todaySummary(){
   const t0 = new Date(); t0.setHours(0, 0, 0, 0); const T0 = t0.getTime();
   const C = G.collect || {}, cnt = {};
-  for (const st of STEPS){ const v = S.ticks['step:' + st.id]; if (v && v.v && v.t >= T0) cnt[v.t] = (cnt[v.t] || 0) + 1; }
+  for (const st of STEPS){ const v = S.ticks['step:' + st.id]; if (v && v.v && tAt(v) >= T0) cnt[tAt(v)] = (cnt[tAt(v)] || 0) + 1; }
   const batch = new Set(Object.keys(cnt).filter(t => cnt[t] > 4).map(Number)); // a catch-up isn't playing
   const today = v => v && v.v && v.t >= T0 && !batch.has(v.t);
   let steps = 0; const got = [];
@@ -1828,39 +1840,40 @@ function gamesHTML(){
 /* ----- Ocarina echo: copy longer and longer tunes ----- */
 let echo = null;
 const ECHO_ROUNDS = 6;
-const ECHO_CFG = {easy: {start: 2, gap: 0.55, lit: true}, hard: {start: 3, gap: 0.45, lit: true}, hero: {start: 4, gap: 0.42, lit: false}};
+const ECHO_CFG = {easy: {start: 2, gap: 0.55, lit: true, rounds: 5}, hard: {start: 3, gap: 0.45, lit: true, rounds: 6}, hero: {start: 4, gap: 0.42, lit: false, rounds: 6}};
+const echoRounds = e => (ECHO_CFG[e.lvl] || ECHO_CFG.easy).rounds;
 function echoStart(lvl){ unlockAudio(); stopTones(); echo = {lvl: ECHO_CFG[lvl] ? lvl : 'easy', round: 1, seq: [], i: 0, miss: 0, msg: '', busy: true}; echoNewRound(); }
 function echoNewRound(){ const e = echo, codes = Object.keys(NOTE_BTN); while (e.seq.length < e.round + ECHO_CFG[e.lvl].start - 1) e.seq.push(codes[Math.floor(Math.random() * codes.length)]); e.i = 0; e.msg = 'Listen…'; e.busy = true; echoModal('[data-act=elisten]'); pracTimers.push(setTimeout(() => { if (echo === e) echoPlay(); }, 500)); }
 function echoPlay(){
-  if (!echo) return; stopTones(); echo.busy = true; echo.i = 0; echo.msg = 'Listen…'; const pm = $('#echoMsg'); if (pm) pm.textContent = echo.msg; document.querySelectorAll('.pnotes .pn.ok').forEach(x => x.classList.remove('ok'));
-  const cf = ECHO_CFG[echo.lvl], gap = cf.gap, lit = cf.lit || S.settings.sounds === false;
+  if (!echo) return; stopTones(); echo.gen = (echo.gen || 0) + 1; echo.busy = true; echo.i = 0; echo.msg = 'Listen…'; const pm = $('#echoMsg'); if (pm) pm.textContent = echo.msg; document.querySelectorAll('.pnotes .pn.ok').forEach(x => x.classList.remove('ok'));
+  const cf = ECHO_CFG[echo.lvl], gap = cf.gap, lit = cf.lit || !soundsOn();
   echo.seq.forEach((c, k) => { tone(c, k * gap, gap - 0.08); if (lit) pracTimers.push(setTimeout(() => { const el = document.querySelector(`.scpad [data-n="${c}"]`); if (el){ el.classList.add('lit'); setTimeout(() => el.classList.remove('lit'), gap * 1000 - 100); } }, k * gap * 1000)); });
   pracTimers.push(setTimeout(() => { if (echo && echo.msg === 'Listen…'){ echo.busy = false; echo.msg = 'Your turn! Copy the tune.'; const p = $('#echoMsg'); if (p) p.textContent = echo.msg; announce(echo.msg); } }, echo.seq.length * gap * 1000 + 100));
 }
 function echoModal(keepFocus){
-  const e = echo, done = e.round > ECHO_ROUNDS, stars = e.miss <= 1 ? 3 : e.miss <= 4 ? 2 : 1;
+  const e = echo, done = e.round > echoRounds(e), stars = e.miss <= 1 ? 3 : e.miss <= 4 ? 2 : 1;
   remodal(`<h2 id="dlgTitle" style="margin-top:0">${icon('song').replace('<svg','<svg style="width:30px;height:30px;vertical-align:middle"')} Ocarina echo <span class="lvltag">${LEVEL_NAMES[e.lvl]}</span></h2>
-    ${done ? `<div style="text-align:center">${starsHTML(stars)}<p class="say">You copied all ${ECHO_ROUNDS} tunes!${e.best ? ' New best!' : ''}</p></div>`
-      : `<p style="margin:0;color:var(--muted);font-weight:700;text-align:center">Tune ${e.round} of ${ECHO_ROUNDS} · ${e.seq.length} notes</p>${S.settings.sounds === false ? '<p style="margin:4px 0 0;text-align:center">Sounds are off, so watch the buttons light up.</p>' : !ECHO_CFG[e.lvl].lit ? '<p style="margin:4px 0 0;text-align:center">Hero level: no lights. Listen with your ears!</p>' : ''}
+    ${done ? `<div style="text-align:center">${starsHTML(stars)}<p class="say">You copied all ${echoRounds(e)} tunes!${e.best ? ' New best!' : ''}</p></div>`
+      : `<p style="margin:0;color:var(--muted);font-weight:700;text-align:center">Tune ${e.round} of ${echoRounds(e)} · ${e.seq.length} notes</p>${!soundsOn() ? '<p style="margin:4px 0 0;text-align:center">Sounds are off, so watch the buttons light up.</p>' : !ECHO_CFG[e.lvl].lit ? '<p style="margin:4px 0 0;text-align:center">Hero level: no lights. Listen with your ears!</p>' : ''}
          <div class="pnotes" aria-hidden="true">${e.seq.map((c, k) => `<span class="pn ${k < e.i ? 'ok' : ''}"><span class="dot"></span></span>`).join('')}</div>
          <p class="say" id="echoMsg" style="text-align:center;margin:6px 0">${esc(e.msg)}</p>`}
     ${done ? '' : `<div class="scpad">${['L','R','A','Y','X'].map(b => `<button class="scbtn" data-act="enote" data-n="${BTN_NOTE[b]}" aria-label="${b} button">${noteSVG(BTN_NOTE[b], 60)}</button>`).join('')}</div>`}
     <div class="row prow">${done ? `<button class="btn gold" data-act="gpick" data-g="echo">${icon('undo')} Play again</button>` : `<button class="btn" data-act="elisten">${icon('speaker')} Listen again</button>`}<button class="btn" data-act="close">${icon('x')} Close</button></div>`, keepFocus);
 }
 function echoNote(code){
-  const e = echo; if (!e || e.round > ECHO_ROUNDS) return;
+  const e = echo; if (!e || e.round > echoRounds(e)) return;
   if (e.busy){ const p = $('#echoMsg'); if (p) p.textContent = 'Wait for the tune to finish, then copy it.'; return; }
   stopTones(); tone(code, 0, 0.35);
   if (code === e.seq[e.i]){
     e.i++;
     if (e.i >= e.seq.length){
       e.round++;
-      if (e.round > ECHO_ROUNDS){ const s = e.miss <= 1 ? 3 : e.miss <= 4 ? 2 : 1; e.best = setBest('echo:' + e.lvl, s); echoModal('[data-act=gpick]'); setTimeout(chimeIfOn, 400); const m = `You did it! ${s} ${s === 1 ? 'star' : 'stars'}!`; speak(m); announce(m); return; }
+      if (e.round > echoRounds(e)){ const s = e.miss <= 1 ? 3 : e.miss <= 4 ? 2 : 1; e.best = setBest('echo:' + e.lvl, s); echoModal('[data-act=gpick]'); setTimeout(chimeIfOn, 400); const m = `You did it! ${s} ${s === 1 ? 'star' : 'stars'}!`; speak(m); announce(m); return; }
       const codes = Object.keys(NOTE_BTN); e.seq.push(codes[Math.floor(Math.random() * codes.length)]); e.i = 0;
-      e.busy = true; e.msg = 'Great! Now a longer one.'; announce(e.msg); echoModal(`[data-act=enote][data-n="${code}"]`); speakThen(e.msg, () => { if (echo === e){ e.msg = 'Listen…'; echoModal(`[data-act=enote][data-n="${code}"]`); echoPlay(); } }, 1400); return;
+      e.busy = true; e.msg = 'Great! Now a longer one.'; announce(e.msg); echoModal(`[data-act=enote][data-n="${code}"]`); const gen = e.gen; speakThen(e.msg, () => { if (echo === e && e.gen === gen){ e.msg = 'Listen…'; echoModal(`[data-act=enote][data-n="${code}"]`); echoPlay(); } }, 1400); return;
     }
     e.msg = `Yes! ${e.seq.length - e.i} more.`; announce(e.msg);
-  } else { e.miss++; e.i = 0; e.busy = true; e.msg = 'Oops! Listen again.'; announce(e.msg); boop(); echoModal(`[data-act=enote][data-n="${code}"]`); speakThen(e.msg, () => { if (echo === e) echoPlay(); }, 1600); return; }
+  } else { e.miss++; e.i = 0; e.busy = true; e.msg = 'Oops! Listen again.'; announce(e.msg); boop(); echoModal(`[data-act=enote][data-n="${code}"]`); const gen = e.gen; speakThen(e.msg, () => { if (echo === e && e.gen === gen) echoPlay(); }, 1600); return; }
   echoModal(`[data-act=enote][data-n="${code}"]`);
 }
 
@@ -1943,7 +1956,17 @@ const LEVEL_NAMES = {easy: 'Easy', hard: 'Hard', hero: 'Hero'};
 const GAME_KEYS = ['echo:easy', 'echo:hard', 'echo:hero', 'dash:easy', 'dash:hard', 'dash:hero', 'boss:easy', 'boss:hard', 'boss:hero', 'push:rooms',
   'sling:easy', 'sling:hard', 'sling:hero', 'fish:easy', 'fish:hard', 'fish:hero', 'fish:big', 'match:easy', 'match:hard', 'match:hero', 'spot:1', 'spot:2', 'spot:3'];
 const GAME_LOW = ['dash:hero']; // a best time: lower wins
-function gameBest(k){ const v = (S.games || {})[k]; return v && Number.isFinite(+v.v) && +v.v > 0 ? +v.v : null; }
+function gameBest(k, st){ const g = (st || S).games, v = g && typeof g === 'object' ? g[k] : null; return v && Number.isFinite(+v.v) && +v.v > 0 ? +v.v : null; }
+// keeps a score from a backup inside what the game can really give
+function gameCap(k, v){
+  if (!GAME_KEYS.includes(k) || !Number.isFinite(v) || v <= 0) return null;
+  if (k === 'dash:hero') return Math.max(5, Math.round(v));
+  if (k === 'dash:easy' || k === 'dash:hard') return 1;
+  if (k === 'push:rooms') return Math.min(ROOMS.length, Math.max(1, Math.floor(v)));
+  if (k.startsWith('sling:')) return Math.min(SLING_SHOTS * 3, Math.round(v));
+  if (k === 'fish:big') return Math.min(99, Math.round(v));
+  return Math.min(3, Math.max(1, Math.round(v)));
+}
 let gamesDirty = false;
 function setBest(k, v, low){ const old = gameBest(k); if (old !== null && (low ? v >= old : v <= old)) return false; if (!S.games || typeof S.games !== 'object' || Array.isArray(S.games)) S.games = {}; S.games[k] = {v, t: now()}; save(); gamesDirty = true; return true; }
 function medalHTML(k){
@@ -2103,8 +2126,7 @@ function pushModal(keepFocus){
     <div class="dashbox">${pushSVG()}<div class="dashside">
     <p class="say" style="text-align:center;margin:6px 0">${esc(P.msg)}</p>
     ${P.won ? `<div class="row">${last ? `<button class="btn gold" data-act="push">${icon('star')} All rooms</button>` : `<button class="btn gold" data-act="pnext">${icon('star')} Next room</button>`}</div>`
-      : `<div class="dpad" role="group" aria-label="Move">${[['up', '▲', 'Up'], ['left', '◀', 'Left'], ['right', '▶', 'Right'], ['down', '▼', 'Down']].map(([k, s, l]) => `<button class="dbtn d-${k}" data-act="pmove" data-d="${k}" aria-label="${l}">${s}</button>`).join('')}</div>
-      <div class="row"><button class="btn small" data-act="pundo" ${P.hist.length ? '' : 'disabled'}>${icon('undo')} Undo</button><button class="btn small" data-act="preset">Start over</button></div>`}</div></div>
+      : `<div class="dpad" role="group" aria-label="Move">${[['up', '▲', 'Up'], ['left', '◀', 'Left'], ['right', '▶', 'Right'], ['down', '▼', 'Down']].map(([k, s, l]) => `<button class="dbtn d-${k}" data-act="pmove" data-d="${k}" aria-label="${l}">${s}</button>`).join('')}<button class="dsm d-undo" data-act="pundo" ${P.hist.length ? '' : 'disabled'}>${icon('undo')}Undo</button><button class="dsm d-reset" data-act="preset">Start<br>over</button></div>`}</div></div>
     <div class="row prow"><button class="btn" data-act="close">${icon('x')} Close</button></div>`, keepFocus);
 }
 function pushMove(dir){
@@ -2129,12 +2151,12 @@ function pushUndo(){ const P = push; if (!P || P.won || !P.hist.length) return; 
 
 /* ----- Slingshot: fire when the swinging target lines up with your aim ----- */
 const SLING_ICON = `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 60 V36 M32 36 L18 10 M32 36 L46 10" stroke="#8d6e63" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M18 12 Q32 30 46 12" stroke="#6d4c41" stroke-width="3" fill="none"/><circle cx="32" cy="22" r="5" fill="#90a4ae"/></svg>`;
-const SLING_CFG = {easy: {r: 16, speed: 1.6, wobble: 0}, hard: {r: 11, speed: 2.5, wobble: 0}, hero: {r: 8, speed: 3.2, wobble: 0.6}};
+const SLING_CFG = {easy: {r: 16, speed: 1.1, wobble: 0, bull: .45, stars: [4, 10, 18]}, hard: {r: 11, speed: 2.3, wobble: 0, bull: .35, stars: [6, 14, 22]}, hero: {r: 8, speed: 3.1, wobble: 0.6, bull: .3, stars: [6, 15, 24]}};
 const SLING_SHOTS = 10;
 let sling = null;
 function slingStart(lvl){
   unlockAudio(); if (sling) cancelAnimationFrame(sling.raf);
-  sling = {lvl: SLING_CFG[lvl] ? lvl : 'easy', shot: 0, score: 0, x: 100, ph: 0, last: performance.now(), msg: 'Tap Fire when the target is on the line!', marks: [], done: false};
+  sling = {lvl: SLING_CFG[lvl] ? lvl : 'easy', shot: 0, score: 0, x: 100, ph: 0, last: performance.now(), msg: 'Tap Fire when the target is on the line!', done: false};
   slingModal('[data-act=sfire]'); speak(sling.msg); slingTick();
 }
 function slingTick(){
@@ -2156,11 +2178,10 @@ function slingSVG(){
     <g id="slTarget" transform="translate(${S2.x.toFixed(1)} 0)"><path d="M0 18 V36" stroke="#8d6e63" stroke-width="2"/>
       <circle cx="0" cy="${36 + r}" r="${r}" fill="#fff" stroke="#c62828" stroke-width="2"/><circle cx="0" cy="${36 + r}" r="${r * .62}" fill="#ef5350"/><circle cx="0" cy="${36 + r}" r="${r * .28}" fill="#fff"/></g>
     <path d="M100 30 V100" stroke="#1e2a33" stroke-width="1.2" stroke-dasharray="4 4" opacity=".55"/>
-    ${S2.marks.map(m => `<circle cx="${m.x}" cy="${36 + r}" r="2.5" fill="${m.pts >= 3 ? '#f9a825' : m.pts ? '#1e88e5' : '#78909c'}"/>`).join('')}
     <path d="M100 148 V120 M100 120 L88 98 M100 120 L112 98" stroke="#8d6e63" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M88 100 Q100 112 112 100" stroke="#5d4037" stroke-width="2.5" fill="none"/></svg>`;
 }
 function slingModal(keepFocus){
-  const S2 = sling, stars = S2.score >= 24 ? 3 : S2.score >= 15 ? 2 : S2.score >= 6 ? 1 : 0;
+  const S2 = sling, st = SLING_CFG[S2.lvl].stars, stars = S2.score >= st[2] ? 3 : S2.score >= st[1] ? 2 : S2.score >= st[0] ? 1 : 0;
   remodal(`<h2 id="dlgTitle" style="margin-top:0">${ticon(SLING_ICON)} Slingshot <span class="lvltag">${LEVEL_NAMES[S2.lvl]}</span></h2>
     <p style="margin:0;color:var(--muted);font-weight:700;text-align:center">Shot ${Math.min(S2.shot + 1, SLING_SHOTS)} of ${SLING_SHOTS} · Score <span id="slScore">${S2.score}</span></p>
     ${slingSVG()}
@@ -2172,8 +2193,8 @@ function slingModal(keepFocus){
 }
 function slingFire(){
   const S2 = sling; if (!S2 || S2.done || S2.cool) return;
-  const r = SLING_CFG[S2.lvl].r, off = Math.abs(S2.x - 100), pts = off <= r * .3 ? 3 : off <= r ? 1 : 0;
-  S2.marks.push({x: Math.round(S2.x - (S2.x - 100)), pts}); S2.score += pts; S2.shot++;
+  const r = SLING_CFG[S2.lvl].r, off = Math.abs(S2.x - 100), pts = off <= r * SLING_CFG[S2.lvl].bull ? 3 : off <= r ? 1 : 0;
+  S2.score += pts; S2.shot++;
   S2.msg = pts === 3 ? 'Bullseye! 3 points!' : pts ? 'Hit! 1 point.' : 'Missed! Wait for the line.';
   if (pts) tone(pts === 3 ? 'U' : 'R', 0, 0.2); else boop();
   S2.cool = true; setTimeout(() => { if (sling === S2) S2.cool = false; }, 350);
@@ -2183,7 +2204,7 @@ function slingFire(){
   }
   announce(S2.msg); const m = $('#slMsg'); if (m) m.textContent = S2.msg; const sc = $('#slScore'); if (sc) sc.textContent = S2.score;
   const p = $('#dlgCard p'); if (p) p.innerHTML = `Shot ${S2.shot + 1} of ${SLING_SHOTS} · Score <span id="slScore">${S2.score}</span>`;
-  const svg = $('.slingmap'); if (svg){ const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('cx', 100); c.setAttribute('cy', 36 + r); c.setAttribute('r', 2.5); c.setAttribute('fill', pts >= 3 ? '#f9a825' : pts ? '#1e88e5' : '#78909c'); svg.appendChild(c); }
+  const tg = document.querySelector('#slTarget circle'); if (tg && pts){ tg.setAttribute('stroke', pts === 3 ? '#f9a825' : '#1e88e5'); tg.setAttribute('stroke-width', 4); setTimeout(() => { tg.setAttribute('stroke', '#c62828'); tg.setAttribute('stroke-width', 2); }, 300); }
 }
 
 /* ----- Fishing pond: cast, wait for the float to dip, then reel in fast ----- */
@@ -2238,14 +2259,14 @@ function fishModal(keepFocus){
     <div id="fishBox">${fishInner()}</div>
     ${f.done ? `<div style="text-align:center">${f.stars ? starsHTML(f.stars) : ''}<p class="say" style="margin:0">You caught ${f.caught.length} ${f.caught.length === 1 ? 'fish' : 'fish'}!${f.best ? ' New best!' : ''}</p>${f.caught.length ? `<p style="margin:4px 0 0">${f.caught.map(c => `${esc(c.kind[0])} ${c.size} cm`).join(' · ')}</p>` : ''}</div>
       <div class="row prow"><button class="btn gold" data-act="gpick" data-g="fish">${icon('undo')} Play again</button><button class="btn" data-act="close">${icon('x')} Close</button></div>`
-    : `<div class="bosspad"><button class="bbtn bshield" data-act="fcast" ${f.ph === 'ready' ? '' : 'disabled'}>${FISH_ICON}<b>Cast</b></button><button class="bbtn bsword" data-act="freel">${SLING_ICON.replace('#8d6e63', '#fff').replace('#6d4c41', '#fff')}<b>Reel!</b></button></div>
+    : `<div class="bosspad"><button class="bbtn bshield" data-act="fcast" ${f.ph === 'ready' ? '' : 'disabled'}>${FISH_ICON}<b>Cast</b></button><button class="bbtn bsword" data-act="freel"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="16" fill="none" stroke="#fff" stroke-width="5"/><circle cx="32" cy="34" r="4" fill="#fff"/><path d="M32 34 L46 20" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="48" cy="18" r="5" fill="#fff"/></svg><b>Reel!</b></button></div>
       <div class="row prow"><button class="btn" data-act="close">${icon('x')} Close</button></div>`}`, keepFocus);
 }
 
 /* ----- Memory match: flip two cards, find the pairs ----- */
 const MATCH_ICON = `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="12" width="26" height="38" rx="5" fill="#5c6bc0" stroke="#283593" stroke-width="3"/><rect x="32" y="14" width="26" height="38" rx="5" fill="#fff" stroke="#283593" stroke-width="3" transform="rotate(10 45 33)"/><path d="M45 27 l3 6 6 1 -4 4 1 6 -6 -3 -6 3 1 -6 -4 -4 6 -1z" fill="#ffd54f" transform="rotate(10 45 33)"/></svg>`;
-const MATCH_PICS = ['sword', 'shield', 'bomb', 'bow', 'boots', 'heart', 'key', 'fairy', 'horse', 'gem', 'moon', 'sun', 'song', 'chest'];
-const MATCH_NAMES = {sword: 'Sword', shield: 'Shield', bomb: 'Bomb', bow: 'Bow', boots: 'Boots', heart: 'Heart', key: 'Key', fairy: 'Fairy', horse: 'Horse', gem: 'Gem', moon: 'Moon', sun: 'Sun', song: 'Music note', chest: 'Chest'};
+const MATCH_PICS = ['sword', 'shield', 'bomb', 'bow', 'boots', 'heart', 'key', 'map', 'horse', 'gem', 'moon', 'sun', 'song', 'chest'];
+const MATCH_NAMES = {sword: 'Sword', shield: 'Shield', bomb: 'Bomb', bow: 'Bow', boots: 'Boots', heart: 'Heart', key: 'Key', map: 'Map', horse: 'Horse', gem: 'Gem', moon: 'Moon', sun: 'Sun', song: 'Music note', chest: 'Chest'};
 const MATCH_PAIRS = {easy: 6, hard: 8, hero: 10};
 let match = null;
 function matchStart(lvl){
@@ -2261,14 +2282,14 @@ function matchFlip(i){
   if (m.up.length === 2){
     const [a, b] = m.up;
     if (m.cards[a] === m.cards[b]){ m.found.push(a, b); m.up = []; m.msg = `A pair of ${MATCH_NAMES[m.cards[a]].toLowerCase()}s!`;
-      if (m.found.length === m.cards.length){ const pairs = MATCH_PAIRS[m.lvl]; m.done = true; m.stars = m.miss <= pairs / 2 ? 3 : m.miss <= pairs ? 2 : 1; m.best = setBest('match:' + m.lvl, m.stars); m.msg = `You found all ${pairs} pairs!`; chimeIfOn(); speak(m.msg); announce(m.msg); matchModal('[data-act=gpick]'); return; }
+      if (m.found.length === m.cards.length){ const pairs = MATCH_PAIRS[m.lvl]; m.done = true; m.stars = m.lvl === 'easy' ? (m.miss <= pairs ? 3 : m.miss <= pairs * 2 ? 2 : 1) : (m.miss <= pairs / 2 ? 3 : m.miss <= pairs ? 2 : 1); m.best = setBest('match:' + m.lvl, m.stars); m.msg = `You found all ${pairs} pairs!`; chimeIfOn(); speak(m.msg); announce(m.msg); matchModal('[data-act=gpick]'); return; }
       chimeIfOn();
     } else { m.miss++; m.busy = true; m.msg = 'Not a pair. Remember where they are!'; m.timer = setTimeout(() => { if (match !== m) return; m.up = []; m.busy = false; m.msg = 'Try two more.'; matchModal(`[data-act=mflip][data-i="${i}"]`); }, 1100); }
   } else m.msg = `${MATCH_NAMES[m.cards[i]]}. Now find its pair.`;
   announce(m.msg); matchModal(`[data-act=mflip][data-i="${i}"]`);
 }
 function matchModal(keepFocus){
-  const m = match, cols = m.cards.length > 16 ? 5 : 4;
+  const m = match, wide = innerWidth > innerHeight * 1.4 && innerHeight < 560, cols = wide ? Math.ceil(m.cards.length / 2) : m.cards.length > 16 && innerWidth >= 360 ? 5 : 4;
   remodal(`<h2 id="dlgTitle" style="margin-top:0">${ticon(MATCH_ICON)} Memory match <span class="lvltag">${LEVEL_NAMES[m.lvl]}</span></h2>
     <p style="margin:0;color:var(--muted);font-weight:700;text-align:center">Pairs ${m.found.length / 2} of ${MATCH_PAIRS[m.lvl]} · Misses ${m.miss}</p>
     <div class="mgrid" style="grid-template-columns:repeat(${cols},1fr)">${m.cards.map((c, i) => { const show = m.up.includes(i) || m.found.includes(i);
@@ -2284,35 +2305,35 @@ const tree = (x, y, c) => `<rect x="${x - 3}" y="${y}" width="6" height="18" fil
 const flower = (x, y, c) => `<circle cx="${x}" cy="${y}" r="3.5" fill="${c}"/><circle cx="${x}" cy="${y}" r="1.3" fill="#fff59d"/><path d="M${x} ${y + 3} v6" stroke="#388e3c" stroke-width="1.5"/>`;
 const SCENES = [
   {name: 'Forest camp', bg: '<rect width="200" height="140" fill="#bbdefb"/><rect y="92" width="200" height="48" fill="#81c784"/>', items: [
-    {l: '<circle cx="170" cy="24" r="13" fill="#ffd54f"/>', r: '', hit: [170, 24, 18], say: 'the sun'},
+    {l: '<circle cx="170" cy="24" r="13" fill="#ffd54f"/>', r: '', hit: [170, 24, 20], say: 'the sun'},
     {l: tree(30, 70) + tree(60, 76, '#2e7d32')},
     {l: '<path d="M90 100 L112 62 L134 100 Z" fill="#e53935" stroke="#8e2020" stroke-width="2"/><path d="M112 100 L112 78" stroke="#8e2020" stroke-width="2"/>', r: '<path d="M90 100 L112 62 L134 100 Z" fill="#1e88e5" stroke="#0d47a1" stroke-width="2"/><path d="M112 100 L112 78" stroke="#0d47a1" stroke-width="2"/>', hit: [112, 84, 20], say: 'the tent color'},
     {l: '<path d="M150 112 l8 -14 8 14 z" fill="#ff7043"/><path d="M146 114 h24" stroke="#6d4c41" stroke-width="4"/>'},
-    {l: '', r: '<rect x="66" y="112" width="3" height="7" fill="#efebe9"/><path d="M61 113 a6 5 0 0 1 13 0z" fill="#d32f2f"/><circle cx="65" cy="110" r="1" fill="#fff"/>', hit: [67, 113, 12], say: 'a new mushroom'},
-    {l: '<path d="M60 30 q5 -5 10 0 q5 -5 10 0" stroke="#37474f" stroke-width="2" fill="none"/>', r: '', hit: [70, 28, 14], say: 'the bird'},
-    {l: '<rect x="176" y="80" width="3" height="22" fill="#6d4c41"/><path d="M166 80 h22 l5 5 -5 5 h-22z" fill="#a1887f"/>', r: '<rect x="176" y="80" width="3" height="22" fill="#6d4c41"/><path d="M188 80 h-22 l-5 5 5 5 h22z" fill="#a1887f"/>', hit: [177, 85, 15], say: 'the sign points the other way'},
+    {l: '', r: '<rect x="65" y="111" width="5" height="9" fill="#efebe9"/><path d="M58 113 a9.5 7 0 0 1 19 0z" fill="#d32f2f"/><circle cx="64" cy="109" r="1.5" fill="#fff"/><circle cx="70" cy="110" r="1.2" fill="#fff"/>', hit: [67, 113, 18], say: 'a new mushroom'},
+    {l: '<path d="M58 30 q6 -6 12 0 q6 -6 12 0" stroke="#37474f" stroke-width="3" fill="none"/>', r: '', hit: [70, 28, 18], say: 'the bird'},
+    {l: '<rect x="176" y="80" width="3" height="22" fill="#6d4c41"/><path d="M166 80 h22 l5 5 -5 5 h-22z" fill="#a1887f"/>', r: '<rect x="176" y="80" width="3" height="22" fill="#6d4c41"/><path d="M188 80 h-22 l-5 5 5 5 h22z" fill="#a1887f"/>', hit: [177, 86, 18], say: 'the sign points the other way'},
     {l: flower(20, 118, '#f06292') + flower(34, 124, '#ba68c8')},
   ]},
   {name: 'Village', bg: '<rect width="200" height="140" fill="#b3e5fc"/><rect y="96" width="200" height="44" fill="#a5d6a7"/>', items: [
     {l: '<rect x="20" y="62" width="44" height="36" fill="#ffe0b2" stroke="#8d6e63" stroke-width="2"/><path d="M14 64 L42 40 L70 64Z" fill="#c62828"/><rect x="36" y="78" width="12" height="20" fill="#8d6e63"/>'},
-    {l: '<rect x="26" y="68" width="8" height="8" fill="#81d4fa" stroke="#8d6e63"/>', r: '', hit: [30, 72, 10], say: 'the window'},
+    {l: '<rect x="24" y="66" width="12" height="12" fill="#81d4fa" stroke="#8d6e63"/>', r: '', hit: [30, 72, 18], say: 'the window'},
     {l: '<rect x="120" y="58" width="50" height="40" fill="#fff9c4" stroke="#8d6e63" stroke-width="2"/><path d="M114 60 L145 36 L176 60Z" fill="#6d4c41"/><rect x="150" y="38" width="7" height="14" fill="#8d6e63"/>'},
-    {l: '<circle cx="154" cy="30" r="4" fill="#cfd8dc"/><circle cx="160" cy="22" r="5" fill="#cfd8dc"/>', r: '', hit: [157, 26, 12], say: 'the smoke'},
-    {l: '<rect x="128" y="70" width="10" height="10" fill="#81d4fa" stroke="#8d6e63"/>', r: '<rect x="128" y="70" width="10" height="10" fill="#ffd54f" stroke="#8d6e63"/>', hit: [133, 75, 10], say: 'the window light'},
+    {l: '<circle cx="154" cy="30" r="4" fill="#cfd8dc"/><circle cx="160" cy="22" r="5" fill="#cfd8dc"/>', r: '', hit: [157, 26, 18], say: 'the smoke'},
+    {l: '<rect x="126" y="68" width="14" height="14" fill="#81d4fa" stroke="#8d6e63"/>', r: '<rect x="126" y="68" width="14" height="14" fill="#ffd54f" stroke="#8d6e63"/>', hit: [133, 75, 18], say: 'the window light'},
     {l: '<path d="M80 112 h36 M84 104 v14 M96 104 v14 M108 104 v14" stroke="#8d6e63" stroke-width="3"/>'},
-    {l: '<ellipse cx="100" cy="124" rx="9" ry="6" fill="#ffb74d"/><circle cx="108" cy="118" r="5" fill="#ffb74d"/><path d="M105 114 l1 -4 2 3 M109 114 l2 -4 1 4" fill="#ffb74d" stroke="#ef6c00"/>', r: '<ellipse cx="100" cy="124" rx="9" ry="6" fill="#616161"/><circle cx="108" cy="118" r="5" fill="#616161"/><path d="M105 114 l1 -4 2 3 M109 114 l2 -4 1 4" fill="#616161" stroke="#212121"/>', hit: [103, 121, 13], say: 'the cat color'},
+    {l: '<ellipse cx="100" cy="124" rx="9" ry="6" fill="#ffb74d"/><circle cx="108" cy="118" r="5" fill="#ffb74d"/><path d="M105 114 l1 -4 2 3 M109 114 l2 -4 1 4" fill="#ffb74d" stroke="#ef6c00"/>', r: '<ellipse cx="100" cy="124" rx="9" ry="6" fill="#616161"/><circle cx="108" cy="118" r="5" fill="#616161"/><path d="M105 114 l1 -4 2 3 M109 114 l2 -4 1 4" fill="#616161" stroke="#212121"/>', hit: [103, 121, 18], say: 'the cat color'},
     {l: '<ellipse cx="60" cy="20" rx="18" ry="8" fill="#fff"/><ellipse cx="92" cy="16" rx="12" ry="6" fill="#fff"/>'},
-    {l: '', r: flower(180, 118, '#f06292') + flower(188, 124, '#ffd54f'), hit: [184, 121, 13], say: 'new flowers'},
+    {l: '', r: flower(180, 118, '#f06292') + flower(188, 124, '#ffd54f'), hit: [184, 121, 18], say: 'new flowers'},
   ]},
   {name: 'Lake island', bg: '<rect width="200" height="140" fill="#e1f5fe"/><rect y="60" width="200" height="80" fill="#4fc3f7"/>', items: [
     {l: '<ellipse cx="60" cy="74" rx="40" ry="12" fill="#ffe082"/>' + tree(56, 48, '#66bb6a')},
-    {l: '<rect x="80" y="40" width="2" height="26" fill="#6d4c41"/><path d="M82 40 l14 5 -14 5z" fill="#e53935"/>', r: '<rect x="80" y="40" width="2" height="26" fill="#6d4c41"/><path d="M82 40 l14 5 -14 5z" fill="#43a047"/>', hit: [86, 46, 12], say: 'the flag color'},
+    {l: '<rect x="80" y="40" width="2" height="26" fill="#6d4c41"/><path d="M82 40 l14 5 -14 5z" fill="#e53935"/>', r: '<rect x="80" y="40" width="2" height="26" fill="#6d4c41"/><path d="M82 40 l14 5 -14 5z" fill="#1e88e5"/>', hit: [86, 46, 18], say: 'the flag color'},
     {l: '<path d="M120 100 h46 l-8 12 h-30z" fill="#8d6e63"/><rect x="141" y="76" width="2" height="24" fill="#5d4037"/><path d="M143 78 l16 18 h-16z" fill="#fff"/>'},
-    {l: '<path d="M30 112 q10 -14 20 0" stroke="#fff" stroke-width="2" fill="none"/>', r: '<path d="M30 112 q10 -14 20 0" stroke="#fff" stroke-width="2" fill="none"/><path d="M34 104 q6 -8 14 -2 l6 -4 -1 6 1 6 -6 -4 q-8 6 -14 -2z" fill="#ff7043"/>', hit: [42, 106, 14], say: 'a jumping fish'},
-    {l: '<rect x="44" y="64" width="16" height="10" fill="#a1683a" stroke="#4e2e12"/>', r: '', hit: [52, 69, 12], say: 'the chest'},
-    {l: '<ellipse cx="150" cy="22" rx="16" ry="7" fill="#fff"/>', r: '<ellipse cx="150" cy="22" rx="16" ry="7" fill="#fff"/><ellipse cx="172" cy="28" rx="10" ry="5" fill="#fff"/>', hit: [172, 28, 13], say: 'a new cloud'},
+    {l: '<path d="M30 112 q10 -14 20 0" stroke="#fff" stroke-width="2" fill="none"/>', r: '<path d="M30 112 q10 -14 20 0" stroke="#fff" stroke-width="2" fill="none"/><path d="M34 104 q6 -8 14 -2 l6 -4 -1 6 1 6 -6 -4 q-8 6 -14 -2z" fill="#ff7043"/>', hit: [42, 106, 18], say: 'a jumping fish'},
+    {l: '<rect x="42" y="62" width="20" height="13" fill="#a1683a" stroke="#4e2e12" stroke-width="1.5"/><rect x="50" y="66" width="4" height="4" fill="#ffd54f"/>', r: '', hit: [52, 69, 18], say: 'the chest'},
+    {l: '<ellipse cx="150" cy="22" rx="16" ry="7" fill="#fff"/>', r: '<ellipse cx="150" cy="22" rx="16" ry="7" fill="#fff"/><ellipse cx="172" cy="28" rx="10" ry="5" fill="#fff"/>', hit: [172, 28, 18], say: 'a new cloud'},
     {l: '<circle cx="180" cy="122" r="6" fill="#78909c"/><circle cx="190" cy="126" r="4" fill="#90a4ae"/>'},
-    {l: '<path d="M100 132 q6 -4 12 0 q6 -4 12 0" stroke="#fff" stroke-width="2" fill="none"/>', r: '', hit: [112, 130, 14], say: 'the little wave'},
+    {l: '<path d="M98 132 q7 -6 14 0 q7 -6 14 0" stroke="#fff" stroke-width="3.5" fill="none"/>', r: '', hit: [112, 129, 18], say: 'the little wave'},
   ]},
 ];
 let spot = null;
@@ -2322,24 +2343,24 @@ function spotScenes(){
     <div class="lvlgrid">${SCENES.map((sc, i) => `<button class="lvlbtn" data-act="spot" data-i="${i}"><b>${i + 1}. ${sc.name}</b>${gameBest('spot:' + (i + 1)) !== null ? `<small class="medal">Best: ${medalHTML('spot:' + (i + 1))}</small>` : ''}</button>`).join('')}</div>
     <div class="row prow"><button class="btn" data-act="close">${icon('x')} Close</button></div>`, '[data-act=spot][data-i="0"]');
 }
-function spotStart(i){ i = Math.max(0, Math.min(Number.isInteger(i) ? i : 0, SCENES.length - 1)); spot = {i, found: [], miss: 0, hint: -1, msg: 'Tap the changes in the picture with the gold border.', done: false, X: []}; spotModal('[data-act=shint]'); speak(spot.msg); }
+function spotStart(i){ i = Math.max(0, Math.min(Number.isInteger(i) ? i : 0, SCENES.length - 1)); spot = {i, found: [], miss: 0, hints: 0, hint: -1, msg: "Tap what's different! Use either picture.", done: false, X: []}; spotModal('[data-act=shint]'); speak(spot.msg); }
 function spotSVG(side){
   const sc = SCENES[spot.i], diffs = sc.items.filter(it => it.hit);
   const body = sc.items.map(it => side === 'r' && 'r' in it ? it.r : it.l).join('');
   const marks = spot.found.map(k => { const h = diffs[k].hit; return `<circle cx="${h[0]}" cy="${h[1]}" r="${h[2]}" fill="none" stroke="#e53935" stroke-width="2.5"/>`; }).join('')
     + (spot.hint >= 0 ? `<circle cx="${diffs[spot.hint].hit[0]}" cy="${diffs[spot.hint].hit[1]}" r="${diffs[spot.hint].hit[2] + 6}" fill="none" stroke="#ffb300" stroke-width="2" stroke-dasharray="4 3"/>` : '')
     + (side === 'r' ? spot.X.map(([x, y]) => `<path d="M${x - 4} ${y - 4} l8 8 M${x + 4} ${y - 4} l-8 8" stroke="#37474f" stroke-width="2"/>`).join('') : '');
-  return `<svg viewBox="0 0 200 140" class="spotpic ${side === 'r' ? 'tap' : ''}" ${side === 'r' ? 'id="spotR"' : ''} aria-hidden="true">${sc.bg}${body}${marks}</svg>`;
+  return `<svg viewBox="0 0 200 140" class="spotpic ${side === 'r' ? 'tap' : ''}" id="spot${side.toUpperCase()}" aria-hidden="true">${sc.bg}${body}${marks}</svg>`;
 }
 function spotModal(keepFocus){
   const sp = spot, sc = SCENES[sp.i], found = sp.found.length;
   remodal(`<h2 id="dlgTitle" style="margin-top:0">${ticon(SPOT_ICON)} ${esc(sc.name)}</h2>
-    <p style="margin:0;color:var(--muted);font-weight:700;text-align:center">Found ${found} of 5 · Misses ${sp.miss}</p>
+    <p style="margin:0;color:var(--muted);font-weight:700;text-align:center">Found ${found} of 5 · Misses ${sp.miss}</p><p class="sr">This game needs tapping on the pictures.</p>
     <div class="spotbox">${spotSVG('l')}${spotSVG('r')}</div>
     <p class="say" style="text-align:center;margin:6px 0">${esc(sp.msg)}</p>
     ${sp.done ? `<div style="text-align:center">${starsHTML(sp.stars)}${sp.best ? '<p class="say" style="margin:0">New best!</p>' : ''}</div><div class="row prow"><button class="btn gold" data-act="spots">${icon('star')} More pictures</button><button class="btn" data-act="close">${icon('x')} Close</button></div>`
       : `<div class="row prow"><button class="btn" data-act="shint">${icon('bulb')} Hint</button><button class="btn" data-act="close">${icon('x')} Close</button></div>`}`, keepFocus);
-  const r = $('#spotR'); if (r && !sp.done) r.addEventListener('click', ev => { const pt = r.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; const m = r.getScreenCTM(); if (!m) return; const q = pt.matrixTransform(m.inverse()); spotTap(q.x, q.y); });
+  if (!sp.done) for (const r of [$('#spotL'), $('#spotR')]) if (r) r.addEventListener('click', ev => { const pt = r.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; const m = r.getScreenCTM(); if (!m) return; const q = pt.matrixTransform(m.inverse()); spotTap(q.x, q.y); });
 }
 function spotTap(x, y){
   const sp = spot; if (!sp || sp.done) return;
@@ -2347,10 +2368,10 @@ function spotTap(x, y){
   const k = diffs.findIndex((d, j) => !sp.found.includes(j) && Math.hypot(d.hit[0] - x, d.hit[1] - y) <= d.hit[2] + 4);
   if (k < 0){ if (diffs.some((d, j) => sp.found.includes(j) && Math.hypot(d.hit[0] - x, d.hit[1] - y) <= d.hit[2] + 4)) return; sp.miss++; sp.X.push([Math.round(x), Math.round(y)]); if (sp.X.length > 6) sp.X.shift(); sp.msg = 'Nothing changed there. Keep looking!'; boop(); announce(sp.msg); spotModal(); return; }
   sp.found.push(k); if (sp.hint === k) sp.hint = -1; tone('U', 0, 0.15);
-  if (sp.found.length >= 5){ sp.done = true; sp.stars = sp.miss <= 2 ? 3 : sp.miss <= 5 ? 2 : 1; sp.best = setBest('spot:' + (sp.i + 1), sp.stars); sp.msg = 'You found all 5 changes!'; chimeIfOn(); speak(sp.msg); announce(sp.msg); spotModal('[data-act=spots]'); return; }
+  if (sp.found.length >= 5){ sp.done = true; sp.stars = sp.miss + sp.hints <= 2 ? 3 : sp.miss + sp.hints <= 5 ? 2 : 1; sp.best = setBest('spot:' + (sp.i + 1), sp.stars); sp.msg = 'You found all 5 changes!'; chimeIfOn(); speak(sp.msg); announce(sp.msg); spotModal('[data-act=spots]'); return; }
   sp.msg = `Yes! You found ${diffs[k].say}. ${5 - sp.found.length} more.`; announce(sp.msg); spotModal();
 }
-function spotHint(){ const sp = spot; if (!sp || sp.done) return; const diffs = SCENES[sp.i].items.filter(it => it.hit); const k = diffs.findIndex((d, j) => !sp.found.includes(j)); if (k < 0) return; sp.hint = k; sp.miss++; sp.msg = 'Look inside the yellow ring!'; announce(sp.msg); spotModal('[data-act=shint]'); }
+function spotHint(){ const sp = spot; if (!sp || sp.done || sp.hint >= 0) return; const diffs = SCENES[sp.i].items.filter(it => it.hit); const k = diffs.findIndex((d, j) => !sp.found.includes(j)); if (k < 0) return; sp.hint = k; sp.hints++; sp.msg = 'Look inside the yellow ring!'; announce(sp.msg); spotModal('[data-act=shint]'); }
 
 /* ================= Photos ================= */
 let photoFor = null;
@@ -2413,15 +2434,18 @@ async function backupPhotos(){
 }
 // Add one player's backup into a state: ticks come back, counts only go up (keys only fill in an empty dungeon).
 function addFrom(dst, b){
-  let n = 0; const t = now();
-  const keepT = v => (+v.t > 0 && +v.t <= t) ? +v.t : t; // keep when it happened, so the diary days stay right
+  let n = 0, g = 0; const t = now();
+  // Restored things get a fresh change time, so they beat a "Start over" in every saved copy.
+  // When it really happened is kept in "at", so the diary days stay right.
+  const keepT = v => { const w = +v.at > 0 ? +v.at : +v.t; return (w > 0 && w <= t) ? w : t; };
   const done = k => !!(dst.ticks[k] && dst.ticks[k].v), cnt = k => Math.max(0, Math.min(+((dst.counts[k] && dst.counts[k].v) || 0) || 0, maxCount(k)));
-  for (const [k, v] of Object.entries(b.ticks)) if (v && v.v === true && !done(k)){ dst.ticks[k] = {v:true, t: keepT(v)}; n++; }
-  for (const [k, v] of Object.entries(b.counts)){ const c = Math.max(0, Math.min(Math.floor(+v.v) || 0, maxCount(k))); if (k.startsWith('keys:') ? (!dst.counts[k] && c > 0) : c > cnt(k)){ /* keys go down as they get used, so a restore only fills in a dungeon with no count yet */ dst.counts[k] = {v:c, t: keepT(v)}; n++; } }
+  for (const [k, v] of Object.entries(b.ticks)) if (v && v.v === true && !done(k)){ dst.ticks[k] = {v:true, t, at: keepT(v)}; n++; }
+  for (const [k, v] of Object.entries(b.counts)){ const c = Math.max(0, Math.min(Math.floor(+v.v) || 0, maxCount(k))); if (k.startsWith('keys:') ? (!dst.counts[k] && c > 0) : c > cnt(k)){ /* keys go down as they get used, so a restore only fills in a dungeon with no count yet */ dst.counts[k] = {v:c, t}; n++; } }
   dst.knownIds = [...new Set([...(dst.knownIds||[]), ...(b.knownIds||[])])];
   // best game scores come back only when they beat what this device has
   if (b.games && typeof b.games === 'object' && !Array.isArray(b.games)){ if (!dst.games || typeof dst.games !== 'object') dst.games = {};
-    for (const [k, v] of Object.entries(b.games)) if (GAME_KEYS.includes(k) && v && Number.isFinite(+v.v) && +v.v > 0){ const old = dst.games[k] && Number.isFinite(+dst.games[k].v) ? +dst.games[k].v : null; if (old === null || (GAME_LOW.includes(k) ? +v.v < old : +v.v > old)) dst.games[k] = {v: +v.v, t: keepT(v)}; } }
+    for (const [k, v] of Object.entries(b.games)){ const c = v && gameCap(k, +v.v); if (c === null) continue; const old = gameBest(k, dst); if (old === null || (GAME_LOW.includes(k) ? c < old : c > old)){ dst.games[k] = {v: c, t}; g++; } } }
+  addFrom.games = g;
   dst.lastBackup = Math.max(dst.lastBackup||0, b.lastBackup||0);
   const sc = String((b.settings||{}).scarecrow||''), cur = String((dst.settings||{}).scarecrow||'');
   if (/^[LRAYX]{8}$/.test(sc) && new Set(sc).size >= 2 && !(/^[LRAYX]{8}$/.test(cur) && new Set(cur).size >= 2)){ dst.settings.scarecrow = sc; dst.settings.t = now(); n++; }
@@ -2438,15 +2462,16 @@ async function restore(file){
       const ok = o => o && typeof o === 'object' && !Array.isArray(o);
       const sets = {}; if (ok(d.players)) for (const pl of Object.keys(PLAYERS)) if (Object.prototype.hasOwnProperty.call(d.players, pl) && ok(d.players[pl])) sets[pl] = d.players[pl];
       const own = isPlayer(d.player) ? d.player : 'taner'; if (!sets[own]) sets[own] = d.state;
-      let n = 0, mine = 0;
+      let n = 0, mine = 0, gs = 0;
       for (const [pl, st] of Object.entries(sets)){
-        if (pl === PLAYER){ mine = addFrom(S, merge({}, st)); n += mine; continue; }
+        if (pl === PLAYER){ mine = addFrom(S, merge({}, st)); n += mine; gs += addFrom.games; continue; }
         let other = null; try { other = JSON.parse(localStorage.getItem(lsKeyOf(pl)) || 'null'); } catch(e){}
-        const o = merge(repairClock(other || {}), {}); const k = addFrom(o, merge({}, st)); n += k;
-        if (k){ o.updated = now(); const json = JSON.stringify(o); try { localStorage.setItem(lsKeyOf(pl), json); } catch(e){}
+        const o = merge(repairClock(other || {}), {}); const k = addFrom(o, merge({}, st)); n += k; gs += addFrom.games;
+        if (k || addFrom.games){ o.updated = now(); const json = JSON.stringify(o); try { localStorage.setItem(lsKeyOf(pl), json); } catch(e){}
           db().then(dd => { try { const tx = dd.transaction('kv', 'readwrite'), os = tx.objectStore('kv'), r = os.get(idbKeyOf(pl)); r.onsuccess = () => { try { os.put(r.result ? merge(repairClock(r.result), JSON.parse(json)) : JSON.parse(json), idbKeyOf(pl)); } catch(e){} }; } catch(e){} }).catch(() => {}); }
       }
-      save(); toast(n ? `Restored ${n} ${n===1?'tick':'ticks'}${Object.keys(sets).length > 1 ? ' for ' + Object.keys(sets).map(pl => PLAYERS[pl].name).join(' and ') : ''}!` : 'Nothing new in that backup.'); render(); }
+      save(); const who = Object.keys(sets).length > 1 ? ' for ' + Object.keys(sets).map(pl => PLAYERS[pl].name).join(' and ') : '';
+      toast(n ? `Restored ${n} ${n===1?'tick':'ticks'}${gs ? ` and ${gs} game ${gs === 1 ? 'score' : 'scores'}` : ''}${who}!` : gs ? `Restored ${gs} game ${gs === 1 ? 'score' : 'scores'}${who}!` : 'Nothing new in that backup.'); render(); }
     else if (d.kind === 'ootq-taner-photos' && Array.isArray(d.photos)){
       let good = 0, bad = 0;
       for (const p of d.photos){
@@ -2605,9 +2630,9 @@ document.addEventListener('click', async e => {
     case 'preset': if (push) pushStart(push.room); break;
     case 'pnext': if (push) pushStart(push.room + 1); break;
     case 'enote': echoNote(b.dataset.n); break;
-    case 'elisten': if (echo && echo.round <= ECHO_ROUNDS){ echo.i = 0; echo.msg = 'Listen…'; echoModal('[data-act=elisten]'); echoPlay(); } break;
+    case 'elisten': if (echo && echo.round <= echoRounds(echo)){ echo.i = 0; echo.msg = 'Listen…'; echoModal('[data-act=elisten]'); echoPlay(); } break;
     case 'dash': dashStart(0, 'easy'); break;
-    case 'dashnext': if (dash && dash.won) dashStart(dash.level + 1, dash.lvl, dash.t0); break;
+    case 'dashnext': if (dash && dash.won) dashStart(dash.level + 1, dash.lvl, dash.t0 + (Date.now() - (dash.t1 || Date.now()))); break;
     case 'move': dashMove(b.dataset.d); break;
     case 'findinfo': findInfo(b.dataset.n); break;
     case 'findmore': findMore = !findMore; focusNext = '[data-act=findmore]'; { const y = window.scrollY; render(); window.scrollTo(0, y); } break;

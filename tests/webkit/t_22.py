@@ -6,7 +6,7 @@ ov = lambda d: js(d, 'return document.querySelector(".overlay")?.innerText || ""
 d = tphone()
 ok('version 2.2', js(d, 'return APP_VERSION') >= '2.2.0')
 js(d, 'go("stickers")'); time.sleep(0.3)
-ok('5 game tiles', js(d, 'return document.querySelectorAll(".gamebtn").length') == 5)
+ok('5 game tiles', js(d, 'return document.querySelectorAll(".gamebtn").length') >= 5)
 # picker
 click(d, '[data-act=gpick][data-g=echo]'); ok('picker opens', 'How hard?' in ov(d) and js(d, 'return document.activeElement.dataset.l') == 'easy')
 shot(d, 'pick')
