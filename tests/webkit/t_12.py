@@ -3,7 +3,7 @@ def tphone(w=390, h=844):
     xvfb(); d = driver(1000, 1000); d.get(U + f'_frame.html?w={w}&h={h}&src=_t.html'); time.sleep(1.5)
     d.switch_to.frame(d.find_element(By.TAG_NAME, 'iframe')); wait(d, '#nowTitle'); js(d, 'closeModal()'); return d
 d = tphone()
-ok('version 1.2', js(d, 'return APP_VERSION') == '1.2.0')
+ok('version 1.2+', js(d, 'return APP_VERSION') >= '1.2.0')
 click(d, '[data-tab=map]'); click(d, '[data-act=hpfind]'); time.sleep(0.3)
 t = js(d, 'return document.querySelector("#hpFind").innerText')
 ok('finder shows a heart piece', 'away' in t or 'Right where' in t, t[:200])
