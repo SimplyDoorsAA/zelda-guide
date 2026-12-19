@@ -197,8 +197,32 @@ body[style*="--pcolor"] .now{border-color:var(--pcolor)}
 .pick{width:64px;height:64px;border-radius:16px;border:3px solid var(--line);background:var(--card);display:grid;place-items:center}.pick svg{width:40px;height:40px}.pick.on{border-color:var(--ink);background:var(--chip)}
 .findlist{display:grid;gap:8px}
 .herocard{display:flex;gap:14px;align-items:center}.heroart{flex:none}
-.heroprev{display:flex;justify-content:center;margin:0 0 8px;position:sticky;top:-16px;z-index:1;background:var(--card);padding:4px 0}
-@media (max-height:600px){.heroprev svg{width:96px;height:auto}}
+.heroprev{display:flex;justify-content:center;margin:0 0 4px}
+.hmaker{display:flex;flex-direction:column}
+.hstage{position:sticky;top:-18px;z-index:2;background:var(--card);margin:-18px -18px 0;padding:12px 18px 8px;border-bottom:2px solid var(--line);background:radial-gradient(circle at 50% 38%,#fff6d8 0,var(--card) 62%)}
+body.night .hstage{background:radial-gradient(circle at 50% 38%,#2c3440 0,var(--card) 62%)}
+.hstage .heroprev svg{width:min(220px,20vh);height:auto}
+.hbar{display:flex;align-items:center;gap:6px;margin:2px 0 8px}
+.hbar input{flex:1;min-width:0;font:inherit;font-weight:800;font-size:1.05em;min-height:48px;border-radius:14px;border:2px solid var(--line);padding:4px 12px;background:var(--chip);color:var(--ink);text-align:center}
+.hicon{flex:none;width:52px;height:48px;border-radius:14px;border:2px solid var(--line);background:var(--chip);color:var(--ink);display:grid;place-items:center;padding:0}.hicon svg{width:28px;height:28px}.hicon[disabled]{opacity:.4}
+.htabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.htab{min-width:0;min-height:44px;border-radius:999px;border:2px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:.92em;font-weight:800;padding:4px 2px;white-space:nowrap}
+.htab.on{background:var(--gold);border-color:#c98a00;color:#1e2a33}
+.hpanel{padding-top:6px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.htile{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border-radius:16px;border:3px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:.85em;font-weight:800;min-height:96px}
+.htile.on{border-color:var(--gold);background:#fff6d8;box-shadow:0 0 0 2px var(--gold)}body.night .htile.on{background:#3a3417}
+.htile svg{max-width:100%;height:auto}
+.hcolors{justify-content:flex-start;gap:8px;flex-wrap:wrap}
+.hsave{position:sticky;bottom:-18px;background:var(--card);margin:8px -18px -18px;padding:10px 18px;border-top:2px solid var(--line);z-index:2}
+.heroanim .hbob{animation:hbob 2.6s ease-in-out infinite}.heroanim .hfloat{animation:hfloat 2s ease-in-out infinite}
+.heroanim .hblink{transform-box:fill-box;transform-origin:center;animation:hblink 4.5s infinite}
+@keyframes hbob{50%{transform:translateY(-2px)}}@keyframes hfloat{50%{transform:translateY(-4px)}}@keyframes hblink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.reveal svg{width:min(210px,40vh);height:auto;animation:hpop .6s ease-out}@keyframes hpop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.confetti{position:absolute;inset:0;pointer-events:none}.confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:cfall 1.8s ease-in forwards}
+@keyframes cfall{to{transform:translateY(420px) rotate(540deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.heroanim .hbob,.heroanim .hfloat,.heroanim .hblink,.reveal svg,.confetti i{animation:none}.confetti{display:none}}
+@media (orientation:landscape) and (max-height:560px){#dlgCard:has(.hmaker){max-width:min(820px,96vw);width:96vw}.hmaker{display:grid;grid-template-columns:minmax(220px,36%) 1fr;column-gap:12px}.hstage{grid-row:1/3;position:sticky;top:-18px;align-self:start;margin:-18px 0 -18px -18px;border-bottom:0;border-right:2px solid var(--line);padding:10px;min-height:calc(100% + 36px)}.hstage .heroprev svg{width:min(110px,28vh)}.htab{min-height:40px}.hsave{grid-column:2}}
 @media (max-width:360px){.herocard{flex-direction:column;text-align:center}.heroart svg{width:96px;height:auto}}
 .findrow .fname{overflow-wrap:normal;min-width:0}
 @media (max-width:360px){.findrow{flex-wrap:wrap}.findrow .fwhere{flex-basis:100%;max-width:none;text-align:left;padding-left:52px}}
@@ -443,7 +467,7 @@ const LS_KEY = lsKeyOf(PLAYER), IDB_KEY = idbKeyOf(PLAYER);
 const his = () => PLAYER === 'taner' ? 'his' : NAME + "'s";      // Taner's texts stay as they were
 const He = () => PLAYER === 'taner' ? 'He' : NAME;
 const G = window.GUIDE || {steps:[],collect:{},tips:[],changes:[],maps:[],areas:{}};
-const APP_VERSION = '2.3.0';
+const APP_VERSION = '2.4.0';
 
 /* ================= Icons (original shapes) ================= */
 const IC = {
@@ -1760,62 +1784,146 @@ function treasuresFor(keys){
 }
 
 /* ================= Hero maker (each player's own original adventurer) ================= */
+// Old saved heroes keep working: every list only grows at the end, and new parts start at their first choice.
 const HERO = {
-  skin: ['#f6d2b4', '#e8b48f', '#c68a5e', '#8d5a3b'],
-  hair: ['#3b2a20', '#7a4a24', '#d9a441', '#b5432b', '#1d1d24'],
-  style: ['short', 'long', 'curly'],
-  outfit: ['#1f6fb2', '#c62828', '#6d28d9', '#e07a10', '#d81b60', '#d4a017'],
-  hat: ['none', 'cap', 'bandana', 'helmet', 'flowers'],
-  shield: ['round', 'square', 'none'],
-  pet: ['star', 'bird', 'cat', 'none'],
+  skin: ['#f6d2b4', '#e8b48f', '#c68a5e', '#8d5a3b', '#fde3cf', '#5e3b26'],
+  hair: ['#3b2a20', '#7a4a24', '#d9a441', '#b5432b', '#1d1d24', '#e6e1d3', '#7e57c2', '#2e86de', '#e84393'],
+  style: ['short', 'long', 'curly', 'spiky', 'ponytail', 'buns'],
+  outfit: ['#1f6fb2', '#c62828', '#6d28d9', '#e07a10', '#d81b60', '#d4a017', '#546e7a', '#6d4c41'],
+  hat: ['none', 'cap', 'bandana', 'helmet', 'flowers', 'crown', 'beanie', 'goggles'],
+  shield: ['round', 'square', 'none', 'star'],
+  pet: ['star', 'bird', 'cat', 'none', 'dog', 'dragon'],
+  eyes: ['round', 'happy', 'sparkle', 'sleepy'],
+  clothes: ['tunic', 'armor', 'robe'],
+  back: ['none', 'cape', 'backpack'],
+  weapon: ['sword', 'hammer', 'staff', 'none'],
 };
-const HERO_NAMES = {skin: ['Light', 'Medium', 'Tan', 'Deep'], hair: ['Dark brown', 'Brown', 'Blond', 'Red', 'Black'], outfit: ['Blue', 'Red', 'Purple', 'Orange', 'Pink', 'Gold']};
-const HERO_WORDS = {style: {short: 'Short', long: 'Long', curly: 'Curly'}, hat: {none: 'No hat', cap: 'Cap', bandana: 'Bandana', helmet: 'Helmet', flowers: 'Flowers'}, shield: {round: 'Round', square: 'Square', none: 'No shield'}, pet: {star: 'Star buddy', bird: 'Bird', cat: 'Cat', none: 'No pet'}};
+const HERO_NAMES = {skin: ['Light', 'Medium', 'Tan', 'Deep', 'Pale', 'Dark'], hair: ['Dark brown', 'Brown', 'Blond', 'Red', 'Black', 'Silver', 'Purple', 'Blue', 'Pink'], outfit: ['Blue', 'Red', 'Purple', 'Orange', 'Pink', 'Gold', 'Gray', 'Brown']};
+const HERO_WORDS = {style: {short: 'Short', long: 'Long', curly: 'Curly', spiky: 'Spiky', ponytail: 'Ponytail', buns: 'Buns'}, hat: {none: 'No hat', cap: 'Cap', bandana: 'Bandana', helmet: 'Helmet', flowers: 'Flowers', crown: 'Crown', beanie: 'Beanie', goggles: 'Goggles'}, shield: {round: 'Round shield', square: 'Pointy shield', none: 'No shield', star: 'Star shield'}, pet: {star: 'Star buddy', bird: 'Bird', cat: 'Cat', none: 'No buddy', dog: 'Puppy', dragon: 'Baby dragon'}, eyes: {round: 'Round eyes', happy: 'Happy eyes', sparkle: 'Sparkly eyes', sleepy: 'Sleepy eyes'}, clothes: {tunic: 'Tunic', armor: 'Armor', robe: 'Robe'}, back: {none: 'Nothing on back', cape: 'Cape', backpack: 'Backpack'}, weapon: {sword: 'Sword', hammer: 'Hammer', staff: 'Magic staff', none: 'Nothing'}};
+const heroName = h => String((h && h.name) || '').replace(/[<>&"'`\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16);
 function heroOf(){
   const h = S.settings.hero || {}, pick = (k, d) => (Number.isInteger(h[k]) && h[k] >= 0 && h[k] < HERO[k].length) ? h[k] : d;
-  return {skin: pick('skin', 0), hair: pick('hair', 1), style: pick('style', 0), outfit: pick('outfit', PLAYER === 'taner' ? 0 : 2), hat: pick('hat', 1), shield: pick('shield', 0), pet: pick('pet', 0)};
+  return {skin: pick('skin', 0), hair: pick('hair', 1), style: pick('style', 0), outfit: pick('outfit', PLAYER === 'taner' ? 0 : 2), hat: pick('hat', 1), shield: pick('shield', 0), pet: pick('pet', 0),
+    eyes: pick('eyes', 0), clothes: pick('clothes', 0), back: pick('back', 0), weapon: pick('weapon', 0), name: heroName(h)};
 }
 const heroMade = () => !!(S.settings.hero && typeof S.settings.hero === 'object');
-// All shapes are our own simple drawing: a round-faced kid with a plain sword.
-function heroSVG(h, size, faceOnly){
-  const sk = HERO.skin[h.skin], hc = HERO.hair[h.hair], st = HERO.style[h.style], oc = HERO.outfit[h.outfit], hat = HERO.hat[h.hat], sh = HERO.shield[h.shield], pet = HERO.pet[h.pet];
-  const hairBack = st === 'long' ? `<path d="M30 30 Q26 62 34 70 L66 70 Q74 62 70 30 Z" fill="${hc}"/>` : '';
-  const hairTop = st === 'curly' ? [30, 38, 46, 54, 62, 70].map((x, i) => `<circle cx="${x}" cy="${22 + (i % 2) * 3}" r="7" fill="${hc}"/>`).join('') : `<path d="M28 34 Q28 12 50 12 Q72 12 72 34 Q62 24 50 26 Q38 24 28 34 Z" fill="${hc}"/>`;
+const shade = (hex, f) => { const n = parseInt(hex.slice(1), 16), c = x => Math.max(0, Math.min(255, Math.round(x * f))); return '#' + [n >> 16, (n >> 8) & 255, n & 255].map(v => c(v).toString(16).padStart(2, '0')).join(''); };
+// All shapes are our own simple drawing: a round-faced kid adventurer.
+function heroSVG(h, size, faceOnly, anim, view){
+  const g = k => HERO[k][Number.isInteger(h[k]) && h[k] >= 0 && h[k] < HERO[k].length ? h[k] : 0];
+  const sk = g('skin'), hc = g('hair'), st = g('style'), oc = g('outfit'), hat = g('hat'), sh = g('shield'), pet = g('pet'), ey = g('eyes'), cl = g('clothes'), bk = g('back'), wp = g('weapon');
+  const skD = shade(sk, .82), hcD = shade(hc, .75), ocD = shade(oc, .7), ink = '#2b1d14';
+  // hair behind the head
+  const hairBack = st === 'long' ? `<path d="M35 40 Q32 80 44 84 L76 84 Q88 80 85 40 Z" fill="${hc}"/>`
+    : st === 'ponytail' ? `<path d="M80 30 Q100 40 94 70 Q90 80 84 74 Q90 56 76 40 Z" fill="${hc}"/><circle cx="80" cy="33" r="4" fill="${oc}"/>` : '';
+  const buns = st === 'buns' ? `<circle cx="38" cy="24" r="10" fill="${hc}"/><circle cx="82" cy="24" r="10" fill="${hc}"/>` : '';
+  const fringe = {
+    short: `<path d="M36 46 Q32 16 60 15 Q88 16 84 46 Q80 30 68 29 Q60 34 50 29 Q40 31 36 46 Z" fill="${hc}"/>`,
+    curly: [[38, 34], [44, 24], [53, 18], [63, 17], [73, 21], [80, 29], [83, 39], [37, 43]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="${hc}"/>`).join(''),
+    spiky: `<path d="M36 46 L32 28 L42 30 L42 14 L52 22 L60 6 L68 22 L78 14 L78 30 L88 28 L84 46 Q78 30 60 30 Q42 30 36 46 Z" fill="${hc}"/>`,
+  };
+  const hairTop = (fringe[st] || fringe.short) + `<path d="M46 21 Q56 16 66 18" stroke="#fff" stroke-width="2.5" fill="none" opacity=".35" stroke-linecap="round"/>`;
+  const eyesD = {
+    round: [51, 69].map(x => `<g class="hblink"><ellipse cx="${x}" cy="46" rx="4.2" ry="5.2" fill="#fff"/><circle cx="${x}" cy="47" r="3.1" fill="${ink}"/><circle cx="${x + 1.2}" cy="45.4" r="1.2" fill="#fff"/></g>`).join(''),
+    happy: [51, 69].map(x => `<path d="M${x - 4.5} 48 Q${x} 41 ${x + 4.5} 48" stroke="${ink}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`).join(''),
+    sparkle: [51, 69].map(x => `<g class="hblink"><ellipse cx="${x}" cy="46" rx="5" ry="6" fill="#fff"/><circle cx="${x}" cy="47" r="4" fill="#3949ab"/><circle cx="${x}" cy="47.5" r="2" fill="${ink}"/><circle cx="${x + 1.6}" cy="44.8" r="1.5" fill="#fff"/><circle cx="${x - 1.4}" cy="49" r=".8" fill="#fff"/></g>`).join(''),
+    sleepy: [51, 69].map(x => `<path d="M${x - 4.5} 46 Q${x} 50 ${x + 4.5} 46" stroke="${ink}" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M${x - 4.5} 45 h9" stroke="${ink}" stroke-width="1.4" opacity=".5"/>`).join(''),
+  };
+  const mouth = ey === 'happy' ? `<path d="M52 55 Q60 64 68 55 Z" fill="#c62828"/><path d="M55 58 Q60 62 65 58" fill="#f48fb1"/>` : `<path d="M53 56 Q60 62 67 56" fill="none" stroke="${ink}" stroke-width="2.3" stroke-linecap="round"/>`;
   const hats = {
     none: '',
-    cap: `<path d="M29 26 Q30 8 50 8 Q70 8 71 26 Z" fill="${oc}"/><rect x="48" y="22" width="30" height="6" rx="3" fill="${oc}"/><circle cx="50" cy="8" r="3" fill="#fff"/>`,
-    bandana: `<rect x="28" y="20" width="44" height="9" rx="4" fill="#e53935"/><path d="M70 24 l10 -4 -2 8 z M70 26 l9 6 -8 2 z" fill="#e53935"/>`,
-    helmet: `<path d="M27 30 Q27 6 50 6 Q73 6 73 30 Z" fill="#b0bec5" stroke="#546e7a" stroke-width="2"/><rect x="47" y="6" width="6" height="24" fill="#90a4ae"/>`,
-    flowers: [32, 41, 50, 59, 68].map((x, i) => `<circle cx="${x}" cy="${17 + (i % 2) * 2}" r="5" fill="${['#f06292', '#ffd54f', '#81d4fa', '#ffb74d', '#ce93d8'][i]}"/><circle cx="${x}" cy="${17 + (i % 2) * 2}" r="1.8" fill="#fff"/>`).join(''),
+    cap: `<path d="M35 34 Q35 11 60 11 Q85 11 85 34 Z" fill="${oc}"/><path d="M58 31 Q82 26 95 35 Q82 40 58 36 Z" fill="${ocD}"/><circle cx="60" cy="11" r="3" fill="#fff"/><path d="M44 20 Q52 14 62 14" stroke="#fff" stroke-width="2" opacity=".35" fill="none"/>`,
+    bandana: `<rect x="35" y="24" width="50" height="10" rx="5" fill="#e53935"/><path d="M84 28 l12 -6 -3 9 z M84 30 l11 8 -9 2 z" fill="#c62828"/><circle cx="50" cy="29" r="1.6" fill="#fff"/><circle cx="64" cy="29" r="1.6" fill="#fff"/>`,
+    helmet: `<path d="M33 38 Q33 7 60 7 Q87 7 87 38 Z" fill="#b0bec5" stroke="#546e7a" stroke-width="2.5"/><rect x="56" y="7" width="8" height="31" fill="#90a4ae"/><circle cx="40" cy="33" r="2" fill="#546e7a"/><circle cx="80" cy="33" r="2" fill="#546e7a"/>`,
+    flowers: [34, 43, 52, 61, 70, 79].map((x, i) => `<circle cx="${x + 3}" cy="${24 - Math.sin(i / 5 * Math.PI) * 7}" r="5.5" fill="${['#f06292', '#ffd54f', '#81d4fa', '#ffb74d', '#ce93d8', '#aed581'][i]}"/><circle cx="${x + 3}" cy="${24 - Math.sin(i / 5 * Math.PI) * 7}" r="2" fill="#fff"/>`).join(''),
+    crown: `<path d="M40 26 L42 8 L51 18 L60 4 L69 18 L78 8 L80 26 Z" fill="#fbc02d" stroke="#e65100" stroke-width="2" stroke-linejoin="round"/><circle cx="60" cy="19" r="3" fill="#e53935"/><circle cx="48" cy="21" r="2" fill="#1e88e5"/><circle cx="72" cy="21" r="2" fill="#1e88e5"/>`,
+    beanie: `<path d="M34 34 Q34 8 60 8 Q86 8 86 34 Z" fill="${ocD}"/><rect x="33" y="28" width="54" height="9" rx="4.5" fill="${oc}"/><path d="M40 30 v6 M48 30 v6 M56 30 v6 M64 30 v6 M72 30 v6 M80 30 v6" stroke="${ocD}" stroke-width="1.5"/><circle cx="60" cy="7" r="6" fill="#fff"/>`,
+    goggles: `<rect x="34" y="26" width="52" height="6" rx="3" fill="#5d4037"/><circle cx="50" cy="28" r="7.5" fill="#80deea" stroke="#455a64" stroke-width="3"/><circle cx="70" cy="28" r="7.5" fill="#80deea" stroke="#455a64" stroke-width="3"/><path d="M47 25 l3 -2 M67 25 l3 -2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>`,
   };
-  const head = `${hairBack}<circle cx="50" cy="36" r="20" fill="${sk}"/>${hairTop}${hats[hat]}<circle cx="43" cy="38" r="2.6" fill="#1e2a33"/><circle cx="57" cy="38" r="2.6" fill="#1e2a33"/><path d="M44 46 Q50 51 56 46" fill="none" stroke="#1e2a33" stroke-width="2.2" stroke-linecap="round"/><circle cx="38" cy="44" r="3" fill="#f48fb1" opacity=".5"/><circle cx="62" cy="44" r="3" fill="#f48fb1" opacity=".5"/>`;
-  if (faceOnly) return `<svg viewBox="22 4 56 58" width="${size}" height="${size}" aria-hidden="true">${head}</svg>`;
-  const shields = {round: `<circle cx="27" cy="80" r="12" fill="#90a4ae" stroke="#455a64" stroke-width="3"/><circle cx="27" cy="80" r="4" fill="#ffd54f"/>`, square: `<path d="M16 68 h22 v14 q0 10 -11 14 q-11 -4 -11 -14 z" fill="#5c6bc0" stroke="#283593" stroke-width="3"/><path d="M27 72 v18 M19 80 h16" stroke="#fff" stroke-width="3"/>`, none: ''};
-  const pets = {star: `<path d="M86 30 l3 6 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1z" fill="#ffe082" stroke="#f9a825" stroke-width="1.5"/><circle cx="84" cy="38" r="1" fill="#5d4037"/><circle cx="88" cy="38" r="1" fill="#5d4037"/><path d="M84 41 q2 2 4 0" fill="none" stroke="#5d4037" stroke-width="1"/><circle cx="82" cy="41" r="1.2" fill="#f48fb1"/><circle cx="90" cy="41" r="1.2" fill="#f48fb1"/>`,
-    bird: `<ellipse cx="87" cy="40" rx="8" ry="6" fill="#4fc3f7"/><circle cx="92" cy="36" r="4" fill="#4fc3f7"/><path d="M95 36 l4 1 -4 2z" fill="#ffa000"/><circle cx="93" cy="35" r="1" fill="#1e2a33"/><path d="M84 38 q-4 -6 2 -6" fill="#29b6f6"/>`,
-    cat: `<ellipse cx="86" cy="104" rx="9" ry="6" fill="#ffb74d"/><circle cx="93" cy="97" r="5" fill="#ffb74d"/><path d="M90 93 l1 -4 2 3 M94 93 l2 -4 1 4" fill="#ffb74d" stroke="#ef6c00" stroke-width="1.5"/><path d="M77 104 q-6 -2 -4 -8" fill="none" stroke="#ffb74d" stroke-width="3" stroke-linecap="round"/><circle cx="94" cy="96" r="1" fill="#1e2a33"/>`, none: ''};
-  return `<svg viewBox="0 0 110 120" width="${size}" height="${size * 120 / 110}" aria-hidden="true">
-    <path d="M68 60 L84 44" stroke="#90a4ae" stroke-width="5" stroke-linecap="round"/><path d="M66 58 l6 6" stroke="#6d4c41" stroke-width="5" stroke-linecap="round"/>
-    <path d="M36 58 Q50 54 64 58 L70 96 Q50 100 30 96 Z" fill="${oc}"/><rect x="33" y="80" width="34" height="5" fill="#6d4c41"/><rect x="47" y="79" width="6" height="7" fill="#ffd54f"/>
-    <circle cx="70" cy="64" r="5" fill="${sk}"/>
-    <rect x="37" y="96" width="10" height="16" rx="3" fill="#6d4c41"/><rect x="53" y="96" width="10" height="16" rx="3" fill="#6d4c41"/>
-    ${shields[sh]}${head}${pets[pet]}</svg>`;
+  const head = `${hairBack}<rect x="55" y="62" width="10" height="9" fill="${skD}"/><circle cx="36" cy="47" r="5" fill="${sk}"/><circle cx="84" cy="47" r="5" fill="${sk}"/>
+    <ellipse cx="60" cy="44" rx="24" ry="24.5" fill="${sk}"/>${buns}${hairTop}
+    <path d="M46 39 q4 -3 8 -1 M66 38 q4 -2 8 1" stroke="${hcD}" stroke-width="2" fill="none" stroke-linecap="round"/>
+    ${eyesD[ey] || eyesD.round}<ellipse cx="60" cy="51.5" rx="2" ry="1.5" fill="${skD}"/>${mouth}
+    <circle cx="45" cy="54" r="3.4" fill="#f48fb1" opacity=".5"/><circle cx="75" cy="54" r="3.4" fill="#f48fb1" opacity=".5"/>${hats[hat] || ''}`;
+  if (faceOnly) return `<svg viewBox="26 0 68 72" width="${size}" height="${size}" aria-hidden="true">${head}</svg>`;
+  const backs = {none: '', cape: `<path d="M43 68 Q60 64 77 68 L90 122 Q60 130 30 122 Z" fill="${ocD}"/>`, backpack: `<rect x="37" y="70" width="46" height="34" rx="9" fill="#8d6e63" stroke="#5d4037" stroke-width="2"/>`};
+  const legs = cl === 'robe' ? `<rect x="49" y="118" width="9" height="6" fill="#37474f"/><rect x="62" y="118" width="9" height="6" fill="#37474f"/>`
+    : `<rect x="48" y="100" width="11" height="20" rx="4" fill="#37474f"/><rect x="61" y="100" width="11" height="20" rx="4" fill="#37474f"/>`;
+  const boots = `<path d="M45 118 h15 v8 h-17 q0 -6 2 -8z M60 118 h15 q2 2 2 8 h-17z" fill="#6d4c41"/>`;
+  const bodies = {
+    tunic: `<path d="M43 67 Q60 62 77 67 L84 106 Q60 112 36 106 Z" fill="${oc}"/><path d="M54 66 L60 74 L66 66" fill="${skD}"/><rect x="39" y="90" width="42" height="6" fill="#6d4c41"/><rect x="56" y="89" width="8" height="8" rx="1.5" fill="#ffd54f"/><path d="M70 72 Q76 86 78 100" stroke="#fff" stroke-width="2" opacity=".2" fill="none"/>`,
+    armor: `<path d="M43 67 Q60 62 77 67 L84 106 Q60 112 36 106 Z" fill="#b0bec5" stroke="#546e7a" stroke-width="2"/><path d="M47 72 Q60 68 73 72 L75 90 Q60 94 45 90 Z" fill="#cfd8dc" stroke="#78909c" stroke-width="1.5"/><path d="M37 100 Q60 106 83 100 L84 106 Q60 112 36 106 Z" fill="${oc}"/><circle cx="60" cy="80" r="4" fill="${oc}"/><circle cx="43" cy="70" r="6" fill="#90a4ae" stroke="#546e7a" stroke-width="1.5"/><circle cx="77" cy="70" r="6" fill="#90a4ae" stroke="#546e7a" stroke-width="1.5"/>`,
+    robe: `<path d="M43 67 Q60 62 77 67 L88 122 Q60 128 32 122 Z" fill="${oc}"/><path d="M54 66 L60 74 L66 66" fill="${skD}"/><path d="M33 117 Q60 123 87 117" stroke="#ffd54f" stroke-width="3" fill="none"/><path d="M60 74 V118" stroke="${ocD}" stroke-width="2"/><rect x="40" y="88" width="40" height="5" rx="2.5" fill="#ffd54f"/>`,
+  };
+  const armCol = cl === 'armor' ? '#90a4ae' : oc;
+  const arms = `<path d="M44 71 Q36 82 33 94" stroke="${armCol}" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M76 71 Q84 80 87 90" stroke="${armCol}" stroke-width="10" fill="none" stroke-linecap="round"/>`;
+  const hands = `<circle cx="33" cy="96" r="5.5" fill="${sk}"/><circle cx="87" cy="92" r="5.5" fill="${sk}"/>`;
+  const weapons = {
+    sword: `<path d="M86 90 L104 46" stroke="#78909c" stroke-width="7" stroke-linecap="round"/><path d="M87 87 L103 48" stroke="#eceff1" stroke-width="3" stroke-linecap="round"/><path d="M79 85 L95 92" stroke="#8d6e63" stroke-width="5" stroke-linecap="round"/><path d="M86 92 L83 99" stroke="#5d4037" stroke-width="5" stroke-linecap="round"/><circle cx="82.5" cy="100.5" r="3" fill="#fbc02d"/>`,
+    hammer: `<path d="M84 100 L98 56" stroke="#8d6e63" stroke-width="5" stroke-linecap="round"/><g transform="rotate(18 99 52)"><rect x="87" y="44" width="24" height="16" rx="3" fill="#90a4ae" stroke="#455a64" stroke-width="2.5"/><path d="M92 47 v10" stroke="#fff" stroke-width="2" opacity=".4"/></g>`,
+    staff: `<path d="M84 106 L96 44" stroke="#8d6e63" stroke-width="5" stroke-linecap="round"/><circle cx="97" cy="39" r="11" fill="#80deea" opacity=".35"/><circle cx="97" cy="39" r="7" fill="#4dd0e1" stroke="#00838f" stroke-width="2"/><circle cx="95" cy="37" r="2.2" fill="#fff"/><path d="M108 28 l1.5 3 3 1.5 -3 1.5 -1.5 3 -1.5 -3 -3 -1.5 3 -1.5z" fill="#fff59d"/>`,
+    none: '',
+  };
+  const shields = {
+    round: `<circle cx="30" cy="94" r="14" fill="#90a4ae" stroke="#455a64" stroke-width="3"/><circle cx="30" cy="94" r="8" fill="none" stroke="#cfd8dc" stroke-width="2"/><circle cx="30" cy="94" r="4" fill="#ffd54f"/>`,
+    square: `<path d="M17 80 h26 v14 q0 13 -13 18 q-13 -5 -13 -18 z" fill="${oc}" stroke="${ocD}" stroke-width="3"/><path d="M30 86 l6 8 -6 8 -6 -8z" fill="#ffd54f"/>`,
+    none: '',
+    star: `<circle cx="30" cy="94" r="14" fill="#fbc02d" stroke="#e65100" stroke-width="3"/><path d="M30 84 l3 6 6.5 .9 -4.7 4.5 1.1 6.4 -5.9 -3.1 -5.9 3.1 1.1 -6.4 -4.7 -4.5 6.5 -.9z" fill="#fff"/>`,
+  };
+  const pets = {
+    star: `<g class="hfloat"><path d="M102 20 l3.5 7.2 7.9 1.1 -5.7 5.6 1.3 7.9 -7 -3.7 -7 3.7 1.3 -7.9 -5.7 -5.6 7.9 -1.1z" fill="#ffe082" stroke="#f9a825" stroke-width="1.6" stroke-linejoin="round"/><circle cx="99.5" cy="30" r="1.1" fill="#5d4037"/><circle cx="104.5" cy="30" r="1.1" fill="#5d4037"/><path d="M100 33 q2 2 4 0" fill="none" stroke="#5d4037" stroke-width="1"/><circle cx="97.5" cy="32.5" r="1.3" fill="#f48fb1"/><circle cx="106.5" cy="32.5" r="1.3" fill="#f48fb1"/></g>`,
+    bird: `<g class="hfloat"><ellipse cx="101" cy="30" rx="9" ry="7" fill="#4fc3f7"/><circle cx="107" cy="25" r="5" fill="#4fc3f7"/><path d="M111 25 l5 1.5 -5 2z" fill="#ffa000"/><circle cx="108" cy="24" r="1.2" fill="#1e2a33"/><path d="M97 28 q-6 -8 2 -8" fill="#29b6f6"/><path d="M92 33 l-5 2 5 1" fill="#29b6f6"/></g>`,
+    cat: `<ellipse cx="101" cy="124" rx="10" ry="6.5" fill="#ffb74d"/><circle cx="108" cy="115" r="6" fill="#ffb74d"/><path d="M104 111 l1 -5 3 4 M109 110 l3 -4 1 5" fill="#ffb74d" stroke="#ef6c00" stroke-width="1.5"/><path d="M91 124 q-7 -2 -5 -10" fill="none" stroke="#ffb74d" stroke-width="3.5" stroke-linecap="round"/><circle cx="106" cy="114" r="1" fill="#1e2a33"/><circle cx="110" cy="114" r="1" fill="#1e2a33"/><path d="M107 117 q1 1 2 0" stroke="#1e2a33" stroke-width=".8" fill="none"/>`,
+    none: '',
+    dog: `<ellipse cx="101" cy="124" rx="10" ry="6.5" fill="#d7ccc8"/><circle cx="109" cy="114" r="7" fill="#d7ccc8"/><ellipse cx="103.5" cy="114" rx="3" ry="6" fill="#8d6e63" transform="rotate(20 103.5 114)"/><ellipse cx="114.5" cy="114" rx="3" ry="6" fill="#8d6e63" transform="rotate(-20 114.5 114)"/><circle cx="107" cy="113" r="1.1" fill="#1e2a33"/><circle cx="111" cy="113" r="1.1" fill="#1e2a33"/><ellipse cx="109" cy="117" rx="1.8" ry="1.3" fill="#1e2a33"/><circle cx="96" cy="122" r="3" fill="#8d6e63"/><path d="M91 122 q-5 -4 -3 -8" stroke="#d7ccc8" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+    dragon: `<path d="M94 112 q-6 -10 2 -12 q2 6 6 8z M110 108 q8 -8 8 2 q-4 2 -8 2z" fill="#b39ddb"/><ellipse cx="102" cy="122" rx="10" ry="8" fill="#9575cd"/><ellipse cx="102" cy="124" rx="6" ry="5" fill="#fff59d"/><circle cx="104" cy="110" r="7" fill="#9575cd"/><path d="M100 104 l-1 -4 3 3 M107 104 l2 -4 0 4" fill="#fff59d" stroke="#fff59d" stroke-width="1.5"/><circle cx="102" cy="109" r="1.2" fill="#1e2a33"/><circle cx="107" cy="109" r="1.2" fill="#1e2a33"/><path d="M103 113 q2 1.5 4 0" stroke="#1e2a33" stroke-width=".9" fill="none"/><path d="M92 124 q-8 0 -8 -6" stroke="#9575cd" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
+  };
+  const vb = view || '0 0 120 132', [, , vw, vh] = vb.split(' ').map(Number);
+  return `<svg viewBox="${vb}" width="${size}" height="${Math.round(size * vh / vw)}" aria-hidden="true" class="${anim ? 'heroanim' : ''}">
+    <ellipse cx="60" cy="127" rx="32" ry="4" fill="#000" opacity=".12"/>
+    <g class="hbob">${backs[bk] || ''}${legs}${boots}${bodies[cl] || bodies.tunic}${arms}${weapons[wp] || ''}${hands}${shields[sh] || ''}${head}</g>${pets[pet] || ''}</svg>`;
 }
-const heroSay = h => `${HERO_NAMES.outfit[h.outfit]} clothes, ${HERO_WORDS.hat[HERO.hat[h.hat]]}, ${HERO_WORDS.style[HERO.style[h.style]].toLowerCase()} hair, ${HERO_WORDS.shield[HERO.shield[h.shield]].toLowerCase()} shield${HERO.pet[h.pet] !== 'none' ? ', and a ' + HERO_WORDS.pet[HERO.pet[h.pet]].toLowerCase() : ''}.`;
+const heroSay = h => `${heroName(h) ? heroName(h) + '. ' : ''}${HERO_NAMES.outfit[h.outfit]} ${HERO_WORDS.clothes[HERO.clothes[h.clothes || 0]].toLowerCase()}, ${HERO_WORDS.hat[HERO.hat[h.hat]].toLowerCase()}, ${HERO_WORDS.style[HERO.style[h.style]].toLowerCase()} ${HERO_NAMES.hair[h.hair].toLowerCase()} hair, ${HERO_WORDS.weapon[HERO.weapon[h.weapon || 0]].toLowerCase()} and ${HERO_WORDS.shield[HERO.shield[h.shield]].toLowerCase()}${HERO.pet[h.pet] !== 'none' ? ', with a ' + HERO_WORDS.pet[HERO.pet[h.pet]].toLowerCase() : ''}.`;
 function heroCardHTML(){
-  const h = heroOf();
-  return `<div class="card herocard"><div class="heroart">${heroSVG(h, 120)}</div><div style="flex:1"><h3 style="margin:0 0 4px">${esc(NAME)}'s hero</h3><p style="margin:0 0 8px">${heroMade() ? esc(heroSay(h)) : 'Make your very own adventurer!'}</p><button class="btn gold small" data-act="heromake">${icon('star')} ${heroMade() ? 'Change my hero' : 'Make my hero'}</button></div></div>`;
+  const h = heroOf(), nm = heroName(h);
+  return `<div class="card herocard"><div class="heroart">${heroSVG(h, 120, false, heroMade())}</div><div style="flex:1"><h3 style="margin:0 0 4px">${nm ? esc(nm) : esc(NAME) + "'s hero"}</h3><p style="margin:0 0 8px">${heroMade() ? esc(heroSay(Object.assign({}, h, {name: ''}))) : 'Make your very own adventurer!'}</p><button class="btn gold small" data-act="heromake">${icon('star')} ${heroMade() ? 'Change my hero' : 'Make my hero'}</button></div></div>`;
 }
-let heroDraft = null;
+let heroDraft = null, heroTab = 'face', heroHist = [];
+// a close-up of the part being picked, so the small pictures show the difference
+function heroView(k, v){
+  if (k === 'weapon') return '58 22 62 86';
+  if (k === 'shield') return '8 70 46 46';
+  if (k === 'pet') return v === 'star' || v === 'bird' ? '82 10 38 38' : v === 'none' ? '0 0 120 132' : '80 96 40 36';
+  return '14 56 92 76';
+}
+const HERO_TABS = [['face', 'Face'], ['hair', 'Hair'], ['clothes', 'Clothes'], ['hat', 'Hat'], ['gear', 'Gear'], ['buddy', 'Buddy']];
+const HERO_PARTS = {face: [['skin', 'Skin', 'color'], ['eyes', 'Eyes', 'face']], hair: [['hair', 'Hair color', 'color'], ['style', 'Hairstyle', 'face']], clothes: [['outfit', 'Color', 'color'], ['clothes', 'Clothes', 'body'], ['back', 'On my back', 'body']], hat: [['hat', 'Hat', 'face']], gear: [['weapon', 'Hold', 'body'], ['shield', 'Shield', 'body']], buddy: [['pet', 'Buddy', 'body']]};
 function heroModal(keepFocus){
-  const h = heroDraft;
-  const sw = (k, label) => `<div class="hrow"><b>${label}</b><div class="lookrow" role="group" aria-label="${label}">${HERO[k].map((c, i) => `<button class="swatch sm ${i === h[k] ? 'on' : ''}" data-act="heropick" data-k="${k}" data-i="${i}" style="background:${c}" aria-pressed="${i === h[k]}" aria-label="${label}: ${HERO_NAMES[k][i]}">${i === h[k] ? icon('check') : ''}</button>`).join('')}</div></div>`;
-  const wd = (k, label) => `<div class="hrow"><b>${label}</b><div class="lookrow" role="group" aria-label="${label}">${HERO[k].map((v, i) => `<button class="btn small ${i === h[k] ? 'gold' : ''}" data-act="heropick" data-k="${k}" data-i="${i}" aria-pressed="${i === h[k]}">${HERO_WORDS[k][v]}</button>`).join('')}</div></div>`;
-  remodal(`<h2 id="dlgTitle" style="margin-top:0">Make my hero</h2>
-    <div class="heroprev" role="img" aria-label="${esc(heroSay(h))}">${heroSVG(h, 150)}</div>
-    ${sw('skin', 'Skin')}${sw('hair', 'Hair color')}${wd('style', 'Hair')}${sw('outfit', 'Clothes')}${wd('hat', 'Hat')}${wd('shield', 'Shield')}${wd('pet', 'Pet')}
-    <div class="row"><button class="btn" data-act="herorandom">${icon('star')} Surprise me!</button></div>
-    <div class="row prow"><button class="btn" data-act="close">${icon('x')} Cancel</button><button class="btn gold" data-act="herosave">${icon('check').replace('stroke="#fff"','stroke="currentColor"')} Save</button></div>`, keepFocus);
+  const h = heroDraft, parts = HERO_PARTS[heroTab] || HERO_PARTS.face;
+  const opt = (k, kind, i) => { const on = i === h[k], lab = kind === 'color' ? HERO_NAMES[k][i] : HERO_WORDS[k][HERO[k][i]];
+    if (kind === 'color') return `<button class="swatch ${on ? 'on' : ''}" data-act="heropick" data-k="${k}" data-i="${i}" style="background:${HERO[k][i]}" aria-pressed="${on}" aria-label="${lab}">${on ? icon('check') : ''}</button>`;
+    const t = Object.assign({}, h, {[k]: i}), v = heroView(k, HERO[k][i]);
+    return `<button class="htile ${on ? 'on' : ''}" data-act="heropick" data-k="${k}" data-i="${i}" aria-pressed="${on}">${kind === 'face' ? heroSVG(t, 64, true) : heroSVG(t, 70, false, false, v)}<span>${lab}</span></button>`; };
+  remodal(`<div class="hmaker"><div class="hstage"><h2 id="dlgTitle" class="sr">Make my hero</h2>
+      <div class="heroprev" role="img" aria-label="${esc(heroSay(h))}">${heroSVG(h, 190, false, true)}</div>
+      <div class="hbar"><label for="heroName" class="sr">Hero name</label><input id="heroName" maxlength="16" autocomplete="off" placeholder="Name your hero" value="${esc(heroName(h))}">
+        <button class="hicon" data-act="herorandom" aria-label="Surprise me">${DICE_ICON}</button><button class="hicon" data-act="heroundo" aria-label="Undo" ${heroHist.length ? '' : 'disabled'}>${icon('undo')}</button></div>
+      <div class="htabs" role="tablist" aria-label="Parts">${HERO_TABS.map(([k, l]) => `<button role="tab" class="htab ${k === heroTab ? 'on' : ''}" data-act="herotab" data-t="${k}" aria-selected="${k === heroTab}">${l}</button>`).join('')}</div></div>
+    <div class="hpanel" role="tabpanel">${parts.map(([k, l, kind]) => `<div class="hrow"><b>${l}</b><div class="${kind === 'color' ? 'lookrow hcolors' : 'hgrid'}" role="group" aria-label="${l}">${HERO[k].map((v, i) => opt(k, kind, i)).join('')}</div></div>`).join('')}</div>
+    <div class="row prow hsave"><button class="btn" data-act="close">${icon('x')} Cancel</button><button class="btn gold" data-act="herosave">${icon('check').replace('stroke="#fff"','stroke="currentColor"')} Save</button></div></div>`, keepFocus);
+  const inp = $('#heroName'); if (inp) inp.addEventListener('input', () => { if (heroDraft) heroDraft.name = heroName({name: inp.value}); });
+}
+const DICE_ICON = `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="10" fill="#fff" stroke="#37474f" stroke-width="4"/><circle cx="22" cy="22" r="5" fill="#37474f"/><circle cx="42" cy="42" r="5" fill="#37474f"/><circle cx="32" cy="32" r="5" fill="#37474f"/><circle cx="42" cy="22" r="5" fill="#37474f"/><circle cx="22" cy="42" r="5" fill="#37474f"/></svg>`;
+function heroReveal(){
+  const h = heroOf(), nm = heroName(h), line = nm ? `Meet ${nm}!` : `Meet ${NAME}'s hero!`;
+  modal(`<div style="text-align:center;position:relative;overflow:hidden">
+    <div class="confetti" aria-hidden="true">${Array.from({length: 24}, (_, i) => `<i style="left:${(i * 41) % 100}%;background:${['#f06292', '#ffd54f', '#4fc3f7', '#aed581', '#ba68c8', '#ff8a65'][i % 6]};animation-delay:${(i % 8) * .12}s"></i>`).join('')}</div>
+    <p class="say" style="margin:0;font-weight:900;font-size:1.3em;color:var(--muted)">Ta-da!</p>
+    <div class="heroprev reveal">${heroSVG(h, 210, false, true)}</div>
+    <h2 id="dlgTitle" style="margin:4px 0">${esc(line)}</h2>
+    <button class="did" data-act="close">${icon('star')} Let's go!</button></div>`, 'celebrate');
+  try { $('#dlgCard [data-act=close]').focus(); } catch(e){}
+  chimeIfOn(); speak(line + ' Your hero is ready for adventure!'); announce(line);
 }
 
 /* ================= Games ================= */
@@ -2449,7 +2557,7 @@ function addFrom(dst, b){
   dst.lastBackup = Math.max(dst.lastBackup||0, b.lastBackup||0);
   const sc = String((b.settings||{}).scarecrow||''), cur = String((dst.settings||{}).scarecrow||'');
   if (/^[LRAYX]{8}$/.test(sc) && new Set(sc).size >= 2 && !(/^[LRAYX]{8}$/.test(cur) && new Set(cur).size >= 2)){ dst.settings.scarecrow = sc; dst.settings.t = now(); n++; }
-  const hb = (b.settings || {}).hero; if (hb && typeof hb === 'object' && !Array.isArray(hb) && !(dst.settings.hero && typeof dst.settings.hero === 'object')){ dst.settings.hero = Object.assign({}, hb); dst.settings.t = now(); n++; }
+  const hb = (b.settings || {}).hero; if (hb && typeof hb === 'object' && !Array.isArray(hb) && !(dst.settings.hero && typeof dst.settings.hero === 'object')){ dst.settings.hero = Object.assign({}, hb); if (dst.settings.hero.name !== undefined) dst.settings.hero.name = heroName(dst.settings.hero); dst.settings.t = now(); n++; }
   const lb = (b.settings || {}).look; if (lb && typeof lb === 'object' && !Array.isArray(lb) && !(dst.settings.look && typeof dst.settings.look === 'object')){ dst.settings.look = {color: lb.color, pic: lb.pic}; dst.settings.t = now(); }
   return n;
 }
@@ -2607,10 +2715,12 @@ document.addEventListener('click', async e => {
     case 'hpgot': { const before = earnedKeys(); setTick('hp:' + id, true); hpFindIdx = 0; showHeartFind(true); toast('Heart piece ticked!', `<button class="btn small" data-act="hpundo" data-id="${esc(id)}">${icon('undo')} Undo</button>`);
       const fresh = [...earnedKeys()].filter(k => !before.has(k)); if (fresh.length) celebrate(fresh); break; }
     case 'yay': closeCelebrate(); break;
-    case 'heromake': heroDraft = Object.assign({}, heroOf()); heroModal(); break;
-    case 'heropick': { const k = b.dataset.k, i = +b.dataset.i; if (heroDraft && HERO[k] && i >= 0 && i < HERO[k].length){ heroDraft[k] = i; heroModal(`[data-act=heropick][data-k="${k}"][data-i="${i}"]`); speak(HERO_WORDS[k] ? HERO_WORDS[k][HERO[k][i]] : HERO_NAMES[k][i]); } break; }
-    case 'herorandom': if (heroDraft){ for (const k of Object.keys(HERO)) heroDraft[k] = Math.floor(Math.random() * HERO[k].length); heroModal('[data-act=herorandom]'); speak('Ta-da! ' + heroSay(heroDraft)); } break;
-    case 'herosave': if (heroDraft){ setSetting('hero', Object.assign({}, heroDraft)); heroDraft = null; closeModal(); focusNext = '[data-act=heromake]'; render(); speak('Your hero is ready!'); } break;
+    case 'heromake': heroDraft = Object.assign({}, heroOf()); heroTab = 'face'; heroHist = []; heroModal('[data-act=herotab][data-t=face]'); break;
+    case 'herotab': if (heroDraft && HERO_PARTS[b.dataset.t]){ heroTab = b.dataset.t; heroModal(`[data-act=herotab][data-t="${heroTab}"]`); const p = $('.hpanel'); if (p) p.scrollTop = 0; } break;
+    case 'heropick': { const k = b.dataset.k, i = +b.dataset.i; if (heroDraft && HERO[k] && i >= 0 && i < HERO[k].length && heroDraft[k] !== i){ heroHist.push(Object.assign({}, heroDraft)); if (heroHist.length > 50) heroHist.shift(); heroDraft[k] = i; heroModal(`[data-act=heropick][data-k="${k}"][data-i="${i}"]`); speak(HERO_WORDS[k] ? HERO_WORDS[k][HERO[k][i]] : HERO_NAMES[k][i]); } break; }
+    case 'heroundo': if (heroDraft && heroHist.length){ heroDraft = Object.assign(heroHist.pop(), {name: heroDraft.name}); heroModal(heroHist.length ? '[data-act=heroundo]' : '[data-act=herorandom]'); } break;
+    case 'herorandom': if (heroDraft){ heroHist.push(Object.assign({}, heroDraft)); for (const k of Object.keys(HERO)) heroDraft[k] = Math.floor(Math.random() * HERO[k].length); heroModal('[data-act=herorandom]'); speak('Ta-da! ' + heroSay(Object.assign({}, heroDraft, {name: ''}))); } break;
+    case 'herosave': if (heroDraft){ const inp = $('#heroName'); if (inp) heroDraft.name = heroName({name: inp.value}); const hv = {}; for (const k of Object.keys(HERO)) hv[k] = heroDraft[k]; if (heroDraft.name) hv.name = heroDraft.name; setSetting('hero', hv); heroDraft = null; closeModal(); focusNext = '[data-act=heromake]'; render(); heroReveal(); } break;
     case 'echo': echoStart('easy'); break;
     case 'gpick': if (['echo', 'dash', 'boss', 'sling', 'fish', 'match'].includes(b.dataset.g)) pickModal(b.dataset.g); break;
     case 'gstart': { const g = b.dataset.g, l = ['easy', 'hard', 'hero'].includes(b.dataset.l) ? b.dataset.l : 'easy'; if (g === 'echo') echoStart(l); else if (g === 'dash') dashStart(0, l); else if (g === 'boss') bossStart(l); else if (g === 'sling') slingStart(l); else if (g === 'fish') fishStart(l); else if (g === 'match') matchStart(l); break; }
