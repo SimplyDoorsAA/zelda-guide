@@ -167,6 +167,7 @@ p.notes{display:block;padding:8px 10px;margin-left:64px}
 .coachtip{font-size:1.35em;font-weight:700;line-height:1.35;margin:8px 0 12px}
 .coachdots{display:flex;gap:6px;justify-content:center}.coachdots i{width:14px;height:14px;border-radius:50%;background:#d6dde2;display:block}.coachdots i.d{background:var(--green)}.coachdots i.c{background:var(--gold);box-shadow:0 0 0 3px #3a2600}
 .btn[disabled]{opacity:.45}
+@media (max-height:500px){.scbtn{width:60px;height:60px}.scbtn svg{width:48px;height:48px}.scpad{margin:4px 0}#dlgCard>p{margin:4px 0}}
 .counter .big,.counter .of{display:block}
 .now .chap svg{width:22px;height:22px;flex:none}
 .now .note{text-align:left}
@@ -1054,7 +1055,7 @@ function showHeartFind(focus){
 
 /* ================= My scarecrow song (saved with his settings, so it is in his backups) ================= */
 const BTN_NOTE = {L:'A', R:'D', A:'R', Y:'L', X:'U'}; // button -> note code (reverse of NOTE_BTN)
-const scarecrowSaved = () => { const v = String(S.settings.scarecrow || ''); return /^[LRAYX]{8}$/.test(v) ? v : ''; };
+const scarecrowSaved = () => { const v = String(S.settings.scarecrow || ''); return /^[LRAYX]{8}$/.test(v) && new Set(v).size >= 2 ? v : ''; };
 let scDraft = '';
 function scarecrowRowHTML(x){
   const v = scarecrowSaved();
@@ -1074,6 +1075,7 @@ function scarecrowModal(keepFocus){
     <div class="row"><button class="btn small" data-act="scback" ${d ? '' : 'disabled'}>${icon('undo')} Take back</button><button class="btn small" data-act="scclear" ${d ? '' : 'disabled'}>Start again</button></div>
     <div class="row"><button class="btn" data-act="close">${icon('x')} Cancel</button><button class="btn gold" data-act="scsave" ${ok ? '' : 'disabled'}>${icon('check').replace('stroke="#fff"','stroke="currentColor"')} Save</button></div>`);
   if (keepFocus){ const el = document.querySelector(keepFocus); el && !el.disabled && el.focus({preventScroll:true}); }
+  if (!keepFocus && window.innerHeight < 500){ const p = $('.scpad'); p && p.scrollIntoView({block:'center'}); }
 }
 
 /* ================= Boss coach: one tip at a time ================= */
@@ -1163,6 +1165,7 @@ async function restore(file){
       for (const [k, v] of Object.entries(b.counts)){ const c = Math.max(0, Math.min(Math.floor(+v.v) || 0, maxCount(k))); if (c > getCount(k)){ S.counts[k] = {v:c, t}; n++; } }
       S.knownIds = [...new Set([...(S.knownIds||[]), ...(b.knownIds||[])])];
       S.lastBackup = Math.max(S.lastBackup||0, b.lastBackup||0);
+      const sc = String((b.settings||{}).scarecrow||''); if (/^[LRAYX]{8}$/.test(sc) && new Set(sc).size >= 2 && !scarecrowSaved()){ S.settings.scarecrow = sc; S.settings.t = now(); n++; }
       save(); toast(n ? `Restored ${n} ${n===1?'tick':'ticks'}!` : 'Nothing new in that backup.'); render(); }
     else if (d.kind === 'ootq-taner-photos' && Array.isArray(d.photos)){
       let good = 0, bad = 0;
@@ -1264,7 +1267,7 @@ document.addEventListener('click', async e => {
     case 'jclear': { jq = ''; const i = $('#jsearch'); if (i){ i.value = ''; i.focus(); } applySearch(); render(); const j = $('#jsearch'); j && j.focus(); break; }
     case 'sticker': stickerInfo(b.dataset.k); break;
     case 'scmake': scDraft = scarecrowSaved(); scarecrowModal(); break;
-    case 'scnote': if (scDraft.length < 8){ scDraft += b.dataset.n; speak(b.dataset.n === 'A' ? 'A' : b.dataset.n); } scarecrowModal(scDraft.length < 8 ? `[data-act=scnote][data-n="${b.dataset.n}"]` : '[data-act=scsave]'); break;
+    case 'scnote': if (scDraft.length < 8){ scDraft += b.dataset.n; speak(b.dataset.n === 'A' ? 'A button' : b.dataset.n); } scarecrowModal(scDraft.length < 8 ? `[data-act=scnote][data-n="${b.dataset.n}"]` : '[data-act=scsave]'); break;
     case 'scback': scDraft = scDraft.slice(0, -1); scarecrowModal(scDraft ? '[data-act=scback]' : '[data-act=scnote][data-n="L"]'); break;
     case 'scclear': scDraft = ''; scarecrowModal('[data-act=scnote][data-n="L"]'); break;
     case 'scsave': { const d = scDraft; if (!(d.length === 8 && new Set(d.split('')).size >= 2)) break; setSetting('scarecrow', d); closeModal(); toast('Song saved! Write it down too.'); if (kidMode()) speak('Song saved! ' + scarecrowSay()); const y = window.scrollY; render(); window.scrollTo(0, y); break; }
