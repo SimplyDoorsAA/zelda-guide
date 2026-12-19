@@ -1,0 +1,4707 @@
+{
+ "axe": {
+  "chromium/kid/now/hints": [],
+  "chromium/kid/map/hints": [],
+  "chromium/kid/collect/hints": [],
+  "chromium/kid/settings/hints": [],
+  "chromium/kid/now/boss": [],
+  "chromium/parent/now/hints": [],
+  "chromium/parent/journey/hints": [],
+  "chromium/parent/map/hints": [],
+  "chromium/parent/collect/hints": [],
+  "chromium/parent/tips/hints": [],
+  "chromium/parent/settings/hints": [],
+  "chromium/parent/now/boss": []
+ },
+ "targets": {
+  "chromium/kid/now/hints": [
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read small hint aloud",
+    "w": 50,
+    "h": 48,
+    "count": 2
+   }
+  ],
+  "chromium/kid/map/hints": [
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Hyrule Castle",
+    "w": 111,
+    "h": 59,
+    "count": 1
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Lon Lon Ranch",
+    "w": 112,
+    "h": 59,
+    "count": 1
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Death Mountain Crater",
+    "w": 119,
+    "h": 59,
+    "count": 1
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Sacred Forest Meadow",
+    "w": 139,
+    "h": 59,
+    "count": 2
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Desert Colossus",
+    "w": 133,
+    "h": 59,
+    "count": 1
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Great Deku Tree",
+    "w": 68,
+    "h": 55,
+    "count": 1
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Dodongo's Cavern",
+    "w": 61,
+    "h": 55,
+    "count": 1
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Jabu-Jabu's Belly",
+    "w": 72,
+    "h": 55,
+    "count": 1
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Forest Temple",
+    "w": 48,
+    "h": 55,
+    "count": 7
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Shadow Temple",
+    "w": 55,
+    "h": 55,
+    "count": 2
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Hyrule Castle",
+    "w": 145,
+    "h": 48,
+    "count": 1
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Castle Town Market",
+    "w": 201,
+    "h": 48,
+    "count": 1
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Temple of Time",
+    "w": 162,
+    "h": 48,
+    "count": 1
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Hyrule Field",
+    "w": 132,
+    "h": 48,
+    "count": 2
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Lon Lon Ranch",
+    "w": 156,
+    "h": 48,
+    "count": 1
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Kakariko Village",
+    "w": 168,
+    "h": 48,
+    "count": 1
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Kakariko Graveyard",
+    "w": 199,
+    "h": 48,
+    "count": 1
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Death Mountain Trail",
+    "w": 208,
+    "h": 48,
+    "count": 1
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Goron City",
+    "w": 121,
+    "h": 48,
+    "count": 2
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Death Mountain Crater",
+    "w": 225,
+    "h": 48,
+    "count": 1
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Zora's Domain",
+    "w": 154,
+    "h": 48,
+    "count": 1
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Zora's Fountain",
+    "w": 163,
+    "h": 48,
+    "count": 1
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Kokiri Forest",
+    "w": 137,
+    "h": 48,
+    "count": 1
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Lost Woods",
+    "w": 130,
+    "h": 48,
+    "count": 1
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Sacred Forest Meadow",
+    "w": 228,
+    "h": 48,
+    "count": 1
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Lake Hylia",
+    "w": 118,
+    "h": 48,
+    "count": 1
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Gerudo Valley",
+    "w": 150,
+    "h": 48,
+    "count": 1
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Gerudo's Fortress",
+    "w": 184,
+    "h": 48,
+    "count": 2
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Haunted Wasteland",
+    "w": 198,
+    "h": 48,
+    "count": 1
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Desert Colossus",
+    "w": 171,
+    "h": 48,
+    "count": 1
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Great Deku Tree",
+    "w": 169,
+    "h": 48,
+    "count": 2
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Dodongo's Cavern",
+    "w": 190,
+    "h": 48,
+    "count": 1
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Forest Temple",
+    "w": 151,
+    "h": 48,
+    "count": 1
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Fire Temple",
+    "w": 129,
+    "h": 48,
+    "count": 1
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Water Temple",
+    "w": 148,
+    "h": 48,
+    "count": 1
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Bottom of the Well",
+    "w": 187,
+    "h": 48,
+    "count": 1
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Shadow Temple",
+    "w": 167,
+    "h": 48,
+    "count": 1
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Spirit Temple",
+    "w": 143,
+    "h": 48,
+    "count": 1
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Gerudo Training Ground",
+    "w": 237,
+    "h": 48,
+    "count": 1
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Ganon's Castle",
+    "w": 160,
+    "h": 48,
+    "count": 1
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read about Kokiri Forest",
+    "w": 50,
+    "h": 48,
+    "count": 1
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "name": "Zelda Maps (OoT Remake)",
+    "w": 230,
+    "h": 21,
+    "count": 1
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "name": "Zelda Maps - Heart Pieces layer",
+    "w": 279,
+    "h": 21,
+    "count": 1
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "name": "Zelda Maps - Gold Skulltulas layer",
+    "w": 299,
+    "h": 21,
+    "count": 1
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "name": "Gamer Guides interactive map",
+    "w": 265,
+    "h": 21,
+    "count": 1
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "name": "Zelda Universe remake hub",
+    "w": 240,
+    "h": 21,
+    "count": 1
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "name": "RPG Site 100% walkthrough (remake)",
+    "w": 245,
+    "h": 47,
+    "count": 1
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "name": "KeenGamer heart piece list (remake)",
+    "w": 321,
+    "h": 21,
+    "count": 1
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "name": "KeenGamer Gold Skulltula list (remake)",
+    "w": 260,
+    "h": 47,
+    "count": 1
+   }
+  ],
+  "chromium/kid/collect/hints": [
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read Crawl hole in old tower",
+    "w": 50,
+    "h": 48,
+    "count": 98
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "name": "One less in Kokiri Forest",
+    "w": 48,
+    "h": 48,
+    "count": 60
+   }
+  ],
+  "chromium/kid/settings/hints": [
+   {
+    "tag": "input",
+    "cls": "",
+    "name": "Answer",
+    "w": 326,
+    "h": 54,
+    "count": 1
+   }
+  ],
+  "chromium/kid/now/boss": [
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read the boss tip",
+    "w": 210,
+    "h": 48,
+    "count": 1
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read what comes after",
+    "w": 50,
+    "h": 48,
+    "count": 1
+   }
+  ],
+  "chromium/parent/now/hints": [],
+  "chromium/parent/journey/hints": [
+   {
+    "tag": "summary",
+    "cls": "",
+    "name": "Sources",
+    "w": 71,
+    "h": 21,
+    "count": 124
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "name": "www.theclick.gg/?p=102928",
+    "w": 126,
+    "h": 38,
+    "count": 2
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "name": "ocarinaremaster.wiki.fextralife.com/Awakening_the_",
+    "w": 429,
+    "h": 17,
+    "count": 1
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "name": "ocarinaremaster.wiki.fextralife.com/Forest_Temple_",
+    "w": 422,
+    "h": 17,
+    "count": 6
+   }
+  ],
+  "chromium/parent/map/hints": [
+   {
+    "tag": "a",
+    "cls": "",
+    "name": "Zelda Maps (OoT Remake)",
+    "w": 230,
+    "h": 21,
+    "count": 1
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "name": "Zelda Maps - Heart Pieces layer",
+    "w": 279,
+    "h": 21,
+    "count": 1
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "name": "Zelda Maps - Gold Skulltulas layer",
+    "w": 299,
+    "h": 21,
+    "count": 1
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "name": "Gamer Guides interactive map",
+    "w": 265,
+    "h": 21,
+    "count": 1
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "name": "Zelda Universe remake hub",
+    "w": 240,
+    "h": 21,
+    "count": 1
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "name": "KeenGamer heart piece list (remake)",
+    "w": 321,
+    "h": 21,
+    "count": 1
+   }
+  ],
+  "chromium/parent/collect/hints": [],
+  "chromium/parent/tips/hints": [],
+  "chromium/parent/settings/hints": [],
+  "chromium/parent/now/boss": []
+ },
+ "names": {
+  "chromium/kid/now/hints": {
+   "unnamed": [],
+   "dupes": []
+  },
+  "chromium/kid/map/hints": {
+   "unnamed": [],
+   "dupes": [
+    "Great Deku Tree x3"
+   ]
+  },
+  "chromium/kid/collect/hints": {
+   "unnamed": [],
+   "dupes": []
+  },
+  "chromium/kid/settings/hints": {
+   "unnamed": [],
+   "dupes": []
+  },
+  "chromium/kid/now/boss": {
+   "unnamed": [],
+   "dupes": []
+  },
+  "chromium/parent/now/hints": {
+   "unnamed": [],
+   "dupes": []
+  },
+  "chromium/parent/journey/hints": {
+   "unnamed": [],
+   "dupes": [
+    "www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/ x115",
+    "gameriv.com/the-legend-of-zelda-ocarina-of-time-remake-compl x25",
+    "gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-ti x137",
+    "1 Small hint x63",
+    "2 Bigger hint x63",
+    "3 The answer x63",
+    "zeldaspeedruns.com/articles/ocarina-of-time-walkthrough x32",
+    "www.keengamer.com/articles/guides/zelda-ocarina-of-time-rema x27",
+    "consolepulse.com/nintendo/zelda/guides/zelda-ocarina-of-time x4",
+    "finalboss.io/zelda-oot-switch-2-deku-tree-walkthrough x8",
+    "Read the boss tip x16",
+    "finalboss.io/zelda-oot-switch-2-hyrule-castle-meet-zelda x5",
+    "gamewith.ai/legend-of-zelda-ocarina-of-time/en/articles/new- x6",
+    "www.videogameschronicle.com/guide/zelda-oot-remake-all-empty x3",
+    "finalboss.io/zelda-oot-switch-2-bottle-locations x5",
+    "raiderking.com/ocarina-of-time-remake-how-to-sneak-into-hyru x4",
+    "games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/oca x13",
+    "finalboss.io/zelda-oot-switch-2-lost-woods-saria x3",
+    "finalboss.io/zelda-oot-switch-2-jabu-jabus-belly-walkthrough x7",
+    "www.zeldaspeedruns.com/articles/ocarina-of-time-walkthrough x20",
+    "finalboss.io/zelda-oot-switch-2-forest-temple-walkthrough x7",
+    "ocarinaremaster.wiki.fextralife.com/Forest_Temple_Mysteries_ x6",
+    "finalboss.io/zelda-oot-switch-2-fire-temple-walkthrough x5",
+    "finalboss.io/zelda-oot-switch-2-ice-cavern-walkthrough x4",
+    "www.rpgsite.net/guide/21671-the-legend-zelda-ocarina-time-re x3",
+    "www.videogameschronicle.com/guide/zelda-oot-remake-all-arrow x3",
+    "finalboss.io/zelda-oot-switch-2-ganons-castle-walkthrough x7",
+    "games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/the x5"
+   ]
+  },
+  "chromium/parent/map/hints": {
+   "unnamed": [],
+   "dupes": [
+    "Great Deku Tree x3"
+   ]
+  },
+  "chromium/parent/collect/hints": {
+   "unnamed": [],
+   "dupes": []
+  },
+  "chromium/parent/tips/hints": {
+   "unnamed": [],
+   "dupes": [
+    "Read the boss tip x16"
+   ]
+  },
+  "chromium/parent/settings/hints": {
+   "unnamed": [],
+   "dupes": []
+  },
+  "chromium/parent/now/boss": {
+   "unnamed": [],
+   "dupes": []
+  }
+ },
+ "headings": {
+  "chromium/kid/now/hints": [
+   "H1: Taner's Quest Guide",
+   "H2: Get a sword!"
+  ],
+  "chromium/kid/map/hints": [
+   "H1: Taner's Quest Guide",
+   "H2: Map of Hyrule",
+   "H3: Places",
+   "H3: Dungeons",
+   "H3: Kokiri Forest",
+   "H3: Big maps online"
+  ],
+  "chromium/kid/collect/hints": [
+   "H1: Taner's Quest Guide",
+   "H2: Collect",
+   "H2: Heart pieces",
+   "H3: Lon Lon Ranch",
+   "H3: Lost Woods",
+   "H3: Kakariko Graveyard",
+   "H3: Goron City",
+   "H3: Death Mountain Crater",
+   "H3: Kakariko Village",
+   "H3: Castle Town Market",
+   "H3: Gerudo Valley",
+   "H3: Lake Hylia",
+   "H3: Zora's River",
+   "H3: Zora's Domain",
+   "H3: Hyrule Field",
+   "H3: Death Mountain Trail",
+   "H3: Zora's Fountain",
+   "H3: Gerudo's Fortress",
+   "H3: Desert Colossus",
+   "H2: Gold spiders (Gold Skulltulas)",
+   "H3: Rewards at the spider house in Kakariko",
+   "H2: Songs",
+   "H2: Bottles",
+   "H2: Great Fairies",
+   "H2: Boss hearts"
+  ],
+  "chromium/kid/settings/hints": [
+   "H1: Taner's Quest Guide",
+   "H2: For grown-ups"
+  ],
+  "chromium/kid/now/boss": [
+   "H1: Taner's Quest Guide",
+   "H2: Boss: Queen Gohma",
+   "H3: Queen Gohma"
+  ],
+  "chromium/parent/now/hints": [
+   "H1: Taner's Quest Guide",
+   "H2: Get a sword!"
+  ],
+  "chromium/parent/journey/hints": [
+   "H1: Taner's Quest Guide",
+   "H2: The whole journey",
+   "H3: Wake up, Link!",
+   "H3: Get a sword!",
+   "H3: Buy a shield",
+   "H3: Visit the Deku Tree",
+   "H3: Find the map and slingshot",
+   "H3: Get the compass",
+   "H3: Jump on the big web",
+   "H3: Burn the web",
+   "H3: Dive and push the block",
+   "H3: Crawl and burn the floor",
+   "H3: Beat the three scrubs",
+   "H3: Boss: Queen Gohma",
+   "H3: Queen Gohma",
+   "H3: Saria's gift",
+   "H3: Run to Castle Town one source",
+   "H3: Catch the bug extra",
+   "H3: Meet Malon",
+   "H3: Wake up Talon",
+   "H3: Sneak past the guards one source",
+   "H3: Meet Princess Zelda",
+   "H3: Learn Epona's Song extra",
+   "H3: Find the super chickens extra one source",
+   "H3: Catch the lost chickens extra",
+   "H3: Learn the Sun's Song extra",
+   "H3: Damp\u00e9's digging game extra",
+   "H3: Show the guard your letter",
+   "H3: Follow the music",
+   "H3: Find Saria",
+   "H3: Skull Kid heart pieces extra",
+   "H3: Cheer up Darunia",
+   "H3: Blow up the big rock",
+   "H3: Find the cavern map",
+   "H3: Push the statue",
+   "H3: Make the giant stairs",
+   "H3: Shoot the fire bats",
+   "H3: Get the bomb bag",
+   "H3: Light the skull's eyes",
+   "H3: Boss: King Dodongo",
+   "H3: King Dodongo",
+   "H3: Visit the Great Fairy extra one source",
+   "H3: Open the waterfall",
+   "H3: Win the diving game",
+   "H3: Find the bottle letter",
+   "H3: Show King Zora",
+   "H3: Feed the giant fish",
+   "H3: Find Princess Ruto",
+   "H3: Throw Ruto up high one source",
+   "H3: Get the boomerang",
+   "H3: Cut the tentacles",
+   "H3: Beat Big Octo",
+   "H3: Big Octo (mini-boss)",
+   "H3: Curve the boomerang",
+   "H3: Boss: Barinade",
+   "H3: Barinade",
+   "H3: Get the magic ocarina",
+   "H3: Open the Door of Time",
+   "H3: Pull the Master Sword",
+   "H3: You are big now!",
+   "H3: Win a horse! extra",
+   "H3: Race the ghost!",
+   "H3: Learn a stormy song",
+   "H3: To the forest!",
+   "H3: Go in the forest house",
+   "H3: Drain the well",
+   "H3: Push blocks, get the bow one source",
+   "H3: Catch red and blue ghosts",
+   "H3: Melt the frozen eye one source",
+   "H3: Fix the green ghost picture",
+   "H3: Find the real ghost one source",
+   "H3: Spin the round room one source",
+   "H3: Beat the ghost rider!",
+   "H3: Phantom Ganon",
+   "H3: Get the red shirt",
+   "H3: Into the fire mountain",
+   "H3: Free the Gorons",
+   "H3: Dodge the rolling rocks",
+   "H3: Turn off the fire walls",
+   "H3: Win the big hammer!",
+   "H3: Flare Dancer (mini-boss)",
+   "H3: Smash your way down",
+   "H3: Bonk the fire dragon!",
+   "H3: Volvagia",
+   "H3: Everything is frozen! one source",
+   "H3: Get the blue fire",
+   "H3: Slide the ice block one source",
+   "H3: Get the heavy boots",
+   "H3: White Wolfos (mini-boss)",
+   "H3: Unfreeze the Zora king",
+   "H3: Sink to the water temple",
+   "H3: Meet Ruto, lower the water",
+   "H3: Find keys at low water",
+   "H3: Middle water in the tower",
+   "H3: Make the water high one source",
+   "H3: Fight your shadow! one source",
+   "H3: Dark Link (mini-boss)",
+   "H3: Get the big key one source",
+   "H3: Beat the water blob! one source",
+   "H3: Morpha",
+   "H3: Shoot the sun!",
+   "H3: Kakariko is in trouble!",
+   "H3: Be small, drain the well",
+   "H3: Walk through fake walls",
+   "H3: Beat the grabby hands",
+   "H3: Dead Hand (mini-boss)",
+   "H3: Do you have Din's Fire? one source",
+   "H3: Light the hidden torches",
+   "H3: Get the floaty boots",
+   "H3: Point the bird one source",
+   "H3: Watch out for the blades! one source",
+   "H3: Do not blow away!",
+   "H3: Ride the ghost boat",
+   "H3: Beat the drum monster!",
+   "H3: Bongo Bongo",
+   "H3: Jump the broken bridge",
+   "H3: Save four builders",
+   "H3: Extra: training ground extra",
+   "H3: Follow the flags",
+   "H3: Learn the desert song one source",
+   "H3: Be small, crawl inside",
+   "H3: Push the statue, find light one source",
+   "H3: Get the strong gloves",
+   "H3: Iron Knuckle (mini-boss)",
+   "H3: Grow up, push big block one source",
+   "H3: Win the mirror shield one source",
+   "H3: Bounce the sunlight one source",
+   "H3: Beat the two witches!",
+   "H3: Twinrova",
+   "H3: Get the light arrows",
+   "H3: Shadow room first",
+   "H3: Forest and water rooms one source",
+   "H3: Fire and light rooms",
+   "H3: Spirit room, break the wall one source",
+   "H3: Extra: fairy power extra",
+   "H3: Climb the tall tower",
+   "H3: Beat Ganondorf!",
+   "H3: Ganondorf",
+   "H3: Run out with Zelda one source",
+   "H3: The last big battle!",
+   "H3: Ganon",
+   "H3: You saved Hyrule!"
+  ],
+  "chromium/parent/map/hints": [
+   "H1: Taner's Quest Guide",
+   "H2: Map of Hyrule",
+   "H3: Places",
+   "H3: Dungeons",
+   "H3: Kokiri Forest",
+   "H3: Big maps online"
+  ],
+  "chromium/parent/collect/hints": [
+   "H1: Taner's Quest Guide",
+   "H2: Collect",
+   "H2: Heart pieces",
+   "H3: Lon Lon Ranch",
+   "H3: Lost Woods",
+   "H3: Kakariko Graveyard",
+   "H3: Goron City",
+   "H3: Death Mountain Crater",
+   "H3: Kakariko Village",
+   "H3: Castle Town Market",
+   "H3: Gerudo Valley",
+   "H3: Lake Hylia",
+   "H3: Zora's River",
+   "H3: Zora's Domain",
+   "H3: Hyrule Field",
+   "H3: Death Mountain Trail",
+   "H3: Zora's Fountain",
+   "H3: Gerudo's Fortress",
+   "H3: Desert Colossus",
+   "H2: Gold spiders (Gold Skulltulas)",
+   "H3: Rewards at the spider house in Kakariko",
+   "H2: Songs",
+   "H2: Bottles",
+   "H2: Great Fairies",
+   "H2: Boss hearts",
+   "H2: Useful items and upgrades"
+  ],
+  "chromium/parent/tips/hints": [
+   "H1: Taner's Quest Guide",
+   "H2: Tips and tricks",
+   "H3: Good to know",
+   "H2: Boss tips",
+   "H3: Queen Gohma",
+   "H3: King Dodongo",
+   "H3: Big Octo (mini-boss)",
+   "H3: Barinade",
+   "H3: Phantom Ganon",
+   "H3: Flare Dancer (mini-boss)",
+   "H3: Volvagia",
+   "H3: White Wolfos (mini-boss)",
+   "H3: Dark Link (mini-boss)",
+   "H3: Morpha",
+   "H3: Dead Hand (mini-boss)",
+   "H3: Bongo Bongo",
+   "H3: Iron Knuckle (mini-boss)",
+   "H3: Twinrova",
+   "H3: Ganondorf",
+   "H3: Ganon",
+   "H2: What's different on Switch 2"
+  ],
+  "chromium/parent/settings/hints": [
+   "H1: Taner's Quest Guide",
+   "H2: Settings",
+   "H3: Reading voice",
+   "H3: Where are we in the game?",
+   "H3: Backups",
+   "H3: Add to Home Screen",
+   "H3: About"
+  ],
+  "chromium/parent/now/boss": [
+   "H1: Taner's Quest Guide",
+   "H2: Boss: Queen Gohma",
+   "H3: Queen Gohma"
+  ]
+ },
+ "readbtn": {
+  "chromium/kid/now/hints": {
+   "read": 3,
+   "hinttexts": 1,
+   "boss": false,
+   "bossRead": false,
+   "areaInfoRead": false,
+   "tickRows": 0,
+   "tickRowReads": 0,
+   "counterRows": 0
+  },
+  "chromium/kid/map/hints": {
+   "read": 1,
+   "hinttexts": 0,
+   "boss": false,
+   "bossRead": false,
+   "areaInfoRead": true,
+   "tickRows": 0,
+   "tickRowReads": 0,
+   "counterRows": 0
+  },
+  "chromium/kid/collect/hints": {
+   "read": 98,
+   "hinttexts": 0,
+   "boss": false,
+   "bossRead": false,
+   "areaInfoRead": false,
+   "tickRows": 68,
+   "tickRowReads": 98,
+   "counterRows": 30
+  },
+  "chromium/kid/settings/hints": {
+   "read": 0,
+   "hinttexts": 0,
+   "boss": false,
+   "bossRead": false,
+   "areaInfoRead": false,
+   "tickRows": 0,
+   "tickRowReads": 0,
+   "counterRows": 0
+  },
+  "chromium/kid/now/boss": {
+   "read": 3,
+   "hinttexts": 0,
+   "boss": true,
+   "bossRead": true,
+   "areaInfoRead": false,
+   "tickRows": 0,
+   "tickRowReads": 0,
+   "counterRows": 0
+  },
+  "chromium/parent/now/hints": {
+   "read": 3,
+   "hinttexts": 1,
+   "boss": false,
+   "bossRead": false,
+   "areaInfoRead": false,
+   "tickRows": 0,
+   "tickRowReads": 0,
+   "counterRows": 0
+  },
+  "chromium/parent/journey/hints": {
+   "read": 141,
+   "hinttexts": 1,
+   "boss": true,
+   "bossRead": true,
+   "areaInfoRead": false,
+   "tickRows": 0,
+   "tickRowReads": 0,
+   "counterRows": 0
+  },
+  "chromium/parent/map/hints": {
+   "read": 1,
+   "hinttexts": 0,
+   "boss": false,
+   "bossRead": false,
+   "areaInfoRead": true,
+   "tickRows": 0,
+   "tickRowReads": 0,
+   "counterRows": 0
+  },
+  "chromium/parent/collect/hints": {
+   "read": 0,
+   "hinttexts": 0,
+   "boss": false,
+   "bossRead": false,
+   "areaInfoRead": false,
+   "tickRows": 97,
+   "tickRowReads": 0,
+   "counterRows": 30
+  },
+  "chromium/parent/tips/hints": {
+   "read": 16,
+   "hinttexts": 0,
+   "boss": true,
+   "bossRead": true,
+   "areaInfoRead": false,
+   "tickRows": 0,
+   "tickRowReads": 0,
+   "counterRows": 0
+  },
+  "chromium/parent/settings/hints": {
+   "read": 1,
+   "hinttexts": 0,
+   "boss": false,
+   "bossRead": false,
+   "areaInfoRead": false,
+   "tickRows": 0,
+   "tickRowReads": 0,
+   "counterRows": 0
+  },
+  "chromium/parent/now/boss": {
+   "read": 3,
+   "hinttexts": 0,
+   "boss": true,
+   "bossRead": true,
+   "areaInfoRead": false,
+   "tickRows": 0,
+   "tickRowReads": 0,
+   "counterRows": 0
+  }
+ },
+ "keyboard": {
+  "chromium/kid/now/hints": [
+   {
+    "tag": "button",
+    "cls": "bulb  ",
+    "name": "2 Bigger hint",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 711,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read small hint aloud",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 796,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "did",
+    "name": "I did it!",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 411,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read what comes after",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 554,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Now",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Map",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Collect",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Grown-ups",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   null,
+   {
+    "tag": "button",
+    "cls": "btn blue",
+    "name": "Read it to me",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 33,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn",
+    "name": "Map",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 107,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn",
+    "name": "Add a photo to this step",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 107,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "bulb on ",
+    "name": "1 Small hint",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 183,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "bulb  ",
+    "name": "2 Bigger hint",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 183,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read small hint aloud",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 289,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "did",
+    "name": "I did it!",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 411,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read what comes after",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 554,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Now",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Map",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Collect",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Grown-ups",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   null,
+   {
+    "tag": "button",
+    "cls": "btn blue",
+    "name": "Read it to me",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 33,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn",
+    "name": "Map",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 107,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn",
+    "name": "Add a photo to this step",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 107,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "bulb on ",
+    "name": "1 Small hint",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 183,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "bulb  ",
+    "name": "2 Bigger hint",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 183,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read small hint aloud",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 289,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "did",
+    "name": "I did it!",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 411,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read what comes after",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 554,
+    "inView": true
+   }
+  ],
+  "chromium/kid/map/hints": [
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Hyrule Castle",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 195,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Castle Town Market",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 294,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Temple of Time",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 244,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Hyrule Field",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 454,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Lon Lon Ranch",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 549,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Kakariko Village",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 394,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Kakariko Graveyard",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 420,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Death Mountain Trail",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 294,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Goron City",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 221,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Death Mountain Crater",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 195,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Zora's River",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 532,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Zora's Domain",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 558,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Zora's Fountain",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 671,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Kokiri Forest",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 671,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Lost Woods",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 591,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Sacred Forest Meadow",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 714,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Lake Hylia",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 706,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Gerudo Valley",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 481,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Gerudo's Fortress",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 403,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Haunted Wasteland",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 307,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Desert Colossus",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 204,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Great Deku Tree",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 615,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Dodongo's Cavern",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 296,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Jabu-Jabu's Belly",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 642,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Forest Temple",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 676,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Fire Temple",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 196,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Ice Cavern",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 672,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Water Temple",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 676,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Bottom of the Well",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 387,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Shadow Temple",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 421,
+    "inView": true
+   }
+  ],
+  "chromium/kid/collect/hints": [
+   {
+    "tag": "button",
+    "cls": "counter",
+    "name": "0of 36 heart pieces",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 126,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "counter",
+    "name": "0of 100 gold spiders",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 126,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "counter",
+    "name": "0of 13 songs",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 290,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "counter",
+    "name": "0of 5 bottles",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 290,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "counter",
+    "name": "0of 6 Great Fairies",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 454,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "counter",
+    "name": "0of 8 boss hearts",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 454,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Crawl hole in old tower",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 737,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read Crawl hole in old tower",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 743,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Play music with Skull Kids",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 392,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read Play music with Skull Kids",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 398,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Play Saria's Song on stump",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 473,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read Play Saria's Song on stump",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 479,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Damp\u00e9 digs at night",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 598,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read Damp\u00e9 digs at night",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 604,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Pull grave, drop down",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 679,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read Pull grave, drop down",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 685,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Ride bean to ledge",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 760,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read Ride bean to ledge",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 766,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Race Damp\u00e9 again",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 784,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read Race Damp\u00e9 again",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 790,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Bomb the spinning pot",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 392,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read Bomb the spinning pot",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 398,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Climb down the wall net",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 517,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read Climb down the wall net",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 523,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Buy from crater Scrub",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 598,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read Buy from crater Scrub",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 604,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Bean to lava pillar",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 679,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read Bean to lava pillar",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 685,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Owl drops you on roof",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 784,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read Owl drops you on roof",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 790,
+    "inView": true
+   }
+  ],
+  "chromium/parent/now/hints": [
+   {
+    "tag": "button",
+    "cls": "bulb  ",
+    "name": "2 Bigger hint",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 380,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read small hint aloud",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 486,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "did",
+    "name": "I did it!",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 608,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read what comes after",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 751,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Now",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Journey",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Map",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Collect",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Tips",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Settings",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   null,
+   {
+    "tag": "button",
+    "cls": "btn blue",
+    "name": "Read it to me",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 230,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn",
+    "name": "Map",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 304,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn",
+    "name": "Add a photo to this step",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 304,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "bulb on ",
+    "name": "1 Small hint",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 380,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "bulb  ",
+    "name": "2 Bigger hint",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 380,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read small hint aloud",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 486,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "did",
+    "name": "I did it!",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 608,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read what comes after",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 751,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Now",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Journey",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Map",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Collect",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Tips",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Settings",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   null,
+   {
+    "tag": "button",
+    "cls": "btn blue",
+    "name": "Read it to me",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 230,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn",
+    "name": "Map",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 304,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn",
+    "name": "Add a photo to this step",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 304,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "bulb on ",
+    "name": "1 Small hint",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 380,
+    "inView": true
+   }
+  ],
+  "chromium/parent/map/hints": [
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Hyrule Castle",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 195,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Castle Town Market",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 294,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Temple of Time",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 244,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Hyrule Field",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 454,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Lon Lon Ranch",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 549,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Kakariko Village",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 394,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Kakariko Graveyard",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 420,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Death Mountain Trail",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 294,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Goron City",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 221,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Death Mountain Crater",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 195,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Zora's River",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 532,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Zora's Domain",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 558,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Zora's Fountain",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 671,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Kokiri Forest",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 671,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Lost Woods",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 591,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Sacred Forest Meadow",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 714,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Lake Hylia",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 706,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Gerudo Valley",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 481,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Gerudo's Fortress",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 403,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Haunted Wasteland",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 307,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Desert Colossus",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 204,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Great Deku Tree",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 615,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Dodongo's Cavern",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 296,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Jabu-Jabu's Belly",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 642,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Forest Temple",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 676,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Fire Temple",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 196,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Ice Cavern",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 672,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Water Temple",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 676,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Bottom of the Well",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 387,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Shadow Temple",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 421,
+    "inView": true
+   }
+  ],
+  "chromium/parent/collect/hints": [
+   {
+    "tag": "button",
+    "cls": "counter",
+    "name": "0of 36 heart pieces",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 126,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "counter",
+    "name": "0of 100 gold spiders",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 126,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "counter",
+    "name": "0of 13 songs",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 290,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "counter",
+    "name": "0of 5 bottles",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 290,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "counter",
+    "name": "0of 6 Great Fairies",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 454,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "counter",
+    "name": "0of 8 boss hearts",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 454,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Inside the broken building at the back o",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 787,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Stand on the stump near the target area ",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 396,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Stand on the stump next to the lone Skul",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 517,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "At night, pay Damp\u00e9 to dig in the soft g",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 695,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Pull back a loose grave on the right sid",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 396,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Plant a Magic Bean in the soft soil as a",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 557,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Race Damp\u00e9's ghost a second time in his ",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 691,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Light the torches at the bottom with a D",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 396,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Enter the crater from the Death Mountain",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 639,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "A Business Scrub in the crater sells a H",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 792,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Warp to the crater with the Bolero of Fi",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 396,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "After reaching the top of Death Mountain",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 674,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Carry a Cucco up and glide to the blue-r",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 396,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Leave Damp\u00e9's grave the back way after t",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 591,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Collect 50 Gold Skulltula tokens and cla",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 749,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Play the Bombchu Bowling Alley in Castle",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 396,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "At night, find the right white dog (Rich",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 543,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "At night, pay to play the Treasure Chest",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 714,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Carry a Cucco to the left side of the br",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 396,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Glide with a Cucco to the lower area, th",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 530,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "At the Fishing Pond, pay to fish and cat",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 709,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Plant a Magic Bean next to the Lakeside ",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 792,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Get the Golden Scale, then dive to the b",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 396,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Use a Cucco to reach the vines, get a se",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 613,
+    "inView": true
+   }
+  ],
+  "webkit/kid/now/hints": [
+   {
+    "tag": "button",
+    "cls": "btn blue",
+    "name": "Read it to me",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 540,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn",
+    "name": "Map",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 614,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn",
+    "name": "Add a photo to this step",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 614,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "bulb on ",
+    "name": "1 Small hint",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 690,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "bulb  ",
+    "name": "2 Bigger hint",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 690,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read small hint aloud",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 796,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "did",
+    "name": "I did it!",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 411,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read what comes after",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 554,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Now",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Map",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Collect",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Grown-ups",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   null,
+   {
+    "tag": "button",
+    "cls": "btn blue",
+    "name": "Read it to me",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 33,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn",
+    "name": "Map",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 107,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn",
+    "name": "Add a photo to this step",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 107,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "bulb on ",
+    "name": "1 Small hint",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 183,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "bulb  ",
+    "name": "2 Bigger hint",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 183,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read small hint aloud",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 289,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "did",
+    "name": "I did it!",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 411,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read what comes after",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 554,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Now",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Map",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Collect",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Grown-ups",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   null,
+   {
+    "tag": "button",
+    "cls": "btn blue",
+    "name": "Read it to me",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 33,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn",
+    "name": "Map",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 107,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn",
+    "name": "Add a photo to this step",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 107,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "bulb on ",
+    "name": "1 Small hint",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 183,
+    "inView": true
+   }
+  ],
+  "webkit/kid/map/hints": [
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Hyrule Castle",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 195,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Castle Town Market",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 294,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Temple of Time",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 244,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Hyrule Field",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 454,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Lon Lon Ranch",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 549,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Kakariko Village",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 394,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Kakariko Graveyard",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 420,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Death Mountain Trail",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 294,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Goron City",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 221,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Death Mountain Crater",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 195,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Zora's River",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 532,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Zora's Domain",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 558,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Zora's Fountain",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 671,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Kokiri Forest",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 671,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Lost Woods",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 590,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Sacred Forest Meadow",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 714,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Lake Hylia",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 706,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Gerudo Valley",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 481,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Gerudo's Fortress",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 403,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Haunted Wasteland",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 307,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Desert Colossus",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 204,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Great Deku Tree",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 615,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Dodongo's Cavern",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 296,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Jabu-Jabu's Belly",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 642,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Forest Temple",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 676,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Fire Temple",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 196,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Ice Cavern",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 672,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Water Temple",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 676,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Bottom of the Well",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 387,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Shadow Temple",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 421,
+    "inView": true
+   }
+  ],
+  "webkit/kid/collect/hints": [
+   {
+    "tag": "button",
+    "cls": "counter",
+    "name": "0of 36 heart pieces",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 126,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "counter",
+    "name": "0of 100 gold spiders",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 126,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "counter",
+    "name": "0of 13 songs",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 288,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "counter",
+    "name": "0of 5 bottles",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 288,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "counter",
+    "name": "0of 6 Great Fairies",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 451,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "counter",
+    "name": "0of 8 boss hearts",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 451,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Crawl hole in old tower",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 732,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read Crawl hole in old tower",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 738,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Play music with Skull Kids",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 392,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read Play music with Skull Kids",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 398,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Play Saria's Song on stump",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 473,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read Play Saria's Song on stump",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 479,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Damp\u00e9 digs at night",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 598,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read Damp\u00e9 digs at night",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 604,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Pull grave, drop down",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 679,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read Pull grave, drop down",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 685,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Ride bean to ledge",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 760,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read Ride bean to ledge",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 766,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Race Damp\u00e9 again",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 784,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read Race Damp\u00e9 again",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 790,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Bomb the spinning pot",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 392,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read Bomb the spinning pot",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 398,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Climb down the wall net",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 517,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read Climb down the wall net",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 523,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Buy from crater Scrub",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 598,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read Buy from crater Scrub",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 604,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Bean to lava pillar",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 679,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read Bean to lava pillar",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 685,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Owl drops you on roof",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 784,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read Owl drops you on roof",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 790,
+    "inView": true
+   }
+  ],
+  "webkit/parent/now/hints": [
+   {
+    "tag": "button",
+    "cls": "btn blue",
+    "name": "Read it to me",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 390,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn",
+    "name": "Map",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 464,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn",
+    "name": "Add a photo to this step",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 464,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "bulb on ",
+    "name": "1 Small hint",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 540,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "bulb  ",
+    "name": "2 Bigger hint",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 540,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read small hint aloud",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 646,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "did",
+    "name": "I did it!",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 760,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read what comes after",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 554,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Now",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Journey",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Map",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Collect",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Tips",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Settings",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   null,
+   {
+    "tag": "button",
+    "cls": "btn blue",
+    "name": "Read it to me",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 33,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn",
+    "name": "Map",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 107,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn",
+    "name": "Add a photo to this step",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 107,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "bulb on ",
+    "name": "1 Small hint",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 183,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "bulb  ",
+    "name": "2 Bigger hint",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 183,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read small hint aloud",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 289,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "did",
+    "name": "I did it!",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 411,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "btn small",
+    "name": "Read what comes after",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 554,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Now",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Journey",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Map",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Collect",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Tips",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": null,
+    "name": "Settings",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 776,
+    "inView": true
+   },
+   null
+  ],
+  "webkit/parent/map/hints": [
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Hyrule Castle",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 195,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Castle Town Market",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 294,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Temple of Time",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 244,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Hyrule Field",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 454,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Lon Lon Ranch",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 549,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Kakariko Village",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 394,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Kakariko Graveyard",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 420,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Death Mountain Trail",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 294,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Goron City",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 221,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Death Mountain Crater",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 195,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Zora's River",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 532,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Zora's Domain",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 558,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Zora's Fountain",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 671,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Kokiri Forest",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 671,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Lost Woods",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 590,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Sacred Forest Meadow",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 714,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Lake Hylia",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 706,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Gerudo Valley",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 481,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Gerudo's Fortress",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 403,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Haunted Wasteland",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 307,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Desert Colossus",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 204,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Great Deku Tree",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 615,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Dodongo's Cavern",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 296,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Jabu-Jabu's Belly",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 642,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Forest Temple",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 676,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Fire Temple",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 196,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Ice Cavern",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 672,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Water Temple",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 676,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Bottom of the Well",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 387,
+    "inView": true
+   },
+   {
+    "tag": "g",
+    "cls": "area-node",
+    "name": "Shadow Temple",
+    "outline": "none 3px rgb(30, 42, 51)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 421,
+    "inView": true
+   }
+  ],
+  "webkit/parent/collect/hints": [
+   {
+    "tag": "button",
+    "cls": "counter",
+    "name": "0of 36 heart pieces",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 126,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "counter",
+    "name": "0of 100 gold spiders",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 126,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "counter",
+    "name": "0of 13 songs",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 288,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "counter",
+    "name": "0of 5 bottles",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 288,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "counter",
+    "name": "0of 6 Great Fairies",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 451,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "counter",
+    "name": "0of 8 boss hearts",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 451,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Inside the broken building at the back o",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 782,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Stand on the stump near the target area ",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 396,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Stand on the stump next to the lone Skul",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 517,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "At night, pay Damp\u00e9 to dig in the soft g",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 695,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Pull back a loose grave on the right sid",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 396,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Plant a Magic Bean in the soft soil as a",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 556,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Race Damp\u00e9's ghost a second time in his ",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 690,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Light the torches at the bottom with a D",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 396,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Enter the crater from the Death Mountain",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 639,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "A Business Scrub in the crater sells a H",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 792,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Warp to the crater with the Bolero of Fi",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 396,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "After reaching the top of Death Mountain",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 674,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Carry a Cucco up and glide to the blue-r",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 396,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Leave Damp\u00e9's grave the back way after t",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 591,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Collect 50 Gold Skulltula tokens and cla",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 749,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Play the Bombchu Bowling Alley in Castle",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 396,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "At night, find the right white dog (Rich",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 543,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "At night, pay to play the Treasure Chest",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 714,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Carry a Cucco to the left side of the br",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 396,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Glide with a Cucco to the lower area, th",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 530,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "At the Fishing Pond, pay to fish and cat",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 708,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Plant a Magic Bean next to the Lakeside ",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 792,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Get the Golden Scale, then dive to the b",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 396,
+    "inView": true
+   },
+   {
+    "tag": "button",
+    "cls": "tick",
+    "name": "Use a Cucco to reach the vines, get a se",
+    "outline": "solid 4px rgb(11, 79, 138)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 7px",
+    "y": 614,
+    "inView": true
+   }
+  ]
+ },
+ "focusLoss": {
+  "chromium": {
+   "afterTick": "BUTTON.tick Inside the broken building at the back of the ranch, move the crates away from the wall and crawl through the gap to the piece.",
+   "afterPlus": "BUTTON.",
+   "afterHint": "BUTTON.bulb on ",
+   "afterDid": "H2#nowTitle",
+   "toast": {
+    "role": null,
+    "live": null,
+    "text": "Great job! Undo",
+    "freshlyInserted": true
+   },
+   "toastGoneAfter7s": true
+  },
+  "webkit": {
+   "afterTick": "BUTTON.tick Inside the broken building at the back of the ranch, move the crates away from the wall and crawl through the gap to the piece.",
+   "afterPlus": "BUTTON.",
+   "afterHint": "BUTTON.bulb on ",
+   "afterDid": "H2#nowTitle",
+   "toast": {
+    "role": null,
+    "live": null,
+    "text": "Great job! Undo",
+    "freshlyInserted": true
+   },
+   "toastGoneAfter7s": true
+  }
+ },
+ "dialog": {
+  "chromium": {
+   "attrs": {
+    "modal": "true",
+    "labelledby": "dlgTitle",
+    "label": null
+   },
+   "focusOnOpen": "Add to Home Screen\n   This keeps Taner's progress safe and lets the guide open with no internet.\n   Open this page in Safari.Tap the Share button (square with an arrow up).Scroll down and tap Add to Home Screen.Tap Add. Then open the guide from the new icon.\n   Ticks made here in Safari don't move to the Home Screen app by themselves. If you already ticked some, tap \"Save progress backup\" in Settings first, then \"Restore\" inside the new app.\n   Got it",
+   "focusStaysInDialogOnTab": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "backgroundInert": true,
+   "closedByEscape": true,
+   "focusAfterClose": "BUTTON homeguide"
+  },
+  "webkit": {
+   "attrs": {
+    "modal": "true",
+    "labelledby": "dlgTitle",
+    "label": null
+   },
+   "focusOnOpen": "Add to Home Screen\n   This keeps Taner's progress safe and lets the guide open with no internet.\n   Open this page in Safari.Tap the Share button (square with an arrow up).Scroll down and tap Add to Home Screen.Tap Add. Then open the guide from the new icon.\n   Ticks made here in Safari don't move to the Home Screen app by themselves. If you already ticked some, tap \"Save progress backup\" in Settings first, then \"Restore\" inside the new app.\n   Got it",
+   "focusStaysInDialogOnTab": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "backgroundInert": true,
+   "closedByEscape": true,
+   "focusAfterClose": "BUTTON homeguide"
+  }
+ },
+ "mapAX": {
+  "svgImgNode": 0,
+  "svgChildIds": null,
+  "buttonsExposed": [
+   "Hyrule Castle",
+   "Castle Town Market",
+   "Temple of Time",
+   "Hyrule Field",
+   "Lon Lon Ranch",
+   "Kakariko Village",
+   "Kakariko Graveyard",
+   "Death Mountain Trail",
+   "Goron City",
+   "Death Mountain Crater",
+   "Zora's River",
+   "Zora's Domain",
+   "Zora's Fountain",
+   "Kokiri Forest",
+   "Lost Woods",
+   "Sacred Forest Meadow",
+   "Lake Hylia",
+   "Gerudo Valley",
+   "Gerudo's Fortress",
+   "Haunted Wasteland",
+   "Desert Colossus",
+   "Great Deku Tree",
+   "Dodongo's Cavern",
+   "Jabu-Jabu's Belly",
+   "Forest Temple",
+   "Fire Temple",
+   "Ice Cavern",
+   "Water Temple",
+   "Bottom of the Well",
+   "Shadow Temple",
+   "Spirit Temple",
+   "Gerudo Training Ground",
+   "Ganon's Castle",
+   "Now",
+   "Journey",
+   "Map",
+   "Collect",
+   "Tips",
+   "Settings",
+   "Hyrule Castle",
+   "Castle Town Market",
+   "Temple of Time",
+   "Hyrule Field",
+   "Lon Lon Ranch",
+   "Kakariko Village",
+   "Kakariko Graveyard",
+   "Death Mountain Trail",
+   "Goron City",
+   "Death Mountain Crater",
+   "Zora's River",
+   "Zora's Domain",
+   "Zora's Fountain",
+   "Kokiri Forest",
+   "Lost Woods",
+   "Sacred Forest Meadow",
+   "Lake Hylia",
+   "Gerudo Valley",
+   "Gerudo's Fortress",
+   "Haunted Wasteland",
+   "Desert Colossus"
+  ],
+  "focusableNodes": 33,
+  "nodeFocusStyle": "auto 5px rgb(16, 16, 16)"
+ },
+ "reducedMotion": {
+  "pulseAnimation": "none",
+  "smoothScrollInCode": true
+ },
+ "zoom": {
+  "iphone@200%/kid/now": {
+   "hScroll": false,
+   "scrollW": 195,
+   "tabsH": 65,
+   "topH": 54,
+   "vh": 422,
+   "clippedTabLabels": [],
+   "overflowEls": [],
+   "tabButtonOnScreen": true,
+   "tabRects": [
+    "now:6-52",
+    "map:52-98",
+    "collect:98-143",
+    "settings:143-189"
+   ]
+  },
+  "iphone@200%/kid/map": {
+   "hScroll": false,
+   "scrollW": 195,
+   "tabsH": 65,
+   "topH": 54,
+   "vh": 422,
+   "clippedTabLabels": [],
+   "overflowEls": [],
+   "tabButtonOnScreen": true,
+   "tabRects": [
+    "now:6-52",
+    "map:52-98",
+    "collect:98-143",
+    "settings:143-189"
+   ]
+  },
+  "iphone@200%/kid/collect": {
+   "hScroll": true,
+   "scrollW": 353,
+   "tabsH": 65,
+   "topH": 54,
+   "vh": 422,
+   "clippedTabLabels": [],
+   "overflowEls": [
+    "BUTTON.btn small",
+    "BUTTON.btn small",
+    "BUTTON.btn small",
+    "BUTTON.btn small",
+    "BUTTON.btn small"
+   ],
+   "tabButtonOnScreen": true,
+   "tabRects": [
+    "now:6-52",
+    "map:52-98",
+    "collect:98-143",
+    "settings:143-189"
+   ]
+  },
+  "iphone@200%/kid/settings": {
+   "hScroll": false,
+   "scrollW": 195,
+   "tabsH": 65,
+   "topH": 54,
+   "vh": 422,
+   "clippedTabLabels": [],
+   "overflowEls": [],
+   "tabButtonOnScreen": true,
+   "tabRects": [
+    "now:6-52",
+    "map:52-98",
+    "collect:98-143",
+    "settings:143-189"
+   ]
+  },
+  "iphone@200%/parent/now": {
+   "hScroll": false,
+   "scrollW": 195,
+   "tabsH": 65,
+   "topH": 54,
+   "vh": 422,
+   "clippedTabLabels": [],
+   "overflowEls": [],
+   "tabButtonOnScreen": true,
+   "tabRects": [
+    "now:6-44",
+    "journey:44-82",
+    "map:82-120",
+    "collect:120-158",
+    "tips:158-196",
+    "settings:196-234"
+   ]
+  },
+  "iphone@200%/parent/journey": {
+   "hScroll": false,
+   "scrollW": 195,
+   "tabsH": 65,
+   "topH": 54,
+   "vh": 422,
+   "clippedTabLabels": [],
+   "overflowEls": [
+    "DIV.",
+    "H3.h4",
+    "DIV.",
+    "DIV.note",
+    "UL."
+   ],
+   "tabButtonOnScreen": true,
+   "tabRects": [
+    "now:6-44",
+    "journey:44-82",
+    "map:82-120",
+    "collect:120-158",
+    "tips:158-196",
+    "settings:196-234"
+   ]
+  },
+  "iphone@200%/parent/collect": {
+   "hScroll": true,
+   "scrollW": 291,
+   "tabsH": 65,
+   "topH": 54,
+   "vh": 422,
+   "clippedTabLabels": [],
+   "overflowEls": [
+    "DIV.pm",
+    "BUTTON.",
+    "DIV.pm",
+    "B.",
+    "BUTTON."
+   ],
+   "tabButtonOnScreen": true,
+   "tabRects": [
+    "now:6-44",
+    "journey:44-82",
+    "map:82-120",
+    "collect:120-158",
+    "tips:158-196",
+    "settings:196-234"
+   ]
+  },
+  "iphone@200%/parent/tips": {
+   "hScroll": false,
+   "scrollW": 195,
+   "tabsH": 65,
+   "topH": 54,
+   "vh": 422,
+   "clippedTabLabels": [],
+   "overflowEls": [],
+   "tabButtonOnScreen": false,
+   "tabRects": [
+    "now:6-44",
+    "journey:44-82",
+    "map:82-120",
+    "collect:120-158",
+    "tips:158-196",
+    "settings:196-234"
+   ]
+  },
+  "iphone@200%/parent/settings": {
+   "hScroll": false,
+   "scrollW": 195,
+   "tabsH": 65,
+   "topH": 54,
+   "vh": 422,
+   "clippedTabLabels": [],
+   "overflowEls": [],
+   "tabButtonOnScreen": false,
+   "tabRects": [
+    "now:6-44",
+    "journey:44-82",
+    "map:82-120",
+    "collect:120-158",
+    "tips:158-196",
+    "settings:196-234"
+   ]
+  },
+  "ipad@200%/kid/now": {
+   "hScroll": false,
+   "scrollW": 410,
+   "tabsH": 77,
+   "topH": 54,
+   "vh": 590,
+   "clippedTabLabels": [],
+   "overflowEls": [],
+   "tabButtonOnScreen": true,
+   "tabRects": [
+    "now:6-106",
+    "map:106-205",
+    "collect:205-305",
+    "settings:305-404"
+   ]
+  },
+  "ipad@200%/kid/map": {
+   "hScroll": false,
+   "scrollW": 410,
+   "tabsH": 77,
+   "topH": 54,
+   "vh": 590,
+   "clippedTabLabels": [],
+   "overflowEls": [],
+   "tabButtonOnScreen": true,
+   "tabRects": [
+    "now:6-106",
+    "map:106-205",
+    "collect:205-305",
+    "settings:305-404"
+   ]
+  },
+  "ipad@200%/kid/collect": {
+   "hScroll": false,
+   "scrollW": 410,
+   "tabsH": 77,
+   "topH": 54,
+   "vh": 590,
+   "clippedTabLabels": [],
+   "overflowEls": [],
+   "tabButtonOnScreen": true,
+   "tabRects": [
+    "now:6-106",
+    "map:106-205",
+    "collect:205-305",
+    "settings:305-404"
+   ]
+  },
+  "ipad@200%/kid/settings": {
+   "hScroll": false,
+   "scrollW": 410,
+   "tabsH": 77,
+   "topH": 54,
+   "vh": 590,
+   "clippedTabLabels": [],
+   "overflowEls": [],
+   "tabButtonOnScreen": true,
+   "tabRects": [
+    "now:6-106",
+    "map:106-205",
+    "collect:205-305",
+    "settings:305-404"
+   ]
+  },
+  "ipad@200%/parent/now": {
+   "hScroll": false,
+   "scrollW": 410,
+   "tabsH": 77,
+   "topH": 54,
+   "vh": 590,
+   "clippedTabLabels": [],
+   "overflowEls": [],
+   "tabButtonOnScreen": true,
+   "tabRects": [
+    "now:6-72",
+    "journey:72-139",
+    "map:139-205",
+    "collect:205-271",
+    "tips:271-338",
+    "settings:338-404"
+   ]
+  },
+  "ipad@200%/parent/journey": {
+   "hScroll": false,
+   "scrollW": 410,
+   "tabsH": 77,
+   "topH": 54,
+   "vh": 590,
+   "clippedTabLabels": [],
+   "overflowEls": [
+    "A.",
+    "A.",
+    "A.",
+    "A.",
+    "A."
+   ],
+   "tabButtonOnScreen": true,
+   "tabRects": [
+    "now:6-72",
+    "journey:72-139",
+    "map:139-205",
+    "collect:205-271",
+    "tips:271-338",
+    "settings:338-404"
+   ]
+  },
+  "ipad@200%/parent/collect": {
+   "hScroll": false,
+   "scrollW": 410,
+   "tabsH": 77,
+   "topH": 54,
+   "vh": 590,
+   "clippedTabLabels": [],
+   "overflowEls": [],
+   "tabButtonOnScreen": true,
+   "tabRects": [
+    "now:6-72",
+    "journey:72-139",
+    "map:139-205",
+    "collect:205-271",
+    "tips:271-338",
+    "settings:338-404"
+   ]
+  },
+  "ipad@200%/parent/tips": {
+   "hScroll": false,
+   "scrollW": 410,
+   "tabsH": 77,
+   "topH": 54,
+   "vh": 590,
+   "clippedTabLabels": [],
+   "overflowEls": [],
+   "tabButtonOnScreen": true,
+   "tabRects": [
+    "now:6-72",
+    "journey:72-139",
+    "map:139-205",
+    "collect:205-271",
+    "tips:271-338",
+    "settings:338-404"
+   ]
+  },
+  "ipad@200%/parent/settings": {
+   "hScroll": false,
+   "scrollW": 410,
+   "tabsH": 77,
+   "topH": 54,
+   "vh": 590,
+   "clippedTabLabels": [],
+   "overflowEls": [],
+   "tabButtonOnScreen": true,
+   "tabRects": [
+    "now:6-72",
+    "journey:72-139",
+    "map:139-205",
+    "collect:205-271",
+    "tips:271-338",
+    "settings:338-404"
+   ]
+  }
+ }
+}

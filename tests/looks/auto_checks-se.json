@@ -1,0 +1,187 @@
+{
+ "se-kid-map": {
+  "overflowX": 0,
+  "wide": [],
+  "small": [
+   "A. \"Zelda Maps (OoT Remake)\" 230x21",
+   "A. \"Zelda Maps - Heart Pieces la\" 279x21",
+   "A. \"Zelda Maps - Gold Skulltulas\" 299x21",
+   "A. \"Gamer Guides interactive map\" 265x21",
+   "A. \"Zelda Universe remake hub\" 240x21"
+  ],
+  "clipped": []
+ },
+ "se-kid-map-overlaps": [
+  "label \"Temple of Time\" overlaps label \"Mountain Trail\"",
+  "label \"Temple of Time\" overlaps marker dodongo",
+  "label \"Hyrule Field\" overlaps marker lonlon",
+  "label \"Kakariko\" overlaps marker well",
+  "label \"Zora's River\" overlaps label \"Zora's Domain\"",
+  "label \"Fountain\" overlaps marker jabu",
+  "label \"Fountain\" overlaps marker ice",
+  "label \"Kokiri Forest\" overlaps marker dekutree",
+  "label \"Lake Hylia\" overlaps marker water",
+  "label \"Fortress\" overlaps marker gtg",
+  "label \"Colossus\" overlaps marker spirit"
+ ],
+ "se-kid-big-map": {
+  "overflowX": 0,
+  "wide": [],
+  "small": [
+   "A. \"Zelda Maps (OoT Remake)\" 268x25",
+   "A. \"Gamer Guides interactive map\" 309x25",
+   "A. \"Zelda Universe remake hub\" 280x25"
+  ],
+  "clipped": []
+ },
+ "se-kid-big-map-overlaps": [
+  "label \"Temple of Time\" overlaps label \"Mountain Trail\"",
+  "label \"Temple of Time\" overlaps marker dodongo",
+  "label \"Hyrule Field\" overlaps marker lonlon",
+  "label \"Kakariko\" overlaps marker well",
+  "label \"Zora's River\" overlaps label \"Zora's Domain\"",
+  "label \"Fountain\" overlaps marker jabu",
+  "label \"Fountain\" overlaps marker ice",
+  "label \"Kokiri Forest\" overlaps marker dekutree",
+  "label \"Lake Hylia\" overlaps marker water",
+  "label \"Fortress\" overlaps marker gtg",
+  "label \"Colossus\" overlaps marker spirit"
+ ],
+ "se-parent-map": {
+  "overflowX": 0,
+  "wide": [],
+  "small": [
+   "A. \"Zelda Maps (OoT Remake)\" 230x21",
+   "A. \"Zelda Maps - Heart Pieces la\" 279x21",
+   "A. \"Zelda Maps - Gold Skulltulas\" 299x21",
+   "A. \"Gamer Guides interactive map\" 265x21",
+   "A. \"Zelda Universe remake hub\" 240x21"
+  ],
+  "clipped": []
+ },
+ "se-parent-map-overlaps": [
+  "label \"Temple of Time\" overlaps label \"Mountain Trail\"",
+  "label \"Temple of Time\" overlaps marker dodongo",
+  "label \"Hyrule Field\" overlaps marker lonlon",
+  "label \"Kakariko\" overlaps marker well",
+  "label \"Zora's River\" overlaps label \"Zora's Domain\"",
+  "label \"Fountain\" overlaps marker jabu",
+  "label \"Fountain\" overlaps marker ice",
+  "label \"Kokiri Forest\" overlaps marker dekutree",
+  "label \"Lake Hylia\" overlaps marker water",
+  "label \"Fortress\" overlaps marker gtg",
+  "label \"Colossus\" overlaps marker spirit"
+ ],
+ "se-parent-settings": {
+  "overflowX": 0,
+  "wide": [],
+  "small": [
+   "INPUT. \"\" 30x30"
+  ],
+  "clipped": []
+ },
+ "se-parent-journey": {
+  "overflowX": 0,
+  "wide": [
+   "A. www.zeldaxtreme.com/ocarina-of right=475",
+   "A. gameriv.com/the-legend-of-zeld right=378",
+   "A. gamertagmythras.com/blog/zelda right=493",
+   "A. www.keengamer.com/articles/gui right=397",
+   "A. www.keengamer.com/articles/gui right=557",
+   "A. zeldaspeedruns.com/articles/oc right=516",
+   "A. finalboss.io/zelda-oot-switch- right=382",
+   "A. www.theclick.gg/?p=102956 right=382",
+   "A. www.videogameschronicle.com/gu right=565",
+   "A. raiderking.com/ocarina-of-time right=421",
+   "A. finalboss.io/ocarina-of-time-s right=397",
+   "A. www.zeldaspeedruns.com/article right=554"
+  ],
+  "small": [
+   "SUMMARY. \"Sources\" 73x21",
+   "A. \"www.theclick.gg/?p=102956\" 126x38",
+   "A. \"ocarinaremaster.wiki.fextral\" 429x17",
+   "A. \"ocarinaremaster.wiki.fextral\" 422x17"
+  ],
+  "clipped": [
+   "DETAILS.chapter  sw=354 cw=347",
+   "DIV. sw=219 cw=73",
+   "DIV. sw=121 cw=73",
+   "DIV. sw=237 cw=73",
+   "DIV.step  sw=354 cw=347",
+   "DIV. sw=260 cw=73",
+   "DIV. sw=301 cw=73",
+   "DIV. sw=126 cw=73",
+   "DIV. sw=309 cw=73",
+   "DIV. sw=165 cw=73",
+   "DIV. sw=140 cw=73",
+   "DIV. sw=298 cw=73"
+  ]
+ },
+ "se-parent-big-map": {
+  "overflowX": 0,
+  "wide": [],
+  "small": [
+   "A. \"Zelda Maps (OoT Remake)\" 268x25",
+   "A. \"Gamer Guides interactive map\" 309x25",
+   "A. \"Zelda Universe remake hub\" 280x25"
+  ],
+  "clipped": []
+ },
+ "se-parent-big-map-overlaps": [
+  "label \"Temple of Time\" overlaps label \"Mountain Trail\"",
+  "label \"Temple of Time\" overlaps marker dodongo",
+  "label \"Hyrule Field\" overlaps marker lonlon",
+  "label \"Kakariko\" overlaps marker well",
+  "label \"Zora's River\" overlaps label \"Zora's Domain\"",
+  "label \"Fountain\" overlaps marker jabu",
+  "label \"Fountain\" overlaps marker ice",
+  "label \"Kokiri Forest\" overlaps marker dekutree",
+  "label \"Lake Hylia\" overlaps marker water",
+  "label \"Fortress\" overlaps marker gtg",
+  "label \"Colossus\" overlaps marker spirit"
+ ],
+ "se-parent-big-settings": {
+  "overflowX": 0,
+  "wide": [],
+  "small": [
+   "INPUT. \"\" 30x30"
+  ],
+  "clipped": []
+ },
+ "se-parent-big-journey": {
+  "overflowX": 0,
+  "wide": [
+   "A. www.zeldaxtreme.com/ocarina-of right=526",
+   "A. zeldaspeedruns.com/articles/oc right=574",
+   "A. www.keengamer.com/articles/gui right=623",
+   "A. gamertagmythras.com/blog/zelda right=548",
+   "A. www.keengamer.com/articles/gui right=448",
+   "A. zeldaspeedruns.com/articles/oc right=399",
+   "A. finalboss.io/zelda-oot-switch- right=418",
+   "A. gameriv.com/the-legend-of-zeld right=413",
+   "A. www.videogameschronicle.com/gu right=457",
+   "A. raiderking.com/ocarina-of-time right=463",
+   "A. www.zeldaspeedruns.com/article right=444",
+   "A. ocarinaremaster.wiki.fextralif right=597"
+  ],
+  "small": [
+   "SUMMARY. \"Sources\" 85x24",
+   "A. \"ocarinaremaster.wiki.fextral\" 501x20",
+   "A. \"ocarinaremaster.wiki.fextral\" 492x20"
+  ],
+  "clipped": [
+   "DETAILS.chapter  sw=354 cw=347",
+   "DIV. sw=255 cw=85",
+   "DIV. sw=142 cw=85",
+   "DIV. sw=277 cw=85",
+   "DIV.step  sw=354 cw=347",
+   "DIV. sw=303 cw=85",
+   "DIV. sw=352 cw=85",
+   "DIV. sw=147 cw=85",
+   "DIV. sw=361 cw=85",
+   "DIV. sw=192 cw=85",
+   "DIV. sw=164 cw=85",
+   "DIV. sw=348 cw=85"
+  ]
+ }
+}

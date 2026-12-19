@@ -1,0 +1,6 @@
+tests/shots/
+tests/looks/shots/
+tests/a11y/shots/
+tests/a11y/node_modules/
+tests/**/*.log
+__pycache__/

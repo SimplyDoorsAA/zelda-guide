@@ -1,0 +1,722 @@
+{
+ "iphone-kid-map": {
+  "overflowX": 0,
+  "wide": [],
+  "small": [
+   "A. \"Zelda Maps (OoT Remake)\" 230x21",
+   "A. \"Zelda Maps - Heart Pieces la\" 279x21",
+   "A. \"Zelda Maps - Gold Skulltulas\" 299x21",
+   "A. \"Gamer Guides interactive map\" 265x21",
+   "A. \"Zelda Universe remake hub\" 240x21",
+   "A. \"KeenGamer heart piece list (\" 321x21"
+  ],
+  "clipped": []
+ },
+ "iphone-kid-map-overlaps": [
+  "label \"Temple of Time\" overlaps label \"Mountain Trail\"",
+  "label \"Temple of Time\" overlaps marker dodongo",
+  "label \"Hyrule Field\" overlaps marker lonlon",
+  "label \"Kakariko\" overlaps marker well",
+  "label \"Zora's River\" overlaps label \"Zora's Domain\"",
+  "label \"Fountain\" overlaps marker jabu",
+  "label \"Fountain\" overlaps marker ice",
+  "label \"Kokiri Forest\" overlaps marker dekutree",
+  "label \"Lake Hylia\" overlaps marker water",
+  "label \"Fortress\" overlaps marker gtg",
+  "label \"Colossus\" overlaps marker spirit"
+ ],
+ "iphone-kid-big-map": {
+  "overflowX": 0,
+  "wide": [],
+  "small": [
+   "A. \"Zelda Maps (OoT Remake)\" 268x25",
+   "A. \"Zelda Maps - Heart Pieces la\" 326x25",
+   "A. \"Gamer Guides interactive map\" 309x25",
+   "A. \"Zelda Universe remake hub\" 280x25"
+  ],
+  "clipped": []
+ },
+ "iphone-kid-big-map-overlaps": [
+  "label \"Temple of Time\" overlaps label \"Mountain Trail\"",
+  "label \"Temple of Time\" overlaps marker dodongo",
+  "label \"Hyrule Field\" overlaps marker lonlon",
+  "label \"Kakariko\" overlaps marker well",
+  "label \"Zora's River\" overlaps label \"Zora's Domain\"",
+  "label \"Fountain\" overlaps marker jabu",
+  "label \"Fountain\" overlaps marker ice",
+  "label \"Kokiri Forest\" overlaps marker dekutree",
+  "label \"Lake Hylia\" overlaps marker water",
+  "label \"Fortress\" overlaps marker gtg",
+  "label \"Colossus\" overlaps marker spirit"
+ ],
+ "iphone-parent-map": {
+  "overflowX": 0,
+  "wide": [],
+  "small": [
+   "A. \"Zelda Maps (OoT Remake)\" 230x21",
+   "A. \"Zelda Maps - Heart Pieces la\" 279x21",
+   "A. \"Zelda Maps - Gold Skulltulas\" 299x21",
+   "A. \"Gamer Guides interactive map\" 265x21",
+   "A. \"Zelda Universe remake hub\" 240x21",
+   "A. \"KeenGamer heart piece list (\" 321x21"
+  ],
+  "clipped": []
+ },
+ "iphone-parent-map-overlaps": [
+  "label \"Temple of Time\" overlaps label \"Mountain Trail\"",
+  "label \"Temple of Time\" overlaps marker dodongo",
+  "label \"Hyrule Field\" overlaps marker lonlon",
+  "label \"Kakariko\" overlaps marker well",
+  "label \"Zora's River\" overlaps label \"Zora's Domain\"",
+  "label \"Fountain\" overlaps marker jabu",
+  "label \"Fountain\" overlaps marker ice",
+  "label \"Kokiri Forest\" overlaps marker dekutree",
+  "label \"Lake Hylia\" overlaps marker water",
+  "label \"Fortress\" overlaps marker gtg",
+  "label \"Colossus\" overlaps marker spirit"
+ ],
+ "iphone-parent-settings": {
+  "overflowX": 0,
+  "wide": [],
+  "small": [
+   "INPUT. \"\" 30x30"
+  ],
+  "clipped": []
+ },
+ "iphone-parent-journey": {
+  "overflowX": 0,
+  "wide": [
+   "A. www.zeldaxtreme.com/ocarina-of right=475",
+   "A. gamertagmythras.com/blog/zelda right=493",
+   "A. www.keengamer.com/articles/gui right=397",
+   "A. www.keengamer.com/articles/gui right=557",
+   "A. zeldaspeedruns.com/articles/oc right=516",
+   "A. www.videogameschronicle.com/gu right=565",
+   "A. raiderking.com/ocarina-of-time right=421",
+   "A. finalboss.io/ocarina-of-time-s right=397",
+   "A. www.zeldaspeedruns.com/article right=554",
+   "A. ocarinaremaster.wiki.fextralif right=685",
+   "A. www.zeldaspeedruns.com/article right=394",
+   "A. ocarinaremaster.wiki.fextralif right=678"
+  ],
+  "small": [
+   "SUMMARY. \"Sources\" 73x21",
+   "A. \"www.theclick.gg/?p=102956\" 126x38",
+   "A. \"ocarinaremaster.wiki.fextral\" 429x17",
+   "A. \"ocarinaremaster.wiki.fextral\" 422x17"
+  ],
+  "clipped": [
+   "DIV. sw=219 cw=73",
+   "DIV. sw=121 cw=73",
+   "DIV. sw=237 cw=73",
+   "DIV. sw=260 cw=73",
+   "DIV. sw=301 cw=73",
+   "DIV. sw=126 cw=73",
+   "DIV. sw=309 cw=73",
+   "DIV. sw=165 cw=73",
+   "DIV. sw=140 cw=73",
+   "DIV. sw=298 cw=73",
+   "DIV. sw=429 cw=73",
+   "DIV. sw=422 cw=73"
+  ]
+ },
+ "iphone-parent-big-map": {
+  "overflowX": 0,
+  "wide": [],
+  "small": [
+   "A. \"Zelda Maps (OoT Remake)\" 268x25",
+   "A. \"Zelda Maps - Heart Pieces la\" 326x25",
+   "A. \"Gamer Guides interactive map\" 309x25",
+   "A. \"Zelda Universe remake hub\" 280x25"
+  ],
+  "clipped": []
+ },
+ "iphone-parent-big-map-overlaps": [
+  "label \"Temple of Time\" overlaps label \"Mountain Trail\"",
+  "label \"Temple of Time\" overlaps marker dodongo",
+  "label \"Hyrule Field\" overlaps marker lonlon",
+  "label \"Kakariko\" overlaps marker well",
+  "label \"Zora's River\" overlaps label \"Zora's Domain\"",
+  "label \"Fountain\" overlaps marker jabu",
+  "label \"Fountain\" overlaps marker ice",
+  "label \"Kokiri Forest\" overlaps marker dekutree",
+  "label \"Lake Hylia\" overlaps marker water",
+  "label \"Fortress\" overlaps marker gtg",
+  "label \"Colossus\" overlaps marker spirit"
+ ],
+ "iphone-parent-big-settings": {
+  "overflowX": 0,
+  "wide": [],
+  "small": [
+   "INPUT. \"\" 30x30"
+  ],
+  "clipped": []
+ },
+ "iphone-parent-big-journey": {
+  "overflowX": 0,
+  "wide": [
+   "A. www.zeldaxtreme.com/ocarina-of right=526",
+   "A. gameriv.com/the-legend-of-zeld right=413",
+   "A. gamertagmythras.com/blog/zelda right=548",
+   "A. zeldaspeedruns.com/articles/oc right=574",
+   "A. www.keengamer.com/articles/gui right=623",
+   "A. finalboss.io/zelda-oot-switch- right=418",
+   "A. www.theclick.gg/?p=102956 right=418",
+   "A. www.videogameschronicle.com/gu right=632",
+   "A. raiderking.com/ocarina-of-time right=463",
+   "A. finalboss.io/ocarina-of-time-s right=435",
+   "A. www.zeldaspeedruns.com/article right=619",
+   "A. ocarinaremaster.wiki.fextralif right=772"
+  ],
+  "small": [
+   "SUMMARY. \"Sources\" 85x24",
+   "A. \"ocarinaremaster.wiki.fextral\" 501x20",
+   "A. \"ocarinaremaster.wiki.fextral\" 492x20"
+  ],
+  "clipped": [
+   "DIV. sw=255 cw=85",
+   "DIV. sw=142 cw=85",
+   "DIV. sw=277 cw=85",
+   "DIV. sw=303 cw=85",
+   "DIV. sw=352 cw=85",
+   "DIV. sw=147 cw=85",
+   "DIV. sw=361 cw=85",
+   "DIV. sw=192 cw=85",
+   "DIV. sw=164 cw=85",
+   "DIV. sw=348 cw=85",
+   "DIV. sw=501 cw=85",
+   "DIV. sw=492 cw=85"
+  ]
+ },
+ "iphone-land-kid-map": {
+  "overflowX": 0,
+  "wide": [],
+  "small": [
+   "A. \"Zelda Maps (OoT Remake)\" 230x21",
+   "A. \"Zelda Maps - Heart Pieces la\" 279x21",
+   "A. \"Zelda Maps - Gold Skulltulas\" 299x21",
+   "A. \"Gamer Guides interactive map\" 265x21",
+   "A. \"Zelda Universe remake hub\" 240x21",
+   "A. \"RPG Site 100% walkthrough (r\" 328x21",
+   "A. \"KeenGamer heart piece list (\" 321x21",
+   "A. \"KeenGamer Gold Skulltula lis\" 343x21"
+  ],
+  "clipped": []
+ },
+ "iphone-land-kid-map-overlaps": [
+  "label \"Temple of Time\" overlaps label \"Mountain Trail\"",
+  "label \"Temple of Time\" overlaps marker dodongo",
+  "label \"Hyrule Field\" overlaps marker lonlon",
+  "label \"Kakariko\" overlaps marker well",
+  "label \"Zora's River\" overlaps label \"Zora's Domain\"",
+  "label \"Fountain\" overlaps marker jabu",
+  "label \"Fountain\" overlaps marker ice",
+  "label \"Kokiri Forest\" overlaps marker dekutree",
+  "label \"Lake Hylia\" overlaps marker water",
+  "label \"Fortress\" overlaps marker gtg",
+  "label \"Colossus\" overlaps marker spirit"
+ ],
+ "iphone-land-kid-big-map": {
+  "overflowX": 0,
+  "wide": [],
+  "small": [
+   "A. \"Zelda Maps (OoT Remake)\" 268x25",
+   "A. \"Zelda Maps - Heart Pieces la\" 326x25",
+   "A. \"Zelda Maps - Gold Skulltulas\" 349x25",
+   "A. \"Gamer Guides interactive map\" 309x25",
+   "A. \"Zelda Universe remake hub\" 280x25",
+   "A. \"RPG Site 100% walkthrough (r\" 382x25",
+   "A. \"KeenGamer heart piece list (\" 374x25",
+   "A. \"KeenGamer Gold Skulltula lis\" 400x25"
+  ],
+  "clipped": []
+ },
+ "iphone-land-kid-big-map-overlaps": [
+  "label \"Temple of Time\" overlaps label \"Mountain Trail\"",
+  "label \"Temple of Time\" overlaps marker dodongo",
+  "label \"Hyrule Field\" overlaps marker lonlon",
+  "label \"Kakariko\" overlaps marker well",
+  "label \"Zora's River\" overlaps label \"Zora's Domain\"",
+  "label \"Fountain\" overlaps marker jabu",
+  "label \"Fountain\" overlaps marker ice",
+  "label \"Kokiri Forest\" overlaps marker dekutree",
+  "label \"Lake Hylia\" overlaps marker water",
+  "label \"Fortress\" overlaps marker gtg",
+  "label \"Colossus\" overlaps marker spirit"
+ ],
+ "iphone-land-parent-map": {
+  "overflowX": 0,
+  "wide": [],
+  "small": [
+   "A. \"Zelda Maps (OoT Remake)\" 230x21",
+   "A. \"Zelda Maps - Heart Pieces la\" 279x21",
+   "A. \"Zelda Maps - Gold Skulltulas\" 299x21",
+   "A. \"Gamer Guides interactive map\" 265x21",
+   "A. \"Zelda Universe remake hub\" 240x21",
+   "A. \"RPG Site 100% walkthrough (r\" 328x21",
+   "A. \"KeenGamer heart piece list (\" 321x21",
+   "A. \"KeenGamer Gold Skulltula lis\" 343x21"
+  ],
+  "clipped": []
+ },
+ "iphone-land-parent-map-overlaps": [
+  "label \"Temple of Time\" overlaps label \"Mountain Trail\"",
+  "label \"Temple of Time\" overlaps marker dodongo",
+  "label \"Hyrule Field\" overlaps marker lonlon",
+  "label \"Kakariko\" overlaps marker well",
+  "label \"Zora's River\" overlaps label \"Zora's Domain\"",
+  "label \"Fountain\" overlaps marker jabu",
+  "label \"Fountain\" overlaps marker ice",
+  "label \"Kokiri Forest\" overlaps marker dekutree",
+  "label \"Lake Hylia\" overlaps marker water",
+  "label \"Fortress\" overlaps marker gtg",
+  "label \"Colossus\" overlaps marker spirit"
+ ],
+ "iphone-land-parent-settings": {
+  "overflowX": 0,
+  "wide": [],
+  "small": [
+   "INPUT. \"\" 30x30"
+  ],
+  "clipped": []
+ },
+ "iphone-land-parent-journey": {
+  "overflowX": 0,
+  "wide": [],
+  "small": [
+   "SUMMARY. \"Sources\" 73x21",
+   "A. \"www.theclick.gg/?p=102956\" 126x38",
+   "A. \"ocarinaremaster.wiki.fextral\" 429x17",
+   "A. \"ocarinaremaster.wiki.fextral\" 422x17"
+  ],
+  "clipped": [
+   "DIV. sw=219 cw=73",
+   "DIV. sw=121 cw=73",
+   "DIV. sw=237 cw=73",
+   "DIV. sw=260 cw=73",
+   "DIV. sw=301 cw=73",
+   "DIV. sw=126 cw=73",
+   "DIV. sw=309 cw=73",
+   "DIV. sw=165 cw=73",
+   "DIV. sw=140 cw=73",
+   "DIV. sw=298 cw=73",
+   "DIV. sw=429 cw=73",
+   "DIV. sw=422 cw=73"
+  ]
+ },
+ "iphone-land-parent-big-map": {
+  "overflowX": 0,
+  "wide": [],
+  "small": [
+   "A. \"Zelda Maps (OoT Remake)\" 268x25",
+   "A. \"Zelda Maps - Heart Pieces la\" 326x25",
+   "A. \"Zelda Maps - Gold Skulltulas\" 349x25",
+   "A. \"Gamer Guides interactive map\" 309x25",
+   "A. \"Zelda Universe remake hub\" 280x25",
+   "A. \"RPG Site 100% walkthrough (r\" 382x25",
+   "A. \"KeenGamer heart piece list (\" 374x25",
+   "A. \"KeenGamer Gold Skulltula lis\" 400x25"
+  ],
+  "clipped": []
+ },
+ "iphone-land-parent-big-map-overlaps": [
+  "label \"Temple of Time\" overlaps label \"Mountain Trail\"",
+  "label \"Temple of Time\" overlaps marker dodongo",
+  "label \"Hyrule Field\" overlaps marker lonlon",
+  "label \"Kakariko\" overlaps marker well",
+  "label \"Zora's River\" overlaps label \"Zora's Domain\"",
+  "label \"Fountain\" overlaps marker jabu",
+  "label \"Fountain\" overlaps marker ice",
+  "label \"Kokiri Forest\" overlaps marker dekutree",
+  "label \"Lake Hylia\" overlaps marker water",
+  "label \"Fortress\" overlaps marker gtg",
+  "label \"Colossus\" overlaps marker spirit"
+ ],
+ "iphone-land-parent-big-settings": {
+  "overflowX": 0,
+  "wide": [],
+  "small": [
+   "INPUT. \"\" 30x30"
+  ],
+  "clipped": []
+ },
+ "iphone-land-parent-big-journey": {
+  "overflowX": 0,
+  "wide": [
+   "A. ocarinaremaster.wiki.fextralif right=893",
+   "A. ocarinaremaster.wiki.fextralif right=885"
+  ],
+  "small": [
+   "SUMMARY. \"Sources\" 85x24",
+   "A. \"ocarinaremaster.wiki.fextral\" 501x20",
+   "A. \"ocarinaremaster.wiki.fextral\" 492x20"
+  ],
+  "clipped": [
+   "DIV. sw=255 cw=85",
+   "DIV. sw=142 cw=85",
+   "DIV. sw=277 cw=85",
+   "DIV. sw=303 cw=85",
+   "DIV. sw=352 cw=85",
+   "DIV. sw=147 cw=85",
+   "DIV. sw=361 cw=85",
+   "DIV. sw=192 cw=85",
+   "DIV. sw=164 cw=85",
+   "DIV. sw=348 cw=85",
+   "DIV. sw=501 cw=85",
+   "DIV. sw=492 cw=85"
+  ]
+ },
+ "ipad-kid-map": {
+  "overflowX": 0,
+  "wide": [],
+  "small": [
+   "A. \"Zelda Maps (OoT Remake)\" 230x21",
+   "A. \"Zelda Maps - Heart Pieces la\" 279x21",
+   "A. \"Zelda Maps - Gold Skulltulas\" 299x21",
+   "A. \"Gamer Guides interactive map\" 265x21",
+   "A. \"Zelda Universe remake hub\" 240x21",
+   "A. \"RPG Site 100% walkthrough (r\" 328x21",
+   "A. \"KeenGamer heart piece list (\" 321x21",
+   "A. \"KeenGamer Gold Skulltula lis\" 343x21"
+  ],
+  "clipped": []
+ },
+ "ipad-kid-map-overlaps": [
+  "label \"Temple of Time\" overlaps label \"Mountain Trail\"",
+  "label \"Temple of Time\" overlaps marker dodongo",
+  "label \"Hyrule Field\" overlaps marker lonlon",
+  "label \"Kakariko\" overlaps marker well",
+  "label \"Zora's River\" overlaps label \"Zora's Domain\"",
+  "label \"Fountain\" overlaps marker jabu",
+  "label \"Fountain\" overlaps marker ice",
+  "label \"Kokiri Forest\" overlaps marker dekutree",
+  "label \"Lake Hylia\" overlaps marker water",
+  "label \"Fortress\" overlaps marker gtg",
+  "label \"Colossus\" overlaps marker spirit"
+ ],
+ "ipad-kid-big-map": {
+  "overflowX": 0,
+  "wide": [],
+  "small": [
+   "A. \"Zelda Maps (OoT Remake)\" 268x25",
+   "A. \"Zelda Maps - Heart Pieces la\" 326x25",
+   "A. \"Zelda Maps - Gold Skulltulas\" 349x25",
+   "A. \"Gamer Guides interactive map\" 309x25",
+   "A. \"Zelda Universe remake hub\" 280x25",
+   "A. \"RPG Site 100% walkthrough (r\" 382x25",
+   "A. \"KeenGamer heart piece list (\" 374x25",
+   "A. \"KeenGamer Gold Skulltula lis\" 400x25"
+  ],
+  "clipped": []
+ },
+ "ipad-kid-big-map-overlaps": [
+  "label \"Temple of Time\" overlaps label \"Mountain Trail\"",
+  "label \"Temple of Time\" overlaps marker dodongo",
+  "label \"Hyrule Field\" overlaps marker lonlon",
+  "label \"Kakariko\" overlaps marker well",
+  "label \"Zora's River\" overlaps label \"Zora's Domain\"",
+  "label \"Fountain\" overlaps marker jabu",
+  "label \"Fountain\" overlaps marker ice",
+  "label \"Kokiri Forest\" overlaps marker dekutree",
+  "label \"Lake Hylia\" overlaps marker water",
+  "label \"Fortress\" overlaps marker gtg",
+  "label \"Colossus\" overlaps marker spirit"
+ ],
+ "ipad-parent-map": {
+  "overflowX": 0,
+  "wide": [],
+  "small": [
+   "A. \"Zelda Maps (OoT Remake)\" 230x21",
+   "A. \"Zelda Maps - Heart Pieces la\" 279x21",
+   "A. \"Zelda Maps - Gold Skulltulas\" 299x21",
+   "A. \"Gamer Guides interactive map\" 265x21",
+   "A. \"Zelda Universe remake hub\" 240x21",
+   "A. \"RPG Site 100% walkthrough (r\" 328x21",
+   "A. \"KeenGamer heart piece list (\" 321x21",
+   "A. \"KeenGamer Gold Skulltula lis\" 343x21"
+  ],
+  "clipped": []
+ },
+ "ipad-parent-map-overlaps": [
+  "label \"Temple of Time\" overlaps label \"Mountain Trail\"",
+  "label \"Temple of Time\" overlaps marker dodongo",
+  "label \"Hyrule Field\" overlaps marker lonlon",
+  "label \"Kakariko\" overlaps marker well",
+  "label \"Zora's River\" overlaps label \"Zora's Domain\"",
+  "label \"Fountain\" overlaps marker jabu",
+  "label \"Fountain\" overlaps marker ice",
+  "label \"Kokiri Forest\" overlaps marker dekutree",
+  "label \"Lake Hylia\" overlaps marker water",
+  "label \"Fortress\" overlaps marker gtg",
+  "label \"Colossus\" overlaps marker spirit"
+ ],
+ "ipad-parent-settings": {
+  "overflowX": 0,
+  "wide": [],
+  "small": [
+   "INPUT. \"\" 30x30"
+  ],
+  "clipped": []
+ },
+ "ipad-parent-journey": {
+  "overflowX": 0,
+  "wide": [],
+  "small": [
+   "SUMMARY. \"Sources\" 73x21",
+   "A. \"www.theclick.gg/?p=102956\" 126x38",
+   "A. \"ocarinaremaster.wiki.fextral\" 429x17",
+   "A. \"ocarinaremaster.wiki.fextral\" 422x17"
+  ],
+  "clipped": [
+   "DIV. sw=219 cw=73",
+   "DIV. sw=121 cw=73",
+   "DIV. sw=237 cw=73",
+   "DIV. sw=260 cw=73",
+   "DIV. sw=301 cw=73",
+   "DIV. sw=126 cw=73",
+   "DIV. sw=309 cw=73",
+   "DIV. sw=165 cw=73",
+   "DIV. sw=140 cw=73",
+   "DIV. sw=298 cw=73",
+   "DIV. sw=429 cw=73",
+   "DIV. sw=422 cw=73"
+  ]
+ },
+ "ipad-parent-big-map": {
+  "overflowX": 0,
+  "wide": [],
+  "small": [
+   "A. \"Zelda Maps (OoT Remake)\" 268x25",
+   "A. \"Zelda Maps - Heart Pieces la\" 326x25",
+   "A. \"Zelda Maps - Gold Skulltulas\" 349x25",
+   "A. \"Gamer Guides interactive map\" 309x25",
+   "A. \"Zelda Universe remake hub\" 280x25",
+   "A. \"RPG Site 100% walkthrough (r\" 382x25",
+   "A. \"KeenGamer heart piece list (\" 374x25",
+   "A. \"KeenGamer Gold Skulltula lis\" 400x25"
+  ],
+  "clipped": []
+ },
+ "ipad-parent-big-map-overlaps": [
+  "label \"Temple of Time\" overlaps label \"Mountain Trail\"",
+  "label \"Temple of Time\" overlaps marker dodongo",
+  "label \"Hyrule Field\" overlaps marker lonlon",
+  "label \"Kakariko\" overlaps marker well",
+  "label \"Zora's River\" overlaps label \"Zora's Domain\"",
+  "label \"Fountain\" overlaps marker jabu",
+  "label \"Fountain\" overlaps marker ice",
+  "label \"Kokiri Forest\" overlaps marker dekutree",
+  "label \"Lake Hylia\" overlaps marker water",
+  "label \"Fortress\" overlaps marker gtg",
+  "label \"Colossus\" overlaps marker spirit"
+ ],
+ "ipad-parent-big-settings": {
+  "overflowX": 0,
+  "wide": [],
+  "small": [
+   "INPUT. \"\" 30x30"
+  ],
+  "clipped": []
+ },
+ "ipad-parent-big-journey": {
+  "overflowX": 0,
+  "wide": [
+   "A. ocarinaremaster.wiki.fextralif right=893",
+   "A. ocarinaremaster.wiki.fextralif right=885"
+  ],
+  "small": [
+   "SUMMARY. \"Sources\" 85x24",
+   "A. \"ocarinaremaster.wiki.fextral\" 501x20",
+   "A. \"ocarinaremaster.wiki.fextral\" 492x20"
+  ],
+  "clipped": [
+   "DIV. sw=255 cw=85",
+   "DIV. sw=142 cw=85",
+   "DIV. sw=277 cw=85",
+   "DIV. sw=303 cw=85",
+   "DIV. sw=352 cw=85",
+   "DIV. sw=147 cw=85",
+   "DIV. sw=361 cw=85",
+   "DIV. sw=192 cw=85",
+   "DIV. sw=164 cw=85",
+   "DIV. sw=348 cw=85",
+   "DIV. sw=501 cw=85",
+   "DIV. sw=492 cw=85"
+  ]
+ },
+ "ipad-land-kid-map": {
+  "overflowX": 0,
+  "wide": [],
+  "small": [
+   "A. \"Zelda Maps (OoT Remake)\" 230x21",
+   "A. \"Zelda Maps - Heart Pieces la\" 279x21",
+   "A. \"Zelda Maps - Gold Skulltulas\" 299x21",
+   "A. \"Gamer Guides interactive map\" 265x21",
+   "A. \"Zelda Universe remake hub\" 240x21",
+   "A. \"RPG Site 100% walkthrough (r\" 328x21",
+   "A. \"KeenGamer heart piece list (\" 321x21",
+   "A. \"KeenGamer Gold Skulltula lis\" 343x21"
+  ],
+  "clipped": []
+ },
+ "ipad-land-kid-map-overlaps": [
+  "label \"Temple of Time\" overlaps label \"Mountain Trail\"",
+  "label \"Temple of Time\" overlaps marker dodongo",
+  "label \"Hyrule Field\" overlaps marker lonlon",
+  "label \"Kakariko\" overlaps marker well",
+  "label \"Zora's River\" overlaps label \"Zora's Domain\"",
+  "label \"Fountain\" overlaps marker jabu",
+  "label \"Fountain\" overlaps marker ice",
+  "label \"Kokiri Forest\" overlaps marker dekutree",
+  "label \"Lake Hylia\" overlaps marker water",
+  "label \"Fortress\" overlaps marker gtg",
+  "label \"Colossus\" overlaps marker spirit"
+ ],
+ "ipad-land-kid-big-map": {
+  "overflowX": 0,
+  "wide": [],
+  "small": [
+   "A. \"Zelda Maps (OoT Remake)\" 268x25",
+   "A. \"Zelda Maps - Heart Pieces la\" 326x25",
+   "A. \"Zelda Maps - Gold Skulltulas\" 349x25",
+   "A. \"Gamer Guides interactive map\" 309x25",
+   "A. \"Zelda Universe remake hub\" 280x25",
+   "A. \"RPG Site 100% walkthrough (r\" 382x25",
+   "A. \"KeenGamer heart piece list (\" 374x25",
+   "A. \"KeenGamer Gold Skulltula lis\" 400x25"
+  ],
+  "clipped": []
+ },
+ "ipad-land-kid-big-map-overlaps": [
+  "label \"Temple of Time\" overlaps label \"Mountain Trail\"",
+  "label \"Temple of Time\" overlaps marker dodongo",
+  "label \"Hyrule Field\" overlaps marker lonlon",
+  "label \"Kakariko\" overlaps marker well",
+  "label \"Zora's River\" overlaps label \"Zora's Domain\"",
+  "label \"Fountain\" overlaps marker jabu",
+  "label \"Fountain\" overlaps marker ice",
+  "label \"Kokiri Forest\" overlaps marker dekutree",
+  "label \"Lake Hylia\" overlaps marker water",
+  "label \"Fortress\" overlaps marker gtg",
+  "label \"Colossus\" overlaps marker spirit"
+ ],
+ "ipad-land-parent-map": {
+  "overflowX": 0,
+  "wide": [],
+  "small": [
+   "A. \"Zelda Maps (OoT Remake)\" 230x21",
+   "A. \"Zelda Maps - Heart Pieces la\" 279x21",
+   "A. \"Zelda Maps - Gold Skulltulas\" 299x21",
+   "A. \"Gamer Guides interactive map\" 265x21",
+   "A. \"Zelda Universe remake hub\" 240x21",
+   "A. \"RPG Site 100% walkthrough (r\" 328x21",
+   "A. \"KeenGamer heart piece list (\" 321x21",
+   "A. \"KeenGamer Gold Skulltula lis\" 343x21"
+  ],
+  "clipped": []
+ },
+ "ipad-land-parent-map-overlaps": [
+  "label \"Temple of Time\" overlaps label \"Mountain Trail\"",
+  "label \"Temple of Time\" overlaps marker dodongo",
+  "label \"Hyrule Field\" overlaps marker lonlon",
+  "label \"Kakariko\" overlaps marker well",
+  "label \"Zora's River\" overlaps label \"Zora's Domain\"",
+  "label \"Fountain\" overlaps marker jabu",
+  "label \"Fountain\" overlaps marker ice",
+  "label \"Kokiri Forest\" overlaps marker dekutree",
+  "label \"Lake Hylia\" overlaps marker water",
+  "label \"Fortress\" overlaps marker gtg",
+  "label \"Colossus\" overlaps marker spirit"
+ ],
+ "ipad-land-parent-settings": {
+  "overflowX": 0,
+  "wide": [],
+  "small": [
+   "INPUT. \"\" 30x30"
+  ],
+  "clipped": []
+ },
+ "ipad-land-parent-journey": {
+  "overflowX": 0,
+  "wide": [],
+  "small": [
+   "SUMMARY. \"Sources\" 73x21",
+   "A. \"www.theclick.gg/?p=102956\" 126x38",
+   "A. \"ocarinaremaster.wiki.fextral\" 429x17",
+   "A. \"ocarinaremaster.wiki.fextral\" 422x17"
+  ],
+  "clipped": [
+   "DIV. sw=219 cw=73",
+   "DIV. sw=121 cw=73",
+   "DIV. sw=237 cw=73",
+   "DIV. sw=260 cw=73",
+   "DIV. sw=301 cw=73",
+   "DIV. sw=126 cw=73",
+   "DIV. sw=309 cw=73",
+   "DIV. sw=165 cw=73",
+   "DIV. sw=140 cw=73",
+   "DIV. sw=298 cw=73",
+   "DIV. sw=429 cw=73",
+   "DIV. sw=422 cw=73"
+  ]
+ },
+ "ipad-land-parent-big-map": {
+  "overflowX": 0,
+  "wide": [],
+  "small": [
+   "A. \"Zelda Maps (OoT Remake)\" 268x25",
+   "A. \"Zelda Maps - Heart Pieces la\" 326x25",
+   "A. \"Zelda Maps - Gold Skulltulas\" 349x25",
+   "A. \"Gamer Guides interactive map\" 309x25",
+   "A. \"Zelda Universe remake hub\" 280x25",
+   "A. \"RPG Site 100% walkthrough (r\" 382x25",
+   "A. \"KeenGamer heart piece list (\" 374x25",
+   "A. \"KeenGamer Gold Skulltula lis\" 400x25"
+  ],
+  "clipped": []
+ },
+ "ipad-land-parent-big-map-overlaps": [
+  "label \"Temple of Time\" overlaps label \"Mountain Trail\"",
+  "label \"Temple of Time\" overlaps marker dodongo",
+  "label \"Hyrule Field\" overlaps marker lonlon",
+  "label \"Kakariko\" overlaps marker well",
+  "label \"Zora's River\" overlaps label \"Zora's Domain\"",
+  "label \"Fountain\" overlaps marker jabu",
+  "label \"Fountain\" overlaps marker ice",
+  "label \"Kokiri Forest\" overlaps marker dekutree",
+  "label \"Lake Hylia\" overlaps marker water",
+  "label \"Fortress\" overlaps marker gtg",
+  "label \"Colossus\" overlaps marker spirit"
+ ],
+ "ipad-land-parent-big-settings": {
+  "overflowX": 0,
+  "wide": [],
+  "small": [
+   "INPUT. \"\" 30x30"
+  ],
+  "clipped": []
+ },
+ "ipad-land-parent-big-journey": {
+  "overflowX": 0,
+  "wide": [],
+  "small": [
+   "SUMMARY. \"Sources\" 85x24",
+   "A. \"ocarinaremaster.wiki.fextral\" 501x20",
+   "A. \"ocarinaremaster.wiki.fextral\" 492x20"
+  ],
+  "clipped": [
+   "DIV. sw=255 cw=85",
+   "DIV. sw=142 cw=85",
+   "DIV. sw=277 cw=85",
+   "DIV. sw=303 cw=85",
+   "DIV. sw=352 cw=85",
+   "DIV. sw=147 cw=85",
+   "DIV. sw=361 cw=85",
+   "DIV. sw=192 cw=85",
+   "DIV. sw=164 cw=85",
+   "DIV. sw=348 cw=85",
+   "DIV. sw=501 cw=85",
+   "DIV. sw=492 cw=85"
+  ]
+ }
+}

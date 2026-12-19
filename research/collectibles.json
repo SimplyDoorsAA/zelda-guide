@@ -1,0 +1,1771 @@
+{
+ "changes": [
+  {
+   "topic": "Jump button",
+   "text": "Link can now jump whenever you press X. In the old game he only hopped off ledges by himself. Holding A after a roll makes him run faster.",
+   "confidence": "high",
+   "sources": [
+    "https://zeldacentral.com/games/ocarina-of-time-remake/changes-from-the-original/",
+    "https://allthings.how/ocarina-of-time-remake-every-change-from-the-n64-original-switch-2/",
+    "https://kotaku.com/15-changes-in-the-legend-of-zelda-ocarina-of-time-remake-2000738354"
+   ]
+  },
+  {
+   "topic": "Camera and controls",
+   "text": "The right stick moves the camera freely everywhere. Items go on a quick-select bar used with ZR, and the boots and Lens go on D-pad shortcuts. ZL is the lock-on button.",
+   "confidence": "high",
+   "sources": [
+    "https://zeldacentral.com/games/ocarina-of-time-remake/changes-from-the-original/",
+    "https://allthings.how/ocarina-of-time-remake-every-change-from-the-n64-original-switch-2/",
+    "https://kotaku.com/15-changes-in-the-legend-of-zelda-ocarina-of-time-remake-2000738354"
+   ]
+  },
+  {
+   "topic": "Swimming",
+   "text": "Link swims properly now, including under water, with a short air bar. You no longer need the Iron Boots trick just to move under water.",
+   "confidence": "medium",
+   "sources": [
+    "https://kotaku.com/15-changes-in-the-legend-of-zelda-ocarina-of-time-remake-2000738354"
+   ]
+  },
+  {
+   "topic": "Echo Gem",
+   "text": "Getting 20 Gold Skulltula tokens now gives the Echo Gem instead of the old Stone of Agony. Equip it and it chimes, flashes and rumbles when a Gold Skulltula is close, faster as you get nearer.",
+   "confidence": "high",
+   "sources": [
+    "https://zeldacentral.com/games/ocarina-of-time-remake/changes-from-the-original/",
+    "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-vs-original-differences",
+    "https://www.ocarinaoftimeremake.com/remake-vs-original",
+    "https://www.rpgsite.net/guide/21634-the-legend-zelda-ocarina-time-remake-gold-skulltula-locations-guide-all-100-token-locations",
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-gold-skulltula-locations-all-100-and-rewards/"
+   ]
+  },
+  {
+   "topic": "Removed item",
+   "text": "The Stone of Agony is gone (the Echo Gem took its place). In the Water Temple, the Small Key under the middle tower (pagoda) and the locked door it opened were taken out. Master Quest is also not in this version.",
+   "confidence": "medium",
+   "sources": [
+    "https://zeldacentral.com/games/ocarina-of-time-remake/changes-from-the-original/",
+    "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-vs-original-differences",
+    "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-dungeon-changes",
+    "https://www.ocarinaoftimeremake.com/remake-vs-original"
+   ],
+   "note": "Which 'removed key item' the reports mean is not certain: Stone of Agony is confirmed by many sources; the pagoda key removal comes from Zelda Wiki via one site."
+  },
+  {
+   "topic": "Water Temple rework",
+   "text": "Same three water levels, still changed by playing Zelda's Lullaby at Triforce marks. The Iron Boots are on the D-pad so no menu trips, some walls are see-through lattice so you can see the next room, and guides report fewer Small Keys (about 4).",
+   "confidence": "medium",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-water-temple-what-changed-and-how-to-beat/",
+    "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-dungeon-changes",
+    "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-vs-original-differences"
+   ],
+   "note": "Key count: 4 reported by several walkthroughs vs 6 in N64; not confirmed by Nintendo."
+  },
+  {
+   "topic": "Hall of Fallen Foes",
+   "text": "New boss rematch area that replaces the 3DS Boss Challenge. It opens after you beat the Forest Temple boss and the owl or Sheik tells you about it. Then sleep in a bed with a green glow (for example Link's house, the Kakariko lodge, or the hut by the Lake Hylia lab). Inside are monster statues and timed boss rematches. Prizes are mostly trophies for Link's room.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-how-to-unlock-the-hall-of-fallen-foes/",
+    "https://zeldacentral.com/games/ocarina-of-time-remake/changes-from-the-original/",
+    "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-vs-original-differences"
+   ],
+   "note": "Exact unlock point is reported differently (after Forest Temple vs after waking Saria). Zeldacentral mentions only the Lake Hylia bed."
+  },
+  {
+   "topic": "Great Fairy offerings",
+   "text": "Each of the six Great Fairies now asks for rupees first: 25, 50, 100, 200, 300 and 500 (1,175 total). In the old game they were free. The first magic meter and Din's Fire both come from the Death Mountain summit fairy.",
+   "confidence": "high",
+   "sources": [
+    "https://zeldacentral.com/games/ocarina-of-time-remake/changes-from-the-original/",
+    "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-collectibles-changes",
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-great-fairy-locations-rewards-and-costs/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-great-fairy-fountain-locations-and-rewards/",
+    "https://www.videogameschronicle.com/guide/zelda-ocarina-of-time-great-fairy-fountain-locations/"
+   ]
+  },
+  {
+   "topic": "Bigger wallets",
+   "text": "You start with a 200-rupee wallet (was 99). The Adult's Wallet holds 500 (10 tokens) and the Giant's Wallet holds 1,000 (30 tokens). Some prices went up too.",
+   "confidence": "high",
+   "sources": [
+    "https://zeldacentral.com/games/ocarina-of-time-remake/changes-from-the-original/",
+    "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-vs-original-differences",
+    "https://www.rpgsite.net/guide/21634-the-legend-zelda-ocarina-time-remake-gold-skulltula-locations-guide-all-100-token-locations",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-item-bag-upgrade-locations/"
+   ]
+  },
+  {
+   "topic": "Five bottles",
+   "text": "There are now 5 Empty Bottles instead of 4. The new one comes from catching a runaway bug in the Castle Town Potion Shop.",
+   "confidence": "high",
+   "sources": [
+    "https://zeldacentral.com/games/ocarina-of-time-remake/changes-from-the-original/",
+    "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-collectibles-changes",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-empty-bottle-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-5-empty-bottle-locations/",
+    "https://www.ocarinaoftimeremake.com/remake-vs-original"
+   ]
+  },
+  {
+   "topic": "Big Poes",
+   "text": "The Poe Collector pays 30 rupees per Big Poe and gives a bottle after 5 (was 10). Turning in all 10 gives a Gold Rupee. In Hyrule Field, look for a log or fence in purple mist with a lantern on it, and jump it on Epona to make a Big Poe appear.",
+   "confidence": "high",
+   "sources": [
+    "https://zeldacentral.com/games/ocarina-of-time-remake/changes-from-the-original/",
+    "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-collectibles-changes",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-empty-bottle-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-5-empty-bottle-locations/"
+   ]
+  },
+  {
+   "topic": "Heart Pieces",
+   "text": "Still 36 Heart Pieces and 8 boss Heart Containers, but some moved. The Ice Cavern piece and the Hyrule Field underwater-grotto piece are gone; new ones are a time-travel chest in Hyrule Field and a Death Mountain Crater Business Scrub. The Graveyard grave piece no longer needs the Sun's Song. You press A to pick pieces up (no grabbing with Boomerang or Hookshot).",
+   "confidence": "high",
+   "sources": [
+    "https://zeldacentral.com/games/ocarina-of-time-remake/changes-from-the-original/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/",
+    "https://www.ocarinaoftimeremake.com/remake-vs-original"
+   ]
+  },
+  {
+   "topic": "Gold Skulltulas",
+   "text": "Still 100. A handful moved (Zora's River, Lake Hylia, Lon Lon Ranch, Hyrule Field, Water Temple, Deku Tree). One hit kills them now. Night-only spots show a faint gold web in the daytime, and trees or crates with one often shake or drop leaves.",
+   "confidence": "medium",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-gold-skulltula-locations-all-100-and-rewards/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-100-gold-skulltula-locations/",
+    "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-collectibles-changes",
+    "https://www.rpgsite.net/guide/21634-the-legend-zelda-ocarina-time-remake-gold-skulltula-locations-guide-all-100-token-locations"
+   ],
+   "note": "Exact list of moved spiders differs between sites; the brief's '18 new/moved' figure was not confirmed by any source found."
+  },
+  {
+   "topic": "Maps and minimap",
+   "text": "Towns like Castle Town get a minimap, and the map screen counts Heart Pieces and Gold Skulltulas found in each area. Hyrule Field has a new shape and a marsh corner; Haunted Wasteland is now called Mirage Desert and Sacred Forest Meadow is called Sacred Grove.",
+   "confidence": "medium",
+   "sources": [
+    "https://zeldacentral.com/games/ocarina-of-time-remake/changes-from-the-original/",
+    "https://kotaku.com/15-changes-in-the-legend-of-zelda-ocarina-of-time-remake-2000738354",
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-gold-skulltula-locations-all-100-and-rewards/"
+   ]
+  },
+  {
+   "topic": "Navi and Fairy's Thoughts",
+   "text": "Navi's tips pop up in small boxes instead of stopping the game. New 'Fairy's Thoughts' spots (walls, rocks, trees) give extra hints, separate from Gossip Stones.",
+   "confidence": "high",
+   "sources": [
+    "https://zeldacentral.com/games/ocarina-of-time-remake/changes-from-the-original/",
+    "https://allthings.how/ocarina-of-time-remake-every-change-from-the-n64-original-switch-2/",
+    "https://www.ocarinaoftimeremake.com/remake-vs-original"
+   ]
+  },
+  {
+   "topic": "Threads of Time quest log",
+   "text": "A new pause-menu log lists story chapters and side quests and tells you your current goal. Great for 'what do I do now?' moments.",
+   "confidence": "high",
+   "sources": [
+    "https://zeldacentral.com/games/ocarina-of-time-remake/changes-from-the-original/",
+    "https://allthings.how/ocarina-of-time-remake-every-change-from-the-n64-original-switch-2/"
+   ]
+  },
+  {
+   "topic": "Ocarina and microphone",
+   "text": "Songs now use L, R, Y, X and A (a Classic layout is in settings). A Songbook keeps the notes for every song you learn. You can also hum or play a real instrument into the Switch 2 microphone if Ocarina Voice Input is turned on in settings; buttons always work too.",
+   "confidence": "medium",
+   "sources": [
+    "https://zeldacentral.com/games/ocarina-of-time-remake/changes-from-the-original/",
+    "https://allthings.how/ocarina-of-time-remake-every-change-from-the-n64-original-switch-2/",
+    "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-vs-original-differences",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-ocarina-songs-and-where-to-learn-them/",
+    "https://kotaku.com/15-changes-in-the-legend-of-zelda-ocarina-of-time-remake-2000738354"
+   ]
+  },
+  {
+   "topic": "Time of day",
+   "text": "Day and night now keep moving inside towns and dungeons. Sleeping in a bed changes the time and heals you; the Sun's Song still flips day and night.",
+   "confidence": "high",
+   "sources": [
+    "https://zeldacentral.com/games/ocarina-of-time-remake/changes-from-the-original/",
+    "https://allthings.how/ocarina-of-time-remake-every-change-from-the-n64-original-switch-2/",
+    "https://kotaku.com/15-changes-in-the-legend-of-zelda-ocarina-of-time-remake-2000738354"
+   ]
+  },
+  {
+   "topic": "Zelda Notes phone app",
+   "text": "Free feature in the Nintendo Switch App on a phone (needs the same Nintendo Account and internet, no paid membership). It has a map that marks collectibles and ticks off the ones you found, Gossip Quest picture hunts, a daily play record, a phone ocarina, a big quiz, and boss times. Needs game version 1.1.1 or later.",
+   "confidence": "high",
+   "sources": [
+    "https://www.notebookcheck.net/Zelda-Ocarina-of-Time-gets-a-day-one-patch-on-Switch-2-adding-Zelda-Notes-support.1442297.0.html",
+    "https://www.nintendolife.com/news/2026/11/the-legend-of-zelda-ocarina-of-time-switch-2-updated-version-1-1-2-here-are-the-patch-notes",
+    "https://www.ocarinaoftimeremake.com/remake-vs-original"
+   ],
+   "note": "ocarinaoftimeremake.com says it has an interactive map; Notebookcheck says it has no map or collectible tracker."
+  },
+  {
+   "topic": "Game updates",
+   "text": "Version 1.1.1 (Nov 4, 2026, day-one) added Zelda Notes support. Version 1.1.2 (Nov 25, 2026) fixed a bug where the 'Malon's Friend' quest (getting Epona) could get stuck; installing it lets a stuck save continue. Keep the game updated.",
+   "confidence": "high",
+   "sources": [
+    "https://www.nintendolife.com/news/2026/11/the-legend-of-zelda-ocarina-of-time-switch-2-updated-version-1-1-2-here-are-the-patch-notes",
+    "https://www.techloy.com/how-to-fix-ocarina-of-time-malons-friend-bug/",
+    "https://www.notebookcheck.net/Zelda-Ocarina-of-Time-gets-a-day-one-patch-on-Switch-2-adding-Zelda-Notes-support.1442297.0.html"
+   ]
+  },
+  {
+   "topic": "Other small changes",
+   "text": "Business Scrub Seeds are new: use one (even in a dungeon) to call a traveling Business Scrub shop. Rupees and items that enemies drop no longer disappear. The owl no longer asks trick questions. The Lens of Truth is now worn like goggles. The 40-token reward is now 20 Bombchus, and Bombchu Bowling costs 10 rupees per round.",
+   "confidence": "medium",
+   "sources": [
+    "https://zeldacentral.com/games/ocarina-of-time-remake/changes-from-the-original/",
+    "https://kotaku.com/15-changes-in-the-legend-of-zelda-ocarina-of-time-remake-2000738354",
+    "https://www.rpgsite.net/guide/21634-the-legend-zelda-ocarina-time-remake-gold-skulltula-locations-guide-all-100-token-locations",
+    "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-collectibles-changes"
+   ]
+  }
+ ],
+ "heartPieces": [
+  {
+   "id": "hp01",
+   "area": "lonlon",
+   "age": "child",
+   "kid": "Crawl hole in old tower",
+   "text": "Inside the broken building at the back of the ranch, move the crates away from the wall and crawl through the gap to the piece.",
+   "needs": [],
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ]
+  },
+  {
+   "id": "hp02",
+   "area": "lostwoods",
+   "age": "child",
+   "kid": "Play music with Skull Kids",
+   "text": "Stand on the stump near the target area and copy the notes the two Skull Kids play.",
+   "needs": [
+    "Ocarina"
+   ],
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ]
+  },
+  {
+   "id": "hp03",
+   "area": "lostwoods",
+   "age": "child",
+   "kid": "Play Saria's Song on stump",
+   "text": "Stand on the stump next to the lone Skull Kid and play Saria's Song for him.",
+   "needs": [
+    "Ocarina",
+    "Saria's Song"
+   ],
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ]
+  },
+  {
+   "id": "hp04",
+   "area": "graveyard",
+   "age": "child",
+   "kid": "Dampé digs at night",
+   "text": "At night, pay Dampé to dig in the soft ground. Keep paying until he digs up the Heart Piece; it is random.",
+   "needs": [
+    "Rupees"
+   ],
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ]
+  },
+  {
+   "id": "hp05",
+   "area": "graveyard",
+   "age": "either",
+   "kid": "Pull grave, drop down",
+   "text": "Pull back a loose grave on the right side at the back of the graveyard and drop in. The chest is already there; no Sun's Song needed now.",
+   "needs": [],
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ],
+   "note": "Changed from N64: Sun's Song no longer needed."
+  },
+  {
+   "id": "hp06",
+   "area": "goroncity",
+   "age": "child",
+   "kid": "Bomb the spinning pot",
+   "text": "Light the torches at the bottom with a Deku Stick, then drop a lit bomb into the spinning Goron pot from the walkway above. Keep trying until it stops on the smiling face.",
+   "needs": [
+    "Deku Stick",
+    "Bombs"
+   ],
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ]
+  },
+  {
+   "id": "hp07",
+   "area": "dmcrater",
+   "age": "either",
+   "kid": "Climb down the wall net",
+   "text": "Enter the crater from the Death Mountain Trail, go left, and climb down the metal net to a small alcove with the piece.",
+   "needs": [],
+   "confidence": "medium",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ],
+   "note": "Sources differ on what is needed: one says full health, one lists Goron Tunic and Hookshot as adult."
+  },
+  {
+   "id": "hp08",
+   "area": "dmcrater",
+   "age": "child",
+   "kid": "Buy from crater Scrub",
+   "text": "A Business Scrub in the crater sells a Heart Piece for 100 rupees. Bounce its nut back with your shield (or stun it) and then buy it. Child only.",
+   "needs": [
+    "Shield",
+    "100 Rupees"
+   ],
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ],
+   "note": "New in the remake."
+  },
+  {
+   "id": "hp09",
+   "area": "kakariko",
+   "age": "either",
+   "kid": "Owl drops you on roof",
+   "text": "After reaching the top of Death Mountain, ride the owl back down. He lands you on a roof in Kakariko; hop down to the lower roof behind Impa's house to grab the piece. As an adult the Hookshot also works.",
+   "needs": [
+    "Reach Death Mountain summit"
+   ],
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ]
+  },
+  {
+   "id": "hp10",
+   "area": "kakariko",
+   "age": "either",
+   "kid": "Talk to man on roof",
+   "text": "Carry a Cucco up and glide to the blue-roofed house, then talk to the man sitting on the roof. As an adult you can use the Hookshot.",
+   "needs": [
+    "Cucco or Hookshot"
+   ],
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ]
+  },
+  {
+   "id": "hp11",
+   "area": "castletown",
+   "age": "child",
+   "kid": "Win Bombchu Bowling",
+   "text": "Play the Bombchu Bowling Alley in Castle Town. Win rounds until the Heart Piece is the prize.",
+   "needs": [
+    "Rupees"
+   ],
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ]
+  },
+  {
+   "id": "hp12",
+   "area": "castletown",
+   "age": "child",
+   "kid": "Bring lost dog home",
+   "text": "At night, find the right white dog (Richard) in the back alley and lead him to the woman who owns him.",
+   "needs": [],
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ]
+  },
+  {
+   "id": "hp13",
+   "area": "gerudovalley",
+   "age": "child",
+   "kid": "Fly a Cucco to chest",
+   "text": "Carry a Cucco to the left side of the bridge and glide down to the ledge with a chest.",
+   "needs": [
+    "Cucco"
+   ],
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ]
+  },
+  {
+   "id": "hp14",
+   "area": "gerudovalley",
+   "age": "child",
+   "kid": "Behind the waterfall",
+   "text": "Glide with a Cucco to the lower area, then take the steps behind the waterfall to the piece.",
+   "needs": [
+    "Cucco"
+   ],
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ]
+  },
+  {
+   "id": "hp15",
+   "area": "lakehylia",
+   "age": "child",
+   "kid": "Catch a big fish",
+   "text": "At the Fishing Pond, pay to fish and catch a big fish as a child (about 50 cm or more).",
+   "needs": [
+    "Rupees"
+   ],
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ],
+   "note": "Exact size: VGC says over 50 cm; KeenGamer confirmed 55 cm worked."
+  },
+  {
+   "id": "hp16",
+   "area": "zorasriver",
+   "age": "child",
+   "kid": "Cucco to tall pillar",
+   "text": "Use a Cucco to reach the vines, get a second Cucco from the grotto up top, and glide to the high rock pillar. As an adult a Magic Bean plant also works.",
+   "needs": [
+    "Cucco"
+   ],
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ]
+  },
+  {
+   "id": "hp17",
+   "area": "zorasriver",
+   "age": "child",
+   "kid": "Cucco to high ledge",
+   "text": "Carry a Cucco up near Zora's Domain and glide to the high ledge on the wall.",
+   "needs": [
+    "Cucco"
+   ],
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ]
+  },
+  {
+   "id": "hp18",
+   "area": "zorasdomain",
+   "age": "child",
+   "kid": "Light all the torches",
+   "text": "Light every torch from King Zora's room down to the waterfall with a Deku Stick. A chest with the piece appears behind the waterfall.",
+   "needs": [
+    "Deku Stick"
+   ],
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ]
+  },
+  {
+   "id": "hp19",
+   "area": "zorasriver",
+   "age": "child",
+   "kid": "Song of Storms for frogs",
+   "text": "Stand on the log by the frogs and play the Song of Storms.",
+   "needs": [
+    "Song of Storms"
+   ],
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ]
+  },
+  {
+   "id": "hp20",
+   "area": "zorasriver",
+   "age": "child",
+   "kid": "Frog song game",
+   "text": "Play Zelda's Lullaby, Saria's Song, Epona's Song, Sun's Song and Song of Time to the frogs, then play the notes as each frog lights up.",
+   "needs": [
+    "Ocarina",
+    "5 songs"
+   ],
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ]
+  },
+  {
+   "id": "hp21",
+   "area": "castletown",
+   "age": "child",
+   "kid": "Treasure chest game",
+   "text": "At night, pay to play the Treasure Chest Shop. Pick the right chest in each room; the last prize is the piece. The Lens of Truth makes it easy.",
+   "needs": [
+    "Rupees",
+    "Lens of Truth (helps)"
+   ],
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ]
+  },
+  {
+   "id": "hp22",
+   "area": "field",
+   "age": "child",
+   "kid": "Secret password Scrub",
+   "text": "As an adult, read the Fairy's Thought on a tree near the castle town drawbridge to learn a password. As a child, bomb the spot right of the drawbridge and buy the piece from the Scrub for 100 rupees.",
+   "needs": [
+    "Bombs",
+    "100 Rupees",
+    "Visit as adult first"
+   ],
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ],
+   "note": "Moved in the remake (was a Hyrule Field grotto Scrub)."
+  },
+  {
+   "id": "hp23",
+   "area": "field",
+   "age": "child",
+   "kid": "Look adult, open child",
+   "text": "As an adult, check the open chest under the rock arch near Gerudo Valley. Come back as a child and the piece is inside.",
+   "needs": [
+    "Visit as adult first"
+   ],
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ],
+   "note": "New in the remake."
+  },
+  {
+   "id": "hp24",
+   "area": "graveyard",
+   "age": "adult",
+   "kid": "Ride bean to ledge",
+   "text": "Plant a Magic Bean in the soft soil as a child. As an adult, ride the plant up to the high ledge with the crate.",
+   "needs": [
+    "Magic Bean"
+   ],
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ]
+  },
+  {
+   "id": "hp25",
+   "area": "kakariko",
+   "age": "adult",
+   "kid": "Inside the windmill",
+   "text": "Leave Dampé's grave the back way after the race and you come out in the windmill. Ride the turning platform to the ledge.",
+   "needs": [
+    "Hookshot (from Dampé race)"
+   ],
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ]
+  },
+  {
+   "id": "hp26",
+   "area": "graveyard",
+   "age": "adult",
+   "kid": "Race Dampé again",
+   "text": "Race Dampé's ghost a second time in his grave and finish in under one minute.",
+   "needs": [
+    "Hookshot"
+   ],
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ]
+  },
+  {
+   "id": "hp27",
+   "area": "lakehylia",
+   "age": "adult",
+   "kid": "Bean to lab roof",
+   "text": "Plant a Magic Bean next to the Lakeside Lab as a child. As an adult, ride it up to the roof.",
+   "needs": [
+    "Magic Bean"
+   ],
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ]
+  },
+  {
+   "id": "hp28",
+   "area": "lakehylia",
+   "age": "adult",
+   "kid": "Dive in the lab tank",
+   "text": "Get the Golden Scale, then dive to the bottom of the big tank in the Lakeside Lab and talk to the scientist.",
+   "needs": [
+    "Golden Scale"
+   ],
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ]
+  },
+  {
+   "id": "hp29",
+   "area": "kakariko",
+   "age": "either",
+   "kid": "50 Skulltula reward",
+   "text": "Collect 50 Gold Skulltula tokens and claim the reward in the House of Skulltula.",
+   "needs": [
+    "50 tokens"
+   ],
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ]
+  },
+  {
+   "id": "hp30",
+   "area": "dmtrail",
+   "age": "adult",
+   "kid": "Bean near Dodongo cave",
+   "text": "Plant a Magic Bean by the Dodongo's Cavern entrance as a child, then ride it as an adult to the ledge above.",
+   "needs": [
+    "Magic Bean"
+   ],
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ]
+  },
+  {
+   "id": "hp31",
+   "area": "dmcrater",
+   "age": "adult",
+   "kid": "Bean to lava pillar",
+   "text": "Warp to the crater with the Bolero of Fire as a child and plant a bean near the warp pad. As an adult, ride it to the high rock.",
+   "needs": [
+    "Bolero of Fire",
+    "Magic Bean"
+   ],
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ]
+  },
+  {
+   "id": "hp32",
+   "area": "zorasfountain",
+   "age": "adult",
+   "kid": "Hop on the ice",
+   "text": "Jump across the floating ice in the Zora's Fountain to the far platform.",
+   "needs": [],
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ],
+   "note": "Sources differ on whether it is icebergs or an ice bridge."
+  },
+  {
+   "id": "hp33",
+   "area": "zorasfountain",
+   "age": "adult",
+   "kid": "Walk the lake floor",
+   "text": "With Iron Boots and the Zora Tunic, sink to the bottom of the fountain and walk to the piece.",
+   "needs": [
+    "Iron Boots",
+    "Zora Tunic"
+   ],
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ]
+  },
+  {
+   "id": "hp34",
+   "area": "gerudofortress",
+   "age": "adult",
+   "kid": "Hookshot to roof chest",
+   "text": "On the fortress top, play the Scarecrow's Song to call the scarecrow, then Longshot across to the chest.",
+   "needs": [
+    "Longshot",
+    "Scarecrow's Song"
+   ],
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ]
+  },
+  {
+   "id": "hp35",
+   "area": "gerudofortress",
+   "age": "adult",
+   "kid": "Horse archery game",
+   "text": "Ride Epona in the horseback archery game behind the fortress and shoot the targets. Score 1,000 points or more to be safe and the Heart Piece is yours (some guides say a bit less is enough).",
+   "needs": [
+    "Epona",
+    "Bow",
+    "Rupees"
+   ],
+   "confidence": "medium",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ],
+   "note": "games.gg and KeenGamer say 1,000; VGC says over 700. 1,400 also wins the biggest quiver."
+  },
+  {
+   "id": "hp36",
+   "area": "colossus",
+   "age": "adult",
+   "kid": "Bean to rock arch",
+   "text": "Warp to the desert with the Requiem of Spirit as a child and plant a bean by the temple. As an adult, ride it to the top of the rock arch.",
+   "needs": [
+    "Requiem of Spirit",
+    "Magic Bean"
+   ],
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-piece-of-heart-locations/"
+   ]
+  }
+ ],
+ "heartContainers": [
+  {
+   "id": "hc01",
+   "boss": "Queen Gohma",
+   "dungeon": "dekutree",
+   "confidence": "high",
+   "sources": [
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-how-to-unlock-the-hall-of-fallen-foes/",
+    "https://www.rpgsite.net/guide/21671-the-legend-zelda-ocarina-time-remake-minimalist-100-walkthrough-all-items-gold-skulltula-tokens-heart-pieces",
+    "https://zeldacentral.com/games/ocarina-of-time-remake/changes-from-the-original/"
+   ]
+  },
+  {
+   "id": "hc02",
+   "boss": "King Dodongo",
+   "dungeon": "dodongo",
+   "confidence": "high",
+   "sources": [
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-how-to-unlock-the-hall-of-fallen-foes/",
+    "https://www.rpgsite.net/guide/21671-the-legend-zelda-ocarina-time-remake-minimalist-100-walkthrough-all-items-gold-skulltula-tokens-heart-pieces",
+    "https://zeldacentral.com/games/ocarina-of-time-remake/changes-from-the-original/"
+   ]
+  },
+  {
+   "id": "hc03",
+   "boss": "Barinade",
+   "dungeon": "jabu",
+   "confidence": "high",
+   "sources": [
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-how-to-unlock-the-hall-of-fallen-foes/",
+    "https://www.rpgsite.net/guide/21671-the-legend-zelda-ocarina-time-remake-minimalist-100-walkthrough-all-items-gold-skulltula-tokens-heart-pieces",
+    "https://zeldacentral.com/games/ocarina-of-time-remake/changes-from-the-original/"
+   ]
+  },
+  {
+   "id": "hc04",
+   "boss": "Phantom Ganon",
+   "dungeon": "forest",
+   "confidence": "high",
+   "sources": [
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-how-to-unlock-the-hall-of-fallen-foes/",
+    "https://www.rpgsite.net/guide/21671-the-legend-zelda-ocarina-time-remake-minimalist-100-walkthrough-all-items-gold-skulltula-tokens-heart-pieces",
+    "https://zeldacentral.com/games/ocarina-of-time-remake/changes-from-the-original/"
+   ]
+  },
+  {
+   "id": "hc05",
+   "boss": "Volvagia",
+   "dungeon": "fire",
+   "confidence": "high",
+   "sources": [
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-how-to-unlock-the-hall-of-fallen-foes/",
+    "https://www.rpgsite.net/guide/21671-the-legend-zelda-ocarina-time-remake-minimalist-100-walkthrough-all-items-gold-skulltula-tokens-heart-pieces",
+    "https://zeldacentral.com/games/ocarina-of-time-remake/changes-from-the-original/"
+   ]
+  },
+  {
+   "id": "hc06",
+   "boss": "Morpha",
+   "dungeon": "water",
+   "confidence": "high",
+   "sources": [
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-how-to-unlock-the-hall-of-fallen-foes/",
+    "https://www.rpgsite.net/guide/21671-the-legend-zelda-ocarina-time-remake-minimalist-100-walkthrough-all-items-gold-skulltula-tokens-heart-pieces",
+    "https://zeldacentral.com/games/ocarina-of-time-remake/changes-from-the-original/"
+   ]
+  },
+  {
+   "id": "hc07",
+   "boss": "Bongo Bongo",
+   "dungeon": "shadow",
+   "confidence": "high",
+   "sources": [
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-how-to-unlock-the-hall-of-fallen-foes/",
+    "https://www.rpgsite.net/guide/21671-the-legend-zelda-ocarina-time-remake-minimalist-100-walkthrough-all-items-gold-skulltula-tokens-heart-pieces",
+    "https://zeldacentral.com/games/ocarina-of-time-remake/changes-from-the-original/"
+   ]
+  },
+  {
+   "id": "hc08",
+   "boss": "Twinrova",
+   "dungeon": "spirit",
+   "confidence": "high",
+   "sources": [
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-how-to-unlock-the-hall-of-fallen-foes/",
+    "https://www.rpgsite.net/guide/21671-the-legend-zelda-ocarina-time-remake-minimalist-100-walkthrough-all-items-gold-skulltula-tokens-heart-pieces",
+    "https://zeldacentral.com/games/ocarina-of-time-remake/changes-from-the-original/"
+   ]
+  }
+ ],
+ "skulltulasByArea": [
+  {
+   "area": "kokiri",
+   "count": 3,
+   "note": "Kokiri Forest. Forest group total is 7.",
+   "confidence": "medium"
+  },
+  {
+   "area": "lostwoods",
+   "count": 3,
+   "note": "Lost Woods. rpgsite splits forest as 5 Kokiri / 1 Lost Woods instead.",
+   "confidence": "medium"
+  },
+  {
+   "area": "meadow",
+   "count": 1,
+   "note": "Sacred Grove (old Sacred Forest Meadow).",
+   "confidence": "high"
+  },
+  {
+   "area": "field",
+   "count": 3,
+   "note": "Up from 2 in N64; one new lone tree in the east.",
+   "confidence": "high"
+  },
+  {
+   "area": "castletown",
+   "count": 1,
+   "note": "Market.",
+   "confidence": "high"
+  },
+  {
+   "area": "castle",
+   "count": 3,
+   "note": "Hyrule Castle grounds (child). Outside Ganon's Castle (adult, same area as castle grounds). Listed separately so totals add up.",
+   "confidence": "high"
+  },
+  {
+   "area": "lonlon",
+   "count": 3,
+   "note": "Down from 4 in N64.",
+   "confidence": "high"
+  },
+  {
+   "area": "kakariko",
+   "count": 6,
+   "note": "Kakariko Village.",
+   "confidence": "high"
+  },
+  {
+   "area": "graveyard",
+   "count": 2,
+   "note": "Kakariko Graveyard.",
+   "confidence": "high"
+  },
+  {
+   "area": "dmtrail",
+   "count": 4,
+   "note": "Death Mountain Trail. Death Mountain group total 8.",
+   "confidence": "medium"
+  },
+  {
+   "area": "goroncity",
+   "count": 2,
+   "note": "KeenGamer 2; rpgsite 1.",
+   "confidence": "low"
+  },
+  {
+   "area": "dmcrater",
+   "count": 2,
+   "note": "KeenGamer 2; rpgsite 1.",
+   "confidence": "low"
+  },
+  {
+   "area": "zorasriver",
+   "count": 4,
+   "note": "One moved to the soft soil by the bean seller.",
+   "confidence": "high"
+  },
+  {
+   "area": "zorasdomain",
+   "count": 1,
+   "note": "",
+   "confidence": "high"
+  },
+  {
+   "area": "zorasfountain",
+   "count": 3,
+   "note": "",
+   "confidence": "high"
+  },
+  {
+   "area": "lakehylia",
+   "count": 5,
+   "note": "One moved from the island to a crawlspace on the southwest islet.",
+   "confidence": "high"
+  },
+  {
+   "area": "gerudovalley",
+   "count": 4,
+   "note": "",
+   "confidence": "high"
+  },
+  {
+   "area": "gerudofortress",
+   "count": 2,
+   "note": "",
+   "confidence": "high"
+  },
+  {
+   "area": "wasteland",
+   "count": 1,
+   "note": "Mirage Desert (old Haunted Wasteland).",
+   "confidence": "high"
+  },
+  {
+   "area": "colossus",
+   "count": 3,
+   "note": "KeenGamer 3; rpgsite 2 (it lists 6 in Spirit Temple instead).",
+   "confidence": "medium"
+  },
+  {
+   "area": "dekutree",
+   "count": 4,
+   "note": "All 4 can be taken on the first visit now.",
+   "confidence": "high"
+  },
+  {
+   "area": "dodongo",
+   "count": 5,
+   "note": "",
+   "confidence": "high"
+  },
+  {
+   "area": "jabu",
+   "count": 4,
+   "note": "",
+   "confidence": "high"
+  },
+  {
+   "area": "forest",
+   "count": 5,
+   "note": "",
+   "confidence": "high"
+  },
+  {
+   "area": "fire",
+   "count": 5,
+   "note": "",
+   "confidence": "high"
+  },
+  {
+   "area": "ice",
+   "count": 3,
+   "note": "",
+   "confidence": "high"
+  },
+  {
+   "area": "water",
+   "count": 5,
+   "note": "One moved behind a bombable wall in the east room.",
+   "confidence": "high"
+  },
+  {
+   "area": "well",
+   "count": 3,
+   "note": "",
+   "confidence": "high"
+  },
+  {
+   "area": "shadow",
+   "count": 5,
+   "note": "",
+   "confidence": "high"
+  },
+  {
+   "area": "spirit",
+   "count": 5,
+   "note": "games.gg and KeenGamer 5; rpgsite 6.",
+   "confidence": "medium"
+  }
+ ],
+ "skulltulaRewards": [
+  {
+   "tokens": 10,
+   "reward": "Adult's Wallet (holds 500 rupees)"
+  },
+  {
+   "tokens": 20,
+   "reward": "Echo Gem (finds nearby Gold Skulltulas; replaces Stone of Agony)"
+  },
+  {
+   "tokens": 30,
+   "reward": "Giant's Wallet (holds 1,000 rupees)"
+  },
+  {
+   "tokens": 40,
+   "reward": "20 Bombchus"
+  },
+  {
+   "tokens": 50,
+   "reward": "Piece of Heart"
+  },
+  {
+   "tokens": 100,
+   "reward": "Gold Rupee worth 200 rupees, can be collected again on each visit"
+  }
+ ],
+ "songs": [
+  {
+   "id": "s01",
+   "name": "Zelda's Lullaby",
+   "from": "Impa, Hyrule Castle courtyard",
+   "age": "child",
+   "use": "Opens Triforce-marked spots, gets you into Zora's Domain, calls Great Fairies, and changes water levels in the Water Temple.",
+   "confidence": "high",
+   "sources": [
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-ocarina-songs-and-where-to-learn-them/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock"
+   ]
+  },
+  {
+   "id": "s02",
+   "name": "Epona's Song",
+   "from": "Malon, Lon Lon Ranch",
+   "age": "child",
+   "use": "Wins Epona's trust and calls her as an adult; gets milk from cows.",
+   "confidence": "high",
+   "sources": [
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-ocarina-songs-and-where-to-learn-them/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock"
+   ]
+  },
+  {
+   "id": "s03",
+   "name": "Saria's Song",
+   "from": "Saria, Sacred Grove (end of Lost Woods)",
+   "age": "child",
+   "use": "Cheers up Darunia (gets the Goron's Bracelet) and lets you talk to Saria.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-ocarina-songs-and-where-to-learn-them/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock"
+   ]
+  },
+  {
+   "id": "s04",
+   "name": "Sun's Song",
+   "from": "Royal Family's Tomb, Kakariko Graveyard",
+   "age": "child",
+   "use": "Switches day and night and freezes ReDeads.",
+   "confidence": "high",
+   "sources": [
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-ocarina-songs-and-where-to-learn-them/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock"
+   ]
+  },
+  {
+   "id": "s05",
+   "name": "Song of Time",
+   "from": "Princess Zelda, by the castle moat after the 3 Spiritual Stones",
+   "age": "child",
+   "use": "Opens the Door of Time and moves blue Time Blocks.",
+   "confidence": "high",
+   "sources": [
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-ocarina-songs-and-where-to-learn-them/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock"
+   ]
+  },
+  {
+   "id": "s06",
+   "name": "Song of Storms",
+   "from": "Music man in the Kakariko windmill",
+   "age": "adult",
+   "use": "Makes rain and opens some hidden grottos. Play it in the Kakariko windmill as a child to drain the well.",
+   "confidence": "high",
+   "sources": [
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-ocarina-songs-and-where-to-learn-them/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock"
+   ]
+  },
+  {
+   "id": "s07",
+   "name": "Minuet of Forest",
+   "from": "Sheik, Sacred Grove",
+   "age": "adult",
+   "use": "Warps to the Forest Temple area.",
+   "confidence": "high",
+   "sources": [
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-ocarina-songs-and-where-to-learn-them/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock"
+   ]
+  },
+  {
+   "id": "s08",
+   "name": "Bolero of Fire",
+   "from": "Sheik, Death Mountain Crater",
+   "age": "adult",
+   "use": "Warps to Death Mountain Crater by the Fire Temple.",
+   "confidence": "high",
+   "sources": [
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-ocarina-songs-and-where-to-learn-them/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock"
+   ]
+  },
+  {
+   "id": "s09",
+   "name": "Serenade of Water",
+   "from": "Sheik, end of the Ice Cavern",
+   "age": "adult",
+   "use": "Warps to Lake Hylia by the Water Temple.",
+   "confidence": "high",
+   "sources": [
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-ocarina-songs-and-where-to-learn-them/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock"
+   ]
+  },
+  {
+   "id": "s10",
+   "name": "Nocturne of Shadow",
+   "from": "Sheik, Kakariko Village",
+   "age": "adult",
+   "use": "Warps to the Shadow Temple entrance above the graveyard.",
+   "confidence": "high",
+   "sources": [
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-ocarina-songs-and-where-to-learn-them/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock"
+   ]
+  },
+  {
+   "id": "s11",
+   "name": "Requiem of Spirit",
+   "from": "Sheik, Desert Colossus",
+   "age": "adult",
+   "use": "Warps to the Desert Colossus by the Spirit Temple.",
+   "confidence": "high",
+   "sources": [
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-ocarina-songs-and-where-to-learn-them/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock"
+   ]
+  },
+  {
+   "id": "s12",
+   "name": "Prelude of Light",
+   "from": "Sheik, Temple of Time",
+   "age": "adult",
+   "use": "Warps to the Temple of Time.",
+   "confidence": "high",
+   "sources": [
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-ocarina-songs-and-where-to-learn-them/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock"
+   ]
+  },
+  {
+   "id": "s13",
+   "name": "Scarecrow's Song",
+   "from": "Make up 8 notes for the scarecrow at Lake Hylia as a child, then play it again as an adult",
+   "age": "adult",
+   "use": "Calls a scarecrow you can grab with the Hookshot or Longshot.",
+   "confidence": "high",
+   "sources": [
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-ocarina-songs-and-where-to-learn-them/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock"
+   ]
+  }
+ ],
+ "bottles": [
+  {
+   "id": "b01",
+   "text": "Castle Town Potion Shop: catch the bug that got loose. The shopkeeper gives a bottle (with a Red Potion). New in the remake.",
+   "age": "child",
+   "confidence": "high",
+   "sources": [
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-empty-bottle-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-5-empty-bottle-locations/",
+    "https://www.rpgsite.net/guide/21671-the-legend-zelda-ocarina-time-remake-minimalist-100-walkthrough-all-items-gold-skulltula-tokens-heart-pieces"
+   ]
+  },
+  {
+   "id": "b02",
+   "text": "Lon Lon Ranch: after waking Talon at the castle, play his Super Cucco game and find the 3 special Cuccos (they hold their heads higher). You get a bottle of milk.",
+   "age": "child",
+   "confidence": "high",
+   "sources": [
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-empty-bottle-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-5-empty-bottle-locations/",
+    "https://www.rpgsite.net/guide/21671-the-legend-zelda-ocarina-time-remake-minimalist-100-walkthrough-all-items-gold-skulltula-tokens-heart-pieces"
+   ]
+  },
+  {
+   "id": "b03",
+   "text": "Kakariko Village: catch all 7 of the Cucco Lady's missing Cuccos and put them in her pen.",
+   "age": "child",
+   "confidence": "high",
+   "sources": [
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-empty-bottle-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-5-empty-bottle-locations/",
+    "https://www.rpgsite.net/guide/21671-the-legend-zelda-ocarina-time-remake-minimalist-100-walkthrough-all-items-gold-skulltula-tokens-heart-pieces"
+   ]
+  },
+  {
+   "id": "b04",
+   "text": "Lake Hylia: get the Silver Scale from the Zora diving game, swim through the underwater passage to Lake Hylia and grab the bottle with Ruto's letter. Show the letter to King Zora; you keep the bottle. Needed for the story.",
+   "age": "child",
+   "confidence": "high",
+   "sources": [
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-empty-bottle-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-5-empty-bottle-locations/",
+    "https://www.rpgsite.net/guide/21671-the-legend-zelda-ocarina-time-remake-minimalist-100-walkthrough-all-items-gold-skulltula-tokens-heart-pieces"
+   ]
+  },
+  {
+   "id": "b05",
+   "text": "Castle Town Poe Collector (adult): on Epona with a Bow, catch Big Poes in Hyrule Field in a bottle and sell 5 of them. The 5th sale gives a bottle.",
+   "age": "adult",
+   "confidence": "high",
+   "sources": [
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-empty-bottle-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-5-empty-bottle-locations/",
+    "https://www.rpgsite.net/guide/21671-the-legend-zelda-ocarina-time-remake-minimalist-100-walkthrough-all-items-gold-skulltula-tokens-heart-pieces"
+   ]
+  }
+ ],
+ "greatFairies": [
+  {
+   "id": "gf01",
+   "area": "dmtrail",
+   "reward": "Magic Meter + Din's Fire",
+   "text": "At the top of Death Mountain Trail, bomb the cracked wall near the owl. Play Zelda's Lullaby on the Triforce mark. Offering: 25 rupees.",
+   "age": "either",
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-great-fairy-locations-rewards-and-costs/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-great-fairy-fountain-locations-and-rewards/",
+    "https://www.videogameschronicle.com/guide/zelda-ocarina-of-time-great-fairy-fountain-locations/",
+    "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-collectibles-changes"
+   ],
+   "note": "In N64 this fairy gave the Magic Meter only; now Din's Fire comes here too."
+  },
+  {
+   "id": "gf02",
+   "area": "castle",
+   "reward": "Better Spin Attack",
+   "text": "Right of the castle gate, follow the path to a boulder, bomb it and crawl in. Offering: 50 rupees. Child only.",
+   "age": "child",
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-great-fairy-locations-rewards-and-costs/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-great-fairy-fountain-locations-and-rewards/",
+    "https://www.videogameschronicle.com/guide/zelda-ocarina-of-time-great-fairy-fountain-locations/",
+    "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-collectibles-changes"
+   ],
+   "note": "Reward differs from N64 (castle fairy gave Din's Fire there)."
+  },
+  {
+   "id": "gf03",
+   "area": "zorasfountain",
+   "reward": "Farore's Wind",
+   "text": "Behind Lord Jabu-Jabu, bomb the cracked cliff in the southeast corner. Offering: 100 rupees.",
+   "age": "either",
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-great-fairy-locations-rewards-and-costs/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-great-fairy-fountain-locations-and-rewards/",
+    "https://www.videogameschronicle.com/guide/zelda-ocarina-of-time-great-fairy-fountain-locations/",
+    "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-collectibles-changes"
+   ]
+  },
+  {
+   "id": "gf04",
+   "area": "dmcrater",
+   "reward": "Double Magic",
+   "text": "On the west side of the crater (from Goron City), smash the rocks with the Megaton Hammer. Offering: 200 rupees.",
+   "age": "adult",
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-great-fairy-locations-rewards-and-costs/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-great-fairy-fountain-locations-and-rewards/",
+    "https://www.videogameschronicle.com/guide/zelda-ocarina-of-time-great-fairy-fountain-locations/",
+    "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-collectibles-changes"
+   ]
+  },
+  {
+   "id": "gf05",
+   "area": "colossus",
+   "reward": "Nayru's Love",
+   "text": "On the north side of the oasis, bomb the cracked wall between palm trees. Offering: 300 rupees.",
+   "age": "either",
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-great-fairy-locations-rewards-and-costs/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-great-fairy-fountain-locations-and-rewards/",
+    "https://www.videogameschronicle.com/guide/zelda-ocarina-of-time-great-fairy-fountain-locations/",
+    "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-collectibles-changes"
+   ]
+  },
+  {
+   "id": "gf06",
+   "area": "castle",
+   "reward": "Take half damage",
+   "text": "Outside Ganon's Castle, lift the big black pillar with the Golden Gauntlets. Offering: 500 rupees.",
+   "age": "adult",
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-great-fairy-locations-rewards-and-costs/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-great-fairy-fountain-locations-and-rewards/",
+    "https://www.videogameschronicle.com/guide/zelda-ocarina-of-time-great-fairy-fountain-locations/",
+    "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-collectibles-changes"
+   ]
+  }
+ ],
+ "keyItems": [
+  {
+   "id": "kokiri_sword",
+   "name": "Kokiri Sword",
+   "where": "Kokiri Forest training area: crawl through the small hole and open the chest (child).",
+   "confidence": "medium",
+   "sources": [
+    "https://www.rpgsite.net/guide/21671-the-legend-zelda-ocarina-time-remake-minimalist-100-walkthrough-all-items-gold-skulltula-tokens-heart-pieces"
+   ]
+  },
+  {
+   "id": "deku_shield",
+   "name": "Deku Shield",
+   "where": "Kokiri Forest shop, 40 rupees.",
+   "confidence": "high",
+   "sources": [
+    "https://powerupgaming.co.uk/2026/11/13/ocarina-of-time-remake-all-equipment-and-capacity-upgrades/",
+    "https://www.rpgsite.net/guide/21671-the-legend-zelda-ocarina-time-remake-minimalist-100-walkthrough-all-items-gold-skulltula-tokens-heart-pieces"
+   ]
+  },
+  {
+   "id": "hylian_shield",
+   "name": "Hylian Shield",
+   "where": "Castle Town or Kakariko bazaar (80 rupees) or a grave chest in Kakariko Graveyard.",
+   "confidence": "medium",
+   "sources": [
+    "https://powerupgaming.co.uk/2026/11/13/ocarina-of-time-remake-all-equipment-and-capacity-upgrades/"
+   ]
+  },
+  {
+   "id": "master_sword",
+   "name": "Master Sword",
+   "where": "Temple of Time, after opening the Door of Time with the 3 Spiritual Stones.",
+   "confidence": "high",
+   "sources": [
+    "https://www.rpgsite.net/guide/21671-the-legend-zelda-ocarina-time-remake-minimalist-100-walkthrough-all-items-gold-skulltula-tokens-heart-pieces",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock"
+   ]
+  },
+  {
+   "id": "giants_knife",
+   "name": "Giant's Knife",
+   "where": "Buy from Medigoron in Goron City for 200 rupees (adult). Strong but breaks.",
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/how-to-get-the-biggoron-sword-in-the-ocarina-of-time-remake/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-how-to-get-biggoron-sword/",
+    "https://www.rpgsite.net/guide/21671-the-legend-zelda-ocarina-time-remake-minimalist-100-walkthrough-all-items-gold-skulltula-tokens-heart-pieces"
+   ]
+  },
+  {
+   "id": "biggoron_sword",
+   "name": "Biggoron's Sword",
+   "where": "Long adult trading quest ending with Biggoron on Death Mountain. Never breaks. Some timers changed: Odd Mushroom 4:00, Eyeball Frog 2:30, Eye Drops 3:30. Wait 3 days (about 6 Sun's Songs) for the sword.",
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/how-to-get-the-biggoron-sword-in-the-ocarina-of-time-remake/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-how-to-get-biggoron-sword/"
+   ],
+   "note": "Item names changed: Odd Poultice, Specialty Eye Drops, Biggoron Receipt."
+  },
+  {
+   "id": "mirror_shield",
+   "name": "Mirror Shield",
+   "where": "Spirit Temple, after beating an Iron Knuckle (adult).",
+   "confidence": "medium",
+   "sources": [
+    "https://powerupgaming.co.uk/2026/11/13/ocarina-of-time-remake-all-equipment-and-capacity-upgrades/"
+   ]
+  },
+  {
+   "id": "goron_tunic",
+   "name": "Goron Tunic (heat)",
+   "where": "Goron City: stop the rolling Goron as adult, or buy for 600 rupees.",
+   "confidence": "medium",
+   "sources": [
+    "https://powerupgaming.co.uk/2026/11/13/ocarina-of-time-remake-all-equipment-and-capacity-upgrades/"
+   ]
+  },
+  {
+   "id": "zora_tunic",
+   "name": "Zora Tunic (breathe underwater)",
+   "where": "Zora's Domain: thaw King Zora with Blue Fire, or buy for 600 rupees.",
+   "confidence": "medium",
+   "sources": [
+    "https://powerupgaming.co.uk/2026/11/13/ocarina-of-time-remake-all-equipment-and-capacity-upgrades/"
+   ]
+  },
+  {
+   "id": "iron_boots",
+   "name": "Iron Boots",
+   "where": "Ice Cavern, after beating the White Wolfos. Go on a D-pad shortcut.",
+   "confidence": "high",
+   "sources": [
+    "https://powerupgaming.co.uk/2026/11/13/ocarina-of-time-remake-all-equipment-and-capacity-upgrades/",
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-water-temple-what-changed-and-how-to-beat/",
+    "https://zeldacentral.com/games/ocarina-of-time-remake/changes-from-the-original/"
+   ]
+  },
+  {
+   "id": "hover_boots",
+   "name": "Hover Boots",
+   "where": "Shadow Temple, after beating Dead Hand.",
+   "confidence": "medium",
+   "sources": [
+    "https://powerupgaming.co.uk/2026/11/13/ocarina-of-time-remake-all-equipment-and-capacity-upgrades/"
+   ]
+  },
+  {
+   "id": "goron_bracelet",
+   "name": "Goron's Bracelet",
+   "where": "Darunia in Goron City, after you play Saria's Song for him (child).",
+   "confidence": "high",
+   "sources": [
+    "https://powerupgaming.co.uk/2026/11/13/ocarina-of-time-remake-all-equipment-and-capacity-upgrades/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-ocarina-songs-and-where-to-learn-them/"
+   ]
+  },
+  {
+   "id": "silver_gauntlets",
+   "name": "Silver Gauntlets",
+   "where": "Spirit Temple, child section.",
+   "confidence": "medium",
+   "sources": [
+    "https://powerupgaming.co.uk/2026/11/13/ocarina-of-time-remake-all-equipment-and-capacity-upgrades/"
+   ]
+  },
+  {
+   "id": "golden_gauntlets",
+   "name": "Golden Gauntlets",
+   "where": "Inside Ganon's Castle, in a big chest in the Shadow Trial (one guide says the Light Trial). You need them to lift pillars in other trials and to reach the last Great Fairy.",
+   "confidence": "medium",
+   "sources": [
+    "https://powerupgaming.co.uk/2026/11/13/ocarina-of-time-remake-all-equipment-and-capacity-upgrades/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-great-fairy-fountain-locations-and-rewards/"
+   ],
+   "note": "Powerup says Shadow Trial; KeenGamer says Light Trial."
+  },
+  {
+   "id": "silver_scale",
+   "name": "Silver Scale",
+   "where": "Zora's Domain diving game (child).",
+   "confidence": "high",
+   "sources": [
+    "https://powerupgaming.co.uk/2026/11/13/ocarina-of-time-remake-all-equipment-and-capacity-upgrades/",
+    "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-empty-bottle-locations/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-5-empty-bottle-locations/"
+   ]
+  },
+  {
+   "id": "golden_scale",
+   "name": "Golden Scale",
+   "where": "Fishing Pond as an adult: catch a really big fish, bigger than your child record (guides say 60 to 70 cm).",
+   "confidence": "medium",
+   "sources": [
+    "https://powerupgaming.co.uk/2026/11/13/ocarina-of-time-remake-all-equipment-and-capacity-upgrades/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/"
+   ]
+  },
+  {
+   "id": "adults_wallet",
+   "name": "Adult's Wallet (500)",
+   "where": "10 Gold Skulltula tokens, House of Skulltula.",
+   "confidence": "high",
+   "sources": [
+    "https://zeldacentral.com/games/ocarina-of-time-remake/changes-from-the-original/",
+    "https://www.rpgsite.net/guide/21634-the-legend-zelda-ocarina-time-remake-gold-skulltula-locations-guide-all-100-token-locations",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-item-bag-upgrade-locations/"
+   ]
+  },
+  {
+   "id": "giants_wallet",
+   "name": "Giant's Wallet (1,000)",
+   "where": "30 Gold Skulltula tokens, House of Skulltula.",
+   "confidence": "high",
+   "sources": [
+    "https://zeldacentral.com/games/ocarina-of-time-remake/changes-from-the-original/",
+    "https://www.rpgsite.net/guide/21634-the-legend-zelda-ocarina-time-remake-gold-skulltula-locations-guide-all-100-token-locations",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-item-bag-upgrade-locations/"
+   ]
+  },
+  {
+   "id": "bomb_bag_2",
+   "name": "Bigger Bomb Bag (30)",
+   "where": "Goron City: stop the rolling Goron with a bomb (child).",
+   "confidence": "high",
+   "sources": [
+    "https://powerupgaming.co.uk/2026/11/13/ocarina-of-time-remake-all-equipment-and-capacity-upgrades/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-item-bag-upgrade-locations/"
+   ]
+  },
+  {
+   "id": "bomb_bag_3",
+   "name": "Biggest Bomb Bag (40)",
+   "where": "Castle Town Bombchu Bowling prize.",
+   "confidence": "high",
+   "sources": [
+    "https://powerupgaming.co.uk/2026/11/13/ocarina-of-time-remake-all-equipment-and-capacity-upgrades/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-item-bag-upgrade-locations/",
+    "https://zeldacentral.com/games/ocarina-of-time-remake/changes-from-the-original/"
+   ]
+  },
+  {
+   "id": "quiver_2",
+   "name": "Bigger Quiver (40)",
+   "where": "Kakariko Shooting Gallery as adult; hit all targets.",
+   "confidence": "high",
+   "sources": [
+    "https://powerupgaming.co.uk/2026/11/13/ocarina-of-time-remake-all-equipment-and-capacity-upgrades/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-item-bag-upgrade-locations/"
+   ]
+  },
+  {
+   "id": "quiver_3",
+   "name": "Biggest Quiver (50)",
+   "where": "Gerudo horseback archery as an adult on Epona. Score about 1,500 points to be safe (most guides say 1,400 is enough).",
+   "confidence": "medium",
+   "sources": [
+    "https://powerupgaming.co.uk/2026/11/13/ocarina-of-time-remake-all-equipment-and-capacity-upgrades/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-item-bag-upgrade-locations/"
+   ]
+  },
+  {
+   "id": "seed_bag",
+   "name": "Bigger and Biggest Deku Seed Bags (40, 50)",
+   "where": "One from the Lost Woods target (3 bullseyes in a row), one from the Castle Town Shooting Gallery (child).",
+   "confidence": "medium",
+   "sources": [
+    "https://powerupgaming.co.uk/2026/11/13/ocarina-of-time-remake-all-equipment-and-capacity-upgrades/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-item-bag-upgrade-locations/"
+   ],
+   "note": "Sites disagree on which one gives which size."
+  },
+  {
+   "id": "deku_sticks",
+   "name": "Deku Stick upgrades (20, 30)",
+   "where": "20: Business Scrub in the Lost Woods (40 rupees). 30: Forest Stage in the Lost Woods wearing the Skull Mask.",
+   "confidence": "high",
+   "sources": [
+    "https://powerupgaming.co.uk/2026/11/13/ocarina-of-time-remake-all-equipment-and-capacity-upgrades/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-item-bag-upgrade-locations/"
+   ]
+  },
+  {
+   "id": "deku_nuts",
+   "name": "Deku Nut upgrades (30, 40)",
+   "where": "30: Business Scrub in a Lost Woods grotto (40 rupees). 40: Forest Stage wearing the Mask of Truth.",
+   "confidence": "high",
+   "sources": [
+    "https://powerupgaming.co.uk/2026/11/13/ocarina-of-time-remake-all-equipment-and-capacity-upgrades/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-item-bag-upgrade-locations/"
+   ]
+  },
+  {
+   "id": "magic",
+   "name": "Magic Meter and Double Magic",
+   "where": "Great Fairies: Death Mountain summit (meter, 25 rupees) and Death Mountain Crater (double, 200 rupees).",
+   "confidence": "high",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-great-fairy-locations-rewards-and-costs/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-great-fairy-fountain-locations-and-rewards/",
+    "https://www.videogameschronicle.com/guide/zelda-ocarina-of-time-great-fairy-fountain-locations/",
+    "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-collectibles-changes"
+   ]
+  },
+  {
+   "id": "lens_of_truth",
+   "name": "Lens of Truth (now goggles)",
+   "where": "Bottom of the Well, child.",
+   "confidence": "high",
+   "sources": [
+    "https://www.rpgsite.net/guide/21671-the-legend-zelda-ocarina-time-remake-minimalist-100-walkthrough-all-items-gold-skulltula-tokens-heart-pieces",
+    "https://kotaku.com/15-changes-in-the-legend-of-zelda-ocarina-of-time-remake-2000738354",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/"
+   ]
+  },
+  {
+   "id": "megaton_hammer",
+   "name": "Megaton Hammer",
+   "where": "Fire Temple.",
+   "confidence": "medium",
+   "sources": [
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-great-fairy-locations-rewards-and-costs/",
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-great-fairy-fountain-locations-and-rewards/"
+   ]
+  },
+  {
+   "id": "hookshot",
+   "name": "Hookshot",
+   "where": "Win Dampé's first race in his grave (adult).",
+   "confidence": "high",
+   "sources": [
+    "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+    "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-heart-pieces-all-36-locations/"
+   ]
+  }
+ ],
+ "maps": [
+  {
+   "name": "Zelda Maps (OoT Remake)",
+   "url": "https://zeldamaps.com/?game=OoTR",
+   "what": "Free fan interactive map made for the remake. Heart Pieces, Gold Skulltulas, Big Poes, bottles, Biggoron trade path. Loaded OK."
+  },
+  {
+   "name": "Zelda Maps - Heart Pieces layer",
+   "url": "https://zeldamaps.com/?game=OoTR&map=65000&subMap=650000&zoom=2.3799046640547834&x=92&y=-128&category=heart-pieces",
+   "what": "Same map filtered to Heart Pieces (linked from Zelda Universe)."
+  },
+  {
+   "name": "Zelda Maps - Gold Skulltulas layer",
+   "url": "https://zeldamaps.com/?game=OoTR&map=65000&subMap=650000&zoom=2.3799046640547834&x=92&y=-128&category=gold-skulltulas",
+   "what": "Same map filtered to Gold Skulltulas."
+  },
+  {
+   "name": "Gamer Guides interactive map",
+   "url": "https://www.gamerguides.com/the-legend-of-zelda-ocarina-of-time/maps/hyrule",
+   "what": "Free-to-view map with Heart Pieces, 100 tokens, songs, Gossip Quests and Threads of Time markers (remake-only features, so it is the remake). Paid upgrade only adds extras; not needed. Loaded OK."
+  },
+  {
+   "name": "Zelda Universe remake hub",
+   "url": "https://zeldauniverse.net/games/ocarina-of-time-remake/",
+   "what": "News and links to the remake map layers. Loaded OK."
+  },
+  {
+   "name": "RPG Site 100% walkthrough (remake)",
+   "url": "https://www.rpgsite.net/guide/21671-the-legend-zelda-ocarina-time-remake-minimalist-100-walkthrough-all-items-gold-skulltula-tokens-heart-pieces",
+   "what": "Story-order checklist of every Heart Piece, token and bottle, stated as checked for the Switch 2 remake. Not a map. Loaded OK."
+  },
+  {
+   "name": "KeenGamer heart piece list (remake)",
+   "url": "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-36-heart-piece-locations/",
+   "what": "Table of all 36 Heart Pieces with age and needed items. Loaded OK."
+  },
+  {
+   "name": "KeenGamer Gold Skulltula list (remake)",
+   "url": "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-100-gold-skulltula-locations/",
+   "what": "All 100 tokens by area, marks the moved ones. Loaded OK."
+  }
+ ],
+ "meta": {
+  "game": "The Legend of Zelda: Ocarina of Time (Nintendo Switch 2, Nov 5 2026)",
+  "written": "2026-12-19",
+  "heartPiecesConfirmed": 36,
+  "skulltulaTotal": 100,
+  "notes": [
+   "Rewards sources for skulltula rewards: https://zeldacentral.com/games/ocarina-of-time-remake/changes-from-the-original/, https://www.rpgsite.net/guide/21634-the-legend-zelda-ocarina-time-remake-gold-skulltula-locations-guide-all-100-token-locations, https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-gold-skulltula-locations-all-100-and-rewards/, https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-collectibles-changes",
+   "Zelda Wiki remake page could not be fetched.",
+   "MapGenie blocked; Game8/Fextralife remake pages not found."
+  ]
+ }
+}

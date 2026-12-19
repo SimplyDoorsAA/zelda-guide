@@ -1,0 +1,1370 @@
+[
+ {
+  "id": "c01",
+  "chapter": "Kokiri Forest",
+  "age": "child",
+  "area": "kokiri",
+  "optional": false,
+  "kidTitle": "Wake up, Link!",
+  "kidSay": "Navi the fairy wakes you up. Climb down and look around the village.",
+  "icon": "fairy",
+  "detail": "The game starts in Link's tree house in Kokiri Forest. Navi the fairy is sent to wake him and tells him the Great Deku Tree wants to see him. Climb down the ladder and explore the village. You need a sword and a shield before Mido will let you through to the Great Deku Tree.",
+  "tips": [
+   "Cut grass and lift pots for Rupees. You need 40 Rupees for the shield.",
+   "In the remake, Link only jumps when you press the jump button. Practise jumping on the little ledges in the village."
+  ],
+  "gets": [],
+  "remakeNote": "Jumping is now a button press instead of automatic when you run off ledges.",
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://gameriv.com/the-legend-of-zelda-ocarina-of-time-remake-complete-walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-walkthrough"
+  ]
+ },
+ {
+  "id": "c02",
+  "chapter": "Kokiri Forest",
+  "age": "child",
+  "area": "kokiri",
+  "optional": false,
+  "kidTitle": "Get a sword!",
+  "kidSay": "Crawl through the small hole by the training area. Dodge the rolling rock and open the chest.",
+  "icon": "sword",
+  "detail": "In the south-west corner of the village, crawl through the small hole in the wall by the training area. A big rock rolls round a loop on the other side, so duck into the side gaps to let it pass. Climb the ladder at the far end, face the raised platform in the middle, and press the jump button (X) to hop across. Open the chest to get the Kokiri Sword.",
+  "hints": [
+   "Look for a tiny hole low in the wall near the fenced area.",
+   "Crawl through and follow the narrow path. Hide in the side gaps when the boulder rolls by.",
+   "Hide from the rock in the side gaps. Climb the ladder at the end, then jump (X) over to the raised platform in the middle. The chest is there."
+  ],
+  "gets": [
+   "Kokiri Sword"
+  ],
+  "remakeNote": "The sword chest moved to a raised platform in the middle of the boulder loop. You need a ladder and the jump button to reach it.",
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://zeldaspeedruns.com/articles/ocarina-of-time-walkthrough",
+   "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-complete-walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-walkthrough",
+   "https://www.theclick.gg/?p=102928",
+   "https://consolepulse.com/nintendo/zelda/guides/zelda-ocarina-of-time-remake-kokiri-sword-deku-shield"
+  ]
+ },
+ {
+  "id": "c03",
+  "chapter": "Kokiri Forest",
+  "age": "child",
+  "area": "kokiri",
+  "optional": false,
+  "kidTitle": "Buy a shield",
+  "kidSay": "Go to the shop. Buy the Deku Shield for 40 Rupees.",
+  "icon": "shield",
+  "detail": "Collect 40 Rupees from grass, pots and rocks around the village, then buy the Deku Shield at the Kokiri Shop. Equip both the sword and the shield from the menu. The Deku Shield is made of wood, so it can burn later in fire areas.",
+  "tips": [
+   "Rupees also come from the roofs and the area around the training ground."
+  ],
+  "gets": [
+   "Deku Shield"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-complete-walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-walkthrough",
+   "https://zeldaspeedruns.com/articles/ocarina-of-time-walkthrough"
+  ]
+ },
+ {
+  "id": "c04",
+  "chapter": "Kokiri Forest",
+  "age": "child",
+  "area": "kokiri",
+  "optional": false,
+  "kidTitle": "Visit the Deku Tree",
+  "kidSay": "Show Mido your sword and shield. Walk up the path to the big talking tree.",
+  "icon": "talk",
+  "detail": "With the sword and shield equipped, talk to Mido at the narrow path on the north side of the village and he moves aside. Follow the path past the Deku Babas (plant enemies) to the Great Deku Tree. Talk to him and he opens his mouth so you can go inside.",
+  "tips": [
+   "Hold up your shield and strike Deku Babas when they lunge."
+  ],
+  "gets": [],
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-complete-walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-walkthrough"
+  ]
+ },
+ {
+  "id": "c05",
+  "chapter": "Great Deku Tree",
+  "age": "child",
+  "area": "dekutree",
+  "optional": false,
+  "kidTitle": "Find the map and slingshot",
+  "kidSay": "Climb up and open the big chest for the map. Go through the door and find the slingshot.",
+  "icon": "chest",
+  "detail": "Climb the ladder near the entrance and follow the walkway around the inside of the trunk to a big chest with the Dungeon Map. Go through the next door. A Deku Scrub shoots nuts: hold up your shield so the nut bounces back and hits it, then talk to it. Cross to the big chest with the Fairy Slingshot. To get out, shoot the eye switch or the ladder above the door so the ladder drops down.",
+  "hints": [
+   "After you get the slingshot, the way out looks stuck. Look up near the door.",
+   "There is something above the doorway you can shoot with your new slingshot.",
+   "Aim the slingshot at the target above the door. The ladder falls down and you can climb out."
+  ],
+  "tips": [
+   "If the stone platform drops you, climb the vines instead."
+  ],
+  "gets": [
+   "Dungeon Map",
+   "Fairy Slingshot"
+  ],
+  "remakeNote": "Small chests in this dungeon now hold Deku Nuts or Deku Sticks.",
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://finalboss.io/zelda-oot-switch-2-deku-tree-walkthrough",
+   "https://zeldaspeedruns.com/articles/ocarina-of-time-walkthrough"
+  ]
+ },
+ {
+  "id": "c06",
+  "chapter": "Great Deku Tree",
+  "age": "child",
+  "area": "dekutree",
+  "optional": false,
+  "kidTitle": "Get the compass",
+  "kidSay": "Shoot the spiders off the vines. Climb up and get the compass.",
+  "icon": "map",
+  "detail": "Back in the main room, shoot the Skulltulas (spiders) on the high vines with the slingshot, then climb up to the higher walkway. In the side room, step on the floor switch to raise platforms and hop across to the Compass chest. Use a Deku Stick lit on the burning torch to light the unlit torch, which opens the exit.",
+  "hints": [
+   "The vines are blocked by spiders. Use your new weapon from far away.",
+   "Shoot each spider on the vines, then climb. In the compass room, the floor switch matters.",
+   "Step on the switch, cross the rising platforms quickly, open the chest. Then carry fire from the lit torch to the dark torch with a Deku Stick."
+  ],
+  "gets": [
+   "Compass"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://finalboss.io/zelda-oot-switch-2-deku-tree-walkthrough",
+   "https://zeldaspeedruns.com/articles/ocarina-of-time-walkthrough"
+  ]
+ },
+ {
+  "id": "c07",
+  "chapter": "Great Deku Tree",
+  "age": "child",
+  "area": "dekutree",
+  "optional": false,
+  "kidTitle": "Jump on the big web",
+  "kidSay": "Go to the top. Jump down onto the big web in the middle to break it.",
+  "icon": "climb",
+  "detail": "From the top walkway, drop straight down onto the large spider web in the middle of the entrance room. Landing near the centre breaks the web and you fall into the water in the basement. If you land near the edge, the web may hold, so try again from a spot closer to the middle.",
+  "hints": [
+   "There is a huge web on the floor of the first room. How could you break it?",
+   "Something heavy landing on it from very high up would do it.",
+   "Go to the highest walkway and jump off right over the middle of the web."
+  ],
+  "gets": [],
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://finalboss.io/zelda-oot-switch-2-deku-tree-walkthrough"
+  ]
+ },
+ {
+  "id": "c08",
+  "chapter": "Great Deku Tree",
+  "age": "child",
+  "area": "dekutree",
+  "optional": false,
+  "kidTitle": "Burn the web",
+  "kidSay": "Light a stick on fire. Burn the web on the door.",
+  "icon": "fire",
+  "detail": "In the basement, hit the switch on the ledge to light a torch. Light a Deku Stick and carry the flame to the web covering a doorway. Inside, bounce a Deku Scrub's nut back with your shield. It tells you a number code: 2, 3, 1. Remember it for later. Shoot the eye switch above the exit to open the door.",
+  "hints": [
+   "A doorway is covered in web. What burns webs?",
+   "Light a Deku Stick on a torch, then touch the web with it.",
+   "Hit the switch to light the torch, light a stick, walk to the webbed door. The Scrub inside gives the code 2, 3, 1."
+  ],
+  "gets": [],
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://finalboss.io/zelda-oot-switch-2-deku-tree-walkthrough",
+   "https://zeldaspeedruns.com/articles/ocarina-of-time-walkthrough",
+   "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-complete-walkthrough/"
+  ]
+ },
+ {
+  "id": "c09",
+  "chapter": "Great Deku Tree",
+  "age": "child",
+  "area": "dekutree",
+  "optional": false,
+  "kidTitle": "Dive and push the block",
+  "kidSay": "Dive to the button under the water. Then push the big block and climb up.",
+  "icon": "water",
+  "detail": "In the room with spiked logs over the water, dive onto the switch under the water to lower the water level for a short time. Cross to the far ledge. Push the large block along its track, climb on top of it, and go through the raised door.",
+  "hints": [
+   "The water is too high and the spikes are dangerous. Look under the water.",
+   "There is a switch at the bottom. Press it by diving onto it.",
+   "Dive onto the underwater switch, cross while the water is low, then push the big block so you can climb up to the door."
+  ],
+  "gets": [],
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://finalboss.io/zelda-oot-switch-2-deku-tree-walkthrough"
+  ]
+ },
+ {
+  "id": "c10",
+  "chapter": "Great Deku Tree",
+  "age": "child",
+  "area": "dekutree",
+  "optional": false,
+  "kidTitle": "Crawl and burn the floor",
+  "kidSay": "Light the torches. Crawl through the hole, then burn the web on the floor.",
+  "icon": "fire",
+  "detail": "Light both torches in the next room with a burning stick. Watch out for baby Gohma larvae falling from above. Burn the web over the crawl hole and crawl through. You come out back near the first pool. Push the block off the ledge to make a shortcut. Light a fresh stick at the lit torch, go back up, and burn the web on the floor, then drop through it.",
+  "hints": [
+   "There is still a web on the floor that you have not broken.",
+   "Jumping on it will not work this time. Fire will.",
+   "Light a Deku Stick, go up to the web, and roll or jump onto it while holding the flame. It burns and you can drop down."
+  ],
+  "gets": [],
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://finalboss.io/zelda-oot-switch-2-deku-tree-walkthrough"
+  ]
+ },
+ {
+  "id": "c11",
+  "chapter": "Great Deku Tree",
+  "age": "child",
+  "area": "dekutree",
+  "optional": false,
+  "kidTitle": "Beat the three scrubs",
+  "kidSay": "Bounce back their nuts with your shield. Go middle, then right, then left.",
+  "icon": "shield",
+  "detail": "Three Deku Scrubs guard the boss door. You must bounce their nuts back with your shield in the right order: the middle one, then the one on the right, then the one on the left. This matches the 2, 3, 1 code from earlier. Then talk to the last Scrub and the way to the boss opens.",
+  "hints": [
+   "Remember the secret number code from earlier?",
+   "The code was 2, 3, 1. Number them from left to right.",
+   "Hit the middle Scrub first, then the right one, then the left one, by holding your shield up when each one shoots."
+  ],
+  "gets": [],
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://finalboss.io/zelda-oot-switch-2-deku-tree-walkthrough",
+   "https://zeldaspeedruns.com/articles/ocarina-of-time-walkthrough",
+   "https://gameriv.com/the-legend-of-zelda-ocarina-of-time-remake-complete-walkthrough/",
+   "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-complete-walkthrough/"
+  ]
+ },
+ {
+  "id": "c12",
+  "chapter": "Great Deku Tree",
+  "age": "child",
+  "area": "dekutree",
+  "optional": false,
+  "kidTitle": "Boss: Queen Gohma",
+  "kidSay": "Wait for her eye to turn red. Shoot it, then hit her with your sword!",
+  "icon": "boss",
+  "detail": "Look up to find Queen Gohma on the ceiling. In the remake, two arms on her head cover her eye. Wait until they move aside and the eye glows red, then shoot it with the slingshot. She falls over, so run in and slash her. If she climbs the walls, shoot her eye again to bring her down before she drops eggs.",
+  "tips": [
+   "A Deku Nut thrown close up also stuns her.",
+   "Take the Heart Container before stepping into the blue light."
+  ],
+  "boss": {
+   "name": "Queen Gohma",
+   "weakness": "Her big eye when it glows red (Slingshot or Deku Nut, then sword)",
+   "kidTip": "Shoot the red eye, then slash!",
+   "steps": [
+    "Look up and stay back so you can see her head.",
+    "Wait until the arms move off her eye and it turns red.",
+    "Shoot the eye with the slingshot to stun her.",
+    "Run in and hit her with your sword.",
+    "Back away when she gets up and repeat.",
+    "If she climbs up high, shoot her eye to knock her down before eggs hatch."
+   ]
+  },
+  "gets": [
+   "Heart Container",
+   "Kokiri's Emerald"
+  ],
+  "remakeNote": "Gohma now has arms that cover her eye. Only shoot when they move away.",
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://finalboss.io/zelda-oot-switch-2-deku-tree-walkthrough",
+   "https://gameriv.com/the-legend-of-zelda-ocarina-of-time-remake-complete-walkthrough/",
+   "https://www.theclick.gg/?p=102956",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-dungeon-changes"
+  ]
+ },
+ {
+  "id": "c13",
+  "chapter": "Kokiri Forest",
+  "age": "child",
+  "area": "kokiri",
+  "optional": false,
+  "kidTitle": "Saria's gift",
+  "kidSay": "Leave the forest over the bridge. Saria gives you an ocarina.",
+  "icon": "song",
+  "detail": "After the Great Deku Tree's story, walk to the forest exit on the bridge. Saria is waiting and gives you the Fairy Ocarina. This lets you play songs. One source says a new quest log called Threads of Time also unlocks here.",
+  "gets": [
+   "Fairy Ocarina"
+  ],
+  "remakeNote": "The remake has an in-game quest tracker (Threads of Time).",
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://zeldaspeedruns.com/articles/ocarina-of-time-walkthrough",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-walkthrough",
+   "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-complete-walkthrough/"
+  ]
+ },
+ {
+  "id": "c14",
+  "chapter": "Hyrule Castle",
+  "age": "child",
+  "area": "field",
+  "optional": false,
+  "kidTitle": "Run to Castle Town",
+  "kidSay": "Cross the big field. Go north to the town and castle.",
+  "icon": "map",
+  "detail": "An owl greets you in Hyrule Field and points you north to Hyrule Castle Town. Cross the field and go over the drawbridge into the market. Most remake guides say the drawbridge now stays down at night. If you ever find it raised, wait outside until morning.",
+  "tips": [
+   "Your Rupee wallet starts bigger in the remake (200).",
+   "Lon Lon Ranch is in the middle of the field. You will visit it soon."
+  ],
+  "gets": [],
+  "remakeNote": "Some sources say the drawbridge no longer rises at night in the remake.",
+  "confidence": "medium",
+  "sources": [
+   "https://zeldaspeedruns.com/articles/ocarina-of-time-walkthrough",
+   "https://finalboss.io/zelda-oot-switch-2-hyrule-castle-meet-zelda",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-temple-of-time",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-dampe-graveyard",
+   "https://gamewith.ai/legend-of-zelda-ocarina-of-time/en/articles/new-features-and-differences"
+  ]
+ },
+ {
+  "id": "c15",
+  "chapter": "Hyrule Castle",
+  "age": "child",
+  "area": "castletown",
+  "optional": true,
+  "kidTitle": "Catch the bug",
+  "kidSay": "Go into the Potion Shop. Catch the bug and get a bottle!",
+  "icon": "star",
+  "detail": "Visit the Potion Shop in the market. The owner is scared of a bug that got loose. Say you will help and he hands you an Empty Bottle. Use the bottle near the bug on the floor to catch it, then talk to him again for a free Red Potion. You keep the bottle. This bottle is new in the remake, so there are now five bottles in total.",
+  "gets": [
+   "Empty Bottle",
+   "Red Potion"
+  ],
+  "remakeNote": "New in the remake. There are now five bottles instead of four.",
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://zeldaspeedruns.com/articles/ocarina-of-time-walkthrough",
+   "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-empty-bottle-locations/",
+   "https://finalboss.io/zelda-oot-switch-2-bottle-locations",
+   "https://raiderking.com/ocarina-of-time-remake-how-to-sneak-into-hyrule-castle/"
+  ]
+ },
+ {
+  "id": "c16",
+  "chapter": "Hyrule Castle",
+  "age": "child",
+  "area": "castle",
+  "optional": false,
+  "kidTitle": "Meet Malon",
+  "kidSay": "Talk to the ranch girl by the castle. She gives you an egg.",
+  "icon": "talk",
+  "detail": "Take the road from the market up to Hyrule Castle. Malon, a girl from Lon Lon Ranch, is waiting for her dad Talon. Talk to her and she gives you the Weird Egg. It hatches into a chicken (Cucco) the next morning.",
+  "tips": [
+   "If the egg has not hatched yet, wait for sunrise."
+  ],
+  "gets": [
+   "Weird Egg"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://finalboss.io/zelda-oot-switch-2-hyrule-castle-meet-zelda",
+   "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-complete-walkthrough/",
+   "https://raiderking.com/ocarina-of-time-remake-how-to-sneak-into-hyrule-castle/"
+  ]
+ },
+ {
+  "id": "c17",
+  "chapter": "Hyrule Castle",
+  "age": "child",
+  "area": "castle",
+  "optional": false,
+  "kidTitle": "Wake up Talon",
+  "kidSay": "Climb the vines. Use your chicken to wake the sleeping man.",
+  "icon": "climb",
+  "detail": "Climb the vines next to Malon and follow the high ledge past the guards down to the moat. Find Talon asleep by the crates. Use the hatched Cucco on him and he runs off home. Push one crate off the ledge into the gap, then the other one on top of it, climb up, and crawl into the small drain hole in the castle wall.",
+  "hints": [
+   "Talon is fast asleep. Talking will not wake him.",
+   "Something from Malon makes a very loud noise in the morning.",
+   "Use the Cucco item on Talon. Then push both crates into the water gap, climb them, and crawl into the hole in the wall."
+  ],
+  "gets": [
+   "Cucco (from the egg)"
+  ],
+  "remakeNote": "The castle grounds were redesigned, with more guards, hedges and a big fountain.",
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://finalboss.io/zelda-oot-switch-2-hyrule-castle-meet-zelda",
+   "https://zeldaspeedruns.com/articles/ocarina-of-time-walkthrough",
+   "https://raiderking.com/ocarina-of-time-remake-how-to-sneak-into-hyrule-castle/",
+   "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-complete-walkthrough/"
+  ]
+ },
+ {
+  "id": "c18",
+  "chapter": "Hyrule Castle",
+  "age": "child",
+  "area": "castle",
+  "optional": false,
+  "kidTitle": "Sneak past the guards",
+  "kidSay": "Do not let the guards see you! Move when they look away.",
+  "icon": "eye",
+  "detail": "Inside, there are three parts. First, climb the boxes and the wooden walkway above the first guard. Next, hide behind the hedges and run when the two walking guards turn their backs. In the last room (a storage room), one guard walks in a circle and one turns on the spot. Stay behind the circling guard and slip out the far door when the other one looks away. Zelda's courtyard is just past it.",
+  "hints": [
+   "Guards can only see where they are looking.",
+   "Wait behind a hedge until a guard turns his back, then run to the next hiding spot.",
+   "Climb over the first guard on the boxes and wooden walkway. Run between the hedges when the two guards face away. In the last room, follow behind the guard who walks in a circle and dash to the door when the other guard turns away."
+  ],
+  "tips": [
+   "If you get caught, you go back a bit and try again. It is fine to take many tries."
+  ],
+  "gets": [],
+  "remakeNote": "The sneaking route is new in the remake and ends in a storage room. If a guard sees you outside, you may be sent back to Malon. Once you are inside, you usually only restart the part you were on.",
+  "confidence": "medium",
+  "sources": [
+   "https://finalboss.io/zelda-oot-switch-2-hyrule-castle-meet-zelda",
+   "https://raiderking.com/ocarina-of-time-remake-how-to-sneak-into-hyrule-castle/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-dungeon-changes",
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://vulkk.com/2026/11/07/how-to-get-past-hyrule-castles-guards-in-the-legend-of-zelda-ocarina-of-time/",
+   "https://www.playnews.gg/en/guides/hyrule-castle-in-ocarina-of-time-how-to-sneak-in-and-meet-zelda"
+  ]
+ },
+ {
+  "id": "c19",
+  "chapter": "Hyrule Castle",
+  "age": "child",
+  "area": "castle",
+  "optional": false,
+  "kidTitle": "Meet Princess Zelda",
+  "kidSay": "Talk to Zelda. She gives you a letter. Impa teaches you a song!",
+  "icon": "song",
+  "detail": "Talk to Princess Zelda in her courtyard and agree to help her. She gives you Zelda's Letter. On your way out, her guardian Impa teaches you Zelda's Lullaby and takes you out of the castle. Impa says to head for Kakariko Village and Death Mountain.",
+  "tips": [
+   "Zelda's Lullaby opens many doors. Look for Triforce symbols (three triangles) on the ground and play it there.",
+   "On the default button layout, Zelda's Lullaby is Y, X, A, Y, X, A."
+  ],
+  "gets": [
+   "Zelda's Letter",
+   "Zelda's Lullaby"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://finalboss.io/zelda-oot-switch-2-hyrule-castle-meet-zelda",
+   "https://zeldaspeedruns.com/articles/ocarina-of-time-walkthrough",
+   "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-complete-walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-walkthrough",
+   "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-songs-all-12-melodies-and-their-inputs/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-ocarina-controls"
+  ]
+ },
+ {
+  "id": "c20",
+  "chapter": "Lon Lon Ranch",
+  "age": "child",
+  "area": "lonlon",
+  "optional": true,
+  "kidTitle": "Learn Epona's Song",
+  "kidSay": "Visit the ranch in the daytime. Malon teaches you a horse song.",
+  "icon": "horse",
+  "detail": "After meeting Zelda, go to Lon Lon Ranch in the middle of Hyrule Field. Talk to Malon in the horse pen during the day. She introduces the young horse Epona and teaches you Epona's Song. You will need this later to ride Epona as an adult. Make sure the game is updated to version 1.1.2 or later, because an earlier bug could block this lesson.",
+  "tips": [
+   "Epona's Song on the default layout is X, Y, A, X, Y, A.",
+   "If Malon will not teach the song, update the game. Update 1.1.2 fixed the 'Malon's Friend' bug, even on old saves."
+  ],
+  "gets": [
+   "Epona's Song"
+  ],
+  "remakeNote": "The ranch now loads straight from Hyrule Field. Update 1.1.2 fixed a bug that could stop this song lesson.",
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-walkthrough",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-update-1-1-2",
+   "https://finalboss.io/ocarina-of-time-switch-2-patch-1-1-2-how-to-resume-malons-quest",
+   "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-complete-walkthrough/"
+  ]
+ },
+ {
+  "id": "c21",
+  "chapter": "Lon Lon Ranch",
+  "age": "child",
+  "area": "lonlon",
+  "optional": true,
+  "kidTitle": "Find the super chickens",
+  "kidSay": "Talk to Talon in the house. Find his three special chickens.",
+  "icon": "star",
+  "detail": "Talon is back at the ranch after you woke him. In the house, he runs a game where you must find his three Super Cuccos among the normal ones. Super Cuccos hold their heads higher. Win and you get a bottle of Lon Lon Milk. Drink it twice and you keep the empty bottle.",
+  "gets": [
+   "Bottle (with Lon Lon Milk)"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-empty-bottle-locations/",
+   "https://finalboss.io/zelda-oot-switch-2-bottle-locations"
+  ],
+  "tips": [
+   "The game costs 10 Rupees and you have 30 seconds. Play it in the daytime."
+  ]
+ },
+ {
+  "id": "c22",
+  "chapter": "Kakariko Village",
+  "age": "child",
+  "area": "kakariko",
+  "optional": true,
+  "kidTitle": "Catch the lost chickens",
+  "kidSay": "Find the seven lost chickens. Put them back in the pen.",
+  "icon": "star",
+  "detail": "Go east across Hyrule Field to Kakariko Village. The Cucco Lady has lost her seven Cuccos around the village. Pick them up one at a time and carry them into her pen. When all seven are home, talk to her for another Empty Bottle.",
+  "gets": [
+   "Empty Bottle"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://finalboss.io/zelda-oot-switch-2-bottle-locations",
+   "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-empty-bottle-locations/"
+  ]
+ },
+ {
+  "id": "c23",
+  "chapter": "Kakariko Village",
+  "age": "child",
+  "area": "graveyard",
+  "optional": true,
+  "kidTitle": "Learn the Sun's Song",
+  "kidSay": "Play Zelda's song on the big grave. Run past the scary monsters.",
+  "icon": "sun",
+  "detail": "In the graveyard behind Kakariko, stand on the Triforce symbol in front of the big tomb at the back and play Zelda's Lullaby. Go inside. Shoot all the bats with the slingshot to open the next door. In the room with the ReDeads (zombie monsters), stay on the stone paths and hurry to the far door. Read the stone in the last room to learn the Sun's Song, which changes day to night and back.",
+  "hints": [
+   "The tomb at the very back of the graveyard opens with a song.",
+   "Look for the Triforce symbol on the ground in front of it.",
+   "Play Zelda's Lullaby there. Inside, shoot all the bats, then run past the ReDeads without stopping."
+  ],
+  "tips": [
+   "If a ReDead freezes you, keep pressing buttons until you can move.",
+   "Sun's Song on the default layout is A, R, X, A, R, X.",
+   "This can be scary for little kids. A grown-up can play this part."
+  ],
+  "gets": [
+   "Sun's Song"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://finalboss.io/zelda-oot-switch-2-suns-song-royal-family-tomb",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-dampe-graveyard"
+  ]
+ },
+ {
+  "id": "c24",
+  "chapter": "Kakariko Village",
+  "age": "child",
+  "area": "graveyard",
+  "optional": true,
+  "kidTitle": "Dampé's digging game",
+  "kidSay": "At night, pay the gravekeeper to dig. He might find a heart piece!",
+  "icon": "heart",
+  "detail": "At night, talk to Dampé the gravekeeper and pay him to dig. In the remake he follows you and you point him at a dirt patch. Each dig costs 10 Rupees, plus 5 more if he hits something hard. Most digs give Rupees, but one can give a Piece of Heart.",
+  "tips": [
+   "Bring about 50 Rupees.",
+   "Night now lasts from sunset to sunrise. Play the Sun's Song to make it night."
+  ],
+  "gets": [
+   "Piece of Heart (chance)"
+  ],
+  "remakeNote": "Dampé now follows you around, and the heart piece is collected on the spot.",
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-dampe-graveyard"
+  ]
+ },
+ {
+  "id": "c28",
+  "chapter": "Kakariko Village",
+  "age": "child",
+  "area": "kakariko",
+  "optional": false,
+  "kidTitle": "Show the guard your letter",
+  "kidSay": "Go to the gate at the top of Kakariko. Show the guard Zelda's letter.",
+  "icon": "door",
+  "detail": "Walk to the north gate of Kakariko Village. Equip Zelda's Letter and show it to the guard. He laughs but opens the gate to Death Mountain Trail.",
+  "gets": [],
+  "confidence": "high",
+  "sources": [
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-death-mountain-goron-city",
+   "https://zeldaspeedruns.com/articles/ocarina-of-time-walkthrough",
+   "https://gameriv.com/the-legend-of-zelda-ocarina-of-time-remake-complete-walkthrough/",
+   "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-complete-walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-lost-woods"
+  ],
+  "order": "Move c28 so it comes right after c19/c20/c21 (before c22-c27 or at least before c25). Optionally add to c25 detail: 'Show Zelda's Letter to the Kakariko gate guard first, or Saria may not be there yet.'"
+ },
+ {
+  "id": "c25",
+  "chapter": "Lost Woods",
+  "age": "child",
+  "area": "lostwoods",
+  "optional": false,
+  "kidTitle": "Follow the music",
+  "kidSay": "Go back to the forest. Follow the music through the woods.",
+  "icon": "song",
+  "detail": "Go back to Kokiri Forest and enter the Lost Woods. Listen for the music: it gets louder on the right path. From the entrance the turns are right, left, right, left, straight, left, right. A wrong turn sends you back to the forest. The remake also shows music-note symbols on the correct tunnels.",
+  "hints": [
+   "Listen closely. The music is louder in the right direction.",
+   "Look for music note symbols near the openings.",
+   "Right, left, right, left, straight, left, right."
+  ],
+  "gets": [],
+  "remakeNote": "Music note marks now point the way. One remake source calls the end area the Sacred Grove, others still say Sacred Forest Meadow.",
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-lost-woods",
+   "https://finalboss.io/zelda-oot-switch-2-lost-woods-saria",
+   "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-complete-walkthrough/"
+  ]
+ },
+ {
+  "id": "c26",
+  "chapter": "Lost Woods",
+  "age": "child",
+  "area": "meadow",
+  "optional": false,
+  "kidTitle": "Find Saria",
+  "kidSay": "Beat the wolf. Get through the maze. Saria teaches you her song!",
+  "icon": "song",
+  "detail": "At the meadow gate, defeat the Wolfos: hold your shield until it swipes, then hit back. Walk through the hedge maze, bouncing the Mad Scrubs' nuts back with your shield. Climb the stairs at the end, where Saria sits. She teaches you Saria's Song, which you need to cheer up the Goron leader.",
+  "tips": [
+   "Saria's Song on the default layout is R, A, Y, R, A, Y.",
+   "Play Saria's Song any time to talk to Saria for hints."
+  ],
+  "gets": [
+   "Saria's Song"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://finalboss.io/zelda-oot-switch-2-lost-woods-saria",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-lost-woods",
+   "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-complete-walkthrough/",
+   "https://zeldaspeedruns.com/articles/ocarina-of-time-walkthrough"
+  ]
+ },
+ {
+  "id": "c27",
+  "chapter": "Lost Woods",
+  "age": "child",
+  "area": "lostwoods",
+  "optional": true,
+  "kidTitle": "Skull Kid heart pieces",
+  "kidSay": "Play music with the Skull Kids. Win a heart piece!",
+  "icon": "heart",
+  "detail": "Two Skull Kids with flutes play a copycat music game near the first right turn. Copy their tunes from the stump. Win the third round for a Piece of Heart. Another Skull Kid sitting on a stump near the first left turn gives a Piece of Heart if you play Saria's Song for him.",
+  "gets": [
+   "Piece of Heart",
+   "Piece of Heart"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-lost-woods",
+   "https://finalboss.io/zelda-oot-switch-2-lost-woods-saria"
+  ]
+ },
+ {
+  "id": "c29",
+  "chapter": "Death Mountain",
+  "age": "child",
+  "area": "goroncity",
+  "optional": false,
+  "kidTitle": "Cheer up Darunia",
+  "kidSay": "Play Zelda's song at the big door. Then play Saria's song to make him dance!",
+  "icon": "talk",
+  "detail": "Climb the trail and take the left path into Goron City. Go to the lowest floor. Play Zelda's Lullaby on the Triforce symbol by the big door on the north side. Inside is Darunia, the grumpy Goron leader. Play Saria's Song for him. He dances and gives you the Goron's Bracelet, which lets you pick up Bomb Flowers.",
+  "hints": [
+   "Darunia's door is closed. Doors like this open with a royal song.",
+   "Then Darunia is in a bad mood. What music would make him happy?",
+   "Play Zelda's Lullaby at the door, then Saria's Song for Darunia."
+  ],
+  "gets": [
+   "Goron's Bracelet"
+  ],
+  "remakeNote": "One source says it is now called the Goron Bracelet.",
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-death-mountain-goron-city",
+   "https://zeldaspeedruns.com/articles/ocarina-of-time-walkthrough",
+   "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-complete-walkthrough/",
+   "https://gameriv.com/the-legend-of-zelda-ocarina-of-time-remake-complete-walkthrough/"
+  ]
+ },
+ {
+  "id": "c30",
+  "chapter": "Death Mountain",
+  "age": "child",
+  "area": "dmtrail",
+  "optional": false,
+  "kidTitle": "Blow up the big rock",
+  "kidSay": "Pick up a bomb flower. Throw it at the big rock!",
+  "icon": "bomb",
+  "detail": "Leave Goron City by the top exit and go right. Pick up the Bomb Flower by the fence with your new bracelet, walk to the railing above the big boulder, and throw it down onto the rock. The blast opens Dodongo's Cavern.",
+  "hints": [
+   "You can now lift the round bomb plants.",
+   "Carry or throw one at the big rock.",
+   "Pick up the Bomb Flower by the fence on the path above the boulder. Throw it over the railing so it lands on the rock."
+  ],
+  "gets": [],
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-death-mountain-goron-city",
+   "https://zeldaspeedruns.com/articles/ocarina-of-time-walkthrough",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-walkthrough"
+  ]
+ },
+ {
+  "id": "c31",
+  "chapter": "Dodongo's Cavern",
+  "age": "child",
+  "area": "dodongo",
+  "optional": false,
+  "kidTitle": "Find the cavern map",
+  "kidSay": "Use bomb flowers to blow up cracked walls. Find the map.",
+  "icon": "bomb",
+  "detail": "Switch to the Hylian Shield if you have it, because fire can burn the Deku Shield. In the big main room, throw Bomb Flowers at cracked walls. The cracked wall on the west side hides the Dungeon Map. Watch the Beamos (spinning eye statues) and stay out of their beams.",
+  "hints": [
+   "Look for walls with cracks in them.",
+   "Bomb Flowers explode a few seconds after you pick them up.",
+   "Carry a Bomb Flower next to the cracked wall on the west side and set it down. The map chest is behind it."
+  ],
+  "tips": [
+   "In the remake you can put a lit bomb down again if you change your mind."
+  ],
+  "gets": [
+   "Dungeon Map"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-dodongos-cavern-walkthrough",
+   "https://zeldaspeedruns.com/articles/ocarina-of-time-walkthrough"
+  ]
+ },
+ {
+  "id": "c32",
+  "chapter": "Dodongo's Cavern",
+  "age": "child",
+  "area": "dodongo",
+  "optional": false,
+  "kidTitle": "Push the statue",
+  "kidSay": "Push the statue onto the switch. Fight the lizard knights.",
+  "icon": "door",
+  "detail": "Bomb your way into the corridor with Baby Dodongos. They blow up after you beat them, so step back. Push the statue onto the floor switch to open the barred door. In the next room, fight two Lizalfos: block with your shield, then hit back.",
+  "hints": [
+   "The barred door needs something heavy on the switch.",
+   "Look for a statue you can push.",
+   "Push the statue all the way onto the floor switch. The bars lift."
+  ],
+  "gets": [],
+  "remakeNote": "New chests appear after the Lizalfos fights (a Red Rupee and later a Business Scrub Seed).",
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-dodongos-cavern-walkthrough"
+  ]
+ },
+ {
+  "id": "c33",
+  "chapter": "Dodongo's Cavern",
+  "age": "child",
+  "area": "dodongo",
+  "optional": false,
+  "kidTitle": "Make the giant stairs",
+  "kidSay": "Light the torches. Drop a bomb flower in the gap to make stairs fall.",
+  "icon": "fire",
+  "detail": "Light all the torches with a burning Deku Stick to lift the bars. In the tall staircase room, bomb the wall on the left to reach an Armos statue room with the Compass. Then put a Bomb Flower in the gap in the row of Bomb Flowers on the wall. They blow up one after another and the giant stairs drop into place.",
+  "hints": [
+   "There is a line of Bomb Flowers with one missing.",
+   "If one flower explodes next to the others, they all go off.",
+   "Set a Bomb Flower in the empty gap in the row. Stand still when you put it down. The chain explosion drops the staircase."
+  ],
+  "gets": [
+   "Compass"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-dodongos-cavern-walkthrough",
+   "https://zeldaspeedruns.com/articles/ocarina-of-time-walkthrough"
+  ]
+ },
+ {
+  "id": "c34",
+  "chapter": "Dodongo's Cavern",
+  "age": "child",
+  "area": "dodongo",
+  "optional": false,
+  "kidTitle": "Shoot the fire bats",
+  "kidSay": "Shoot the flaming bats first. Then shoot the eye to stop the fire.",
+  "icon": "eye",
+  "detail": "Up the stairs, Fire Keese (flaming bats) fly at you. Shoot them with the slingshot from far away, because they can set your wooden shield on fire. Push the block toward the ladder, jump the tall platforms, and bomb the cracked wall. Shoot the eye switch above the doorway to put out the flames, then beat the next two Lizalfos.",
+  "hints": [
+   "Fire blocks the door. Look for an eye above it.",
+   "Your slingshot works on eye switches.",
+   "Shoot the eye above the doorway with the slingshot and the fire goes out."
+  ],
+  "gets": [
+   "Business Scrub Seed"
+  ],
+  "remakeNote": "A chest with a Business Scrub Seed is new. It calls a Business Scrub you can trade with.",
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-dodongos-cavern-walkthrough"
+  ]
+ },
+ {
+  "id": "c35",
+  "chapter": "Dodongo's Cavern",
+  "age": "child",
+  "area": "dodongo",
+  "optional": false,
+  "kidTitle": "Get the bomb bag",
+  "kidSay": "Open the big chest. Now you can carry bombs!",
+  "icon": "bomb",
+  "detail": "Shoot the two eye switches to clear the burning platforms, then open the big chest to get the Bomb Bag. Now you can carry your own bombs. Bomb the wall next to the chest and step on the switch to raise a shortcut platform.",
+  "gets": [
+   "Bomb Bag"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-dodongos-cavern-walkthrough",
+   "https://zeldaspeedruns.com/articles/ocarina-of-time-walkthrough",
+   "https://gameriv.com/the-legend-of-zelda-ocarina-of-time-remake-complete-walkthrough/"
+  ]
+ },
+ {
+  "id": "c36",
+  "chapter": "Dodongo's Cavern",
+  "age": "child",
+  "area": "dodongo",
+  "optional": false,
+  "kidTitle": "Light the skull's eyes",
+  "kidSay": "Drop bombs in the holes on the bridge. The skull opens its mouth!",
+  "icon": "skull",
+  "detail": "On the bridge above the giant Dodongo skull, find two holes. Drop a bomb through each one so it lands in an eye socket. When both eyes glow red, the skull opens its mouth on the floor below. Walk in, then push a block off a ledge into the square hole in the floor to open the boss door. Bomb the cracked floor beyond and drop down to the boss.",
+  "hints": [
+   "The skull's eyes are empty. Something must go in them.",
+   "Look for two holes in the bridge right above the eyes.",
+   "Stand by each hole and drop a bomb through it. When both eyes light up, go to the skull's open mouth."
+  ],
+  "tips": [
+   "Save your game before dropping down to the boss."
+  ],
+  "gets": [],
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-dodongos-cavern-walkthrough",
+   "https://zeldaspeedruns.com/articles/ocarina-of-time-walkthrough",
+   "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-complete-walkthrough/"
+  ]
+ },
+ {
+  "id": "c37",
+  "chapter": "Dodongo's Cavern",
+  "age": "child",
+  "area": "dodongo",
+  "optional": false,
+  "kidTitle": "Boss: King Dodongo",
+  "kidSay": "When he opens his big mouth, throw a bomb in! Then hit him.",
+  "icon": "boss",
+  "detail": "King Dodongo is a huge fire-breathing lizard. When he sucks in air to breathe fire, throw a bomb right into his open mouth. He gets stunned, so run in and slash him. After that he curls up and rolls around the edge, so step out of the way. In the remake he also calls a few Baby Dodongos after rolling, so clear them first.",
+  "tips": [
+   "If you run out of bombs, Bomb Flowers grow around the room.",
+   "Bring a fairy in a bottle if you have one."
+  ],
+  "boss": {
+   "name": "King Dodongo",
+   "weakness": "A bomb thrown into his mouth while he breathes in",
+   "kidTip": "Bomb in his mouth, then slash!",
+   "steps": [
+    "Get a bomb ready (pull it out and hold it).",
+    "Wait until he opens his mouth wide to breathe in.",
+    "Throw the bomb into his mouth.",
+    "While he is stunned, run in and hit him with your sword.",
+    "When he curls into a ball and rolls, get out of his path.",
+    "Clear the Baby Dodongos, then repeat."
+   ]
+  },
+  "gets": [
+   "Heart Container",
+   "Goron's Ruby"
+  ],
+  "remakeNote": "He now calls Baby Dodongos after rolling.",
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-dodongos-cavern-walkthrough",
+   "https://zeldaspeedruns.com/articles/ocarina-of-time-walkthrough",
+   "https://gameriv.com/the-legend-of-zelda-ocarina-of-time-remake-complete-walkthrough/",
+   "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-complete-walkthrough/"
+  ]
+ },
+ {
+  "id": "c38",
+  "chapter": "Death Mountain",
+  "age": "child",
+  "area": "dmtrail",
+  "optional": true,
+  "kidTitle": "Visit the Great Fairy",
+  "kidSay": "Bomb the wall near the owl at the top. Play Zelda's song for a magic gift.",
+  "icon": "fairy",
+  "detail": "Climb to the top of Death Mountain Trail. Bomb the cracked wall to the left of the owl and go in. Play Zelda's Lullaby on the Triforce symbol. In the remake the Great Fairy asks for Rupees first (25 Rupees). She gives you Din's Fire, a fire magic spell.",
+  "tips": [
+   "Bring at least 25 Rupees."
+  ],
+  "gets": [
+   "Din's Fire",
+   "Magic Meter"
+  ],
+  "remakeNote": "Great Fairies now ask for Rupees. This fairy now gives Din's Fire (on N64 she gave Magic and the Spin Attack). One general guide still lists the old reward.",
+  "confidence": "medium",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-death-mountain-goron-city",
+   "https://zeldaspeedruns.com/articles/ocarina-of-time-walkthrough",
+   "https://gameriv.com/the-legend-of-zelda-ocarina-of-time-remake-complete-walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-walkthrough",
+   "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-great-fairy-locations-rewards-and-costs/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-great-fairies"
+  ]
+ },
+ {
+  "id": "c39",
+  "chapter": "Zora's Domain",
+  "age": "child",
+  "area": "zorasriver",
+  "optional": false,
+  "kidTitle": "Open the waterfall",
+  "kidSay": "Bomb the rocks and walk up the river. Play Zelda's song at the waterfall.",
+  "icon": "water",
+  "detail": "From Hyrule Field, bomb the boulders where Zora's River starts and walk up the river. At the big waterfall at the end, stand on the Triforce symbol and play Zelda's Lullaby. The water parts and you can enter Zora's Domain.",
+  "tips": [
+   "The singing frogs on the river give heart pieces later for playing songs."
+  ],
+  "gets": [],
+  "remakeNote": "One source says the remake names are Zora Domain and Zora Fountain.",
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-zoras-domain",
+   "https://zeldaspeedruns.com/articles/ocarina-of-time-walkthrough",
+   "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-complete-walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-walkthrough"
+  ]
+ },
+ {
+  "id": "c40",
+  "chapter": "Zora's Domain",
+  "age": "child",
+  "area": "zorasdomain",
+  "optional": false,
+  "kidTitle": "Win the diving game",
+  "kidSay": "Go to the top of the waterfall. Dive and grab the scales quickly!",
+  "icon": "swim",
+  "detail": "Go up past King Zora to the diving spot at the top of the waterfall. Play the diving lesson: jump in and grab the scales on the bottom before time runs out. You win the Silver Scale, which lets you dive much deeper.",
+  "tips": [
+   "Bring about 10 Rupees in case it costs money. Sources disagree on the price."
+  ],
+  "gets": [
+   "Silver Scale"
+  ],
+  "remakeNote": "Remake sources describe collecting 5 scales in 40 seconds, unlike the N64 Rupee version.",
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-zoras-domain",
+   "https://zeldaspeedruns.com/articles/ocarina-of-time-walkthrough",
+   "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-complete-walkthrough/"
+  ]
+ },
+ {
+  "id": "c41",
+  "chapter": "Zora's Domain",
+  "age": "child",
+  "area": "lakehylia",
+  "optional": false,
+  "kidTitle": "Find the bottle letter",
+  "kidSay": "Dive through the tunnel to the lake. Grab the bottle on the bottom.",
+  "icon": "water",
+  "detail": "Dive into the deep pool in Zora's Domain and swim through the underwater tunnel. It comes out in Lake Hylia. Dive down near the tunnel exit to pick up a bottle with a letter inside. It is a message from Princess Ruto, the Zora princess.",
+  "hints": [
+   "The pool in Zora's Domain has a hole deep under the water.",
+   "Your Silver Scale lets you dive deep enough to swim through it.",
+   "Swim through to Lake Hylia. Dive to the lake bed right in front of where you came out."
+  ],
+  "gets": [
+   "Ruto's Letter (in a bottle)"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-zoras-domain",
+   "https://zeldaspeedruns.com/articles/ocarina-of-time-walkthrough",
+   "https://gameriv.com/the-legend-of-zelda-ocarina-of-time-remake-complete-walkthrough/",
+   "https://finalboss.io/zelda-oot-switch-2-bottle-locations"
+  ]
+ },
+ {
+  "id": "c42",
+  "chapter": "Zora's Domain",
+  "age": "child",
+  "area": "zorasdomain",
+  "optional": false,
+  "kidTitle": "Show King Zora",
+  "kidSay": "Show the letter to the big fish king. Then catch a fish in your bottle.",
+  "icon": "talk",
+  "detail": "Go back to Zora's Domain and show Ruto's Letter to King Zora. He slowly moves aside and opens the path to Zora's Fountain. You keep the bottle. Catch a fish in the bottle from the shallow water nearby (or buy one at the Zora Shop).",
+  "gets": [
+   "Empty Bottle",
+   "Fish"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-zoras-domain",
+   "https://zeldaspeedruns.com/articles/ocarina-of-time-walkthrough",
+   "https://finalboss.io/zelda-oot-switch-2-bottle-locations"
+  ]
+ },
+ {
+  "id": "c43",
+  "chapter": "Zora's Domain",
+  "age": "child",
+  "area": "zorasfountain",
+  "optional": false,
+  "kidTitle": "Feed the giant fish",
+  "kidSay": "Let your fish out in front of the giant whale fish. He swallows you!",
+  "icon": "water",
+  "detail": "Walk behind King Zora to Zora's Fountain. Lord Jabu-Jabu, a giant fish, floats there. Stand close to his mouth and let the fish out of your bottle. He swallows the fish and you too, and you are inside the next dungeon.",
+  "gets": [],
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-zoras-domain",
+   "https://zeldaspeedruns.com/articles/ocarina-of-time-walkthrough",
+   "https://gameriv.com/the-legend-of-zelda-ocarina-of-time-remake-complete-walkthrough/",
+   "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-complete-walkthrough/"
+  ]
+ },
+ {
+  "id": "c44",
+  "chapter": "Jabu-Jabu's Belly",
+  "age": "child",
+  "area": "jabu",
+  "optional": false,
+  "kidTitle": "Find Princess Ruto",
+  "kidSay": "Shoot the switch on the ceiling. Find Ruto and carry her.",
+  "icon": "talk",
+  "detail": "Shoot the glowing switch hanging above the first door with the slingshot. Stun the electric jellyfish with a Deku Nut before you hit them, because touching them shocks you. Princess Ruto falls through a hole in the floor. Drop down after her and talk to her until she lets you carry her. If you drop her, she goes back to where you first found her.",
+  "hints": [
+   "The door is closed. Look up.",
+   "There is a switch hanging from the ceiling.",
+   "Shoot the hanging switch with the slingshot to open the door."
+  ],
+  "tips": [
+   "Do not hit the blue electric jellyfish with your sword. Stun them first."
+  ],
+  "gets": [],
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-jabu-jabus-belly-walkthrough",
+   "https://finalboss.io/zelda-oot-switch-2-jabu-jabus-belly-walkthrough",
+   "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-complete-walkthrough/"
+  ]
+ },
+ {
+  "id": "c45",
+  "chapter": "Jabu-Jabu's Belly",
+  "age": "child",
+  "area": "jabu",
+  "optional": false,
+  "kidTitle": "Throw Ruto up high",
+  "kidSay": "Throw Ruto onto the ledge. Step on the switch to fill the water.",
+  "icon": "water",
+  "detail": "In the basement pool room, throw Ruto onto the far ledge, then step on the floor switch to raise the water. Swim over to pick her up again. In the remake the Dungeon Map chest is in an alcove in this room. Then ride the lift up with Ruto.",
+  "hints": [
+   "You cannot carry Ruto across this room. She can be thrown.",
+   "Throw her where she needs to go, then raise the water.",
+   "Throw Ruto onto the far ledge, press the floor switch to raise the water, swim over, pick her up."
+  ],
+  "gets": [
+   "Dungeon Map"
+  ],
+  "remakeNote": "Two remake sources put the map here, before the Boomerang. One guide still puts it in a tentacle room later.",
+  "confidence": "medium",
+  "sources": [
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-jabu-jabus-belly-walkthrough",
+   "https://finalboss.io/zelda-oot-switch-2-jabu-jabus-belly-walkthrough",
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-dungeon-changes",
+   "https://zeldaspeedruns.com/articles/ocarina-of-time-walkthrough"
+  ]
+ },
+ {
+  "id": "c46",
+  "chapter": "Jabu-Jabu's Belly",
+  "age": "child",
+  "area": "jabu",
+  "optional": false,
+  "kidTitle": "Get the boomerang",
+  "kidSay": "Put Ruto on the switch. Beat the stingers and open the chest!",
+  "icon": "star",
+  "detail": "Go back to the room where you met Ruto and stay by the wall to avoid the holes. Take the branch with the floor switch, set Ruto on it, and go in. Defeat the Stingers and the chest appears with the Boomerang. The Boomerang stuns enemies and grabs items from far away.",
+  "hints": [
+   "One door only opens while something is standing on its switch.",
+   "Ruto is heavy enough to hold a switch down.",
+   "Set Ruto on the floor switch, defeat the Stingers inside, and open the chest."
+  ],
+  "gets": [
+   "Boomerang"
+  ],
+  "remakeNote": "The Boomerang room and the first tentacle room swapped sides (Boomerang is now west).",
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-jabu-jabus-belly-walkthrough",
+   "https://finalboss.io/zelda-oot-switch-2-jabu-jabus-belly-walkthrough",
+   "https://zeldaspeedruns.com/articles/ocarina-of-time-walkthrough"
+  ]
+ },
+ {
+  "id": "c47",
+  "chapter": "Jabu-Jabu's Belly",
+  "age": "child",
+  "area": "jabu",
+  "optional": false,
+  "kidTitle": "Cut the tentacles",
+  "kidSay": "Throw your boomerang at the wiggly tentacles. Beat all three!",
+  "icon": "star",
+  "detail": "Hanging tentacles block parts of the dungeon. Throw the Boomerang at the middle of each one to destroy it. The order given for the remake is east (pink), north-west (blue), then north (green). The Compass is in the room with the bubbles. When the last tentacle is gone, a hole opens. Carry Ruto down it.",
+  "hints": [
+   "The tentacles are too far to hit with your sword.",
+   "Your new Boomerang can hit things far away.",
+   "Throw the Boomerang at the middle of each tentacle: east one first, then north-west, then north."
+  ],
+  "gets": [
+   "Compass"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-jabu-jabus-belly-walkthrough",
+   "https://finalboss.io/zelda-oot-switch-2-jabu-jabus-belly-walkthrough",
+   "https://zeldaspeedruns.com/articles/ocarina-of-time-walkthrough"
+  ]
+ },
+ {
+  "id": "c48",
+  "chapter": "Jabu-Jabu's Belly",
+  "age": "child",
+  "area": "jabu",
+  "optional": false,
+  "kidTitle": "Beat Big Octo",
+  "kidSay": "Stun the big octopus with your boomerang. Hit the glowing spot on its back!",
+  "icon": "boss",
+  "detail": "Throw Ruto onto the central platform where her Zora's Sapphire is, and Big Octo appears. It is a mini-boss. Stun it with the Boomerang, run around behind it, and hit the green bulb on its back with your sword. Follow it around the ring if it runs off, and repeat.",
+  "boss": {
+   "name": "Big Octo (mini-boss)",
+   "weakness": "The green bulb on its back after a Boomerang stun",
+   "kidTip": "Stun it, run behind, slash the back!",
+   "steps": [
+    "Keep some distance.",
+    "Throw the Boomerang to stun it.",
+    "Run around to its back.",
+    "Hit the green bulb with your sword.",
+    "Follow it around the track and repeat."
+   ]
+  },
+  "gets": [],
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-jabu-jabus-belly-walkthrough",
+   "https://finalboss.io/zelda-oot-switch-2-jabu-jabus-belly-walkthrough",
+   "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-complete-walkthrough/"
+  ]
+ },
+ {
+  "id": "c49",
+  "chapter": "Jabu-Jabu's Belly",
+  "age": "child",
+  "area": "jabu",
+  "optional": false,
+  "kidTitle": "Curve the boomerang",
+  "kidSay": "Freeze the jumpy platforms. Throw the boomerang around the wall to the switch.",
+  "icon": "eye",
+  "detail": "Ride the platform up. Stun the wobbling jelly platforms with the Boomerang and cross while they are still. Carry the block onto the floor switch to open the door. In the tall room, climb to the top and throw the Boomerang so it curves around the barrier and hits the ceiling switch. The boss door opens.",
+  "hints": [
+   "A switch is hidden behind a barrier where you cannot hit it straight.",
+   "The Boomerang does not fly only in a straight line.",
+   "Stand on the high platform, aim to the side of the barrier, and let the Boomerang curve around onto the switch."
+  ],
+  "gets": [],
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-jabu-jabus-belly-walkthrough",
+   "https://finalboss.io/zelda-oot-switch-2-jabu-jabus-belly-walkthrough"
+  ]
+ },
+ {
+  "id": "c50",
+  "chapter": "Jabu-Jabu's Belly",
+  "age": "child",
+  "area": "jabu",
+  "optional": false,
+  "kidTitle": "Boss: Barinade",
+  "kidSay": "Boomerang the three ropes on top. Then hit the jellyfish and the middle!",
+  "icon": "boss",
+  "detail": "Barinade is an electric creature stuck to the ceiling. Throw the Boomerang at the three tentacles holding it up until they break. Then jellyfish spin around it: break them with the Boomerang, but do not use your sword while it is electric. When it is bare, stun the body with the Boomerang and slash it. Keep moving to dodge its zap beam.",
+  "tips": [
+   "Do not swing your sword while it glows with electricity.",
+   "Deku Nuts can also help stun the jellyfish."
+  ],
+  "boss": {
+   "name": "Barinade",
+   "weakness": "Boomerang stuns, then sword when it is bare",
+   "kidTip": "Boomerang first, then sword!",
+   "steps": [
+    "Boomerang the three tentacles on the ceiling until they snap.",
+    "Keep running in a circle so its zap misses you.",
+    "Boomerang the spinning jellyfish when their shield drops.",
+    "Stun the bare body with the Boomerang.",
+    "Hit it with your sword, then repeat."
+   ]
+  },
+  "gets": [
+   "Heart Container",
+   "Zora's Sapphire"
+  ],
+  "remakeNote": "Its title card calls it the Bioelectric Anemone. One source calls the dungeon Lord Jabu-Jabu's Belly.",
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-jabu-jabus-belly-walkthrough",
+   "https://finalboss.io/zelda-oot-switch-2-jabu-jabus-belly-walkthrough",
+   "https://zeldaspeedruns.com/articles/ocarina-of-time-walkthrough",
+   "https://gameriv.com/the-legend-of-zelda-ocarina-of-time-remake-complete-walkthrough/"
+  ]
+ },
+ {
+  "id": "c51",
+  "chapter": "Temple of Time",
+  "age": "child",
+  "area": "castle",
+  "optional": false,
+  "kidTitle": "Get the magic ocarina",
+  "kidSay": "Go back to the big bridge into town. Dive in the water for Zelda's ocarina!",
+  "icon": "song",
+  "detail": "With all three Spiritual Stones, cross Hyrule Field to the Castle Town drawbridge. You watch Zelda and Impa ride away from the villain Ganondorf. Zelda throws something into the moat. Dive in to get the Ocarina of Time. A vision of Zelda teaches you the Song of Time.",
+  "tips": [
+   "Song of Time on the default layout is A, L, R, A, L, R."
+  ],
+  "gets": [
+   "Ocarina of Time",
+   "Song of Time"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-temple-of-time",
+   "https://zeldaspeedruns.com/articles/ocarina-of-time-walkthrough",
+   "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-complete-walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-walkthrough"
+  ]
+ },
+ {
+  "id": "c52",
+  "chapter": "Temple of Time",
+  "age": "child",
+  "area": "templeoftime",
+  "optional": false,
+  "kidTitle": "Open the Door of Time",
+  "kidSay": "Go to the Temple of Time. Play the Song of Time at the altar.",
+  "icon": "door",
+  "detail": "Walk from the market to the Temple of Time. The three Spiritual Stones are placed on the altar. Stand in front of the altar and play the Song of Time. The big Door of Time opens.",
+  "gets": [],
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-temple-of-time",
+   "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-complete-walkthrough/",
+   "https://gameriv.com/the-legend-of-zelda-ocarina-of-time-remake-complete-walkthrough/"
+  ]
+ },
+ {
+  "id": "c53",
+  "chapter": "Temple of Time",
+  "age": "child",
+  "area": "templeoftime",
+  "optional": false,
+  "kidTitle": "Pull the Master Sword",
+  "kidSay": "Walk to the sword in the stone. Pull it out!",
+  "icon": "sword",
+  "detail": "Walk through the Door of Time to the room with the Master Sword in its pedestal. Pull it out. Link falls asleep and wakes up seven years later as an adult. This is the end of the child part of the story.",
+  "tips": [
+   "Before you do this, finish any child-only side quests you want, like the mask trading shop, Bombchu Bowling and planting Magic Beans. You can come back to being a child later by putting the sword back."
+  ],
+  "gets": [
+   "Master Sword"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
+   "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-temple-of-time",
+   "https://zeldaspeedruns.com/articles/ocarina-of-time-walkthrough",
+   "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-complete-walkthrough/",
+   "https://gameriv.com/the-legend-of-zelda-ocarina-of-time-remake-complete-walkthrough/"
+  ]
+ }
+]
