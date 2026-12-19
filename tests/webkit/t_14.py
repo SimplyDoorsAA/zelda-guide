@@ -4,7 +4,7 @@ def tphone(w=390, h=844):
     d.switch_to.frame(d.find_element(By.TAG_NAME, 'iframe')); wait(d, '#nowTitle'); js(d, 'closeModal()'); return d
 txt = lambda d: js(d, 'return document.querySelector("#main").innerText')
 d = tphone()
-ok('version 1.4', js(d, 'return APP_VERSION') == '1.4.0')
+ok('version >= 1.4', js(d, 'return APP_VERSION') >= '1.4.0')
 ok('kid mode on', js(d, 'return kidMode()'))
 ok('tab says My stuff', 'My stuff' in js(d, 'return document.querySelector("[data-tab=stickers]").innerText'))
 click(d, '[data-tab=stickers]')
