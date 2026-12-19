@@ -187,7 +187,12 @@ body.kid .minor .btn{min-height:52px}
 .stuffmenu{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:2px 0 12px}
 .stuffmenu .btn{flex-direction:column;gap:2px;padding:6px 4px;font-size:.85em}.stuffmenu .btn svg{width:26px;height:26px}
 .todo-h{margin:14px 0 6px;font-size:.95em;color:var(--muted)}
-.stickers.todo{grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}.stickers.todo .sticker{font-size:.65em;min-height:0}
+.stickers.todo{grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}.stickers.todo .sticker{font-size:.8em;min-height:0}
+.who{display:inline-block;margin:0 0 6px;padding:4px 14px;border-radius:999px;font-weight:900;color:#fff;background:#1f6fb2}
+.who-ela{background:#a8357f}
+body.p-ela .now{border-color:#c04fa0}
+@media (max-height:500px){body.kid .now .btn,body.kid .tabs button{min-height:60px}}
+body.couch .boss p{font-size:1.4em}
 .welcome{padding:12px 14px}.welcome .dlist li{border:0;padding:2px 0}
 body.couch .now .chap,body.couch .now .bigicon,body.couch .now .photos,body.couch .now .minor,body.couch .nextst{display:none}
 body.couch .now h2{font-size:2.6em;line-height:1.15}
@@ -238,7 +243,7 @@ body.night input[type=checkbox]{accent-color:#f2b632}
 .dlist li.k-sticker{font-weight:800}
 .gdiary summary{min-height:44px;display:flex;align-items:center}
 .stat{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;flex:none}
-.stat.ok{background:var(--green)}.stat.warn{background:#b26a00}.stat.info{background:#5b6770}
+.stat.ok{background:#1f7a44}.stat.warn{background:#8a5200}.stat.info{background:#5b6770}
 html.night{background:#05101a;color-scheme:dark}
 body.night{color-scheme:dark;--bg:#05101a;--bg2:#0a1a28;--card:#16232e;--ink:#e6edf2;--muted:#a7b5bf;--line:#2c3e4c;--chip:#223442}
 body.night .note{background:#1d3342;color:#dbe7ee}
@@ -360,7 +365,10 @@ const P = 'ootq-taner';               // prefix for every key, database and cach
 // Players: Taner's progress keeps the original keys, so nothing of his moves. Other players get keys of their own.
 const PLAYERS = {taner: {name: 'Taner'}, ela: {name: 'Ela'}};
 const PLAYER_KEY = P + ':player';
-let PLAYER = 'taner'; try { const v = localStorage.getItem(PLAYER_KEY); if (v && PLAYERS[v]) PLAYER = v; } catch(e){}
+const isPlayer = x => typeof x === 'string' && Object.prototype.hasOwnProperty.call(PLAYERS, x);
+let PLAYER = 'taner'; try { const v = localStorage.getItem(PLAYER_KEY); if (isPlayer(v)) PLAYER = v; } catch(e){}
+// More than one player on this device? Then the screens say whose turn it is.
+const MULTI = (() => { if (PLAYER !== 'taner') return true; try { return Object.keys(PLAYERS).some(pl => pl !== 'taner' && localStorage.getItem(P + ':state:' + pl)); } catch(e){ return false; } })();
 const NAME = PLAYERS[PLAYER].name;
 const lsKeyOf = pl => pl === 'taner' ? P + ':state' : P + ':state:' + pl;
 const idbKeyOf = pl => pl === 'taner' ? 'state' : 'state:' + pl;
@@ -515,7 +523,7 @@ async function load(){
   if (late) ibp.then(v => { if (v){ S = merge(S, repairClock(v)); save(); render(); } }).catch(() => { dbp = null; });
   S = merge(repairClock(ls || {}), repairClock(ib || {}));
   // A new player starts with the grown-up's settings (voice, speed, colors), but none of the progress.
-  if (PLAYER !== 'taner' && !ls && !ib){ try { const t = JSON.parse(localStorage.getItem(lsKeyOf('taner')) || 'null'); if (t && t.settings){ S.settings = Object.assign({}, t.settings, {scarecrow: '', mode: 'kid', t: now()}); } } catch(e){} }
+  if (PLAYER !== 'taner' && !ls && !ib){ try { const t = JSON.parse(localStorage.getItem(lsKeyOf('taner')) || 'null'); if (t && t.settings){ S.settings = Object.assign({}, t.settings, {scarecrow: '', mode: 'kid', t: 1}); /* t:1 so her own saved settings always win if they turn up late */ } } catch(e){} }
   // A guide update that adds a story step BEFORE where Taner already is: tick it so "Now" doesn't jump back.
   const known = new Set(S.knownIds || []);
   if (known.size){
@@ -636,7 +644,7 @@ function render(){
   objURLs.splice(0).forEach(u => { try { URL.revokeObjectURL(u); } catch(e){} });
   const fk = focusNext || focusKey(document.activeElement); focusNext = null;
   const sel = fk === '#jsearch' && document.activeElement ? [document.activeElement.selectionStart, document.activeElement.selectionEnd] : null;
-  renderTabs(); applyNight(); document.body.classList.toggle('couch', couchOn() && tab === 'now');
+  renderTabs(); applyNight(); document.body.classList.toggle('couch', couchOn() && tab === 'now'); document.body.classList.toggle('p-' + PLAYER, PLAYER !== 'taner');
   const m = $('#main');
   const views = {now: viewNow, journey: viewJourney, map: viewMap, stickers: viewStickers, collect: viewCollect, tips: viewTips, settings: viewSettings};
   m.innerHTML = (saveFailed ? `<div class="banner" style="background:#ffd0c8">${icon('chest')}<span>This device could not save the last change. Ask a grown-up to save a backup in Settings.</span></div>` : '') + (updateReady ? `<div class="banner">${icon('star')}<span>A new version of the guide is ready. Your progress stays safe.</span><button class="btn small gold" data-act="update">Update now</button></div>` : '') + (views[tab] || viewNow)() + footer();
@@ -647,7 +655,7 @@ function render(){
   renderTimerChip();
   if (fk){ const el = document.querySelector(fk); if (el) try { el.focus({preventScroll:true}); if (sel && el.setSelectionRange) el.setSelectionRange(sel[0], sel[1]); } catch(e){} }
 }
-function footer(){ return `<p class="foot">Unofficial fan guide made for Taner${PLAYER !== 'taner' ? ' and ' + NAME : ''}. Not made by or connected to Nintendo. All words and pictures here are original. Version ${APP_VERSION} · guide ${esc(G.contentVersion||'?')}</p>`; }
+function footer(){ return `<p class="foot">Unofficial fan guide made for ${MULTI ? Object.values(PLAYERS).map(x => x.name).join(' and ') : 'Taner'}. Not made by or connected to Nintendo. All words and pictures here are original. Version ${APP_VERSION} · guide ${esc(G.contentVersion||'?')}</p>`; }
 
 /* ================= Now view ================= */
 const hintState = {}; // stepId -> how many hints shown
@@ -656,11 +664,12 @@ let answerArmed = null;
 // Everything that helps when he is stuck lives in one place, so the card isn't a wall of buttons.
 let helpOpen = false;
 function helpBoxHTML(st){
-  const more = kidMode() && !(st.hints && st.hints.length) && st.detail ? (moreHelp[st.id] ? `<div class="hinttext hintrow" id="moreHelp" tabindex="-1"><div style="flex:1"><b>More help:</b> ${esc(st.detail)}</div>${canSpeak ? `<button class="btn small" data-act="say" data-text="${esc(st.detail)}" aria-label="Read more help again">${icon('speaker')}</button>` : ''}</div>` : `<div class="row"><button class="btn" data-act="morehelp" data-id="${st.id}">${icon('bulb')} Stuck? More help</button></div>`) : '';
-  const inner = hintsHTML(st) + more + routeHTML(st);
+  const more = kidMode() && !(st.hints && st.hints.length) && st.detail && !st.boss ? (moreHelp[st.id] ? `<div class="hinttext hintrow" id="moreHelp" tabindex="-1"><div style="flex:1"><b>More help:</b> ${esc(st.detail)}</div>${canSpeak ? `<button class="btn small" data-act="say" data-text="${esc(st.detail)}" aria-label="Read more help again">${icon('speaker')}</button>` : ''}</div>` : `<div class="row"><button class="btn" data-act="morehelp" data-id="${st.id}">${icon('bulb')} Stuck? More help</button></div>`) : '';
+  const couch = couchOn();
+  const inner = (couch ? bossHTML(st) : '') + hintsHTML(st) + more + routeHTML(st) + (couch ? keysHTML(st) : '');
   if (!inner) return '';
-  if (couchOn() && !helpOpen) return `<div class="row"><button class="btn" data-act="helpopen">${icon('bulb')} Need help?</button></div>`;
-  return `<div class="helpbox" id="helpbox" tabindex="-1" role="group" aria-labelledby="helpH"><h3 id="helpH" class="helph">${icon('bulb')} Need help?</h3>${inner}</div>`;
+  if (couch && !helpOpen) return `<div class="row"><button class="btn" data-act="helpopen">${icon('bulb')} Need help?</button></div>`;
+  return `<div class="helpbox" id="helpbox" tabindex="-1" role="group" aria-labelledby="helpH"><h3 id="helpH" class="helph">${icon('bulb')} Need help?</h3>${inner}${couch ? `<div class="row"><button class="btn small" data-act="helpclose">${icon('x')} Hide help</button></div>` : ''}</div>`;
 }
 const couchOn = () => kidMode() && S.settings.couch === 'on';
 function hintsHTML(st){
@@ -698,7 +707,7 @@ function viewNow(){
     if (!out && !updateReady && !saveFailed && doneCh > 0 && (now() - (S.lastBackup||0)) > 3*864e5 && !(S.backupNudge['ch'+doneCh] && S.backupNudge['ch'+doneCh].v))
       out += `<div class="banner">${icon('chest')}<span>Chapter finished! Save a backup of ${NAME}'s progress.</span><button class="btn small gold" data-act="backup">Save backup</button><button class="btn small" data-act="nudgeoff" data-k="ch${doneCh}">Later</button></div>`;
   }
-  if (!couchOn()) out += welcomeHTML();
+  if (!couchOn() && !(kidMode() && innerHeight < 700)) out += welcomeHTML();
   // Chapter progress
   const cur = currentStep();
   out += `<div class="prog" aria-hidden="true">${STORY_CH().map(c => `<i class="${chapterDone(c)?'d':(cur && c.steps.includes(cur)?'c':'')}"></i>`).join('')}</div>`;
@@ -712,6 +721,7 @@ function viewNow(){
   const text = kidMode() ? `${norm(st.kidTitle)}. ${norm(st.kidSay)}` : `${st.kidTitle}. ${st.detail || st.kidSay}`;
   const kt = norm(st.kidTitle);
   out += `<section class="card now" aria-labelledby="nowTitle">
+    ${MULTI ? `<div class="who who-${PLAYER}">${esc(NAME)}'s turn</div>` : ''}
     <div class="chap">${icon(st.age==='adult'?'adult':'child')} ${esc(st.chapter)}${areaName(st.area) !== st.chapter ? ' · ' + esc(areaName(st.area)) : ''}</div>
     <div class="bigicon">${icon(st.icon)}</div>
     <h2 id="nowTitle" tabindex="-1">${kidMode() ? wordsHTML(kt, 0) : esc(st.kidTitle)}</h2>
@@ -720,13 +730,13 @@ function viewNow(){
     ${!kidMode() && st.remakeNote ? `<p class="note"><b>Switch 2 change:</b> ${esc(st.remakeNote)}</p>` : ''}
     ${confTag(st)}
     ${canSpeak ? `<div class="row"><button class="btn blue readbig" data-act="say" ${kidMode()?'data-hl="1"':''} data-text="${esc(text)}">${icon('speaker')} Read it to me</button></div>` : ''}
-    ${bossHTML(st)}
+    ${couchOn() ? '' : bossHTML(st)}
     ${helpBoxHTML(st)}
-    ${keysHTML(st)}
+    ${couchOn() ? '' : keysHTML(st)}
     ${!kidMode() && st.tips && st.tips.length ? `<div class="detail"><b>Tips:</b><ul>${st.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}
     <div class="photos" data-photos="${st.id}"></div>
     <div style="margin-top:14px"><button class="did" data-act="did" data-id="${st.id}">${icon('check')} I did it!</button></div>
-    <div class="row minor"><button class="btn small" data-act="tab" data-t="map">${icon('map')} Map</button><button class="btn small" data-act="photo" data-id="${st.id}" aria-label="Add a photo to this step">${icon('camera')} Photo</button></div>
+    <div class="row minor">${routeOpen[st.id] && stepRoute(st) ? '' : `<button class="btn small" data-act="tab" data-t="map">${icon('map')} Map</button>`}<button class="btn small" data-act="photo" data-id="${st.id}" aria-label="Add a photo to this step">${icon('camera')} Photo</button></div>
   </section>`;
   // what's next preview
   const nxt = mainSteps().filter(s => !isDone('step:'+s.id))[1];
@@ -1017,7 +1027,7 @@ function stickerGridSplit(){
 }
 function stickerStrip(){
   const e = earnedKeys(), got = stickerDefs().filter(x => e.has(x.k));
-  return `<div class="card"><h3 style="margin-top:0">${NAME}'s stickers: ${e.size} of ${stickerDefs().length}</h3>${got.length ? `<div class="stickers">${got.map(x => `<button class="sticker got" data-act="sticker" data-k="${x.k}" aria-label="Sticker: ${esc(x.name)}">${stickerSVG(x, true, 48)}<span>${esc(x.name)}</span></button>`).join('')}</div>` : `<p style="margin:0">He gets one for each part of the story he finishes, and for full sets of things. His sticker book is in kid mode.</p>`}</div>`;
+  return `<div class="card"><h3 style="margin-top:0">${NAME}'s stickers: ${e.size} of ${stickerDefs().length}</h3>${got.length ? `<div class="stickers">${got.map(x => `<button class="sticker got" data-act="sticker" data-k="${x.k}" aria-label="Sticker: ${esc(x.name)}">${stickerSVG(x, true, 48)}<span>${esc(x.name)}</span></button>`).join('')}</div>` : `<p style="margin:0">${He()} gets one for each part of the story ${PLAYER === 'taner' ? 'he finishes' : NAME + ' finishes'}, and for full sets of things. ${PLAYER === 'taner' ? 'His' : NAME + "'s"} sticker book is in kid mode.</p>`}</div>`;
 }
 function viewStickers(){
   const e = earnedKeys(), n = stickerDefs().length;
@@ -1559,7 +1569,7 @@ function nextStickerHTML(cur){
 /* ================= Dungeon key counter ================= */
 const KEY_DUNGEONS = (() => { const out = new Set(); for (const st of STEPS){ if (!DUNGEON_AT[st.area]) continue; const t = `${st.kidSay} ${st.detail || ''} ${(st.gets || []).join(' ')}`; if (/\bkeys?\b/i.test(t)) out.add(st.area); } return out; })();
 function keysHTML(st){
-  const d = st && st.area; if (!d || !KEY_DUNGEONS.has(d)) return '';
+  const d = st && st.area; if (!d || !KEY_DUNGEONS.has(d) || st.boss) return '';
   const n = getCount('keys:' + d), bk = isDone('bosskey:' + d), nm = areaName(d);
   return `<div class="keybox" role="group" aria-label="My keys in ${esc(nm)}">
     <div class="keyrow"><span class="kic">${icon('key')}</span><b style="flex:1">Small keys</b>
@@ -1600,8 +1610,8 @@ async function shareProgress(){
   const file = new File([blob], `${PLAYER}-quest.png`, {type: 'image/png'});
   try { if (navigator.canShare && navigator.canShare({files: [file]})){ await navigator.share({files: [file], title: `${NAME}'s Quest`}); return; } } catch(e){ if (e && e.name === 'AbortError') return; }
   const u = URL.createObjectURL(blob); objURLs.push(u);
-  modal(`<h2 id="dlgTitle" style="margin-top:0">His progress picture</h2><p style="margin-top:0">Press and hold the picture to save or share it.</p><img src="${u}" alt="Picture of ${esc(NAME)}'s progress: stickers, chapters, heart pieces, songs and gold spiders" style="width:100%;border-radius:14px">
-    <div class="row"><a class="btn small" href="${u}" download="taners-quest.png">${icon('camera')} Save picture</a><button class="btn small" data-act="close">Close</button></div>`);
+  modal(`<h2 id="dlgTitle" style="margin-top:0">${esc(NAME)}'s progress picture</h2><p style="margin-top:0">Press and hold the picture to save or share it.</p><img src="${u}" alt="Picture of ${esc(NAME)}'s progress: stickers, chapters, heart pieces, songs and gold spiders" style="width:100%;border-radius:14px">
+    <div class="row"><a class="btn small" href="${u}" download="${PLAYER}-quest.png">${icon('camera')} Save picture</a><button class="btn small" data-act="close">Close</button></div>`);
 }
 
 /* ================= Photos ================= */
@@ -1683,8 +1693,8 @@ async function restore(file){
       // A restore only ADDS: every tick in the file comes back, even after "Start over". Nothing here is removed.
       // Each player's progress goes back to that player. A backup from before players existed is Taner's.
       const ok = o => o && typeof o === 'object' && !Array.isArray(o);
-      const sets = {}; if (ok(d.players)) for (const pl of Object.keys(PLAYERS)) if (ok(d.players[pl])) sets[pl] = d.players[pl];
-      const own = PLAYERS[d.player] ? d.player : 'taner'; if (!sets[own]) sets[own] = d.state;
+      const sets = {}; if (ok(d.players)) for (const pl of Object.keys(PLAYERS)) if (Object.prototype.hasOwnProperty.call(d.players, pl) && ok(d.players[pl])) sets[pl] = d.players[pl];
+      const own = isPlayer(d.player) ? d.player : 'taner'; if (!sets[own]) sets[own] = d.state;
       let n = 0, mine = 0;
       for (const [pl, st] of Object.entries(sets)){
         if (pl === PLAYER){ mine = addFrom(S, merge({}, st)); n += mine; continue; }
@@ -1699,7 +1709,7 @@ async function restore(file){
       for (const p of d.photos){
         try { if (typeof p.data !== 'string' || !p.data.startsWith('data:image/') || typeof p.id !== 'string') throw 0;
           const r = await fetch(p.data); if (!r.ok) throw 0; const buf = await r.arrayBuffer(); if (!buf.byteLength) throw 0;
-          await idb('photos','readwrite', s => s.put({id:p.id, stepId:String(p.stepId), created:+p.created||now(), buf, type:'image/jpeg', player: PLAYERS[p.player] ? p.player : 'taner'})); good++; } catch(e){ bad++; }
+          await idb('photos','readwrite', s => s.put({id:p.id, stepId:String(p.stepId), created:+p.created||now(), buf, type:'image/jpeg', player: isPlayer(p.player) ? p.player : 'taner'})); good++; } catch(e){ bad++; }
       }
       photoPack = null; toast(good + (good === 1 ? ' photo' : ' photos') + ' restored' + (bad ? ', ' + bad + ' skipped' : '') + '!'); render();
     } else toast('That file is not a Quest Guide backup.');
@@ -1815,8 +1825,9 @@ document.addEventListener('click', async e => {
     case 'rate': setSetting('rate', b.dataset.m); focusNext = `[data-act=rate][data-m="${b.dataset.m}"]`; render(); speak('This is how fast I will read to you.'); break;
     case 'sounds': setSetting('sounds', b.dataset.m); focusNext = `[data-act=sounds][data-m="${b.dataset.m}"]`; render(); if (b.dataset.m === 'on'){ unlockAudio(); tone('R', 0, .3); } break;
     case 'shareprog': shareProgress(); break;
-    case 'player': { const pl = b.dataset.p; if (!PLAYERS[pl] || pl === PLAYER) break; save(); try { localStorage.setItem(PLAYER_KEY, pl); } catch(e){ toast("Couldn't switch on this device."); break; } if (canSpeak) try { speechSynthesis.cancel(); } catch(e){} location.reload(); break; }
+    case 'player': { const pl = b.dataset.p; if (!isPlayer(pl) || pl === PLAYER) break; save(); try { localStorage.setItem(PLAYER_KEY, pl); } catch(e){ toast("Couldn't switch on this device."); break; } if (canSpeak) try { speechSynthesis.cancel(); } catch(e){} location.reload(); break; }
     case 'couch': setSetting('couch', b.dataset.m); focusNext = `[data-act=couch][data-m="${b.dataset.m}"]`; render(); break;
+    case 'helpclose': helpOpen = false; focusNext = '[data-act=helpopen]'; { const y = window.scrollY; render(); window.scrollTo(0, y); } break;
     case 'helpopen': helpOpen = true; focusNext = '#helpbox'; { const y = window.scrollY; render(); window.scrollTo(0, y); } break;
     case 'night': setSetting('night', b.dataset.m); focusNext = `[data-act=night][data-m="${b.dataset.m}"]`; render(); break;
     case 'diarymore': { const ks = diaryDays().map(d => d.k); diaryOpen += 5; focusNext = ks[diaryOpen - 5] ? '#day-' + ks[diaryOpen - 5] : '#diary'; const y = window.scrollY; render(); window.scrollTo(0, y); announce('More days shown'); break; }

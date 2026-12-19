@@ -76,7 +76,7 @@ ok('rate sample spoken', 'how fast' in js(d, 'return __said.slice(-1)[0].text'))
 click(d, '[data-act=sounds][data-m=off]'); ok('sounds off', not js(d, 'return soundsOn()'))
 js(d, 'window.__ch=0; const c=chime; '); 
 click(d, '[data-act=shareprog]'); time.sleep(2.5)
-ok('share picture shown', 'His progress picture' in ov(d) and js(d, 'return document.querySelector(".overlay img").naturalWidth') == 1080)
+ok('share picture shown', 'progress picture' in ov(d) and js(d, 'return document.querySelector(".overlay img").naturalWidth') == 1080)
 shot(d, 'share')
 js(d, 'const im=document.querySelector(".overlay img"); const c=document.createElement("canvas"); c.width=im.naturalWidth; c.height=im.naturalHeight; c.getContext("2d").drawImage(im,0,0); window.__png=c.toDataURL("image/png")')
 import base64; data = js(d, 'return __png').split(',')[1]; open('shots/progress-picture.png','wb').write(base64.b64decode(data))
