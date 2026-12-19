@@ -5,7 +5,7 @@ def tphone(w=390, h=844):
 upto = lambda d, sid: js(d, 'const target=arguments[0]; for (const s of G.steps){ if (s.id===target) break; if(!s.optional) S.ticks["step:"+s.id]={v:true,t:Date.now()-60000}; } save(); go("now")', sid)
 T = lambda d: js(d, 'return document.querySelector("#main").innerText')
 d = tphone()
-ok('version 1.9', js(d, 'return APP_VERSION') == '1.9.0')
+ok('version 1.9', js(d, 'return APP_VERSION') >= '1.9.0')
 # 1.8 tidy Now
 upto(d, 'c03'); time.sleep(0.3)
 ok('one big read button', js(d, 'return document.querySelectorAll(".now .readbig").length') == 1)

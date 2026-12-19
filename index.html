@@ -197,12 +197,19 @@ body[style*="--pcolor"] .now{border-color:var(--pcolor)}
 .pick{width:64px;height:64px;border-radius:16px;border:3px solid var(--line);background:var(--card);display:grid;place-items:center}.pick svg{width:40px;height:40px}.pick.on{border-color:var(--ink);background:var(--chip)}
 .findlist{display:grid;gap:8px}
 .herocard{display:flex;gap:14px;align-items:center}.heroart{flex:none}
-.heroprev{display:flex;justify-content:center;margin:0 0 8px}
+.heroprev{display:flex;justify-content:center;margin:0 0 8px;position:sticky;top:-16px;z-index:1;background:var(--card);padding:4px 0}
+@media (max-height:600px){.heroprev svg{width:96px;height:auto}}
+@media (max-width:360px){.herocard{flex-direction:column;text-align:center}.heroart svg{width:96px;height:auto}}
+.findrow .fname{overflow-wrap:normal;min-width:0}
+@media (max-width:360px){.findrow{flex-wrap:wrap}.findrow .fwhere{flex-basis:100%;max-width:none;text-align:left;padding-left:52px}}
+.dashmap{max-height:min(360px,calc(100vh - 380px));max-height:min(360px,calc(100dvh - 380px));min-height:160px;width:auto;aspect-ratio:1}
+@media (orientation:landscape) and (max-height:520px){.dashbox{display:flex;gap:12px;align-items:center;justify-content:center}.dashbox .dashmap{max-height:calc(100dvh - 140px);min-height:0;margin:0}.dashside{flex:none}}
+body.night .gic svg, body.night .pick svg, body.night #dlgTitle svg{filter:drop-shadow(0 0 1.5px #fff)}
 .hrow{margin:8px 0}.hrow>b{display:block;margin-bottom:4px}.hrow .lookrow{justify-content:flex-start;gap:6px}
 .swatch.sm{width:46px;height:46px}.swatch.sm svg{width:22px;height:22px}
 .gamegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .gamebtn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;min-height:130px;border-radius:18px;border:3px solid var(--line);background:var(--card);color:var(--ink);text-align:center}
-.gamebtn .gic{width:54px;height:54px}.gamebtn b{font-size:1.1em}.gamebtn small{color:var(--muted)}.gamebtn.off{opacity:.7;border-style:dashed}
+.gamebtn .gic{width:54px;height:54px}.gamebtn b{font-size:1.1em}.gamebtn small{color:var(--muted)}.gamebtn.off{border-style:dashed}.gamebtn.off .gic{opacity:.6}
 .scbtn.lit{background:#fff3cf;box-shadow:0 0 0 4px var(--gold);transform:scale(1.08)}
 @media (prefers-reduced-motion:reduce){.scbtn.lit{transform:none}}
 .pn .dot{display:block;width:18px;height:18px;border-radius:50%;background:#c9d1d6}.pn.ok .dot{background:var(--green)}
@@ -612,9 +619,15 @@ function speak(text, opts){
       u.onend = u.onerror = () => clearHL(box);
     }
     u.addEventListener('end', () => { speakingNow = speakingNow.filter(x => x !== u); });
+    if (opts.onend){ u.addEventListener('end', opts.onend); u.addEventListener('error', opts.onend); }
     speakingNow.push(u);
     speechSynthesis.speak(u);
   } catch(e){}
+}
+function speakThen(text, cb, waitMs){
+  let done = false; const go = () => { if (done) return; done = true; cb(); };
+  if (canSpeak && text) speak(text, {onend: () => setTimeout(go, 250)});
+  pracTimers.push(setTimeout(go, canSpeak && text ? Math.max(waitMs, 900 + text.length * 70) : waitMs));
 }
 function highlightAt(box, ci){
   if (!box || !document.contains(box)) return;
@@ -1148,15 +1161,15 @@ setInterval(checkTimer, 10000);
 /* ================= Ocarina buttons (original drawings of the controller buttons) ================= */
 // Note codes from the original game, mapped to the Switch 2 normal ocarina buttons (lowest to highest).
 const NOTE_BTN = {A:'L', D:'R', R:'A', L:'Y', U:'X'};
-const NOTE_COL = {L:'#1e88e5', R:'#e53935', A:'#43a047', Y:'#fb8c00', X:'#8e24aa'};
+const NOTE_COL = {L:'#1e88e5', R:'#e53935', A:'#2e7d32', Y:'#e65100', X:'#8e24aa'};
 function noteSVG(code, size){
   const b = NOTE_BTN[code]; if (!b) return '';
   const c = NOTE_COL[b];
   if (b === 'L' || b === 'R') // shoulder button: a wide rounded bar
-    return `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true"><rect x="4" y="16" width="56" height="32" rx="16" fill="${c}" stroke="#1e2a33" stroke-width="3"/><text x="32" y="42" text-anchor="middle" font-size="24" font-weight="800" fill="#fff">${b}</text></svg>`;
+    return `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true"><rect x="4" y="16" width="56" height="32" rx="16" fill="${c}" stroke="#1e2a33" stroke-width="3"/><text x="32" y="42" text-anchor="middle" font-size="24" font-weight="800" fill="#fff" stroke="#1e2a33" stroke-width="2" paint-order="stroke">${b}</text></svg>`;
   // face button: big circle, with a little diamond showing where it sits (X top, A right, Y left)
   const pos = {X:[52,6], A:[58,12], Y:[46,12]}[b];
-  return `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true"><circle cx="30" cy="34" r="24" fill="${c}" stroke="#1e2a33" stroke-width="3"/><text x="30" y="43" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">${b}</text>
+  return `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true"><circle cx="30" cy="34" r="24" fill="${c}" stroke="#1e2a33" stroke-width="3"/><text x="30" y="43" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" stroke="#1e2a33" stroke-width="2" paint-order="stroke">${b}</text>
     <g fill="#c9d1d6"><circle cx="52" cy="6" r="3.5"/><circle cx="58" cy="12" r="3.5"/><circle cx="46" cy="12" r="3.5"/><circle cx="52" cy="18" r="3.5"/></g><circle cx="${pos[0]}" cy="${pos[1]}" r="4" fill="${c}" stroke="#1e2a33" stroke-width="1.5"/></svg>`;
 }
 function songNotesHTML(x){
@@ -1676,6 +1689,8 @@ function findInfo(n){
 /* ================= Pick your look (each player's color and picture) ================= */
 const LOOK_COLORS = ['#1f6fb2', '#a8357f', '#2e7d32', '#c2410c', '#6d28d9', '#b91c1c'];
 const LOOK_PICS = ['sword', 'fairy', 'star', 'heart', 'shield', 'horse', 'song', 'moon'];
+const LOOK_COLOR_NAMES = ['Blue', 'Pink', 'Green', 'Orange', 'Purple', 'Red'];
+const LOOK_PIC_NAMES = {sword: 'Sword', fairy: 'Fairy', star: 'Star', heart: 'Heart', shield: 'Shield', horse: 'Horse', song: 'Music note', moon: 'Moon'};
 const lookOf = () => { const l = S.settings.look || {}; return {color: LOOK_COLORS.includes(l.color) ? l.color : (PLAYER === 'taner' ? LOOK_COLORS[0] : LOOK_COLORS[1]), pic: LOOK_PICS.includes(l.pic) ? l.pic : (PLAYER === 'taner' ? 'sword' : 'fairy')}; };
 function whoHTML(){
   if (!MULTI) return '';
@@ -1685,9 +1700,9 @@ function whoHTML(){
 function lookModal(keepFocus){
   const L = lookOf();
   remodal(`<h2 id="dlgTitle" style="margin-top:0">${esc(NAME)}'s look</h2>
-    <div style="text-align:center;margin:4px 0 10px"><span class="who" style="background:${L.color}"><span class="wic">${icon(L.pic)}</span>${esc(NAME)}'s turn</span></div>
-    <h3 style="margin:6px 0">Pick a color</h3><div class="lookrow" role="group" aria-label="Colors">${LOOK_COLORS.map((c, i) => `<button class="swatch ${c === L.color ? 'on' : ''}" data-act="lookc" data-c="${c}" style="background:${c}" aria-pressed="${c === L.color}" aria-label="Color ${i + 1}">${c === L.color ? icon('check') : ''}</button>`).join('')}</div>
-    <h3 style="margin:10px 0 6px">Pick a picture</h3><div class="lookrow" role="group" aria-label="Pictures">${LOOK_PICS.map(p => `<button class="pick ${p === L.pic ? 'on' : ''}" data-act="lookp" data-p="${p}" aria-pressed="${p === L.pic}" aria-label="${p}">${icon(p)}</button>`).join('')}</div>
+    <div style="text-align:center;margin:4px 0 10px"><span class="who" style="background:${L.color}"><span class="wic">${heroMade() ? heroSVG(heroOf(), 30, true) : icon(L.pic)}</span>${esc(NAME)}'s turn</span></div>
+    <h3 style="margin:6px 0">Pick a color</h3><div class="lookrow" role="group" aria-label="Colors">${LOOK_COLORS.map((c, i) => `<button class="swatch ${c === L.color ? 'on' : ''}" data-act="lookc" data-c="${c}" style="background:${c}" aria-pressed="${c === L.color}" aria-label="${LOOK_COLOR_NAMES[i]}">${c === L.color ? icon('check') : ''}</button>`).join('')}</div>
+    ${heroMade() ? `<p style="margin:10px 0 0">Your hero's face is your picture. You can change your hero in My stuff.</p>` : `<h3 style="margin:10px 0 6px">Pick a picture</h3><div class="lookrow" role="group" aria-label="Pictures">${LOOK_PICS.map(p => `<button class="pick ${p === L.pic ? 'on' : ''}" data-act="lookp" data-p="${p}" aria-pressed="${p === L.pic}" aria-label="${LOOK_PIC_NAMES[p] || p}">${icon(p)}</button>`).join('')}</div>`}
     <div class="row prow"><button class="btn gold" data-act="close">${icon('check').replace('stroke="#fff"','stroke="currentColor"')} Done</button></div>`, keepFocus);
 }
 function setLook(k, v){ const L = Object.assign({}, lookOf(), S.settings.look || {}); L[k] = v; setSetting('look', {color: L.color, pic: L.pic}); }
@@ -1704,11 +1719,12 @@ const HERO = {
   skin: ['#f6d2b4', '#e8b48f', '#c68a5e', '#8d5a3b'],
   hair: ['#3b2a20', '#7a4a24', '#d9a441', '#b5432b', '#1d1d24'],
   style: ['short', 'long', 'curly'],
-  outfit: ['#1f6fb2', '#c62828', '#6d28d9', '#e07a10', '#0f8b8d', '#d4a017'],
+  outfit: ['#1f6fb2', '#c62828', '#6d28d9', '#e07a10', '#d81b60', '#d4a017'],
   hat: ['none', 'cap', 'bandana', 'helmet', 'flowers'],
   shield: ['round', 'square', 'none'],
   pet: ['star', 'bird', 'cat', 'none'],
 };
+const HERO_NAMES = {skin: ['Light', 'Medium', 'Tan', 'Deep'], hair: ['Dark brown', 'Brown', 'Blond', 'Red', 'Black'], outfit: ['Blue', 'Red', 'Purple', 'Orange', 'Pink', 'Gold']};
 const HERO_WORDS = {style: {short: 'Short', long: 'Long', curly: 'Curly'}, hat: {none: 'No hat', cap: 'Cap', bandana: 'Bandana', helmet: 'Helmet', flowers: 'Flowers'}, shield: {round: 'Round', square: 'Square', none: 'No shield'}, pet: {star: 'Star buddy', bird: 'Bird', cat: 'Cat', none: 'No pet'}};
 function heroOf(){
   const h = S.settings.hero || {}, pick = (k, d) => (Number.isInteger(h[k]) && h[k] >= 0 && h[k] < HERO[k].length) ? h[k] : d;
@@ -1730,7 +1746,7 @@ function heroSVG(h, size, faceOnly){
   const head = `${hairBack}<circle cx="50" cy="36" r="20" fill="${sk}"/>${hairTop}${hats[hat]}<circle cx="43" cy="38" r="2.6" fill="#1e2a33"/><circle cx="57" cy="38" r="2.6" fill="#1e2a33"/><path d="M44 46 Q50 51 56 46" fill="none" stroke="#1e2a33" stroke-width="2.2" stroke-linecap="round"/><circle cx="38" cy="44" r="3" fill="#f48fb1" opacity=".5"/><circle cx="62" cy="44" r="3" fill="#f48fb1" opacity=".5"/>`;
   if (faceOnly) return `<svg viewBox="22 4 56 58" width="${size}" height="${size}" aria-hidden="true">${head}</svg>`;
   const shields = {round: `<circle cx="27" cy="80" r="12" fill="#90a4ae" stroke="#455a64" stroke-width="3"/><circle cx="27" cy="80" r="4" fill="#ffd54f"/>`, square: `<path d="M16 68 h22 v14 q0 10 -11 14 q-11 -4 -11 -14 z" fill="#5c6bc0" stroke="#283593" stroke-width="3"/><path d="M27 72 v18 M19 80 h16" stroke="#fff" stroke-width="3"/>`, none: ''};
-  const pets = {star: `<path d="M86 30 l3 6 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1z" fill="#ffe082" stroke="#f9a825" stroke-width="1.5"/><circle cx="84" cy="38" r="1" fill="#5d4037"/><circle cx="88" cy="38" r="1" fill="#5d4037"/>`,
+  const pets = {star: `<path d="M86 30 l3 6 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1z" fill="#ffe082" stroke="#f9a825" stroke-width="1.5"/><circle cx="84" cy="38" r="1" fill="#5d4037"/><circle cx="88" cy="38" r="1" fill="#5d4037"/><path d="M84 41 q2 2 4 0" fill="none" stroke="#5d4037" stroke-width="1"/><circle cx="82" cy="41" r="1.2" fill="#f48fb1"/><circle cx="90" cy="41" r="1.2" fill="#f48fb1"/>`,
     bird: `<ellipse cx="87" cy="40" rx="8" ry="6" fill="#4fc3f7"/><circle cx="92" cy="36" r="4" fill="#4fc3f7"/><path d="M95 36 l4 1 -4 2z" fill="#ffa000"/><circle cx="93" cy="35" r="1" fill="#1e2a33"/><path d="M84 38 q-4 -6 2 -6" fill="#29b6f6"/>`,
     cat: `<ellipse cx="86" cy="104" rx="9" ry="6" fill="#ffb74d"/><circle cx="93" cy="97" r="5" fill="#ffb74d"/><path d="M90 93 l1 -4 2 3 M94 93 l2 -4 1 4" fill="#ffb74d" stroke="#ef6c00" stroke-width="1.5"/><path d="M77 104 q-6 -2 -4 -8" fill="none" stroke="#ffb74d" stroke-width="3" stroke-linecap="round"/><circle cx="94" cy="96" r="1" fill="#1e2a33"/>`, none: ''};
   return `<svg viewBox="0 0 110 120" width="${size}" height="${size * 120 / 110}" aria-hidden="true">
@@ -1740,7 +1756,7 @@ function heroSVG(h, size, faceOnly){
     <rect x="37" y="96" width="10" height="16" rx="3" fill="#6d4c41"/><rect x="53" y="96" width="10" height="16" rx="3" fill="#6d4c41"/>
     ${shields[sh]}${head}${pets[pet]}</svg>`;
 }
-const heroSay = h => `${HERO_WORDS.hat[HERO.hat[h.hat]]}, ${HERO_WORDS.style[HERO.style[h.style]].toLowerCase()} hair, ${HERO_WORDS.shield[HERO.shield[h.shield]].toLowerCase()} shield${HERO.pet[h.pet] !== 'none' ? ', and a ' + HERO_WORDS.pet[HERO.pet[h.pet]].toLowerCase() : ''}.`;
+const heroSay = h => `${HERO_NAMES.outfit[h.outfit]} clothes, ${HERO_WORDS.hat[HERO.hat[h.hat]]}, ${HERO_WORDS.style[HERO.style[h.style]].toLowerCase()} hair, ${HERO_WORDS.shield[HERO.shield[h.shield]].toLowerCase()} shield${HERO.pet[h.pet] !== 'none' ? ', and a ' + HERO_WORDS.pet[HERO.pet[h.pet]].toLowerCase() : ''}.`;
 function heroCardHTML(){
   const h = heroOf();
   return `<div class="card herocard"><div class="heroart">${heroSVG(h, 120)}</div><div style="flex:1"><h3 style="margin:0 0 4px">${esc(NAME)}'s hero</h3><p style="margin:0 0 8px">${heroMade() ? esc(heroSay(h)) : 'Make your very own adventurer!'}</p><button class="btn gold small" data-act="heromake">${icon('star')} ${heroMade() ? 'Change my hero' : 'Make my hero'}</button></div></div>`;
@@ -1748,7 +1764,7 @@ function heroCardHTML(){
 let heroDraft = null;
 function heroModal(keepFocus){
   const h = heroDraft;
-  const sw = (k, label) => `<div class="hrow"><b>${label}</b><div class="lookrow" role="group" aria-label="${label}">${HERO[k].map((c, i) => `<button class="swatch sm ${i === h[k] ? 'on' : ''}" data-act="heropick" data-k="${k}" data-i="${i}" style="background:${c}" aria-pressed="${i === h[k]}" aria-label="${label} ${i + 1}">${i === h[k] ? icon('check') : ''}</button>`).join('')}</div></div>`;
+  const sw = (k, label) => `<div class="hrow"><b>${label}</b><div class="lookrow" role="group" aria-label="${label}">${HERO[k].map((c, i) => `<button class="swatch sm ${i === h[k] ? 'on' : ''}" data-act="heropick" data-k="${k}" data-i="${i}" style="background:${c}" aria-pressed="${i === h[k]}" aria-label="${label}: ${HERO_NAMES[k][i]}">${i === h[k] ? icon('check') : ''}</button>`).join('')}</div></div>`;
   const wd = (k, label) => `<div class="hrow"><b>${label}</b><div class="lookrow" role="group" aria-label="${label}">${HERO[k].map((v, i) => `<button class="btn small ${i === h[k] ? 'gold' : ''}" data-act="heropick" data-k="${k}" data-i="${i}" aria-pressed="${i === h[k]}">${HERO_WORDS[k][v]}</button>`).join('')}</div></div>`;
   remodal(`<h2 id="dlgTitle" style="margin-top:0">Make my hero</h2>
     <div class="heroprev" role="img" aria-label="${esc(heroSay(h))}">${heroSVG(h, 150)}</div>
@@ -1772,25 +1788,26 @@ function gamesHTML(){
 /* ----- Ocarina echo: copy longer and longer tunes ----- */
 let echo = null;
 const ECHO_ROUNDS = 6;
-function echoStart(){ unlockAudio(); echo = {round: 1, seq: [], i: 0, miss: 0, msg: ''}; echoNewRound(); }
-function echoNewRound(){ const codes = Object.keys(NOTE_BTN); while (echo.seq.length < echo.round + 1) echo.seq.push(codes[Math.floor(Math.random() * codes.length)]); echo.i = 0; echo.msg = 'Listen…'; echoModal('[data-act=elisten]'); setTimeout(echoPlay, 500); }
+function echoStart(){ unlockAudio(); stopTones(); echo = {round: 1, seq: [], i: 0, miss: 0, msg: '', busy: true}; echoNewRound(); }
+function echoNewRound(){ const e = echo, codes = Object.keys(NOTE_BTN); while (e.seq.length < e.round + 1) e.seq.push(codes[Math.floor(Math.random() * codes.length)]); e.i = 0; e.msg = 'Listen…'; e.busy = true; echoModal('[data-act=elisten]'); pracTimers.push(setTimeout(() => { if (echo === e) echoPlay(); }, 500)); }
 function echoPlay(){
-  if (!echo) return; stopTones();
+  if (!echo) return; stopTones(); echo.busy = true; echo.i = 0; echo.msg = 'Listen…'; const pm = $('#echoMsg'); if (pm) pm.textContent = echo.msg; document.querySelectorAll('.pnotes .pn.ok').forEach(x => x.classList.remove('ok'));
   echo.seq.forEach((c, k) => { tone(c, k * 0.55, 0.45); pracTimers.push(setTimeout(() => { const el = document.querySelector(`.scpad [data-n="${c}"]`); if (el){ el.classList.add('lit'); setTimeout(() => el.classList.remove('lit'), 430); } }, k * 550)); });
-  pracTimers.push(setTimeout(() => { if (echo && echo.msg === 'Listen…'){ echo.msg = 'Your turn! Copy the tune.'; const p = $('#echoMsg'); if (p) p.textContent = echo.msg; announce(echo.msg); } }, echo.seq.length * 550 + 100));
+  pracTimers.push(setTimeout(() => { if (echo && echo.msg === 'Listen…'){ echo.busy = false; echo.msg = 'Your turn! Copy the tune.'; const p = $('#echoMsg'); if (p) p.textContent = echo.msg; announce(echo.msg); } }, echo.seq.length * 550 + 100));
 }
 function echoModal(keepFocus){
   const e = echo, done = e.round > ECHO_ROUNDS, stars = e.miss <= 1 ? 3 : e.miss <= 4 ? 2 : 1;
   remodal(`<h2 id="dlgTitle" style="margin-top:0">${icon('song').replace('<svg','<svg style="width:30px;height:30px;vertical-align:middle"')} Ocarina echo</h2>
     ${done ? `<div style="text-align:center">${starsHTML(stars)}<p class="say">You copied all ${ECHO_ROUNDS} tunes!</p></div>`
-      : `<p style="margin:0;color:var(--muted);font-weight:700;text-align:center">Tune ${e.round} of ${ECHO_ROUNDS} · ${e.seq.length} notes</p>
+      : `<p style="margin:0;color:var(--muted);font-weight:700;text-align:center">Tune ${e.round} of ${ECHO_ROUNDS} · ${e.seq.length} notes</p>${S.settings.sounds === false ? '<p style="margin:4px 0 0;text-align:center">Sounds are off, so watch the buttons light up.</p>' : ''}
          <div class="pnotes" aria-hidden="true">${e.seq.map((c, k) => `<span class="pn ${k < e.i ? 'ok' : ''}"><span class="dot"></span></span>`).join('')}</div>
          <p class="say" id="echoMsg" style="text-align:center;margin:6px 0">${esc(e.msg)}</p>`}
-    ${done ? '' : `<div class="scpad">${['L','R','A','Y','X'].map(b => `<button class="scbtn" data-act="enote" data-n="${BTN_NOTE[b]}" aria-label="${b === 'A' ? 'A button' : b}">${noteSVG(BTN_NOTE[b], 60)}</button>`).join('')}</div>`}
+    ${done ? '' : `<div class="scpad">${['L','R','A','Y','X'].map(b => `<button class="scbtn" data-act="enote" data-n="${BTN_NOTE[b]}" aria-label="${b} button">${noteSVG(BTN_NOTE[b], 60)}</button>`).join('')}</div>`}
     <div class="row prow">${done ? `<button class="btn gold" data-act="echo">${icon('undo')} Play again</button>` : `<button class="btn" data-act="elisten">${icon('speaker')} Listen again</button>`}<button class="btn" data-act="close">${icon('x')} Close</button></div>`, keepFocus);
 }
 function echoNote(code){
   const e = echo; if (!e || e.round > ECHO_ROUNDS) return;
+  if (e.busy){ const p = $('#echoMsg'); if (p) p.textContent = 'Wait for the tune to finish, then copy it.'; return; }
   stopTones(); tone(code, 0, 0.35);
   if (code === e.seq[e.i]){
     e.i++;
@@ -1798,10 +1815,10 @@ function echoNote(code){
       e.round++;
       if (e.round > ECHO_ROUNDS){ echoModal('[data-act=echo]'); setTimeout(chimeIfOn, 400); const s = e.miss <= 1 ? 3 : e.miss <= 4 ? 2 : 1; const m = `You did it! ${s} ${s === 1 ? 'star' : 'stars'}!`; speak(m); announce(m); return; }
       const codes = Object.keys(NOTE_BTN); e.seq.push(codes[Math.floor(Math.random() * codes.length)]); e.i = 0;
-      e.msg = 'Great! Here comes a longer one.'; speak(e.msg); echoModal(`[data-act=enote][data-n="${code}"]`); setTimeout(() => { if (echo === e && e.i === 0){ e.msg = 'Listen…'; echoModal(`[data-act=enote][data-n="${code}"]`); echoPlay(); } }, 1400); return;
+      e.busy = true; e.msg = 'Great! Now a longer one.'; announce(e.msg); echoModal(`[data-act=enote][data-n="${code}"]`); speakThen(e.msg, () => { if (echo === e){ e.msg = 'Listen…'; echoModal(`[data-act=enote][data-n="${code}"]`); echoPlay(); } }, 1400); return;
     }
-    e.msg = `Yes! ${e.seq.length - e.i} more.`;
-  } else { e.miss++; e.i = 0; e.msg = 'Oops! Listen again and start from the first note.'; speak(e.msg); boop(); echoModal(`[data-act=enote][data-n="${code}"]`); setTimeout(() => { if (echo === e){ e.msg = 'Listen…'; echoPlay(); const p = $('#echoMsg'); if (p) p.textContent = e.msg; } }, 1600); return; }
+    e.msg = `Yes! ${e.seq.length - e.i} more.`; announce(e.msg);
+  } else { e.miss++; e.i = 0; e.busy = true; e.msg = 'Oops! Listen again.'; announce(e.msg); boop(); echoModal(`[data-act=enote][data-n="${code}"]`); speakThen(e.msg, () => { if (echo === e) echoPlay(); }, 1600); return; }
   echoModal(`[data-act=enote][data-n="${code}"]`);
 }
 
@@ -1817,6 +1834,7 @@ function dashStart(level){
   dash = {level, m, pos: at('S'), key: at('K'), door: at('D'), hasKey: false, moves: 0, msg: level === 0 ? 'Find the key, then go to the door!' : `Level ${level + 1}! Find the key, then the door.`, won: false};
   dashModal(); speak(dash.msg);
 }
+function dashOpen(){ const d = dash; return ['up', 'down', 'left', 'right'].filter(k => { const [a, b] = {up: [-1, 0], down: [1, 0], left: [0, -1], right: [0, 1]}[k]; return d.m[d.pos[0] + a][d.pos[1] + b] !== '#'; }); }
 function dashSVG(){
   const d = dash, m = d.m, n = m.length, c = 10;
   let g = '';
@@ -1829,16 +1847,16 @@ function dashSVG(){
   if (!d.hasKey) g += put(d.key, IC.key);
   g += put(d.door, d.hasKey ? IC.door.replace('#795548', '#8bc34a') : IC.door);
   g += `<g transform="translate(${d.pos[1] * c} ${d.pos[0] * c})">${heroSVG(heroOf(), c, true).replace(/width="[^"]*" height="[^"]*"/, `width="${c}" height="${c}"`)}</g>`;
-  return `<svg viewBox="0 0 ${m[0].length * c} ${n * c}" class="dashmap" role="img" aria-label="Maze, level ${d.level + 1}. ${d.hasKey ? 'You have the key.' : 'The key is still out there.'}">${g}</svg>`;
+  return `<svg viewBox="0 0 ${m[0].length * c} ${n * c}" class="dashmap" role="img" aria-label="Maze, level ${d.level + 1}. You can go ${dashOpen().join(', ')}. ${d.hasKey ? 'You have the key. Find the door.' : 'Find the key.'}">${g}</svg>`;
 }
 function dashModal(keepFocus){
   const d = dash;
   remodal(`<h2 id="dlgTitle" style="margin-top:0">${icon('key').replace('<svg','<svg style="width:30px;height:30px;vertical-align:middle"')} Dungeon dash</h2>
     <p style="margin:0;color:var(--muted);font-weight:700;text-align:center">Level ${d.level + 1} of ${MAZES.length}${d.hasKey ? ' · You have the key!' : ''}</p>
-    ${dashSVG()}
+    <div class="dashbox">${dashSVG()}<div class="dashside">
     <p class="say" style="text-align:center;margin:6px 0">${esc(d.msg)}</p>
     ${d.won ? `<div class="row">${d.level + 1 < MAZES.length ? `<button class="btn gold" data-act="dashnext">${icon('star')} Next level</button>` : `<button class="btn gold" data-act="dash">${icon('undo')} Play again</button>`}</div>`
-      : `<div class="dpad" role="group" aria-label="Move">${[['up', '▲', 'Up'], ['left', '◀', 'Left'], ['right', '▶', 'Right'], ['down', '▼', 'Down']].map(([k, s, l]) => `<button class="dbtn d-${k}" data-act="move" data-d="${k}" aria-label="${l}">${s}</button>`).join('')}</div>`}
+      : `<div class="dpad" role="group" aria-label="Move">${[['up', '▲', 'Up'], ['left', '◀', 'Left'], ['right', '▶', 'Right'], ['down', '▼', 'Down']].map(([k, s, l]) => `<button class="dbtn d-${k}" data-act="move" data-d="${k}" aria-label="${l}">${s}</button>`).join('')}</div>`}</div></div>
     <div class="row prow"><button class="btn" data-act="close">${icon('x')} Close</button></div>`, keepFocus);
 }
 function dashMove(dir){
@@ -1846,13 +1864,14 @@ function dashMove(dir){
   const [dr, dc] = {up: [-1, 0], down: [1, 0], left: [0, -1], right: [0, 1]}[dir] || [0, 0];
   const r = d.pos[0] + dr, c = d.pos[1] + dc;
   if (d.m[r][c] === '#'){ d.msg = 'Bump! A wall.'; boop(); announce(d.msg); dashModal(`[data-act=move][data-d="${dir}"]`); return; }
+  if (!d.hasKey && r === d.door[0] && c === d.door[1]){ d.msg = 'The door is locked. Find the key first!'; boop(); speak(d.msg); announce(d.msg); dashModal(`[data-act=move][data-d="${dir}"]`); return; }
   d.pos = [r, c]; d.moves++; d.msg = '';
   if (!d.hasKey && r === d.key[0] && c === d.key[1]){ d.hasKey = true; d.msg = 'You got the key! Now find the door.'; chimeIfOn(); speak(d.msg); }
   else if (r === d.door[0] && c === d.door[1]){
     if (!d.hasKey){ d.msg = 'The door is locked. Find the key first!'; speak(d.msg); }
     else { d.won = true; d.msg = d.level + 1 < MAZES.length ? 'You opened the door! Level done!' : 'You beat every maze! Amazing!'; chimeIfOn(); speak(d.msg); dashModal(d.level + 1 < MAZES.length ? '[data-act=dashnext]' : '[data-act=dash]'); return; }
   }
-  if (d.msg) announce(d.msg);
+  announce(d.msg || ('You can go ' + dashOpen().join(', ') + '.'));
   dashModal(`[data-act=move][data-d="${dir}"]`);
 }
 document.addEventListener('keydown', e => { if (!dash || dash.won || !$('.dashmap')) return; const k = {ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right'}[e.key]; if (!k) return; e.preventDefault(); dashMove(k); });
@@ -1928,6 +1947,7 @@ function addFrom(dst, b){
   const sc = String((b.settings||{}).scarecrow||''), cur = String((dst.settings||{}).scarecrow||'');
   if (/^[LRAYX]{8}$/.test(sc) && new Set(sc).size >= 2 && !(/^[LRAYX]{8}$/.test(cur) && new Set(cur).size >= 2)){ dst.settings.scarecrow = sc; dst.settings.t = now(); n++; }
   const hb = (b.settings || {}).hero; if (hb && typeof hb === 'object' && !Array.isArray(hb) && !(dst.settings.hero && typeof dst.settings.hero === 'object')){ dst.settings.hero = Object.assign({}, hb); dst.settings.t = now(); n++; }
+  const lb = (b.settings || {}).look; if (lb && typeof lb === 'object' && !Array.isArray(lb) && !(dst.settings.look && typeof dst.settings.look === 'object')){ dst.settings.look = {color: lb.color, pic: lb.pic}; dst.settings.t = now(); }
   return n;
 }
 async function restore(file){
@@ -1970,7 +1990,7 @@ function modal(html, cls){
   for (const el of [$('main'), $('#tabs'), $('.top'), $('.toast')]) el && el.setAttribute('inert','');
   const c = $('#dlgCard'); c.scrollTop = 0; const first = $('#askIn'); (first || c).focus({preventScroll:true});
 }
-function closeModal(){ if (!$('#layer').innerHTML) return; if (typeof stopTones === 'function') stopTones(); if (typeof echo !== 'undefined') echo = null; if (typeof dash !== 'undefined') dash = null; $('#layer').innerHTML = ''; for (const el of [$('main'), $('#tabs'), $('.top'), $('.toast')]) el && el.removeAttribute('inert'); if (modalReturn && document.contains(modalReturn)) try { modalReturn.focus(); } catch(e){} modalReturn = null; }
+function closeModal(){ if (!$('#layer').innerHTML) return; if (typeof stopTones === 'function') stopTones(); if (typeof echo !== 'undefined') echo = null; if (typeof dash !== 'undefined') dash = null; $('#layer').innerHTML = ''; for (const el of [$('main'), $('#tabs'), $('.top'), $('.toast')]) el && el.removeAttribute('inert'); const back = modalReturn && document.contains(modalReturn) ? modalReturn : (modalReturn && modalReturn.dataset && modalReturn.dataset.act ? document.querySelector(`[data-act="${modalReturn.dataset.act}"]`) : null) || $('#nowTitle'); if (back) try { back.focus(); } catch(e){} modalReturn = null; }
 let toastT = null, toastAt = 0, lastDid = 0;
 function toast(msg, actionHTML){
   const old = $('.toast');
@@ -2083,12 +2103,12 @@ document.addEventListener('click', async e => {
       const fresh = [...earnedKeys()].filter(k => !before.has(k)); if (fresh.length) celebrate(fresh); break; }
     case 'yay': closeCelebrate(); break;
     case 'heromake': heroDraft = Object.assign({}, heroOf()); heroModal(); break;
-    case 'heropick': { const k = b.dataset.k, i = +b.dataset.i; if (heroDraft && HERO[k] && i >= 0 && i < HERO[k].length){ heroDraft[k] = i; heroModal(`[data-act=heropick][data-k="${k}"][data-i="${i}"]`); } break; }
+    case 'heropick': { const k = b.dataset.k, i = +b.dataset.i; if (heroDraft && HERO[k] && i >= 0 && i < HERO[k].length){ heroDraft[k] = i; heroModal(`[data-act=heropick][data-k="${k}"][data-i="${i}"]`); speak(HERO_WORDS[k] ? HERO_WORDS[k][HERO[k][i]] : HERO_NAMES[k][i]); } break; }
     case 'herorandom': if (heroDraft){ for (const k of Object.keys(HERO)) heroDraft[k] = Math.floor(Math.random() * HERO[k].length); heroModal('[data-act=herorandom]'); speak('Ta-da! ' + heroSay(heroDraft)); } break;
     case 'herosave': if (heroDraft){ setSetting('hero', Object.assign({}, heroDraft)); heroDraft = null; closeModal(); focusNext = '[data-act=heromake]'; render(); speak('Your hero is ready!'); } break;
     case 'echo': echoStart(); break;
     case 'enote': echoNote(b.dataset.n); break;
-    case 'elisten': if (echo){ echo.msg = 'Listen…'; echoModal('[data-act=elisten]'); echoPlay(); } break;
+    case 'elisten': if (echo && echo.round <= ECHO_ROUNDS){ echo.i = 0; echo.msg = 'Listen…'; echoModal('[data-act=elisten]'); echoPlay(); } break;
     case 'dash': dashStart(0); break;
     case 'dashnext': if (dash) dashStart(dash.level + 1); break;
     case 'move': dashMove(b.dataset.d); break;

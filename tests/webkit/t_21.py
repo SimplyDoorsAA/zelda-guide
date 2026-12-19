@@ -29,7 +29,11 @@ for rnd in range(6):
     if rnd == 1:
         wrong = [c for c in 'ADRLU' if c != seq[0]][0]
         js(d, f'document.querySelector("[data-act=enote][data-n=\\"{wrong}\\"]").click()'); time.sleep(0.1)
+        ok('tap while busy ignored', js(d, 'return echo.miss') == 0)
+        js(d, 'echo.busy=false')
+        js(d, f'document.querySelector("[data-act=enote][data-n=\\"{wrong}\\"]").click()'); time.sleep(0.1)
         ok('echo wrong resets', js(d, 'return echo.i') == 0 and js(d, 'return echo.miss') == 1)
+    js(d, 'echo.busy=false; echo.i=0')
     for c in seq: js(d, f'document.querySelector("[data-act=enote][data-n=\\"{c}\\"]").click()')
     time.sleep(0.15)
     if rnd == 0: ok('round 2 is longer', js(d, 'return echo.seq.length') == 3 and js(d, 'return echo.round') == 2)
@@ -49,11 +53,13 @@ for lvl in range(3):
     if lvl < 2: click(d, '[data-act=dashnext]'); time.sleep(0.1)
 ok('final message', 'beat every maze' in ov(d))
 shot(d, 'dash-done')
-click(d, '[data-act=dash]'); js(d, 'dash.pos = dash.door.slice(); dash.pos[1]--; '); 
-js(d, 'dash.m[dash.pos[0]][dash.pos[1]]'); 
-js(d, 'dash.pos = [dash.door[0], dash.door[1]-1]'); 
-if js(d, 'return dash.m[dash.door[0]][dash.door[1]-1]') != '#':
-    js(d, 'dashMove("right")'); ok('locked door without key', 'locked' in ov(d))
+click(d, '[data-act=dash]')
+js(d, 'dash.pos = [dash.door[0]-1, dash.door[1]]')
+js(d, 'dashMove("down")'); ok('locked door is a wall', 'locked' in ov(d) and js(d, 'return dash.pos[0]') == js(d, 'return dash.door[0]-1'))
+ok('maze label says ways', 'You can go' in js(d, 'return document.querySelector(".dashmap").getAttribute("aria-label")'))
+# echo listen resets
+click(d, '.overlay [data-act=close]'); click(d, '[data-act=echo]'); time.sleep(0.2)
+js(d, 'echo.busy=false; echo.i=1'); click(d, '[data-act=elisten]'); ok('listen again resets', js(d, 'return echo.i') == 0 and js(d, 'return echo.busy'))
 shot(d, 'dash')
 click(d, '.overlay [data-act=close]')
 # Ela doesn't inherit hero
