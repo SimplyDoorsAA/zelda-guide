@@ -178,7 +178,7 @@ p.notes{display:block;padding:8px 10px;margin-left:64px}
 [data-act=night]{flex:1 1 0}
 .trs.got{background:#fff6d6;color:var(--ink);box-shadow:0 0 0 2px var(--gold)}
 .dlist{list-style:none;margin:8px 0 0;padding:0}
-.stars{font-size:3em;letter-spacing:6px;line-height:1.1}.stars span{color:#c9d1d6}.stars span.on{color:#f2b632;text-shadow:0 2px 0 #b07d00}
+.stars{font-size:3em;letter-spacing:6px;line-height:1.1}.stars span{color:#7d8a93}.stars span.on{color:#f2b632;text-shadow:0 2px 0 #b07d00}
 .pnotes{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:4px 0 6px}
 .pn{border-radius:12px;padding:2px;opacity:.45;border:3px solid transparent}.pn.ok{opacity:1;background:#d9f2e2}.pn.next{opacity:1;border-color:var(--gold)}.pn.hear{opacity:1;background:#fff3cf;transform:scale(1.12)}
 @media (prefers-reduced-motion:reduce){.pn.hear{transform:none}}
@@ -187,7 +187,15 @@ p.notes{display:block;padding:8px 10px;margin-left:64px}
 .qchoice .qic{width:48px;height:48px;flex:none}.qchoice.bad{opacity:.45;text-decoration:line-through}.qchoice.good{border-color:var(--green);background:#d9f2e2}
 .nextst{display:flex;align-items:center;justify-content:center;gap:8px;color:#ffe08a;font-weight:800;margin:-4px 0 10px}.nextst svg{width:28px;height:28px}
 .keybox{margin-top:12px;padding:10px 14px;border-radius:16px;background:var(--chip);text-align:left}
-.keyrow{display:flex;align-items:center;gap:10px;margin:4px 0}.keyrow .kic{width:36px;height:36px;flex:none}.keyrow .pm{display:flex;align-items:center;gap:8px}.kn{font-size:1.4em;font-weight:900;min-width:1.4em;text-align:center}
+.keyrow{display:flex;align-items:center;gap:10px;margin:4px 0;flex-wrap:wrap}.keyrow b{min-width:6em}
+.keybox .pm button{background:var(--card);border:2px solid #9aa7af}
+body.night .keybox .pm button{border-color:#8796a1}
+#dlgCard>.row.prow:last-child,#dlgCard>.row.qstop:last-child{position:static;margin-bottom:0}
+.prow{flex-wrap:nowrap}.prow .btn{flex:1 1 0;padding:6px 10px}
+.qmark{width:32px;height:32px;flex:none;background:var(--green);border-radius:50%;display:grid;place-items:center}.qmark svg{width:22px;height:22px}
+@media (max-height:600px){.scbtn{width:60px;height:60px}.scbtn svg{width:48px;height:48px}}
+@media (max-height:500px){.qchoice{min-height:56px}}
+@media (max-height:500px) and (min-width:600px){.qchoices{grid-template-columns:repeat(3,1fr)}.qchoice{flex-direction:column;justify-content:center;text-align:center;gap:4px;position:relative;padding:8px}.qchoice>span[style]{flex:none!important}.qchoice .qmark{position:absolute;top:6px;right:6px}}.keyrow .kic{width:36px;height:36px;flex:none}.keyrow .pm{display:flex;align-items:center;gap:8px}.kn{font-size:1.4em;font-weight:900;min-width:1.4em;text-align:center}
 .keybox small{color:var(--muted)}
 body.night .pn.ok,body.night .qchoice.good{background:#1c3326}
 body.night .pn.hear{background:#3a3417}
@@ -493,7 +501,7 @@ async function load(){
 const isDone = id => !!(S.ticks[id] && S.ticks[id].v);
 function setTick(id, v){ S.ticks[id] = {v: !!v, t: now()}; save(); }
 const getCount = id => Math.max(0, Math.min(+((S.counts[id] && S.counts[id].v) || 0) || 0, maxCount(id)));
-function maxCount(id){ const a = id.replace(/^skull:/,''); const r = ((G.collect||{}).skulltulasByArea||[]).find(x => x.area === a); return r ? r.count : 999; }
+function maxCount(id){ if (id.startsWith('keys:')) return 99; const a = id.replace(/^skull:/,''); const r = ((G.collect||{}).skulltulasByArea||[]).find(x => x.area === a); return r ? r.count : 999; }
 function setCount(id, v){ S.counts[id] = {v, t: now()}; save(); }
 function setSetting(k, v){ S.settings[k] = v; S.settings.t = now(); save(); }
 
@@ -893,7 +901,7 @@ function viewSettings(){
     <label class="switch"><span><b>Keep screen on</b><br><small>Stops the iPad going to sleep by the TV${'wakeLock' in navigator?'':' (not supported on this device)'}</small></span><input type="checkbox" data-set="wake" ${S.settings.wake?'checked':''}></label>
   </div>
   <div class="card"><h3 style="margin-top:0">${icon('speaker').replace('<svg','<svg style="width:28px;height:28px;vertical-align:middle"')} Reading speed</h3>
-    <div class="row" style="justify-content:flex-start;flex-wrap:nowrap" role="group" aria-label="Reading speed">${[['slow','Slower'],['normal','Normal'],['fast','Faster']].map(([v, l]) => `<button class="btn small ${(S.settings.rate||'normal') === v ? 'gold' : ''}" data-act="rate" data-m="${v}" aria-pressed="${(S.settings.rate||'normal') === v}" style="flex:1 1 0">${l}</button>`).join('')}</div>
+    <div class="row" style="justify-content:flex-start" role="group" aria-label="Reading speed">${[['slow','Slower'],['normal','Normal'],['fast','Faster']].map(([v, l]) => `<button class="btn small ${(S.settings.rate||'normal') === v ? 'gold' : ''}" data-act="rate" data-m="${v}" aria-pressed="${(S.settings.rate||'normal') === v}" style="flex:1 1 auto">${l}</button>`).join('')}</div>
     <p style="margin:10px 0 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="flex:1">Sounds (notes, chimes and quiz sounds)</span><span class="row" style="margin:0;flex-wrap:nowrap" role="group" aria-label="Sounds">${[['on','On'],['off','Off']].map(([v, l]) => `<button class="btn small ${(S.settings.sounds||'on') === v ? 'gold' : ''}" data-act="sounds" data-m="${v}" aria-pressed="${(S.settings.sounds||'on') === v}">${l}</button>`).join('')}</span></p></div>
   <div class="card"><h3 style="margin-top:0">${icon('camera').replace('<svg','<svg style="width:28px;height:28px;vertical-align:middle"')} Share his progress</h3><p style="margin-top:0">Makes a picture of his stickers, chapters, heart pieces, songs and gold spiders to send to family.</p><button class="btn gold" data-act="shareprog">${icon('camera')} Make the picture</button></div>
   <div class="card"><h3 style="margin-top:0">${icon('moon').replace('<svg','<svg style="width:28px;height:28px;vertical-align:middle"')} Night colors</h3>
@@ -1400,11 +1408,21 @@ function tone(code, when, dur){
   try { unlockAudio(); if (!actx) return; const f = NOTE_HZ[code]; if (!f) return;
     const o = actx.createOscillator(), g = actx.createGain(), t0 = actx.currentTime + (when || 0), d = dur || 0.45;
     o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.3, t0 + 0.04); g.gain.setValueAtTime(0.3, t0 + d * 0.6); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
-    o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + d + 0.05); } catch(e){}
+    o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + d + 0.05); toneOsc.push(o); o.onended = () => { toneOsc = toneOsc.filter(x => x !== o); }; } catch(e){}
 }
+let toneOsc = [];
+function stopTones(){ toneOsc.forEach(o => { try { o.stop(); } catch(e){} }); toneOsc = []; if (typeof pracTimers !== 'undefined'){ pracTimers.forEach(clearTimeout); pracTimers = []; } }
 function boop(){ if (!soundsOn()) return; try { unlockAudio(); if (!actx) return; const o = actx.createOscillator(), g = actx.createGain(), t0 = actx.currentTime; o.type = 'sine'; o.frequency.setValueAtTime(260, t0); o.frequency.exponentialRampToValueAtTime(170, t0 + 0.25);
   g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.2, t0 + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.3); o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + 0.32); } catch(e){} }
-const starsHTML = n => `<div class="stars" role="img" aria-label="${n} ${n === 1 ? 'star' : 'stars'}">${[1,2,3].map(i => `<span class="${i <= n ? 'on' : ''}">★</span>`).join('')}</div>`;
+const starsHTML = n => `<div class="stars" role="img" aria-label="${n} of 3 stars">${[1,2,3].map(i => `<span class="${i <= n ? 'on' : ''}">★</span>`).join('')}</div>`;
+
+// Redraw a modal and keep where it was scrolled; then focus a button and make sure it can be seen.
+function remodal(html, keepFocus){
+  const old = $('#dlgCard'), top = old ? old.scrollTop : 0, open = !!$('#layer').innerHTML;
+  modal(html);
+  const c = $('#dlgCard'); if (open && c) c.scrollTop = top;
+  if (keepFocus){ const el = document.querySelector(keepFocus); if (el && !el.disabled){ el.focus({preventScroll:true}); try { el.scrollIntoView({block:'nearest'}); } catch(e){} } }
+}
 
 /* ================= Song practice ================= */
 let prac = null, pracTimers = [];
@@ -1413,40 +1431,39 @@ function practiceNotes(id){
   const x = ((G.collect || {}).songs || []).find(s => s.id === id); if (!x) return null;
   const n = (x.notes || []).filter(c => NOTE_BTN[c]); return n.length ? {name: x.name, notes: n} : null;
 }
-function practiceStart(id){ const p = practiceNotes(id); if (!p) return; prac = {id, name: p.name, notes: p.notes, i: 0, miss: 0, msg: 'Tap the buttons in order. Tap Listen to hear it first.'}; unlockAudio(); practiceModal(); }
+function practiceStart(id){ const p = practiceNotes(id); if (!p) return; stopTones(); prac = {id, name: p.name, notes: p.notes, i: 0, miss: 0, msg: 'Tap the buttons in order. Tap Listen to hear it first.'}; unlockAudio(); practiceModal(); }
 function practiceListen(){
-  pracTimers.forEach(clearTimeout); pracTimers = [];
+  stopTones();
   prac.notes.forEach((c, k) => { tone(c, k * 0.5, 0.42); pracTimers.push(setTimeout(() => { const el = document.querySelectorAll('.pnotes .pn')[k]; if (el){ el.classList.add('hear'); setTimeout(() => el.classList.remove('hear'), 420); } }, k * 500)); });
 }
 function practiceModal(keepFocus){
   const p = prac, done = p.i >= p.notes.length;
   const stars = p.miss === 0 ? 3 : p.miss <= 2 ? 2 : 1;
-  modal(`<h2 id="dlgTitle" style="margin-top:0">${icon('song').replace('<svg','<svg style="width:30px;height:30px;vertical-align:middle"')} ${esc(p.name)}</h2>
+  remodal(`<h2 id="dlgTitle" style="margin-top:0">${icon('song').replace('<svg','<svg style="width:30px;height:30px;vertical-align:middle"')} ${esc(p.name)}</h2>
     <div class="pnotes" role="img" aria-label="${esc(`Played ${Math.min(p.i, p.notes.length)} of ${p.notes.length} notes`)}">${p.notes.map((c, k) => `<span class="pn ${k < p.i ? 'ok' : k === p.i ? 'next' : ''}">${noteSVG(c, 34)}</span>`).join('')}</div>
-    ${done ? `<div style="text-align:center">${starsHTML(stars)}<p class="say" role="status" style="margin:4px 0 10px">You played it! ${stars === 3 ? 'Perfect!' : stars === 2 ? 'Great job!' : 'Good try! Play again for more stars.'}</p></div>
-      <button class="did" data-act="pagain">${icon('undo').replace('<svg','<svg style="color:#fff"')} Play again</button>
-      <div class="row"><button class="btn small" data-act="close">Close</button></div>`
-    : `<p class="say" role="status" style="text-align:center;margin:6px 0">${esc(p.msg)}</p>
-      <div class="scpad">${['L','R','A','Y','X'].map(b => `<button class="scbtn" data-act="pnote" data-n="${BTN_NOTE[b]}" aria-label="${b === 'A' ? 'A button' : b}">${noteSVG(BTN_NOTE[b], 60)}</button>`).join('')}</div>
-      <div class="row"><button class="btn" data-act="plisten">${icon('speaker')} Listen</button><button class="btn" data-act="close">${icon('x')} Close</button></div>`}`);
-  if (keepFocus){ const el = document.querySelector(keepFocus); el && !el.disabled && el.focus({preventScroll:true}); }
+    ${done ? `<div style="text-align:center">${starsHTML(stars)}<p class="say" style="margin:4px 0 6px">You played it! ${stars === 3 ? 'Perfect!' : stars === 2 ? 'Great job!' : 'Good try! Play again for more stars.'}</p></div>`
+      : `<p class="say" style="text-align:center;margin:6px 0">${esc(p.msg)}</p>`}
+    <div class="scpad">${['L','R','A','Y','X'].map(b => `<button class="scbtn" data-act="pnote" data-n="${BTN_NOTE[b]}" aria-label="${b === 'A' ? 'A button' : b}" ${done ? 'disabled' : ''}>${noteSVG(BTN_NOTE[b], 60)}</button>`).join('')}</div>
+    <div class="row prow">${done ? `<button class="btn gold" data-act="pagain">${icon('undo')} Play again</button>` : `<button class="btn" data-act="plisten">${icon('speaker')} Listen</button>`}<button class="btn" data-act="close">${icon('x')} Close</button></div>`, keepFocus);
   if (!keepFocus && window.innerHeight < 500){ const pd = $('.scpad'); pd && pd.scrollIntoView({block:'center'}); }
 }
 function practiceNote(code){
   const p = prac; if (!p || p.i >= p.notes.length) return;
   tone(code, 0, 0.35);
   if (code === p.notes[p.i]){ p.i++; p.msg = p.i < p.notes.length ? `Yes! ${p.notes.length - p.i} more.` : ''; }
-  else { p.miss++; p.msg = `Oops! Try the ${NOTE_BTN[p.notes[p.i]] === 'A' ? 'A button' : NOTE_BTN[p.notes[p.i]]} button.`; }
-  if (p.i >= p.notes.length){ practiceModal('[data-act=pagain]'); setTimeout(chimeIfOn, 450); const s = p.miss === 0 ? 3 : p.miss <= 2 ? 2 : 1; speak(`You played ${p.name}! ${s} ${s === 1 ? 'star' : 'stars'}!`); }
-  else practiceModal(`[data-act=pnote][data-n="${code}"]`);
+  else { p.miss++; const bn = NOTE_BTN[p.notes[p.i]]; p.msg = bn === 'A' ? 'Oops! Try the A button.' : `Oops! Try ${bn}.`; speak(p.msg); }
+  if (p.i >= p.notes.length){ practiceModal('[data-act=pagain]'); setTimeout(chimeIfOn, 450); const s = p.miss === 0 ? 3 : p.miss <= 2 ? 2 : 1; const m = `You played ${p.name}! ${s} ${s === 1 ? 'star' : 'stars'}!`; speak(m); announce(m); }
+  else { practiceModal(`[data-act=pnote][data-n="${code}"]`); if (p.msg) announce(p.msg); }
 }
 function chimeIfOn(){ if (soundsOn()) chime(); }
 
 /* ================= Item quiz ================= */
 let quiz = null;
 function quizPool(){ const I = G.items || {}; return bagItems().items.filter(n => I[n] && I[n].kid); }
-const quizClue = name => G.items[name].kid || '';
-const quizAskable = name => !quizClue(name).toLowerCase().includes(name.toLowerCase()); // a clue that says the name gives it away
+const quizClue = name => G.items[name].quiz || G.items[name].kid || '';
+const QUIZ_SKIP_WORDS = new Set(['more','bigger','biggest','with','from','the']);
+// A clue that says a word of the name gives the answer away, so that item isn't asked about.
+const quizAskable = name => { const c = quizClue(name).toLowerCase(); return !name.toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).some(w => w.length >= 4 && !QUIZ_SKIP_WORDS.has(w) && c.includes(w.replace(/'s$/, ''))); };
 function quizStart(){
   const pool = quizPool(); if (pool.length < 3) return;
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -1459,24 +1476,23 @@ const quizSayQ = () => { const q = quiz.qs[quiz.i]; return `Which one is it? ${q
 function quizModal(keepFocus){
   const z = quiz;
   if (z.i >= z.qs.length){ const n = z.qs.length, s = z.score === n ? 3 : z.score >= Math.ceil(n / 2) ? 2 : 1;
-    modal(`<div style="text-align:center"><h2 id="dlgTitle" style="margin-top:0">Quiz done!</h2>${starsHTML(s)}<p class="say" role="status">You got ${z.score} of ${n} right the first time!</p>
-      <button class="did" data-act="quiz">${icon('star')} Play again</button><div class="row"><button class="btn small" data-act="close">Close</button></div></div>`);
+    remodal(`<div style="text-align:center"><h2 id="dlgTitle" style="margin-top:0">Quiz done!</h2>${starsHTML(s)}<p class="say">You got ${z.score} of ${n} right the first time!</p>
+      <button class="did" data-act="quiz">${icon('star')} Play again</button><div class="row"><button class="btn small" data-act="close">Close</button></div></div>`, '[data-act=quiz]');
     return; }
   const q = z.qs[z.i], I = G.items;
-  modal(`<p style="margin:0;color:var(--muted);font-weight:700">Question ${z.i + 1} of ${z.qs.length}</p><h2 id="dlgTitle" style="margin:4px 0 8px">Which one is it?</h2>
+  remodal(`<p style="margin:0;color:var(--muted);font-weight:700">Question ${z.i + 1} of ${z.qs.length}</p><h2 id="dlgTitle" style="margin:4px 0 8px">Which one is it?</h2>
     <p class="coachtip">${esc(q.clue)}</p>
     ${canSpeak ? `<div class="row" style="justify-content:flex-start;margin-top:0"><button class="btn small" data-act="qsay">${icon('speaker')} Hear it again</button></div>` : ''}
     <div class="qchoices">${q.choices.map(n => { const bad = q.wrong.includes(n), good = q.right && n === q.ans;
-      return `<button class="qchoice ${bad ? 'bad' : ''} ${good ? 'good' : ''}" data-act="qpick" data-n="${esc(n)}" ${bad || q.right ? 'disabled' : ''} aria-label="${esc(n)}${bad ? ', not this one' : ''}${good ? ', right!' : ''}"><span class="qic">${icon(I[n].icon)}</span><span>${esc(n)}</span></button>`; }).join('')}</div>
-    <p class="say" role="status" style="text-align:center;margin:8px 0">${q.right ? `Yes! It's the ${esc(q.ans)}!` : q.wrong.length ? 'Not that one. Try again!' : ''}</p>
-    ${q.right ? `<button class="did" data-act="qnext">${icon('check')} ${z.i + 1 < z.qs.length ? 'Next question' : 'See my stars'}</button>` : ''}
-    <div class="row"><button class="btn small" data-act="close">Stop the quiz</button></div>`);
-  if (keepFocus){ const el = document.querySelector(keepFocus); el && el.focus({preventScroll:true}); }
+      return `<button class="qchoice ${bad ? 'bad' : ''} ${good ? 'good' : ''}" data-act="qpick" data-n="${esc(n)}" ${bad || q.right ? 'disabled' : ''} aria-label="${esc(n)}${bad ? ', not this one' : ''}${good ? ', right!' : ''}"><span class="qic">${icon(I[n].icon)}</span><span style="flex:1">${esc(n)}</span>${good ? `<span class="qmark">${icon('check')}</span>` : ''}</button>`; }).join('')}</div>
+    <p class="say" style="text-align:center;margin:8px 0">${q.right ? `Yes! It's the ${esc(q.ans)}!` : q.wrong.length ? 'Not that one. Try again!' : '&nbsp;'}</p>
+    <button class="did" data-act="qnext" ${q.right ? '' : 'disabled style="visibility:hidden"'} aria-hidden="${q.right ? 'false' : 'true'}">${icon('check')} ${z.i + 1 < z.qs.length ? 'Next question' : 'See my stars'}</button>
+    <div class="row qstop"><button class="btn small" data-act="close">Stop the quiz</button></div>`, keepFocus);
 }
 function quizPick(n){
   const q = quiz && quiz.qs[quiz.i]; if (!q || q.right) return;
-  if (n === q.ans){ q.right = true; if (!q.wrong.length) quiz.score++; chimeIfOn(); quizModal('[data-act=qnext]'); speak(`Yes! It's the ${q.ans}!`); }
-  else { q.wrong.push(n); boop(); quizModal('[data-act=qsay]'); speak('Not that one. Try again!'); }
+  if (n === q.ans){ q.right = true; if (!q.wrong.length) quiz.score++; chimeIfOn(); quizModal('[data-act=qnext]'); speak(`Yes! It's the ${q.ans}!`); announce(`Yes! It's the ${q.ans}!`); }
+  else { q.wrong.push(n); boop(); quizModal('.qchoice:not([disabled])'); speak('Not that one. Try again!'); announce('Not that one. Try again!'); }
 }
 function quizCardHTML(){
   const n = Math.min(quizPool().length, quizPool().filter(quizAskable).length + 2);
@@ -1525,7 +1541,7 @@ async function progressPicture(){
   stats.forEach(([l, v], i) => { const x = 60 + (i % 2) * 490, y = 210 + Math.floor(i / 2) * 150; g.fillStyle = '#fdf8ec'; g.beginPath(); g.roundRect ? g.roundRect(x, y, 470, 130, 26) : g.rect(x, y, 470, 130); g.fill();
     g.fillStyle = '#1e2a33'; g.font = font(800, 56); g.textAlign = 'left'; g.fillText(v, x + 30, y + 72); g.fillStyle = '#5b6770'; g.font = font(600, 30); g.fillText(l, x + 30, y + 112); });
   const e = earnedKeys(), defs = stickerDefs(); g.fillStyle = '#fff'; g.font = font(800, 44); g.textAlign = 'center'; g.fillText(`Stickers: ${e.size} of ${defs.length}`, W / 2, 570);
-  const per = 5, sz = 124, gap = 48, x0 = (W - (per * sz + (per - 1) * gap)) / 2;
+  const per = Math.ceil(defs.length / 5) > 5 ? 6 : 5, sz = per === 6 ? 110 : 124, gap = per === 6 ? 40 : 48, x0 = (W - (per * sz + (per - 1) * gap)) / 2;
   const imgs = await Promise.all(defs.map(d => svgImg(stickerSVG(d, e.has(d.k), sz), sz)));
   imgs.forEach((im, i) => { if (im) g.drawImage(im, x0 + (i % per) * (sz + gap), 600 + Math.floor(i / per) * (sz + 14), sz, sz); });
   g.fillStyle = '#cfe0ea'; g.font = font(600, 28); g.fillText("Made with Taner's Quest Guide. Unofficial fan guide.", W / 2, H - 40);
@@ -1605,7 +1621,7 @@ async function restore(file){
       const b = merge({}, d.state); let n = 0; const t = now();
       const keepT = v => (+v.t > 0 && +v.t <= t) ? +v.t : t; // keep when it happened, so the diary days stay right
       for (const [k, v] of Object.entries(b.ticks)) if (v && v.v === true && !isDone(k)){ S.ticks[k] = {v:true, t: keepT(v)}; n++; }
-      for (const [k, v] of Object.entries(b.counts)){ const c = Math.max(0, Math.min(Math.floor(+v.v) || 0, maxCount(k))); if (c > getCount(k)){ S.counts[k] = {v:c, t: keepT(v)}; n++; } }
+      for (const [k, v] of Object.entries(b.counts)){ const c = Math.max(0, Math.min(Math.floor(+v.v) || 0, maxCount(k))); if (k.startsWith('keys:') ? (!S.counts[k] && c > 0) : c > getCount(k)){ /* keys go down as he uses them, so a restore only fills in a dungeon with no count yet */ S.counts[k] = {v:c, t: keepT(v)}; n++; } }
       S.knownIds = [...new Set([...(S.knownIds||[]), ...(b.knownIds||[])])];
       S.lastBackup = Math.max(S.lastBackup||0, b.lastBackup||0);
       const sc = String((b.settings||{}).scarecrow||''); if (/^[LRAYX]{8}$/.test(sc) && new Set(sc).size >= 2 && !scarecrowSaved()){ S.settings.scarecrow = sc; S.settings.t = now(); n++; }
@@ -1632,7 +1648,7 @@ function modal(html, cls){
   for (const el of [$('main'), $('#tabs'), $('.top'), $('.toast')]) el && el.setAttribute('inert','');
   const c = $('#dlgCard'); c.scrollTop = 0; const first = $('#askIn'); (first || c).focus({preventScroll:true});
 }
-function closeModal(){ if (!$('#layer').innerHTML) return; $('#layer').innerHTML = ''; for (const el of [$('main'), $('#tabs'), $('.top'), $('.toast')]) el && el.removeAttribute('inert'); if (modalReturn && document.contains(modalReturn)) try { modalReturn.focus(); } catch(e){} modalReturn = null; }
+function closeModal(){ if (!$('#layer').innerHTML) return; if (typeof stopTones === 'function') stopTones(); $('#layer').innerHTML = ''; for (const el of [$('main'), $('#tabs'), $('.top'), $('.toast')]) el && el.removeAttribute('inert'); if (modalReturn && document.contains(modalReturn)) try { modalReturn.focus(); } catch(e){} modalReturn = null; }
 let toastT = null, toastAt = 0, lastDid = 0;
 function toast(msg, actionHTML){
   const old = $('.toast');
