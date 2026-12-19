@@ -69,6 +69,7 @@ main{max-width:860px;margin:0 auto;padding:14px 14px calc(110px + var(--safeb))}
 .tabs button svg{width:32px;height:32px}
 .tabs button[aria-current=page]{color:var(--gold);background:#ffffff10}
 .chapter{border-radius:var(--r);overflow:hidden;margin-bottom:12px;background:var(--card)}
+.chapter:not([open]){content-visibility:auto;contain-intrinsic-size:auto 64px} /* the iPad skips drawing closed chapters that are off screen */
 .chapter>summary{list-style:none;padding:14px 16px;font-weight:800;display:flex;align-items:center;gap:10px;cursor:pointer;min-height:60px}
 .chapter>summary::-webkit-details-marker{display:none}
 .chapter>summary .cnt{margin-left:auto;font-weight:600;font-size:.85em;color:var(--muted)}
@@ -188,9 +189,31 @@ body.kid .minor .btn{min-height:52px}
 .stuffmenu .btn{flex-direction:column;gap:2px;padding:6px 4px;font-size:.85em}.stuffmenu .btn svg{width:26px;height:26px}
 .todo-h{margin:14px 0 6px;font-size:.95em;color:var(--muted)}
 .stickers.todo{grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}.stickers.todo .sticker{font-size:.8em;min-height:0}
-.who{display:inline-block;margin:0 0 6px;padding:4px 14px;border-radius:999px;font-weight:900;color:#fff;background:#1f6fb2}
-.who-ela{background:#a8357f}
-body.p-ela .now{border-color:#c04fa0}
+.who{display:inline-flex;align-items:center;gap:6px;margin:0 0 6px;padding:4px 14px 4px 6px;min-height:44px;border:0;border-radius:999px;font-weight:900;font-size:1em;color:#fff;background:#1f6fb2}
+.who .wic{width:32px;height:32px;background:#fff;border-radius:50%;display:grid;place-items:center}.who .wic svg{width:24px;height:24px}
+body[style*="--pcolor"] .now{border-color:var(--pcolor)}
+.lookrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.swatch{width:56px;height:56px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px #9aa7af;display:grid;place-items:center}.swatch.on{box-shadow:0 0 0 4px var(--ink)}.swatch svg{width:28px;height:28px}
+.pick{width:64px;height:64px;border-radius:16px;border:3px solid var(--line);background:var(--card);display:grid;place-items:center}.pick svg{width:40px;height:40px}.pick.on{border-color:var(--ink);background:var(--chip)}
+.findlist{display:grid;gap:8px}
+.herocard{display:flex;gap:14px;align-items:center}.heroart{flex:none}
+.heroprev{display:flex;justify-content:center;margin:0 0 8px}
+.hrow{margin:8px 0}.hrow>b{display:block;margin-bottom:4px}.hrow .lookrow{justify-content:flex-start;gap:6px}
+.swatch.sm{width:46px;height:46px}.swatch.sm svg{width:22px;height:22px}
+.gamegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.gamebtn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;min-height:130px;border-radius:18px;border:3px solid var(--line);background:var(--card);color:var(--ink);text-align:center}
+.gamebtn .gic{width:54px;height:54px}.gamebtn b{font-size:1.1em}.gamebtn small{color:var(--muted)}.gamebtn.off{opacity:.7;border-style:dashed}
+.scbtn.lit{background:#fff3cf;box-shadow:0 0 0 4px var(--gold);transform:scale(1.08)}
+@media (prefers-reduced-motion:reduce){.scbtn.lit{transform:none}}
+.pn .dot{display:block;width:18px;height:18px;border-radius:50%;background:#c9d1d6}.pn.ok .dot{background:var(--green)}
+.dashmap{display:block;width:100%;max-width:360px;margin:6px auto;border-radius:12px;image-rendering:auto}
+.dpad{display:grid;grid-template-columns:repeat(3,72px);grid-template-rows:repeat(2,64px);gap:6px;justify-content:center;margin:6px 0}
+.dbtn{border:0;border-radius:16px;background:var(--chip);color:var(--ink);font-size:1.6em;font-weight:900}
+.d-up{grid-column:2;grid-row:1}.d-left{grid-column:1;grid-row:2}.d-down{grid-column:2;grid-row:2}.d-right{grid-column:3;grid-row:2}
+body.night .scbtn.lit{background:#3a3417}
+.findrow{display:flex;align-items:center;gap:12px;min-height:60px;padding:6px 12px;border-radius:16px;border:2px dashed #9aa7af;background:var(--chip);color:var(--ink);text-align:left;font-weight:800}
+.findrow .fic{width:40px;height:40px;flex:none;opacity:.8}.findrow .fname{flex:1}.findrow .fwhere{font-weight:600;font-size:.8em;color:var(--muted);text-align:right;max-width:40%}
+.treasure-big{display:inline-grid;place-items:center;width:110px;height:110px;border-radius:50%;background:#fff6d6;box-shadow:0 0 0 4px var(--gold)}.treasure-big svg{width:76px;height:76px}
 @media (max-height:500px){body.kid .now .btn,body.kid .tabs button{min-height:60px}}
 body.couch .boss p{font-size:1.4em}
 .welcome{padding:12px 14px}.welcome .dlist li{border:0;padding:2px 0}
@@ -376,7 +399,7 @@ const LS_KEY = lsKeyOf(PLAYER), IDB_KEY = idbKeyOf(PLAYER);
 const his = () => PLAYER === 'taner' ? 'his' : NAME + "'s";      // Taner's texts stay as they were
 const He = () => PLAYER === 'taner' ? 'He' : NAME;
 const G = window.GUIDE || {steps:[],collect:{},tips:[],changes:[],maps:[],areas:{}};
-const APP_VERSION = '1.9.0';
+const APP_VERSION = '2.1.0';
 
 /* ================= Icons (original shapes) ================= */
 const IC = {
@@ -523,7 +546,7 @@ async function load(){
   if (late) ibp.then(v => { if (v){ S = merge(S, repairClock(v)); save(); render(); } }).catch(() => { dbp = null; });
   S = merge(repairClock(ls || {}), repairClock(ib || {}));
   // A new player starts with the grown-up's settings (voice, speed, colors), but none of the progress.
-  if (PLAYER !== 'taner' && !ls && !ib){ try { const t = JSON.parse(localStorage.getItem(lsKeyOf('taner')) || 'null'); if (t && t.settings){ S.settings = Object.assign({}, t.settings, {scarecrow: '', mode: 'kid', t: 1}); /* t:1 so her own saved settings always win if they turn up late */ } } catch(e){} }
+  if (PLAYER !== 'taner' && !ls && !ib){ try { const t = JSON.parse(localStorage.getItem(lsKeyOf('taner')) || 'null'); if (t && t.settings){ S.settings = Object.assign({}, t.settings, {scarecrow: '', mode: 'kid', t: 1}); delete S.settings.hero; delete S.settings.look; /* t:1 so her own saved settings always win if they turn up late */ } } catch(e){} }
   // A guide update that adds a story step BEFORE where Taner already is: tick it so "Now" doesn't jump back.
   const known = new Set(S.knownIds || []);
   if (known.size){
@@ -644,7 +667,7 @@ function render(){
   objURLs.splice(0).forEach(u => { try { URL.revokeObjectURL(u); } catch(e){} });
   const fk = focusNext || focusKey(document.activeElement); focusNext = null;
   const sel = fk === '#jsearch' && document.activeElement ? [document.activeElement.selectionStart, document.activeElement.selectionEnd] : null;
-  renderTabs(); applyNight(); document.body.classList.toggle('couch', couchOn() && tab === 'now'); document.body.classList.toggle('p-' + PLAYER, PLAYER !== 'taner');
+  renderTabs(); applyNight(); document.body.classList.toggle('couch', couchOn() && tab === 'now'); document.body.classList.toggle('p-' + PLAYER, PLAYER !== 'taner'); document.body.style.setProperty('--pcolor', MULTI ? lookOf().color : '');
   const m = $('#main');
   const views = {now: viewNow, journey: viewJourney, map: viewMap, stickers: viewStickers, collect: viewCollect, tips: viewTips, settings: viewSettings};
   m.innerHTML = (saveFailed ? `<div class="banner" style="background:#ffd0c8">${icon('chest')}<span>This device could not save the last change. Ask a grown-up to save a backup in Settings.</span></div>` : '') + (updateReady ? `<div class="banner">${icon('star')}<span>A new version of the guide is ready. Your progress stays safe.</span><button class="btn small gold" data-act="update">Update now</button></div>` : '') + (views[tab] || viewNow)() + footer();
@@ -721,7 +744,7 @@ function viewNow(){
   const text = kidMode() ? `${norm(st.kidTitle)}. ${norm(st.kidSay)}` : `${st.kidTitle}. ${st.detail || st.kidSay}`;
   const kt = norm(st.kidTitle);
   out += `<section class="card now" aria-labelledby="nowTitle">
-    ${MULTI ? `<div class="who who-${PLAYER}">${esc(NAME)}'s turn</div>` : ''}
+    ${whoHTML()}
     <div class="chap">${icon(st.age==='adult'?'adult':'child')} ${esc(st.chapter)}${areaName(st.area) !== st.chapter ? ' · ' + esc(areaName(st.area)) : ''}</div>
     <div class="bigicon">${icon(st.icon)}</div>
     <h2 id="nowTitle" tabindex="-1">${kidMode() ? wordsHTML(kt, 0) : esc(st.kidTitle)}</h2>
@@ -945,7 +968,8 @@ function viewSettings(){
   </div>
   <div class="card"><h3 style="margin-top:0">${icon('child').replace('<svg','<svg style="width:28px;height:28px;vertical-align:middle"')} Who's playing?</h3>
     <p style="margin-top:0">Each player has their own progress, stickers, bag, diary and photos. Switching never changes the other player's progress.</p>
-    <div class="row" style="justify-content:flex-start" role="group" aria-label="Who's playing?">${Object.entries(PLAYERS).map(([k, v]) => `<button class="btn small ${k === PLAYER ? 'gold' : ''}" data-act="player" data-p="${k}" aria-pressed="${k === PLAYER}" style="flex:1 1 auto">${esc(v.name)}</button>`).join('')}</div></div>
+    <div class="row" style="justify-content:flex-start" role="group" aria-label="Who's playing?">${Object.entries(PLAYERS).map(([k, v]) => `<button class="btn small ${k === PLAYER ? 'gold' : ''}" data-act="player" data-p="${k}" aria-pressed="${k === PLAYER}" style="flex:1 1 auto">${esc(v.name)}</button>`).join('')}</div>
+    <div class="row" style="justify-content:flex-start"><button class="btn small" data-act="look">${icon(lookOf().pic)} Change ${esc(NAME)}'s look</button></div></div>
   <div class="card"><h3 style="margin-top:0">${icon('eye').replace('<svg','<svg style="width:28px;height:28px;vertical-align:middle"')} Couch mode</h3>
     <p style="margin-top:0">Extra-big words on the kid Now page, for reading from the couch. Help and the other buttons fold away under "Need help?".</p>
     <div class="row" style="justify-content:flex-start" role="group" aria-label="Couch mode">${[['off','Off'],['on','On']].map(([v, l]) => `<button class="btn small ${(S.settings.couch||'off') === v ? 'gold' : ''}" data-act="couch" data-m="${v}" aria-pressed="${(S.settings.couch||'off') === v}">${l}</button>`).join('')}</div></div>
@@ -1031,13 +1055,13 @@ function stickerStrip(){
 }
 function viewStickers(){
   const e = earnedKeys(), n = stickerDefs().length;
-  const menu = [['stickers-top','sticker','Stickers'],['bag','bag','Bag'],['quiz','star','Quiz'],['diary','list','Diary']];
+  const menu = [['stickers-top','sticker','Stickers'],['bag','bag','Bag'],['games','star','Games'],['diary','list','Diary']];
   return `<nav class="stuffmenu" aria-label="My stuff">${menu.map(([to, ic, l]) => `<button class="btn small" data-act="jump" data-to="${to}">${icon(ic)} ${l}</button>`).join('')}</nav>
     <h2 class="sec" id="stickers-top" tabindex="-1">${icon('sticker').replace('<svg','<svg style="color:var(--gold)"')} My stickers</h2>
     <div class="card" style="text-align:center"><div class="big" style="font-size:2em;font-weight:800">${e.size} of ${n}</div><p style="margin:4px 0 0">Finish a part of the adventure to get a new sticker!</p>
     ${canSpeak?`<div class="row"><button class="btn blue" data-act="say" data-text="${esc(`You have ${e.size} of ${n} stickers. Finish a part of the adventure to get a new sticker!`)}">${icon('speaker')} Read it to me</button></div>`:''}</div>
     <div class="card">${stickerGridSplit()}</div>
-    ${bagHTML()}${quizCardHTML()}${diaryHTML()}`;
+    ${heroCardHTML()}${bagHTML()}${gamesHTML()}${diaryHTML()}`;
 }
 function stickerInfo(k){
   const x = stickerDefs().find(s => s.k === k); if (!x) return;
@@ -1050,11 +1074,11 @@ let celebrateAfter = null, celebrateReady = 0;
 function celebrate(keys, after){
   const defs = stickerDefs().filter(x => keys.includes(x.k)); if (!defs.length) { after && after(); return; }
   celebrateAfter = after || null; celebrateReady = now() + 1000;
-  const names = defs.map(x => x.name);
-  const line = defs.length === 1 ? `You got a new sticker: ${names[0]}!` : `You got ${defs.length} new stickers!`;
+  const names = defs.map(x => x.name), tr = treasuresFor(keys), TR = G.treasures || {};
+  const line = (defs.length === 1 ? `You got a new sticker: ${names[0]}!` : `You got ${defs.length} new stickers!`) + (tr.length ? ` And you got ${tr.join(' and ')}!` : '');
   const conf = Array.from({length: 30}, (_, i) => `<i style="left:${(i*37)%100}%;background:${ST_COL[i % ST_COL.length]};animation-delay:${(i%10)*90}ms;animation-duration:${1400 + (i%7)*160}ms"></i>`).join('');
   modal(`<div class="confetti" aria-hidden="true">${conf}</div><div style="text-align:center"><h2 id="dlgTitle" style="margin:0 0 8px">New sticker!</h2>
-    <div class="newst">${defs.slice(0, 4).map(x => stickerSVG(x, true, defs.length > 1 ? 110 : 160)).join('')}</div>
+    <div class="newst">${defs.slice(0, 4).map(x => stickerSVG(x, true, defs.length > 1 || tr.length ? 110 : 160)).join('')}${tr.slice(0, 2).map(n => `<span class="treasure-big" role="img" aria-label="${esc(n)}">${icon(TR[n])}</span>`).join('')}</div>
     <p class="say" style="font-size:1.25em">${esc(line)}</p>
     <button class="did" data-act="yay">${icon('star')} Yay!</button></div>`, 'celebrate');
   announce(line);
@@ -1290,8 +1314,10 @@ function bagHTML(lv = 2){
   h += `<h${lv+1} style="margin-top:0">Treasures: ${treasures.length} of ${allT.length}</h${lv+1}><div class="treasures" role="img" aria-label="${esc(tLabel)}">${allT.map(n => { const got = treasures.includes(n);
     return `<div class="trs ${got ? 'got' : ''}" aria-hidden="true">${got ? icon(T[n]) : '<b>?</b>'}<span>${esc(got ? n.replace(/ Medallion$/, '') : '???')}</span></div>`; }).join('')}</div>`;
   if (!items.length) h += `<p style="margin-bottom:0">Your bag is empty. Things you find on the adventure show up here!</p>`;
+  const findPart = findHTML(lv);
+  if (!items.length) h += findPart;
   else h += `<h${lv+1}>Things I have</h${lv+1}>` + items.map(n => `<div class="listrow"><div class="bagic">${icon(I[n].icon)}</div><div class="txt"><b>${esc(n)}</b><small>${esc(I[n].kid)}</small></div>${canSpeak ? `<button class="btn small" data-act="say" data-text="${esc(n + '. ' + I[n].kid)}" aria-label="Read ${esc(n)}">${icon('speaker')}</button>` : ''}</div>`).join('');
-  return h + `</div>`;
+  return h + (items.length ? findPart : '') + `</div>`;
 }
 
 /* ================= Adventure diary (built from the time of each tick; nothing new is saved) ================= */
@@ -1614,6 +1640,223 @@ async function shareProgress(){
     <div class="row"><a class="btn small" href="${u}" download="${PLAYER}-quest.png">${icon('camera')} Save picture</a><button class="btn small" data-act="close">Close</button></div>`);
 }
 
+/* ================= Where do I get it? (items still to find, from the story steps) ================= */
+let findMore = false;
+function itemsToFind(){
+  const I = G.items || {}, T = G.treasures || {}, bi = bagItems(), have = new Set(bi.items.concat(bi.treasures)), out = [], seen = new Set();
+  const ms = mainSteps(), cur = currentStep(), ci = cur ? ms.indexOf(cur) : ms.length;
+  for (const st of STEPS) for (const g of (st.gets || [])){
+    if (seen.has(g) || !(I[g] || T[g])) continue; seen.add(g);
+    if (have.has(g) || isDone('step:' + st.id)) continue;
+    const mi = ms.indexOf(st);
+    out.push({name: g, ic: I[g] ? I[g].icon : T[g], st, away: mi >= 0 ? Math.max(0, mi - ci) : null});
+  }
+  return out;
+}
+function findHTML(lv){
+  const list = itemsToFind(); if (!list.length) return '';
+  const shown = findMore ? list : list.slice(0, 3);
+  return `<h${lv + 1}>Still to find: ${list.length}</h${lv + 1}><div class="findlist">${shown.map(x => `<button class="findrow" data-act="findinfo" data-n="${esc(x.name)}"><span class="fic">${icon(x.ic)}</span><span class="fname">${esc(x.name)}</span><span class="fwhere">${esc(x.st.chapter)}</span></button>`).join('')}</div>
+    ${list.length > 3 ? `<div class="row" style="justify-content:flex-start"><button class="btn small" data-act="findmore">${findMore ? 'Show fewer' : `Show all ${list.length}`}</button></div>` : ''}`;
+}
+function findSay(x){
+  const where = `You get it in ${x.st.chapter}: ${norm(x.st.kidTitle).replace(/[.!?]$/, '')}.`;
+  const when = x.away === null ? 'It is an extra thing to do there.' : x.away === 0 ? "That's your step right now!" : x.away === 1 ? "That's the very next step!" : `That's ${x.away} steps from now.`;
+  return `${x.name}. ${where} ${when}`;
+}
+function findInfo(n){
+  const x = itemsToFind().find(i => i.name === n); if (!x) return;
+  const say = findSay(x);
+  modal(`<div style="text-align:center"><div style="width:96px;height:96px;margin:0 auto">${icon(x.ic)}</div><h2 id="dlgTitle" style="margin:6px 0">${esc(x.name)}</h2>
+    <p class="say">${esc(say.slice(x.name.length + 2))}</p>
+    <div class="row">${canSpeak ? `<button class="btn blue" data-act="say" data-text="${esc(say)}">${icon('speaker')} Read it again</button>` : ''}<button class="btn" data-act="close">${icon('x')} Close</button></div></div>`);
+  speak(say);
+}
+
+/* ================= Pick your look (each player's color and picture) ================= */
+const LOOK_COLORS = ['#1f6fb2', '#a8357f', '#2e7d32', '#c2410c', '#6d28d9', '#b91c1c'];
+const LOOK_PICS = ['sword', 'fairy', 'star', 'heart', 'shield', 'horse', 'song', 'moon'];
+const lookOf = () => { const l = S.settings.look || {}; return {color: LOOK_COLORS.includes(l.color) ? l.color : (PLAYER === 'taner' ? LOOK_COLORS[0] : LOOK_COLORS[1]), pic: LOOK_PICS.includes(l.pic) ? l.pic : (PLAYER === 'taner' ? 'sword' : 'fairy')}; };
+function whoHTML(){
+  if (!MULTI) return '';
+  const L = lookOf();
+  return `<button class="who" data-act="look" style="background:${L.color}" aria-label="${esc(NAME)}'s turn. Change ${esc(NAME)}'s look"><span class="wic">${heroMade() ? heroSVG(heroOf(), 30, true) : icon(L.pic)}</span>${esc(NAME)}'s turn</button>`;
+}
+function lookModal(keepFocus){
+  const L = lookOf();
+  remodal(`<h2 id="dlgTitle" style="margin-top:0">${esc(NAME)}'s look</h2>
+    <div style="text-align:center;margin:4px 0 10px"><span class="who" style="background:${L.color}"><span class="wic">${icon(L.pic)}</span>${esc(NAME)}'s turn</span></div>
+    <h3 style="margin:6px 0">Pick a color</h3><div class="lookrow" role="group" aria-label="Colors">${LOOK_COLORS.map((c, i) => `<button class="swatch ${c === L.color ? 'on' : ''}" data-act="lookc" data-c="${c}" style="background:${c}" aria-pressed="${c === L.color}" aria-label="Color ${i + 1}">${c === L.color ? icon('check') : ''}</button>`).join('')}</div>
+    <h3 style="margin:10px 0 6px">Pick a picture</h3><div class="lookrow" role="group" aria-label="Pictures">${LOOK_PICS.map(p => `<button class="pick ${p === L.pic ? 'on' : ''}" data-act="lookp" data-p="${p}" aria-pressed="${p === L.pic}" aria-label="${p}">${icon(p)}</button>`).join('')}</div>
+    <div class="row prow"><button class="btn gold" data-act="close">${icon('check').replace('stroke="#fff"','stroke="currentColor"')} Done</button></div>`, keepFocus);
+}
+function setLook(k, v){ const L = Object.assign({}, lookOf(), S.settings.look || {}); L[k] = v; setSetting('look', {color: L.color, pic: L.pic}); }
+
+/* ================= Treasure party (a dungeon's stone or medallion, shown with its sticker) ================= */
+function treasuresFor(keys){
+  const T = G.treasures || {}, out = [];
+  STORY_CH().forEach((c, i) => { if (!keys.includes('ch' + i)) return; for (const s of c.steps) for (const g of (s.gets || [])) if (T[g] && !out.includes(g)) out.push(g); });
+  return out;
+}
+
+/* ================= Hero maker (each player's own original adventurer) ================= */
+const HERO = {
+  skin: ['#f6d2b4', '#e8b48f', '#c68a5e', '#8d5a3b'],
+  hair: ['#3b2a20', '#7a4a24', '#d9a441', '#b5432b', '#1d1d24'],
+  style: ['short', 'long', 'curly'],
+  outfit: ['#1f6fb2', '#c62828', '#6d28d9', '#e07a10', '#0f8b8d', '#d4a017'],
+  hat: ['none', 'cap', 'bandana', 'helmet', 'flowers'],
+  shield: ['round', 'square', 'none'],
+  pet: ['star', 'bird', 'cat', 'none'],
+};
+const HERO_WORDS = {style: {short: 'Short', long: 'Long', curly: 'Curly'}, hat: {none: 'No hat', cap: 'Cap', bandana: 'Bandana', helmet: 'Helmet', flowers: 'Flowers'}, shield: {round: 'Round', square: 'Square', none: 'No shield'}, pet: {star: 'Star buddy', bird: 'Bird', cat: 'Cat', none: 'No pet'}};
+function heroOf(){
+  const h = S.settings.hero || {}, pick = (k, d) => (Number.isInteger(h[k]) && h[k] >= 0 && h[k] < HERO[k].length) ? h[k] : d;
+  return {skin: pick('skin', 0), hair: pick('hair', 1), style: pick('style', 0), outfit: pick('outfit', PLAYER === 'taner' ? 0 : 2), hat: pick('hat', 1), shield: pick('shield', 0), pet: pick('pet', 0)};
+}
+const heroMade = () => !!(S.settings.hero && typeof S.settings.hero === 'object');
+// All shapes are our own simple drawing: a round-faced kid with a plain sword.
+function heroSVG(h, size, faceOnly){
+  const sk = HERO.skin[h.skin], hc = HERO.hair[h.hair], st = HERO.style[h.style], oc = HERO.outfit[h.outfit], hat = HERO.hat[h.hat], sh = HERO.shield[h.shield], pet = HERO.pet[h.pet];
+  const hairBack = st === 'long' ? `<path d="M30 30 Q26 62 34 70 L66 70 Q74 62 70 30 Z" fill="${hc}"/>` : '';
+  const hairTop = st === 'curly' ? [30, 38, 46, 54, 62, 70].map((x, i) => `<circle cx="${x}" cy="${22 + (i % 2) * 3}" r="7" fill="${hc}"/>`).join('') : `<path d="M28 34 Q28 12 50 12 Q72 12 72 34 Q62 24 50 26 Q38 24 28 34 Z" fill="${hc}"/>`;
+  const hats = {
+    none: '',
+    cap: `<path d="M29 26 Q30 8 50 8 Q70 8 71 26 Z" fill="${oc}"/><rect x="48" y="22" width="30" height="6" rx="3" fill="${oc}"/><circle cx="50" cy="8" r="3" fill="#fff"/>`,
+    bandana: `<rect x="28" y="20" width="44" height="9" rx="4" fill="#e53935"/><path d="M70 24 l10 -4 -2 8 z M70 26 l9 6 -8 2 z" fill="#e53935"/>`,
+    helmet: `<path d="M27 30 Q27 6 50 6 Q73 6 73 30 Z" fill="#b0bec5" stroke="#546e7a" stroke-width="2"/><rect x="47" y="6" width="6" height="24" fill="#90a4ae"/>`,
+    flowers: [32, 41, 50, 59, 68].map((x, i) => `<circle cx="${x}" cy="${17 + (i % 2) * 2}" r="5" fill="${['#f06292', '#ffd54f', '#81d4fa', '#ffb74d', '#ce93d8'][i]}"/><circle cx="${x}" cy="${17 + (i % 2) * 2}" r="1.8" fill="#fff"/>`).join(''),
+  };
+  const head = `${hairBack}<circle cx="50" cy="36" r="20" fill="${sk}"/>${hairTop}${hats[hat]}<circle cx="43" cy="38" r="2.6" fill="#1e2a33"/><circle cx="57" cy="38" r="2.6" fill="#1e2a33"/><path d="M44 46 Q50 51 56 46" fill="none" stroke="#1e2a33" stroke-width="2.2" stroke-linecap="round"/><circle cx="38" cy="44" r="3" fill="#f48fb1" opacity=".5"/><circle cx="62" cy="44" r="3" fill="#f48fb1" opacity=".5"/>`;
+  if (faceOnly) return `<svg viewBox="22 4 56 58" width="${size}" height="${size}" aria-hidden="true">${head}</svg>`;
+  const shields = {round: `<circle cx="27" cy="80" r="12" fill="#90a4ae" stroke="#455a64" stroke-width="3"/><circle cx="27" cy="80" r="4" fill="#ffd54f"/>`, square: `<path d="M16 68 h22 v14 q0 10 -11 14 q-11 -4 -11 -14 z" fill="#5c6bc0" stroke="#283593" stroke-width="3"/><path d="M27 72 v18 M19 80 h16" stroke="#fff" stroke-width="3"/>`, none: ''};
+  const pets = {star: `<path d="M86 30 l3 6 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1z" fill="#ffe082" stroke="#f9a825" stroke-width="1.5"/><circle cx="84" cy="38" r="1" fill="#5d4037"/><circle cx="88" cy="38" r="1" fill="#5d4037"/>`,
+    bird: `<ellipse cx="87" cy="40" rx="8" ry="6" fill="#4fc3f7"/><circle cx="92" cy="36" r="4" fill="#4fc3f7"/><path d="M95 36 l4 1 -4 2z" fill="#ffa000"/><circle cx="93" cy="35" r="1" fill="#1e2a33"/><path d="M84 38 q-4 -6 2 -6" fill="#29b6f6"/>`,
+    cat: `<ellipse cx="86" cy="104" rx="9" ry="6" fill="#ffb74d"/><circle cx="93" cy="97" r="5" fill="#ffb74d"/><path d="M90 93 l1 -4 2 3 M94 93 l2 -4 1 4" fill="#ffb74d" stroke="#ef6c00" stroke-width="1.5"/><path d="M77 104 q-6 -2 -4 -8" fill="none" stroke="#ffb74d" stroke-width="3" stroke-linecap="round"/><circle cx="94" cy="96" r="1" fill="#1e2a33"/>`, none: ''};
+  return `<svg viewBox="0 0 110 120" width="${size}" height="${size * 120 / 110}" aria-hidden="true">
+    <path d="M68 60 L84 44" stroke="#90a4ae" stroke-width="5" stroke-linecap="round"/><path d="M66 58 l6 6" stroke="#6d4c41" stroke-width="5" stroke-linecap="round"/>
+    <path d="M36 58 Q50 54 64 58 L70 96 Q50 100 30 96 Z" fill="${oc}"/><rect x="33" y="80" width="34" height="5" fill="#6d4c41"/><rect x="47" y="79" width="6" height="7" fill="#ffd54f"/>
+    <circle cx="70" cy="64" r="5" fill="${sk}"/>
+    <rect x="37" y="96" width="10" height="16" rx="3" fill="#6d4c41"/><rect x="53" y="96" width="10" height="16" rx="3" fill="#6d4c41"/>
+    ${shields[sh]}${head}${pets[pet]}</svg>`;
+}
+const heroSay = h => `${HERO_WORDS.hat[HERO.hat[h.hat]]}, ${HERO_WORDS.style[HERO.style[h.style]].toLowerCase()} hair, ${HERO_WORDS.shield[HERO.shield[h.shield]].toLowerCase()} shield${HERO.pet[h.pet] !== 'none' ? ', and a ' + HERO_WORDS.pet[HERO.pet[h.pet]].toLowerCase() : ''}.`;
+function heroCardHTML(){
+  const h = heroOf();
+  return `<div class="card herocard"><div class="heroart">${heroSVG(h, 120)}</div><div style="flex:1"><h3 style="margin:0 0 4px">${esc(NAME)}'s hero</h3><p style="margin:0 0 8px">${heroMade() ? esc(heroSay(h)) : 'Make your very own adventurer!'}</p><button class="btn gold small" data-act="heromake">${icon('star')} ${heroMade() ? 'Change my hero' : 'Make my hero'}</button></div></div>`;
+}
+let heroDraft = null;
+function heroModal(keepFocus){
+  const h = heroDraft;
+  const sw = (k, label) => `<div class="hrow"><b>${label}</b><div class="lookrow" role="group" aria-label="${label}">${HERO[k].map((c, i) => `<button class="swatch sm ${i === h[k] ? 'on' : ''}" data-act="heropick" data-k="${k}" data-i="${i}" style="background:${c}" aria-pressed="${i === h[k]}" aria-label="${label} ${i + 1}">${i === h[k] ? icon('check') : ''}</button>`).join('')}</div></div>`;
+  const wd = (k, label) => `<div class="hrow"><b>${label}</b><div class="lookrow" role="group" aria-label="${label}">${HERO[k].map((v, i) => `<button class="btn small ${i === h[k] ? 'gold' : ''}" data-act="heropick" data-k="${k}" data-i="${i}" aria-pressed="${i === h[k]}">${HERO_WORDS[k][v]}</button>`).join('')}</div></div>`;
+  remodal(`<h2 id="dlgTitle" style="margin-top:0">Make my hero</h2>
+    <div class="heroprev" role="img" aria-label="${esc(heroSay(h))}">${heroSVG(h, 150)}</div>
+    ${sw('skin', 'Skin')}${sw('hair', 'Hair color')}${wd('style', 'Hair')}${sw('outfit', 'Clothes')}${wd('hat', 'Hat')}${wd('shield', 'Shield')}${wd('pet', 'Pet')}
+    <div class="row"><button class="btn" data-act="herorandom">${icon('star')} Surprise me!</button></div>
+    <div class="row prow"><button class="btn" data-act="close">${icon('x')} Cancel</button><button class="btn gold" data-act="herosave">${icon('check').replace('stroke="#fff"','stroke="currentColor"')} Save</button></div>`, keepFocus);
+}
+
+/* ================= Games ================= */
+function gamesHTML(){
+  const n = Math.min(quizPool().length, quizPool().filter(quizAskable).length + 2);
+  return `<h2 class="sec" id="games" tabindex="-1">${icon('star').replace('<svg','<svg style="color:var(--gold)"')} Games</h2>
+    <div class="card gamegrid">
+      <button class="gamebtn" data-act="echo"><span class="gic">${icon('song')}</span><b>Ocarina echo</b><small>Listen, then copy the tune</small></button>
+      <button class="gamebtn" data-act="dash"><span class="gic">${icon('key')}</span><b>Dungeon dash</b><small>Find the key, then the door</small></button>
+      ${n >= 3 ? `<button class="gamebtn" data-act="quiz"><span class="gic">${icon('bag')}</span><b>Item quiz</b><small>Pick the right thing</small></button>`
+        : `<div class="gamebtn off"><span class="gic">${icon('bag')}</span><b>Item quiz</b><small>Find ${3 - n} more ${3 - n === 1 ? 'thing' : 'things'} to play</small></div>`}
+    </div>`;
+}
+
+/* ----- Ocarina echo: copy longer and longer tunes ----- */
+let echo = null;
+const ECHO_ROUNDS = 6;
+function echoStart(){ unlockAudio(); echo = {round: 1, seq: [], i: 0, miss: 0, msg: ''}; echoNewRound(); }
+function echoNewRound(){ const codes = Object.keys(NOTE_BTN); while (echo.seq.length < echo.round + 1) echo.seq.push(codes[Math.floor(Math.random() * codes.length)]); echo.i = 0; echo.msg = 'Listen…'; echoModal('[data-act=elisten]'); setTimeout(echoPlay, 500); }
+function echoPlay(){
+  if (!echo) return; stopTones();
+  echo.seq.forEach((c, k) => { tone(c, k * 0.55, 0.45); pracTimers.push(setTimeout(() => { const el = document.querySelector(`.scpad [data-n="${c}"]`); if (el){ el.classList.add('lit'); setTimeout(() => el.classList.remove('lit'), 430); } }, k * 550)); });
+  pracTimers.push(setTimeout(() => { if (echo && echo.msg === 'Listen…'){ echo.msg = 'Your turn! Copy the tune.'; const p = $('#echoMsg'); if (p) p.textContent = echo.msg; announce(echo.msg); } }, echo.seq.length * 550 + 100));
+}
+function echoModal(keepFocus){
+  const e = echo, done = e.round > ECHO_ROUNDS, stars = e.miss <= 1 ? 3 : e.miss <= 4 ? 2 : 1;
+  remodal(`<h2 id="dlgTitle" style="margin-top:0">${icon('song').replace('<svg','<svg style="width:30px;height:30px;vertical-align:middle"')} Ocarina echo</h2>
+    ${done ? `<div style="text-align:center">${starsHTML(stars)}<p class="say">You copied all ${ECHO_ROUNDS} tunes!</p></div>`
+      : `<p style="margin:0;color:var(--muted);font-weight:700;text-align:center">Tune ${e.round} of ${ECHO_ROUNDS} · ${e.seq.length} notes</p>
+         <div class="pnotes" aria-hidden="true">${e.seq.map((c, k) => `<span class="pn ${k < e.i ? 'ok' : ''}"><span class="dot"></span></span>`).join('')}</div>
+         <p class="say" id="echoMsg" style="text-align:center;margin:6px 0">${esc(e.msg)}</p>`}
+    ${done ? '' : `<div class="scpad">${['L','R','A','Y','X'].map(b => `<button class="scbtn" data-act="enote" data-n="${BTN_NOTE[b]}" aria-label="${b === 'A' ? 'A button' : b}">${noteSVG(BTN_NOTE[b], 60)}</button>`).join('')}</div>`}
+    <div class="row prow">${done ? `<button class="btn gold" data-act="echo">${icon('undo')} Play again</button>` : `<button class="btn" data-act="elisten">${icon('speaker')} Listen again</button>`}<button class="btn" data-act="close">${icon('x')} Close</button></div>`, keepFocus);
+}
+function echoNote(code){
+  const e = echo; if (!e || e.round > ECHO_ROUNDS) return;
+  stopTones(); tone(code, 0, 0.35);
+  if (code === e.seq[e.i]){
+    e.i++;
+    if (e.i >= e.seq.length){
+      e.round++;
+      if (e.round > ECHO_ROUNDS){ echoModal('[data-act=echo]'); setTimeout(chimeIfOn, 400); const s = e.miss <= 1 ? 3 : e.miss <= 4 ? 2 : 1; const m = `You did it! ${s} ${s === 1 ? 'star' : 'stars'}!`; speak(m); announce(m); return; }
+      const codes = Object.keys(NOTE_BTN); e.seq.push(codes[Math.floor(Math.random() * codes.length)]); e.i = 0;
+      e.msg = 'Great! Here comes a longer one.'; speak(e.msg); echoModal(`[data-act=enote][data-n="${code}"]`); setTimeout(() => { if (echo === e && e.i === 0){ e.msg = 'Listen…'; echoModal(`[data-act=enote][data-n="${code}"]`); echoPlay(); } }, 1400); return;
+    }
+    e.msg = `Yes! ${e.seq.length - e.i} more.`;
+  } else { e.miss++; e.i = 0; e.msg = 'Oops! Listen again and start from the first note.'; speak(e.msg); boop(); echoModal(`[data-act=enote][data-n="${code}"]`); setTimeout(() => { if (echo === e){ e.msg = 'Listen…'; echoPlay(); const p = $('#echoMsg'); if (p) p.textContent = e.msg; } }, 1600); return; }
+  echoModal(`[data-act=enote][data-n="${code}"]`);
+}
+
+/* ----- Dungeon dash: little mazes ----- */
+const MAZES = [
+  ['#######', '#S..#.#', '#.#.#.#', '#.#...#', '#.###.#', '#K..#D#', '#######'],
+  ['#########', '#S..#...#', '##.##.#.#', '#..#..#.#', '#.##.##.#', '#....#..#', '####.#.##', '#K...#.D#', '#########'],
+  ['###########', '#S#.....#K#', '#.#.###.#.#', '#...#...#.#', '###.#.###.#', '#...#.....#', '#.###.#.###', '#.#...#...#', '#.#.#####.#', '#...#....D#', '###########'],
+];
+let dash = null;
+function dashStart(level){
+  const m = MAZES[level], at = c => { for (let r = 0; r < m.length; r++){ const x = m[r].indexOf(c); if (x >= 0) return [r, x]; } };
+  dash = {level, m, pos: at('S'), key: at('K'), door: at('D'), hasKey: false, moves: 0, msg: level === 0 ? 'Find the key, then go to the door!' : `Level ${level + 1}! Find the key, then the door.`, won: false};
+  dashModal(); speak(dash.msg);
+}
+function dashSVG(){
+  const d = dash, m = d.m, n = m.length, c = 10;
+  let g = '';
+  for (let r = 0; r < n; r++) for (let x = 0; x < m[r].length; x++){
+    const wall = m[r][x] === '#';
+    g += wall ? `<rect x="${x * c}" y="${r * c}" width="${c}" height="${c}" fill="#5d6b78"/><path d="M${x * c} ${r * c + 5}h${c}M${x * c + 5} ${r * c}v5M${x * c + 2} ${r * c + 5}v5" stroke="#47535e" stroke-width=".8"/>`
+      : `<rect x="${x * c}" y="${r * c}" width="${c}" height="${c}" fill="#e9dcc0"/>`;
+  }
+  const put = ([r, x], svg) => `<g transform="translate(${x * c} ${r * c}) scale(${c / 64})">${svg}</g>`;
+  if (!d.hasKey) g += put(d.key, IC.key);
+  g += put(d.door, d.hasKey ? IC.door.replace('#795548', '#8bc34a') : IC.door);
+  g += `<g transform="translate(${d.pos[1] * c} ${d.pos[0] * c})">${heroSVG(heroOf(), c, true).replace(/width="[^"]*" height="[^"]*"/, `width="${c}" height="${c}"`)}</g>`;
+  return `<svg viewBox="0 0 ${m[0].length * c} ${n * c}" class="dashmap" role="img" aria-label="Maze, level ${d.level + 1}. ${d.hasKey ? 'You have the key.' : 'The key is still out there.'}">${g}</svg>`;
+}
+function dashModal(keepFocus){
+  const d = dash;
+  remodal(`<h2 id="dlgTitle" style="margin-top:0">${icon('key').replace('<svg','<svg style="width:30px;height:30px;vertical-align:middle"')} Dungeon dash</h2>
+    <p style="margin:0;color:var(--muted);font-weight:700;text-align:center">Level ${d.level + 1} of ${MAZES.length}${d.hasKey ? ' · You have the key!' : ''}</p>
+    ${dashSVG()}
+    <p class="say" style="text-align:center;margin:6px 0">${esc(d.msg)}</p>
+    ${d.won ? `<div class="row">${d.level + 1 < MAZES.length ? `<button class="btn gold" data-act="dashnext">${icon('star')} Next level</button>` : `<button class="btn gold" data-act="dash">${icon('undo')} Play again</button>`}</div>`
+      : `<div class="dpad" role="group" aria-label="Move">${[['up', '▲', 'Up'], ['left', '◀', 'Left'], ['right', '▶', 'Right'], ['down', '▼', 'Down']].map(([k, s, l]) => `<button class="dbtn d-${k}" data-act="move" data-d="${k}" aria-label="${l}">${s}</button>`).join('')}</div>`}
+    <div class="row prow"><button class="btn" data-act="close">${icon('x')} Close</button></div>`, keepFocus);
+}
+function dashMove(dir){
+  const d = dash; if (!d || d.won) return;
+  const [dr, dc] = {up: [-1, 0], down: [1, 0], left: [0, -1], right: [0, 1]}[dir] || [0, 0];
+  const r = d.pos[0] + dr, c = d.pos[1] + dc;
+  if (d.m[r][c] === '#'){ d.msg = 'Bump! A wall.'; boop(); announce(d.msg); dashModal(`[data-act=move][data-d="${dir}"]`); return; }
+  d.pos = [r, c]; d.moves++; d.msg = '';
+  if (!d.hasKey && r === d.key[0] && c === d.key[1]){ d.hasKey = true; d.msg = 'You got the key! Now find the door.'; chimeIfOn(); speak(d.msg); }
+  else if (r === d.door[0] && c === d.door[1]){
+    if (!d.hasKey){ d.msg = 'The door is locked. Find the key first!'; speak(d.msg); }
+    else { d.won = true; d.msg = d.level + 1 < MAZES.length ? 'You opened the door! Level done!' : 'You beat every maze! Amazing!'; chimeIfOn(); speak(d.msg); dashModal(d.level + 1 < MAZES.length ? '[data-act=dashnext]' : '[data-act=dash]'); return; }
+  }
+  if (d.msg) announce(d.msg);
+  dashModal(`[data-act=move][data-d="${dir}"]`);
+}
+document.addEventListener('keydown', e => { if (!dash || dash.won || !$('.dashmap')) return; const k = {ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right'}[e.key]; if (!k) return; e.preventDefault(); dashMove(k); });
+
 /* ================= Photos ================= */
 let photoFor = null;
 async function addPhoto(file, stepId){
@@ -1684,6 +1927,7 @@ function addFrom(dst, b){
   dst.lastBackup = Math.max(dst.lastBackup||0, b.lastBackup||0);
   const sc = String((b.settings||{}).scarecrow||''), cur = String((dst.settings||{}).scarecrow||'');
   if (/^[LRAYX]{8}$/.test(sc) && new Set(sc).size >= 2 && !(/^[LRAYX]{8}$/.test(cur) && new Set(cur).size >= 2)){ dst.settings.scarecrow = sc; dst.settings.t = now(); n++; }
+  const hb = (b.settings || {}).hero; if (hb && typeof hb === 'object' && !Array.isArray(hb) && !(dst.settings.hero && typeof dst.settings.hero === 'object')){ dst.settings.hero = Object.assign({}, hb); dst.settings.t = now(); n++; }
   return n;
 }
 async function restore(file){
@@ -1726,7 +1970,7 @@ function modal(html, cls){
   for (const el of [$('main'), $('#tabs'), $('.top'), $('.toast')]) el && el.setAttribute('inert','');
   const c = $('#dlgCard'); c.scrollTop = 0; const first = $('#askIn'); (first || c).focus({preventScroll:true});
 }
-function closeModal(){ if (!$('#layer').innerHTML) return; if (typeof stopTones === 'function') stopTones(); $('#layer').innerHTML = ''; for (const el of [$('main'), $('#tabs'), $('.top'), $('.toast')]) el && el.removeAttribute('inert'); if (modalReturn && document.contains(modalReturn)) try { modalReturn.focus(); } catch(e){} modalReturn = null; }
+function closeModal(){ if (!$('#layer').innerHTML) return; if (typeof stopTones === 'function') stopTones(); if (typeof echo !== 'undefined') echo = null; if (typeof dash !== 'undefined') dash = null; $('#layer').innerHTML = ''; for (const el of [$('main'), $('#tabs'), $('.top'), $('.toast')]) el && el.removeAttribute('inert'); if (modalReturn && document.contains(modalReturn)) try { modalReturn.focus(); } catch(e){} modalReturn = null; }
 let toastT = null, toastAt = 0, lastDid = 0;
 function toast(msg, actionHTML){
   const old = $('.toast');
@@ -1838,6 +2082,21 @@ document.addEventListener('click', async e => {
     case 'hpgot': { const before = earnedKeys(); setTick('hp:' + id, true); hpFindIdx = 0; showHeartFind(true); toast('Heart piece ticked!', `<button class="btn small" data-act="hpundo" data-id="${esc(id)}">${icon('undo')} Undo</button>`);
       const fresh = [...earnedKeys()].filter(k => !before.has(k)); if (fresh.length) celebrate(fresh); break; }
     case 'yay': closeCelebrate(); break;
+    case 'heromake': heroDraft = Object.assign({}, heroOf()); heroModal(); break;
+    case 'heropick': { const k = b.dataset.k, i = +b.dataset.i; if (heroDraft && HERO[k] && i >= 0 && i < HERO[k].length){ heroDraft[k] = i; heroModal(`[data-act=heropick][data-k="${k}"][data-i="${i}"]`); } break; }
+    case 'herorandom': if (heroDraft){ for (const k of Object.keys(HERO)) heroDraft[k] = Math.floor(Math.random() * HERO[k].length); heroModal('[data-act=herorandom]'); speak('Ta-da! ' + heroSay(heroDraft)); } break;
+    case 'herosave': if (heroDraft){ setSetting('hero', Object.assign({}, heroDraft)); heroDraft = null; closeModal(); focusNext = '[data-act=heromake]'; render(); speak('Your hero is ready!'); } break;
+    case 'echo': echoStart(); break;
+    case 'enote': echoNote(b.dataset.n); break;
+    case 'elisten': if (echo){ echo.msg = 'Listen…'; echoModal('[data-act=elisten]'); echoPlay(); } break;
+    case 'dash': dashStart(0); break;
+    case 'dashnext': if (dash) dashStart(dash.level + 1); break;
+    case 'move': dashMove(b.dataset.d); break;
+    case 'findinfo': findInfo(b.dataset.n); break;
+    case 'findmore': findMore = !findMore; focusNext = '[data-act=findmore]'; { const y = window.scrollY; render(); window.scrollTo(0, y); } break;
+    case 'look': lookModal(); break;
+    case 'lookc': setLook('color', b.dataset.c); render(); lookModal(`[data-act=lookc][data-c="${b.dataset.c}"]`); break;
+    case 'lookp': setLook('pic', b.dataset.p); render(); lookModal(`[data-act=lookp][data-p="${b.dataset.p}"]`); break;
     case 'timer': startTimer(+b.dataset.m); break;
     case 'timerstop': stopTimer(); toast('Timer stopped.'); focusNext = '[data-act=timer][data-m="15"]'; render(); break;
     case 'timerok': closeModal(); break;

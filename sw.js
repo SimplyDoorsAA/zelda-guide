@@ -1,6 +1,6 @@
 // Saves the guide on the device so it opens with no internet.
 // Only touches caches that start with "ootq-taner-" (other apps share this web address).
-const VERSION = 'ootq-taner-9cd7ac7c';
+const VERSION = 'ootq-taner-74a455be';
 const FILES = ['./', './index.html', './data.js', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'no-cache'})))));
