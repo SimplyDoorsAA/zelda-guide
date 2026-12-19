@@ -88,7 +88,7 @@ def main():
             'skullNote': col.get('skullNote', ''),
             'skulltulaRewards': col.get('skulltulaRewards', []),
             'songs': col.get('songs', []), 'bottles': col.get('bottles', []),
-            'greatFairies': col.get('greatFairies', []), 'fairyNote': col.get('fairyNote', ''), 'keyItems': col.get('keyItems', []),
+            'greatFairies': col.get('greatFairies', []), 'fairyNote': col.get('fairyNote', ''), 'songButtonsNote': col.get('songButtonsNote', ''), 'keyItems': col.get('keyItems', []),
         },
         'changes': col.get('changes', []),
         'maps': [dict(m, what=m.get('what','').replace(' Loaded OK.','').replace('Loaded OK.','').strip()) for m in col.get('maps', [])],

@@ -1,6 +1,6 @@
 /* Guide content. Written in our own words. Unofficial; not affiliated with Nintendo. */
 window.GUIDE = {
- "contentVersion": 2,
+ "contentVersion": 3,
  "researched": "2026-12-19",
  "areas": {
   "castle": {
@@ -4482,7 +4482,17 @@ window.GUIDE = {
     "confidence": "high",
     "sources": [
      "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-ocarina-songs-and-where-to-learn-them/",
-     "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock"
+     "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock",
+     "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-ocarina-controls",
+     "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-songs-all-12-melodies-and-their-inputs/"
+    ],
+    "notes": [
+     "L",
+     "U",
+     "R",
+     "L",
+     "U",
+     "R"
     ]
    },
    {
@@ -4494,7 +4504,17 @@ window.GUIDE = {
     "confidence": "high",
     "sources": [
      "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-ocarina-songs-and-where-to-learn-them/",
-     "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock"
+     "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock",
+     "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-ocarina-controls",
+     "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-songs-all-12-melodies-and-their-inputs/"
+    ],
+    "notes": [
+     "U",
+     "L",
+     "R",
+     "U",
+     "L",
+     "R"
     ]
    },
    {
@@ -4506,7 +4526,17 @@ window.GUIDE = {
     "confidence": "medium",
     "sources": [
      "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-ocarina-songs-and-where-to-learn-them/",
-     "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock"
+     "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock",
+     "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-ocarina-controls",
+     "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-songs-all-12-melodies-and-their-inputs/"
+    ],
+    "notes": [
+     "D",
+     "R",
+     "L",
+     "D",
+     "R",
+     "L"
     ]
    },
    {
@@ -4518,7 +4548,17 @@ window.GUIDE = {
     "confidence": "high",
     "sources": [
      "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-ocarina-songs-and-where-to-learn-them/",
-     "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock"
+     "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock",
+     "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-ocarina-controls",
+     "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-songs-all-12-melodies-and-their-inputs/"
+    ],
+    "notes": [
+     "R",
+     "D",
+     "U",
+     "R",
+     "D",
+     "U"
     ]
    },
    {
@@ -4530,7 +4570,17 @@ window.GUIDE = {
     "confidence": "high",
     "sources": [
      "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-ocarina-songs-and-where-to-learn-them/",
-     "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock"
+     "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock",
+     "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-ocarina-controls",
+     "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-songs-all-12-melodies-and-their-inputs/"
+    ],
+    "notes": [
+     "R",
+     "A",
+     "D",
+     "R",
+     "A",
+     "D"
     ]
    },
    {
@@ -4542,7 +4592,17 @@ window.GUIDE = {
     "confidence": "high",
     "sources": [
      "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-ocarina-songs-and-where-to-learn-them/",
-     "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock"
+     "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock",
+     "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-ocarina-controls",
+     "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-songs-all-12-melodies-and-their-inputs/"
+    ],
+    "notes": [
+     "A",
+     "D",
+     "U",
+     "A",
+     "D",
+     "U"
     ]
    },
    {
@@ -4554,7 +4614,17 @@ window.GUIDE = {
     "confidence": "high",
     "sources": [
      "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-ocarina-songs-and-where-to-learn-them/",
-     "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock"
+     "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock",
+     "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-ocarina-controls",
+     "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-songs-all-12-melodies-and-their-inputs/"
+    ],
+    "notes": [
+     "A",
+     "U",
+     "L",
+     "R",
+     "L",
+     "R"
     ]
    },
    {
@@ -4566,7 +4636,19 @@ window.GUIDE = {
     "confidence": "high",
     "sources": [
      "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-ocarina-songs-and-where-to-learn-them/",
-     "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock"
+     "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock",
+     "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-ocarina-controls",
+     "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-songs-all-12-melodies-and-their-inputs/"
+    ],
+    "notes": [
+     "D",
+     "A",
+     "D",
+     "A",
+     "R",
+     "D",
+     "R",
+     "D"
     ]
    },
    {
@@ -4578,7 +4660,16 @@ window.GUIDE = {
     "confidence": "high",
     "sources": [
      "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-ocarina-songs-and-where-to-learn-them/",
-     "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock"
+     "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock",
+     "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-ocarina-controls",
+     "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-songs-all-12-melodies-and-their-inputs/"
+    ],
+    "notes": [
+     "A",
+     "D",
+     "R",
+     "R",
+     "L"
     ]
    },
    {
@@ -4590,7 +4681,18 @@ window.GUIDE = {
     "confidence": "high",
     "sources": [
      "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-ocarina-songs-and-where-to-learn-them/",
-     "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock"
+     "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock",
+     "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-ocarina-controls",
+     "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-songs-all-12-melodies-and-their-inputs/"
+    ],
+    "notes": [
+     "L",
+     "R",
+     "R",
+     "A",
+     "L",
+     "R",
+     "D"
     ]
    },
    {
@@ -4602,7 +4704,17 @@ window.GUIDE = {
     "confidence": "high",
     "sources": [
      "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-ocarina-songs-and-where-to-learn-them/",
-     "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock"
+     "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock",
+     "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-ocarina-controls",
+     "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-songs-all-12-melodies-and-their-inputs/"
+    ],
+    "notes": [
+     "A",
+     "D",
+     "A",
+     "R",
+     "D",
+     "A"
     ]
    },
    {
@@ -4614,7 +4726,17 @@ window.GUIDE = {
     "confidence": "high",
     "sources": [
      "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-ocarina-songs-and-where-to-learn-them/",
-     "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock"
+     "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock",
+     "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-ocarina-controls",
+     "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-songs-all-12-melodies-and-their-inputs/"
+    ],
+    "notes": [
+     "U",
+     "R",
+     "U",
+     "R",
+     "L",
+     "U"
     ]
    },
    {
@@ -4626,8 +4748,12 @@ window.GUIDE = {
     "confidence": "high",
     "sources": [
      "https://www.keengamer.com/articles/guides/zelda-ocarina-of-time-remake-all-ocarina-songs-and-where-to-learn-them/",
-     "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock"
-    ]
+     "https://www.videogameschronicle.com/guide/zelda-oot-remake-all-songs-how-to-unlock",
+     "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-ocarina-controls",
+     "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-songs-all-12-melodies-and-their-inputs/"
+    ],
+    "notes": [],
+    "notesNote": "You make up this song: 8 notes, at least 2 different ones. Play it to the scarecrow at Lake Hylia as a kid, then play the same tune again as a grown-up. Write it down so you don't forget!"
    }
   ],
   "bottles": [
@@ -4776,6 +4902,7 @@ window.GUIDE = {
    }
   ],
   "fairyNote": "Each Great Fairy asks for Rupees. Most guides list a fixed price for each fountain, but one says the price goes up with each fairy you meet, so bring plenty.",
+  "songButtonsNote": "Buttons shown are the game's normal ocarina controls on Switch 2 (lowest to highest note: L, R, A, Y, X). If you switched to Classic ocarina controls in the game's Options, the buttons are different. The tunes are the same as the original game.",
   "keyItems": [
    {
     "id": "kokiri_sword",
