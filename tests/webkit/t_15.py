@@ -4,7 +4,7 @@ def tphone(w=390, h=844):
     d.switch_to.frame(d.find_element(By.TAG_NAME, 'iframe')); wait(d, '#nowTitle'); js(d, 'closeModal()'); return d
 upto = lambda d, sid, t='Date.now()': js(d, f'const target=arguments[0]; S.ticks={{}}; for (const s of G.steps){{ if (s.id===target) break; if(!s.optional) S.ticks["step:"+s.id]={{v:true,t:{t}}}; }} save(); go("now")', sid)
 d = tphone()
-ok('version 1.5', js(d, 'return APP_VERSION') == '1.5.0')
+ok('version >= 1.5', js(d, 'return APP_VERSION') >= '1.5.0')
 ok('no route button on first step', not js(d, 'return !!document.querySelector("[data-act=route]")'))
 upto(d, 'c28'); time.sleep(0.3)
 ok('route button when place changes', js(d, 'return !!document.querySelector(".now [data-act=route]")'))

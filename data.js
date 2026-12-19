@@ -5488,11 +5488,13 @@ window.GUIDE = {
  "items": {
   "Kokiri Sword": {
    "icon": "sword",
-   "kid": "Your first sword. Swing it to fight monsters and cut grass."
+   "kid": "Your first sword. Swing it to fight monsters and cut grass.",
+   "quiz": "Your very first blade. Swing it to fight monsters and cut grass."
   },
   "Deku Shield": {
    "icon": "shield",
-   "kid": "A wooden shield. Hold it up to block attacks. It can burn in fire!"
+   "kid": "A wooden shield. Hold it up to block attacks. It can burn in fire!",
+   "quiz": "Made of wood. Hold it up to block attacks. It can burn in fire!"
   },
   "Fairy Slingshot": {
    "icon": "star",
@@ -5500,11 +5502,13 @@ window.GUIDE = {
   },
   "Fairy Ocarina": {
    "icon": "song",
-   "kid": "A little flute. Play songs to make magic happen."
+   "kid": "A little flute. Play songs to make magic happen.",
+   "quiz": "A little flute from Saria. Play songs to make magic happen."
   },
   "Ocarina of Time": {
    "icon": "song",
-   "kid": "Zelda's special ocarina. It plays all your songs."
+   "kid": "Zelda's special ocarina. It plays all your songs.",
+   "quiz": "Zelda's special instrument. It plays all your songs."
   },
   "Empty Bottle": {
    "icon": "water",
@@ -5520,11 +5524,13 @@ window.GUIDE = {
   },
   "Zelda's Letter": {
    "icon": "map",
-   "kid": "A note from Princess Zelda. Show it to the guards and to people who need it."
+   "kid": "A note from Princess Zelda. Show it to the guards and to people who need it.",
+   "quiz": "A note from the princess. Show it to the guards."
   },
   "Bottle (with Lon Lon Milk)": {
    "icon": "water",
-   "kid": "Drink the milk to get hearts back. Then the bottle is yours to use."
+   "kid": "Drink the milk to get hearts back. Then the bottle is yours to use.",
+   "quiz": "Drink it to get hearts back. It comes from the ranch."
   },
   "Goron's Bracelet": {
    "icon": "bomb",
@@ -5532,15 +5538,18 @@ window.GUIDE = {
   },
   "Bomb Bag": {
    "icon": "bomb",
-   "kid": "Carry bombs. Blow up cracked walls and rocks."
+   "kid": "Carry bombs. Blow up cracked walls and rocks.",
+   "quiz": "Lets you carry things that go boom. Blow up cracked walls!"
   },
   "Din's Fire": {
    "icon": "fire",
-   "kid": "Magic fire all around you. Lights torches and burns webs. Uses magic."
+   "kid": "Magic fire all around you. Lights torches and burns webs. Uses magic.",
+   "quiz": "A spell that makes flames all around you. Lights torches and burns webs."
   },
   "Magic Meter": {
    "icon": "gem",
-   "kid": "The green bar for magic. Magic spells use it up."
+   "kid": "The green bar for magic. Magic spells use it up.",
+   "quiz": "A green bar. Spells use it up."
   },
   "Silver Scale": {
    "icon": "swim",
@@ -5552,11 +5561,13 @@ window.GUIDE = {
   },
   "Ruto's Letter (in a bottle)": {
    "icon": "water",
-   "kid": "A letter for King Zora. Show it to him to get past."
+   "kid": "A letter for King Zora. Show it to him to get past.",
+   "quiz": "A message from the Zora princess for her dad, the king."
   },
   "Fish": {
    "icon": "water",
-   "kid": "A fish in a bottle. Jabu-Jabu the big fish wants to eat it!"
+   "kid": "A fish in a bottle. Jabu-Jabu the big fish wants to eat it!",
+   "quiz": "Catch it in a bottle. Jabu-Jabu, the giant, wants to eat it!"
   },
   "Boomerang": {
    "icon": "star",
@@ -5564,11 +5575,13 @@ window.GUIDE = {
   },
   "Master Sword": {
    "icon": "sword",
-   "kid": "The legendary sword. Taking it out turns Link into a grown-up."
+   "kid": "The legendary sword. Taking it out turns Link into a grown-up.",
+   "quiz": "The legendary blade. Taking it out turns Link into a grown-up."
   },
   "Epona": {
    "icon": "horse",
-   "kid": "Your horse! Play Epona's Song to call her (as a grown-up)."
+   "kid": "Your horse! Play Epona's Song to call her (as a grown-up).",
+   "quiz": "Your horse friend! Call her with her song when you are a grown-up."
   },
   "Hookshot": {
    "icon": "hook",
@@ -5584,15 +5597,18 @@ window.GUIDE = {
   },
   "Fire Arrows": {
    "icon": "fire",
-   "kid": "Arrows of fire. Melt ice and light torches far away. Uses magic."
+   "kid": "Arrows of fire. Melt ice and light torches far away. Uses magic.",
+   "quiz": "Shoot these to melt ice and light torches far away."
   },
   "Ice Arrows": {
    "icon": "water",
-   "kid": "Arrows of ice that freeze enemies. Uses magic."
+   "kid": "Arrows of ice that freeze enemies. Uses magic.",
+   "quiz": "Shoot these to freeze enemies."
   },
   "Light Arrows": {
    "icon": "sun",
-   "kid": "Arrows of light, very strong against evil. Uses magic."
+   "kid": "Arrows of light, very strong against evil. Uses magic.",
+   "quiz": "Very strong against evil. Shoot them with your bow. Uses magic."
   },
   "Goron Tunic": {
    "icon": "fire",
@@ -5604,19 +5620,23 @@ window.GUIDE = {
   },
   "Megaton Hammer": {
    "icon": "boss",
-   "kid": "A huge hammer. Smash rusty switches and big rocks."
+   "kid": "A huge hammer. Smash rusty switches and big rocks.",
+   "quiz": "Smash rusty switches and big rocks with it."
   },
   "Blue Fire": {
    "icon": "fire",
-   "kid": "Cold blue fire in a bottle. Melts red ice."
+   "kid": "Cold blue fire in a bottle. Melts red ice.",
+   "quiz": "Cold flames in a bottle. Melts red ice."
   },
   "Iron Boots": {
    "icon": "boots",
-   "kid": "Heavy boots. Sink to the bottom of the water and walk there."
+   "kid": "Heavy boots. Sink to the bottom of the water and walk there.",
+   "quiz": "So heavy you sink to the bottom of the water and walk there."
   },
   "Hover Boots": {
    "icon": "boots",
-   "kid": "Floaty boots. Walk on air for a short moment."
+   "kid": "Floaty boots. Walk on air for a short moment.",
+   "quiz": "Floaty shoes. Walk on air for a short moment."
   },
   "Lenses of Truth": {
    "icon": "eye",
@@ -5624,7 +5644,8 @@ window.GUIDE = {
   },
   "Gerudo Pass": {
    "icon": "map",
-   "kid": "Lets you go in and out of the Gerudo fortress."
+   "kid": "Lets you go in and out of the Gerudo fortress.",
+   "quiz": "Lets you go in and out of the desert fortress."
   },
   "Bombchus": {
    "icon": "bomb",
@@ -5632,7 +5653,8 @@ window.GUIDE = {
   },
   "Silver Gauntlets": {
    "icon": "bomb",
-   "kid": "Super strong gloves. Lift and push big silver blocks."
+   "kid": "Super strong gloves. Lift and push big silver blocks.",
+   "quiz": "Super strong gloves. Lift and push big heavy blocks."
   },
   "Golden Gauntlets": {
    "icon": "bomb",
@@ -5640,27 +5662,32 @@ window.GUIDE = {
   },
   "Mirror Shield": {
    "icon": "shield",
-   "kid": "A shiny shield. Bounce light and magic back."
+   "kid": "A shiny shield. Bounce light and magic back.",
+   "quiz": "Shiny and bright. Hold it up to bounce light and magic back."
   },
   "Hylian Shield": {
    "icon": "shield",
-   "kid": "A big metal shield that does not burn."
+   "kid": "A big metal shield that does not burn.",
+   "quiz": "Big and made of metal. Hold it up to block. It does not burn."
   },
   "Giant's Knife": {
    "icon": "sword",
-   "kid": "A huge sword you hold with two hands. Very strong."
+   "kid": "A huge sword you hold with two hands. Very strong, but it can break!"
   },
   "Biggoron's Sword": {
    "icon": "sword",
-   "kid": "The strongest sword. Hold it with two hands."
+   "kid": "The strongest sword. Hold it with two hands.",
+   "quiz": "The strongest blade. Hold it with two hands. It never breaks."
   },
   "Adult's Wallet": {
    "icon": "gem",
-   "kid": "A bigger wallet. Holds more rupees."
+   "kid": "A bigger wallet. Holds more rupees.",
+   "quiz": "Lets you carry more rupees."
   },
   "Giant's Wallet": {
    "icon": "gem",
-   "kid": "The biggest wallet. Holds lots of rupees."
+   "kid": "The biggest wallet. Holds lots of rupees.",
+   "quiz": "Lets you carry lots and lots of rupees."
   },
   "Bigger Bomb Bag": {
    "icon": "bomb",
@@ -5692,7 +5719,8 @@ window.GUIDE = {
   },
   "Double Magic": {
    "icon": "fairy",
-   "kid": "Your magic bar gets twice as long."
+   "kid": "Your magic bar gets twice as long.",
+   "quiz": "Makes your green spell bar twice as long."
   },
   "Farore's Wind": {
    "icon": "fairy",
@@ -5704,7 +5732,7 @@ window.GUIDE = {
   },
   "Better Spin Attack": {
    "icon": "sword",
-   "kid": "Your spin attack gets bigger and stronger."
+   "kid": "Hold the button, then let go, for a super spin attack."
   }
  },
  "treasures": {
