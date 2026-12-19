@@ -917,7 +917,7 @@
   {
    "area": "lostwoods",
    "count": 3,
-   "note": "Lost Woods. rpgsite splits forest as 5 Kokiri / 1 Lost Woods instead.",
+   "note": "Lost Woods. Guides split the forest spiders differently.",
    "confidence": "medium"
   },
   {
@@ -929,7 +929,7 @@
   {
    "area": "field",
    "count": 3,
-   "note": "Up from 2 in N64; one new lone tree in the east.",
+   "note": "One is new, by a lone tree in the east.",
    "confidence": "high"
   },
   {
@@ -941,13 +941,13 @@
   {
    "area": "castle",
    "count": 3,
-   "note": "Hyrule Castle grounds (child). Outside Ganon's Castle (adult, same area as castle grounds). Listed separately so totals add up.",
+   "note": "Castle grounds as a kid, plus outside Ganon's Castle as a grown-up.",
    "confidence": "high"
   },
   {
    "area": "lonlon",
    "count": 3,
-   "note": "Down from 4 in N64.",
+   "note": "One fewer than the old game.",
    "confidence": "high"
   },
   {
@@ -971,13 +971,13 @@
   {
    "area": "goroncity",
    "count": 2,
-   "note": "KeenGamer 2; rpgsite 1.",
+   "note": "Guides disagree (1 or 2).",
    "confidence": "low"
   },
   {
    "area": "dmcrater",
    "count": 2,
-   "note": "KeenGamer 2; rpgsite 1.",
+   "note": "Guides disagree (1 or 2).",
    "confidence": "low"
   },
   {
@@ -1025,7 +1025,7 @@
   {
    "area": "colossus",
    "count": 3,
-   "note": "KeenGamer 3; rpgsite 2 (it lists 6 in Spirit Temple instead).",
+   "note": "Guides disagree (2 or 3).",
    "confidence": "medium"
   },
   {
@@ -1085,7 +1085,7 @@
   {
    "area": "spirit",
    "count": 5,
-   "note": "games.gg and KeenGamer 5; rpgsite 6.",
+   "note": "Guides disagree (5 or 6).",
    "confidence": "medium"
   }
  ],
@@ -1767,5 +1767,7 @@
    "Zelda Wiki remake page could not be fetched.",
    "MapGenie blocked; Game8/Fextralife remake pages not found."
   ]
- }
+ },
+ "heartNote": "",
+ "fairyNote": "Each Great Fairy asks for Rupees. Most guides list a fixed price for each fountain, but one says the price goes up with each fairy you meet, so bring plenty."
 }

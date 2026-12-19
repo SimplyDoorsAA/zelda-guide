@@ -1,6 +1,6 @@
 /* Guide content. Written in our own words. Unofficial; not affiliated with Nintendo. */
 window.GUIDE = {
- "contentVersion": 1,
+ "contentVersion": 2,
  "researched": "2026-12-19",
  "areas": {
   "castle": {
@@ -120,7 +120,7 @@ window.GUIDE = {
   "lostwoods": {
    "name": "Lost Woods",
    "short": "Lost Woods",
-   "x": 610,
+   "x": 590,
    "y": 540,
    "blurb": "Easy to get lost! Listen for music.",
    "lx": 0,
@@ -338,16 +338,16 @@ window.GUIDE = {
  ],
  "dungeonOffset": {
   "dekutree": [
-   -50,
-   -76
+   -70,
+   -85
   ],
   "dodongo": [
    -80,
    -20
   ],
   "jabu": [
-   -75,
-   -45
+   -80,
+   -60
   ],
   "forest": [
    62,
@@ -661,21 +661,20 @@ window.GUIDE = {
    "area": "dekutree",
    "optional": false,
    "kidTitle": "Boss: Queen Gohma",
-   "kidSay": "Wait for her eye to turn red. Shoot it, then hit her with your sword!",
+   "kidSay": "Wait for her arms to slam and miss. Shoot the glowing eye, then hit her with your sword!",
    "icon": "boss",
-   "detail": "Look up to find Queen Gohma on the ceiling. In the remake, two arms on her head cover her eye. Wait until they move aside and the eye glows red, then shoot it with the slingshot. She falls over, so run in and slash her. If she climbs the walls, shoot her eye again to bring her down before she drops eggs.",
+   "detail": "Look up to find Queen Gohma on the ceiling. In the remake, two arms on her head guard her eye. Step back when she slams them down; when she misses, the eye opens and glows. Shoot it with the slingshot. She falls over, so run in and slash her. If she climbs the walls, shoot her eye again to bring her down before she drops eggs.",
    "tips": [
     "A Deku Nut thrown close up also stuns her.",
     "Take the Heart Container before stepping into the blue light."
    ],
    "boss": {
     "name": "Queen Gohma",
-    "weakness": "Her big eye when it glows red (Slingshot or Deku Nut, then sword)",
-    "kidTip": "Shoot the red eye, then slash!",
+    "weakness": "Her big eye when it opens and glows (Slingshot or Deku Nut, then sword)",
+    "kidTip": "Shoot the glowing eye, then slash!",
     "steps": [
      "Look up and stay back so you can see her head.",
-     "Wait until the arms move off her eye and it turns red.",
-     "Shoot the eye with the slingshot to stun her.",
+     "Step back when she slams her arms down. When she misses, her eye opens and glows. Shoot it then!",
      "Run in and hit her with your sword.",
      "Back away when she gets up and repeat.",
      "If she climbs up high, shoot her eye to knock her down before eggs hatch."
@@ -685,7 +684,7 @@ window.GUIDE = {
     "Heart Container",
     "Kokiri's Emerald"
    ],
-   "remakeNote": "Gohma now has arms that cover her eye. Only shoot when they move away.",
+   "remakeNote": "Gohma now has arms that guard her eye. Shoot the eye after she slams her arms and misses. Guides disagree on the eye's colour.",
    "confidence": "high",
    "sources": [
     "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
@@ -726,13 +725,13 @@ window.GUIDE = {
    "kidTitle": "Run to Castle Town",
    "kidSay": "Cross the big field. Go north to the town and castle.",
    "icon": "map",
-   "detail": "An owl greets you in Hyrule Field and points you north to Hyrule Castle Town. Cross the field and go over the drawbridge into the market. Most remake guides say the drawbridge now stays down at night. If you ever find it raised, wait outside until morning.",
+   "detail": "An owl greets you in Hyrule Field and points you north to Hyrule Castle Town. Cross the field and go over the drawbridge into the market. If the bridge is up at night, wait outside until morning.",
    "tips": [
     "Your Rupee wallet starts bigger in the remake (200).",
     "Lon Lon Ranch is in the middle of the field. You will visit it soon."
    ],
    "gets": [],
-   "remakeNote": "Some sources say the drawbridge no longer rises at night in the remake.",
+   "remakeNote": null,
    "confidence": "medium",
    "sources": [
     "https://zeldaspeedruns.com/articles/ocarina-of-time-walkthrough",
@@ -751,10 +750,9 @@ window.GUIDE = {
    "kidTitle": "Catch the bug",
    "kidSay": "Go into the Potion Shop. Catch the bug and get a bottle!",
    "icon": "star",
-   "detail": "Visit the Potion Shop in the market. The owner is scared of a bug that got loose. Say you will help and he hands you an Empty Bottle. Use the bottle near the bug on the floor to catch it, then talk to him again for a free Red Potion. You keep the bottle. This bottle is new in the remake, so there are now five bottles in total.",
+   "detail": "Visit the Potion Shop in the market. The owner is scared of a bug that got loose. Say you will help and he hands you an Empty Bottle. Use the bottle near the bug on the floor to catch it. You keep the bottle. This bottle is new in the remake, so there are now five bottles in total.",
    "gets": [
-    "Empty Bottle",
-    "Red Potion"
+    "Empty Bottle"
    ],
    "remakeNote": "New in the remake. There are now five bottles instead of four.",
    "confidence": "high",
@@ -1038,7 +1036,7 @@ window.GUIDE = {
     "Right, left, right, left, straight, left, right."
    ],
    "gets": [],
-   "remakeNote": "Music note marks now point the way. One remake source calls the end area the Sacred Grove, others still say Sacred Forest Meadow.",
+   "remakeNote": "In the remake this place is called the Sacred Grove (it used to be the Sacred Forest Meadow).",
    "confidence": "high",
    "sources": [
     "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
@@ -2008,7 +2006,7 @@ window.GUIDE = {
     "Shoot an arrow through the lit torch to melt the ice, then shoot one more arrow at the eye. In the falling ceiling room, watch the shadow and run between drops."
    ],
    "gets": [
-    "Keep [\"Small Key\"] and present the Floormaster first."
+    "Small Key"
    ],
    "remakeNote": "Melting the ice no longer flips the switch by itself; a second arrow is needed.",
    "confidence": "medium",
@@ -2166,7 +2164,7 @@ window.GUIDE = {
    "gets": [
     "Bolero of Fire"
    ],
-   "remakeNote": "There is no heat countdown anymore. Without the Goron Tunic you slowly lose a quarter heart every second in very hot places.",
+   "remakeNote": "There is no heat countdown anymore. Without the Goron Tunic you keep losing hearts in very hot places.",
    "confidence": "high",
    "sources": [
     "https://www.zeldaxtreme.com/ocarina-of-time-remake/walkthrough/",
@@ -2548,7 +2546,7 @@ window.GUIDE = {
    "age": "adult",
    "area": "water",
    "kidTitle": "Middle water in the tower",
-   "kidSay": "Open the middle tower. Play Zelda's song inside to make the water half full.",
+   "kidSay": "Play Zelda's song in the middle tower. Then bomb the east wall and ride the water jet up to a key!",
    "icon": "water",
    "detail": "Use a key on the first-floor door of the central tower. Hookshot up inside and play Zelda's Lullaby on the Triforce: the water rises to the middle level. Then go to the east side of the second floor, bomb the cracked wall, cross the flooded passage, and shoot the switch to ride a water jet up to a Small Key.",
    "hints": [
@@ -2634,7 +2632,7 @@ window.GUIDE = {
    "kidTitle": "Get the big key",
    "kidSay": "Walk past the whirlpools with heavy boots. Pull a block for the last key.",
    "icon": "key",
-   "detail": "Add after 'Sink to 1F, take the north passage': 'Longshot up to the ledge and use your last Small Key on the locked door.' Keep the rest.",
+   "detail": "Set the water to the middle level. Wear the Iron Boots on the second floor, Longshot to the north side and pull the block to find the last Small Key. Then go to the first floor, use the key on the north door, and follow the rolling-boulder canal. The Boss Key is in the big chest at the end.",
    "hints": [
     "Whirlpools pull swimmers. Heavy boots keep you on the floor.",
     "To reach some spots you need middle water again. Go low first, then middle.",
@@ -3314,7 +3312,8 @@ window.GUIDE = {
     "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/ocarina-of-time-remake-bosses-every-boss-and-how-to-beat-them/",
     "https://gamertagmythras.com/blog/zelda-ocarina-of-time/ocarina-of-time-remake-spirit-temple-walkthrough",
     "https://gameriv.com/the-legend-of-zelda-ocarina-of-time-remake-complete-walkthrough/"
-   ]
+   ],
+   "remakeNote": "The witches hit softer in the remake."
   },
   {
    "id": "a61",
@@ -3536,7 +3535,7 @@ window.GUIDE = {
    "kidTitle": "The last big battle!",
    "kidSay": "Hit his tail first. Then hit his glowing arms and the eye!",
    "icon": "boss",
-   "detail": "Ganon turns into a huge beast and knocks the Master Sword away. Use the Biggoron Sword or Megaton Hammer: stun him with a Light Arrow to the face and hit the glowing tail from behind. Zelda then gives the Master Sword back. Break the glowing spots on his forearms. When he charges dark energy he cannot be hurt; circle the edge. Next his third eye opens: shoot it with Light Arrows after he slams the ground, and when he falls to his knees, finish him with the Master Sword.",
+   "detail": "Ganon turns into a huge beast and knocks the Master Sword away. Use the Biggoron Sword or Megaton Hammer: stun him with a Light Arrow to the face and hit the glowing tail from behind. Zelda then gives the Master Sword back. Break the glowing spots on his forearms. When he charges dark energy he cannot be hurt; circle the edge. Next Zelda opens the eye on his forehead: shoot it with Light Arrows after he slams the ground. When he falls to his knees, slash him and press Y when the game tells you for the final blow.",
    "tips": [
     "The optional Biggoron Sword (from the adult trading quest) is strong here.",
     "Bring fairies in bottles."
@@ -3550,11 +3549,11 @@ window.GUIDE = {
      "Run behind him and hit his tail.",
      "When you get the Master Sword back, hit the glowing spots on his arms.",
      "When he glows dark, just run around the edge.",
-     "Shoot the eye on his head, then finish him with the sword."
+     "Shoot the eye on his forehead. When he kneels, slash him and press Y when the game tells you!"
     ]
    },
    "gets": [],
-   "remakeNote": "The remake adds new stages: forearm weak spots, a phase where he cannot be hurt, and a third eye you shoot before the final blow.",
+   "remakeNote": "The remake adds new stages: glowing spots on his arms, a time when he can't be hurt, and an eye on his forehead that Zelda opens.",
    "confidence": "high",
    "sources": [
     "https://games.gg/the-legend-of-zelda-ocarina-of-time-2026/guides/the-legend-of-zelda-ocarina-of-time-remake-final-boss-guide-ganondorf-ganon/",
@@ -4273,7 +4272,7 @@ window.GUIDE = {
    {
     "area": "lostwoods",
     "count": 3,
-    "note": "Lost Woods. rpgsite splits forest as 5 Kokiri / 1 Lost Woods instead.",
+    "note": "Lost Woods. Guides split the forest spiders differently.",
     "confidence": "medium"
    },
    {
@@ -4285,7 +4284,7 @@ window.GUIDE = {
    {
     "area": "field",
     "count": 3,
-    "note": "Up from 2 in N64; one new lone tree in the east.",
+    "note": "One is new, by a lone tree in the east.",
     "confidence": "high"
    },
    {
@@ -4297,13 +4296,13 @@ window.GUIDE = {
    {
     "area": "castle",
     "count": 3,
-    "note": "Hyrule Castle grounds (child). Outside Ganon's Castle (adult, same area as castle grounds). Listed separately so totals add up.",
+    "note": "Castle grounds as a kid, plus outside Ganon's Castle as a grown-up.",
     "confidence": "high"
    },
    {
     "area": "lonlon",
     "count": 3,
-    "note": "Down from 4 in N64.",
+    "note": "One fewer than the old game.",
     "confidence": "high"
    },
    {
@@ -4327,13 +4326,13 @@ window.GUIDE = {
    {
     "area": "goroncity",
     "count": 2,
-    "note": "KeenGamer 2; rpgsite 1.",
+    "note": "Guides disagree (1 or 2).",
     "confidence": "low"
    },
    {
     "area": "dmcrater",
     "count": 2,
-    "note": "KeenGamer 2; rpgsite 1.",
+    "note": "Guides disagree (1 or 2).",
     "confidence": "low"
    },
    {
@@ -4381,7 +4380,7 @@ window.GUIDE = {
    {
     "area": "colossus",
     "count": 3,
-    "note": "KeenGamer 3; rpgsite 2 (it lists 6 in Spirit Temple instead).",
+    "note": "Guides disagree (2 or 3).",
     "confidence": "medium"
    },
    {
@@ -4441,7 +4440,7 @@ window.GUIDE = {
    {
     "area": "spirit",
     "count": 5,
-    "note": "games.gg and KeenGamer 5; rpgsite 6.",
+    "note": "Guides disagree (5 or 6).",
     "confidence": "medium"
    }
   ],
@@ -4776,6 +4775,7 @@ window.GUIDE = {
     ]
    }
   ],
+  "fairyNote": "Each Great Fairy asks for Rupees. Most guides list a fixed price for each fountain, but one says the price goes up with each fairy you meet, so bring plenty.",
   "keyItems": [
    {
     "id": "kokiri_sword",

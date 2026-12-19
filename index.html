@@ -135,7 +135,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 .hintrow .btn{flex:none}
 @media (max-height:500px){.top{position:static}.tabs button{min-height:48px}.tabs button svg{width:26px;height:26px}}
 @media (max-width:420px){.tabs button span{font-size:.85em}}
-@media (max-width:340px){.tabs button span{display:none}.top{position:static}}
+@media (max-width:340px){.top{position:static}}
 input[type=text],input[type=number],select{font:inherit;padding:12px;border-radius:12px;border:2px solid #b9c3ca;width:100%;background:#fff;min-height:52px}
 .switch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);min-height:60px}
 .switch:first-of-type{border-top:0}
@@ -149,12 +149,89 @@ a{color:#1b6aa5}
 .pulse{animation:pulse 1.6s ease-out infinite}
 @media (prefers-reduced-motion:reduce){.pulse{animation:none}*{transition:none!important;scroll-behavior:auto!important}}
 @media (min-width:760px){.now h2{font-size:2.2em}}
+/* ---- v1.1 ---- */
+html{scroll-padding-top:80px;scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+main:focus{outline:none;box-shadow:none}
+.counter{display:block;width:100%;font:inherit;color:var(--ink)}
+.counter .big,.counter .of{display:block}
+.now .chap svg{width:22px;height:22px;flex:none}
+.now .note{text-align:left}
+.w{border-radius:6px;transition:background .15s}
+.w.hl{background:#ffe27a;box-shadow:0 0 0 3px #ffe27a}
+.timer{font-size:.75em;font-weight:800;background:var(--gold);color:#3a2600;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.searchbox{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.searchbox>svg{width:28px;height:28px;flex:none;color:var(--muted)}
+.searchbox input::-webkit-search-cancel-button{display:none}
+.searchbox input{flex:1;min-width:0;font:inherit;padding:10px 12px;border-radius:12px;border:2px solid #7d8a93;min-height:48px;background:#fff}
+.stickers{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px}
+.stickers.big{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px}
+.sticker{background:none;border:0;padding:4px;border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink);font-size:.78em;font-weight:700;line-height:1.2;min-height:60px;text-align:center}
+.sticker:not(.got){color:var(--muted)}
+.sticker.got svg{filter:drop-shadow(0 3px 3px #0003)}
+.overlay.celebrate .card{position:relative;overflow:hidden}
+.newst{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.newst svg{animation:pop .6s ease-out}
+@keyframes pop{0%{transform:scale(.2) rotate(-30deg)}70%{transform:scale(1.12) rotate(6deg)}100%{transform:scale(1) rotate(0)}}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-16px;width:10px;height:16px;border-radius:3px;animation:fall 1.6s ease-in forwards;opacity:.9}
+@keyframes fall{to{transform:translateY(560px) rotate(540deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}.newst svg{animation:none}.w{transition:none}}
+#dlgCard>.row:last-child{position:sticky;bottom:-18px;background:var(--card);margin-bottom:-18px;padding:10px 0}
+input[type=text],input[type=number],input[type=search],select{border-color:#7d8a93}
+.switch input{width:36px;height:36px;flex:none}
+summary{cursor:pointer}
+summary:focus-visible{outline:4px solid #0b4f8a;outline-offset:2px;box-shadow:0 0 0 7px #fff}
+.step details>summary{display:inline-flex;align-items:center;min-height:44px;padding:0 8px}
+.step details a{overflow-wrap:anywhere}
+.step{grid-template-columns:56px minmax(0,1fr)}
+body.kid .step{grid-template-columns:64px minmax(0,1fr)}
+.step>div{min-width:0}
+.step .hints{flex-wrap:wrap;justify-content:flex-start}
+.step .bulb{width:64px;height:64px}.step .bulb svg{width:34px;height:34px}
+.listrow{flex-wrap:wrap}
+.listrow .txt{min-width:0;flex:1 1 120px;overflow-wrap:anywhere}
+.toast,.toast span{white-space:normal}
+.toast{flex-wrap:wrap;justify-content:center}
+body.kid .btn.small{min-height:60px;min-width:60px}
+body.kid .pm button{width:60px;height:60px}
+.foot,.card{overflow-wrap:anywhere}
+@media (max-width:430px){
+  .prog{gap:4px}.prog i{width:12px;height:12px}
+  .now{padding:16px 14px}
+  .now .bigicon{width:84px;height:84px;margin:6px auto 0}.now .bigicon svg{width:56px;height:56px}
+  .now .row{margin:8px 0}
+  .bulb{width:70px;height:70px}
+}
+@media (max-width:340px){
+  .tabs{padding-left:2px;padding-right:2px}
+  .tabs button{min-width:0;padding:0}
+  .tabs button svg{width:24px;height:24px}
+  .tabs button span{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .top .mode{display:none}
+}
+@media (max-height:500px){
+  .prog,.progtxt{display:none}
+  .now{padding:10px 16px}
+  .now .bigicon{width:60px;height:60px;margin:2px auto}.now .bigicon svg{width:40px;height:40px}
+  .now h2{font-size:1.5em;margin:4px 0}
+  .now .chap{display:none}
+  .now .say{margin:0 0 4px}
+  .now .row{margin:6px 0}
+  .now .btn{min-height:48px;padding:6px 16px}
+  .did{min-height:60px;font-size:1.25em}
+  .top{padding:4px 16px;padding-top:calc(4px + var(--safet))}
+  .top>svg{width:26px;height:26px}
+  .tabs{padding:4px 6px calc(4px + var(--safeb))}
+  .tabs button{min-height:44px;flex-direction:row;gap:6px}
+  main{padding-top:6px;padding-bottom:calc(70px + var(--safeb))}
+}
 </style>
 </head>
 <body>
 <header class="top">
   <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#f2b632"/><path d="M32 8l6 18 18 6-18 6-6 18-6-18-18-6 18-6z" fill="#14324a"/><circle cx="32" cy="32" r="5" fill="#f2b632"/></svg>
   <h1>Taner's Quest Guide</h1>
+  <span class="timer hide" id="timerChip"></span>
   <span class="mode" id="modeTag">Kid mode</span>
 </header>
 <main id="main" tabindex="-1"></main>
@@ -164,14 +241,14 @@ a{color:#1b6aa5}
 <input type="file" id="photoIn" accept="image/*" class="hide">
 <input type="file" id="restoreIn" accept="application/json,.json" class="hide">
 <noscript><p style="color:#fff;padding:20px">This guide needs JavaScript turned on.</p></noscript>
-<script src="./data.js"></script>
+<script src="./data.js?v=2"></script>
 <script>
 'use strict';
 /* ================= Constants ================= */
 const P = 'ootq-taner';               // prefix for every key, database and cache (shared site address)
 const LS_KEY = P + ':state';
 const G = window.GUIDE || {steps:[],collect:{},tips:[],changes:[],maps:[],areas:{}};
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.1.0';
 
 /* ================= Icons (original shapes) ================= */
 const IC = {
@@ -215,6 +292,9 @@ const IC = {
  x:'<path d="M14 14l36 36M50 14L14 50" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>',
  child:'<circle cx="32" cy="18" r="10" fill="#ffcc80"/><path d="M18 58l4-26h20l4 26z" fill="#43a047"/>',
  adult:'<circle cx="32" cy="14" r="9" fill="#ffcc80"/><path d="M16 60l4-36h24l4 36z" fill="#2e7d32"/>',
+ sticker:'<path d="M32 4l7 14 15-3-4 15 12 9-14 6 1 15-14-6-11 11-5-15-15-2 8-13-8-13 15-2z" fill="currentColor"/>',
+ clock:'<circle cx="32" cy="34" r="24" fill="#fff" stroke="#37474f" stroke-width="5"/><path d="M32 18v16l10 8" fill="none" stroke="#c8463b" stroke-width="5" stroke-linecap="round"/><path d="M22 4h20" stroke="#37474f" stroke-width="5" stroke-linecap="round"/>',
+ search:'<circle cx="26" cy="26" r="16" fill="none" stroke="currentColor" stroke-width="6"/><path d="M38 38l18 18" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>',
 };
 function icon(name, cls){ const p = IC[name] || IC.star; return `<svg viewBox="0 0 64 64" aria-hidden="true"${cls?` class="${cls}"`:''}>${p}</svg>`; }
 
@@ -235,7 +315,8 @@ function merge(a, b){
   const out = defaultState();
   for (const k of ['ticks','counts','backupNudge']){
     const ka = a[k] || {}, kb = b[k] || {};
-    const okv = v => v && typeof v === 'object' && typeof v.t === 'number' && v.t <= now() + 864e5;
+    // Any entry with a real time stamp is kept, even one "from the future" (iPad clock set back). Never drop progress.
+    const okv = v => v && typeof v === 'object' && Number.isFinite(v.t);
     for (const id of new Set([...Object.keys(ka), ...Object.keys(kb)])){
       if (id === '__proto__' || id === 'constructor') continue;
       const x = okv(ka[id]) ? ka[id] : null, y = okv(kb[id]) ? kb[id] : null;
@@ -276,17 +357,43 @@ let S = defaultState();
 let saveWarned = false;
 let saveFailed = false;
 function save(){
-  try { const disk = JSON.parse(localStorage.getItem(LS_KEY) || 'null'); if (disk && (disk.updated||0) > (S.updated||0)) S = merge(disk, S); } catch(e){}
+  try { const disk = JSON.parse(localStorage.getItem(LS_KEY) || 'null'); if (disk && (disk.updated||0) > (S.updated||0)) S = merge(repairClock(disk), S); } catch(e){}
   S.updated = now();
   const json = JSON.stringify(S);
   try { localStorage.setItem(LS_KEY, json); saveFailed = false; } catch(e){ saveFailed = true; }
-  idb('kv','readwrite', s => s.put(JSON.parse(json), 'state')).catch(()=>{});
+  mirror(json);
+}
+// Write the IndexedDB copy by merging with what is already there, in ONE transaction
+// (read and write in the same callback), so a slow or stale copy is never overwritten with less.
+function mirror(json){
+  db().then(d => {
+    try {
+      const t = d.transaction('kv', 'readwrite'), st = t.objectStore('kv'), r = st.get('state');
+      r.onsuccess = () => { try { st.put(r.result ? merge(repairClock(r.result), JSON.parse(json)) : JSON.parse(json), 'state'); } catch(e){} };
+    } catch(e){}
+  }).catch(()=>{});
+}
+// Turn time stamps that are later than this device's clock into "just now" once at start-up,
+// so a clock that was set back doesn't make old ticks win over every new tap.
+function repairClock(s){
+  const lim = now(), fix = o => { for (const k of Object.keys(o || {})) { const v = o[k]; if (v && Number.isFinite(v.t) && v.t > lim) v.t = lim - 1; } };
+  fix(s.ticks); fix(s.counts); fix(s.backupNudge);
+  if (s.settings && s.settings.t > lim) s.settings.t = lim - 1;
+  if ((s.updated||0) > lim) s.updated = lim - 1;
+  return s;
 }
 async function load(){
-  let ls = null, ib = null;
-  try { ls = JSON.parse(localStorage.getItem(LS_KEY) || 'null'); } catch(e){}
-  try { ib = await Promise.race([idb('kv','readonly', s => s.get('state')), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 1500))]); } catch(e){ if (!ib) dbp = null; }
-  S = merge(ls || {}, ib || {});
+  let ls = null, ib = null, raw = null;
+  try { raw = localStorage.getItem(LS_KEY); ls = JSON.parse(raw || 'null'); } catch(e){}
+  // One-time safety copy of the saved progress from before version 1.1 (never deleted by the app).
+  try { if (raw && !localStorage.getItem(LS_KEY + ':pre-1.1')) localStorage.setItem(LS_KEY + ':pre-1.1', raw); } catch(e){}
+  let late = false;
+  const ibp = idb('kv','readonly', s => s.get('state'));
+  try { ib = await Promise.race([ibp, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 1500))]); }
+  catch(e){ late = true; }
+  // If the device copy answered too slowly, add it in when it does arrive.
+  if (late) ibp.then(v => { if (v){ S = merge(S, repairClock(v)); save(); render(); } }).catch(() => { dbp = null; });
+  S = merge(repairClock(ls || {}), repairClock(ib || {}));
   // A guide update that adds a story step BEFORE where Taner already is: tick it so "Now" doesn't jump back.
   const known = new Set(S.knownIds || []);
   if (known.size){
@@ -322,54 +429,98 @@ function englishVoices(){ try { return speechSynthesis.getVoices().filter(v => /
 function pickVoice(){
   const vs = englishVoices(); if (!vs.length) return null;
   if (S.settings.voice){ const v = vs.find(v => v.name === S.settings.voice); if (v) return v; }
-  for (const n of VOICE_RANK){ const v = vs.find(v => v.name.split(' ')[0] === n && /en-US/i.test(v.lang)) || vs.find(v => v.name.split(' ')[0] === n); if (v) return v; }
-  return vs.find(v => /female|woman/i.test(v.name)) || vs.find(v => /en-US/i.test(v.lang)) || vs[0];
+  const q = v => /premium/i.test(v.name + ' ' + (v.voiceURI||'')) ? 2 : /enhanced/i.test(v.name + ' ' + (v.voiceURI||'')) ? 1 : 0;
+  // Best sounding first: a downloaded Premium or Enhanced voice from the list beats a basic one.
+  for (const lvl of [2, 1, 0]) for (const n of VOICE_RANK){
+    const m = vs.filter(v => v.name.split(' ')[0] === n && q(v) === lvl);
+    if (m.length){ m.sort((a, b) => (/en-US/i.test(b.lang)?1:0) - (/en-US/i.test(a.lang)?1:0)); return m[0]; }
+  }
+  const ok = vs.filter(v => !NOVELTY.test(v.name));
+  return ok.find(v => /female|woman/i.test(v.name)) || ok.find(v => /en-US/i.test(v.lang)) || ok[0] || vs[0];
 }
+// Apple's joke voices: never picked automatically.
+const NOVELTY = /^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Deranged|Hysterical|Pipe Organ|Junior|Ralph|Fred|Grandpa|Grandma|Rocko|Eddy|Flo|Reed|Sandy|Shelley)\b/i;
 if (canSpeak) { try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } catch(e){} }
-function speak(text){
+const norm = s => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+let speakingNow = []; // keep a reference so iPhone/iPad don't drop the voice half way
+// speak(text) stops what is being read and reads text. opts.queue: wait for what is being read first.
+// opts.hl: an element holding <span class="w" data-c="N"> words; each word lights up as it is read.
+function speak(text, opts){
+  opts = opts || {};
   if (!canSpeak || !text) return;
   try {
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(String(text).replace(/\s+/g,' '));
+    if (!opts.queue) { clearHL(); speechSynthesis.cancel(); speakingNow = []; }
+    const u = new SpeechSynthesisUtterance(norm(text));
     const v = pickVoice(); if (v){ u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
     u.rate = 0.9; u.pitch = 1.05;
+    if (opts.hl){
+      const box = opts.hl;
+      u.onboundary = e => { if (e.name && e.name !== 'word') return; highlightAt(box, e.charIndex); };
+      u.onend = u.onerror = () => clearHL(box);
+    }
+    u.addEventListener('end', () => { speakingNow = speakingNow.filter(x => x !== u); });
+    speakingNow.push(u);
     speechSynthesis.speak(u);
   } catch(e){}
 }
-function stopSpeak(){ if (canSpeak) try{ speechSynthesis.cancel(); }catch(e){} }
+function highlightAt(box, ci){
+  if (!box || !document.contains(box)) return;
+  let best = null;
+  for (const w of box.querySelectorAll('.w')) { if (+w.dataset.c <= ci) best = w; else break; }
+  box.querySelectorAll('.w.hl').forEach(w => { if (w !== best) w.classList.remove('hl'); });
+  if (best) best.classList.add('hl');
+}
+function clearHL(box){ (box || document).querySelectorAll('.w.hl').forEach(w => w.classList.remove('hl')); }
+// Words wrapped in spans, numbered by where they start in the text that is read aloud.
+function wordsHTML(str, offset){
+  const s = norm(str); let out = '', last = 0; const re = /\S+/g; let m;
+  while ((m = re.exec(s))){ out += esc(s.slice(last, m.index)) + `<span class="w" data-c="${offset + m.index}">${esc(m[0])}</span>`; last = m.index + m[0].length; }
+  return out + esc(s.slice(last));
+}
+function stopSpeak(){ clearHL(); if (canSpeak) try{ speechSynthesis.cancel(); speakingNow = []; }catch(e){} }
 
 /* ================= Wake lock ================= */
-let wakeLock = null;
-async function applyWake(){
+let wakeLock = null, wakeChain = Promise.resolve();
+// Keep the screen on when the grown-up asked for it, or while a play-time timer runs (so its alarm can go off).
+const wantWake = () => !!(S.settings.wake || timerLeft() > 0);
+function applyWake(){ wakeChain = wakeChain.then(applyWakeNow, applyWakeNow); return wakeChain; }
+async function applyWakeNow(){
   try {
-    if (S.settings.wake && 'wakeLock' in navigator && document.visibilityState === 'visible'){ if (!wakeLock) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => wakeLock = null); } }
-    else if (wakeLock){ await wakeLock.release(); wakeLock = null; }
+    if (wantWake() && 'wakeLock' in navigator && document.visibilityState === 'visible'){
+      if (!wakeLock){ const l = await navigator.wakeLock.request('screen'); wakeLock = l; l.addEventListener('release', () => { if (wakeLock === l) wakeLock = null; }); }
+    } else if (wakeLock){ const l = wakeLock; wakeLock = null; await l.release(); }
   } catch(e){ wakeLock = null; }
 }
 
 /* ================= UI shell ================= */
 let tab = 'now';
-const TABS_KID = [['now','home','Now'],['map','mapt','Map'],['collect','bag','Collect'],['settings','gear','Grown-ups']];
+const TABS_KID = [['now','home','Now'],['map','mapt','Map'],['stickers','sticker','Stickers'],['collect','bag','Collect'],['settings','gear','Grown-ups']];
 const TABS_PARENT = [['now','home','Now'],['journey','list','Journey'],['map','mapt','Map'],['collect','bag','Collect'],['tips','tipst','Tips'],['settings','gear','Settings']];
+const TAB_NAMES = {now:'Now', journey:'Journey', map:'Map', stickers:'Stickers', collect:'Collect', tips:'Tips', settings:'Settings'};
 function renderTabs(){
   const t = kidMode() ? TABS_KID : TABS_PARENT;
   if (!t.find(x => x[0] === tab)) tab = 'now';
-  $('#tabs').innerHTML = t.map(([id, ic, label]) => `<button data-tab="${id}" ${tab===id?'aria-current="page"':''}>${icon(ic)}<span>${label}</span></button>`).join('');
-  $('#modeTag').textContent = kidMode() ? 'Kid mode' : 'Grown-up mode';
+  $('#tabs').innerHTML = t.map(([id, ic, label]) => `<button data-tab="${id}" aria-label="${label}" ${tab===id?'aria-current="page"':''}>${icon(ic)}<span aria-hidden="true">${label}</span></button>`).join('');
+  $('#modeTag').textContent = kidMode() ? 'Kid mode' : 'Grown-up';
   document.body.classList.toggle('big', !!S.settings.big);
   document.body.classList.toggle('kid', kidMode());
+  document.title = (TAB_NAMES[tab] || 'Now') + " · Taner's Quest Guide";
 }
-function go(t){ stopSpeak(); tab = t; render(); window.scrollTo(0,0); $('#main').focus({preventScroll:true}); }
-function focusKey(el){ if (!el || !el.dataset) return null; const d = el.dataset; if (d.tab) return `[data-tab="${d.tab}"]`; if (!d.act) return null; let k = `[data-act="${d.act}"]`; for (const a of ['id','i','d','to','pid']) if (d[a] != null) k += `[data-${a}="${CSS.escape(d[a])}"]`; return k; }
+const smooth = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+function go(t){ stopSpeak(); tab = t; render(); window.scrollTo(0,0); const h = $('#main h2.sec, #main #nowTitle'); (h || $('#main')).focus({preventScroll:true}); }
+function focusKey(el){ if (!el || !el.dataset) return null; const d = el.dataset; if (d.tab) return `[data-tab="${d.tab}"]`; if (d.set) return `[data-set="${d.set}"]`; if (el.id === 'jsearch') return '#jsearch'; if (!d.act) return null; let k = `[data-act="${d.act}"]`; for (const a of ['id','i','d','to','pid','k','m']) if (d[a] != null) k += `[data-${a}="${CSS.escape(d[a])}"]`; return k; }
 let focusNext = null;
 function render(){
   objURLs.splice(0).forEach(u => { try { URL.revokeObjectURL(u); } catch(e){} });
   const fk = focusNext || focusKey(document.activeElement); focusNext = null;
   renderTabs();
   const m = $('#main');
-  const views = {now: viewNow, journey: viewJourney, map: viewMap, collect: viewCollect, tips: viewTips, settings: viewSettings};
+  const views = {now: viewNow, journey: viewJourney, map: viewMap, stickers: viewStickers, collect: viewCollect, tips: viewTips, settings: viewSettings};
   m.innerHTML = (saveFailed ? `<div class="banner" style="background:#ffd0c8">${icon('chest')}<span>This device could not save the last change. Ask a grown-up to save a backup in Settings.</span></div>` : '') + (updateReady ? `<div class="banner">${icon('star')}<span>A new version of the guide is ready. Your progress stays safe.</span><button class="btn small gold" data-act="update">Update now</button></div>` : '') + (views[tab] || viewNow)() + footer();
+  m.querySelectorAll('h2.sec').forEach(h => h.tabIndex = -1);
   if (tab === 'map') wireMap();
+  if (tab === 'journey') wireJourney();
+  renderTimerChip();
   if (fk){ const el = document.querySelector(fk); if (el) try { el.focus({preventScroll:true}); } catch(e){} }
 }
 function footer(){ return `<p class="foot">Unofficial fan guide made for Taner. Not made by or connected to Nintendo. All words and pictures here are original. Version ${APP_VERSION} · guide ${esc(G.contentVersion||'?')}</p>`; }
@@ -385,7 +536,7 @@ function hintsHTML(st){
   st.hints.slice(0,3).forEach((_, i) => {
     const dis = i > shown;
     const armed = answerArmed === st.id && i === 2;
-    h += `<button class="bulb ${i < shown ? 'on':''} ${armed?'armed':''}" data-act="hint" data-id="${st.id}" data-i="${i}" ${dis?'disabled':''} aria-label="${i+1} ${labels[i]}${armed?' — tap again to see it':''}">${icon(i===2?'eye':'bulb')}<span class="n">${i+1}</span></button>`;
+    h += `<button class="bulb ${i < shown ? 'on':''} ${armed?'armed':''}" data-act="hint" data-id="${st.id}" data-i="${i}" ${dis?'disabled':''} aria-expanded="${i < shown}" aria-label="${i+1} ${labels[i]}${armed?' — tap again to see it':''}">${icon(i===2?'eye':'bulb')}<span class="n">${i+1}</span></button>`;
   });
   h += `</div>`;
   for (let i = 0; i < shown; i++) h += `<div class="hinttext hintrow"><div style="flex:1"><b>${labels[i]}:</b> ${esc(st.hints[i])}</div>${canSpeak?`<button class="btn small" data-act="say" data-text="${esc(st.hints[i])}" aria-label="Read ${labels[i].toLowerCase()} aloud">${icon('speaker')}</button>`:''}</div>`;
@@ -405,11 +556,11 @@ function confTag(st){ if (kidMode()) return ''; if (st.confidence === 'low') ret
 function viewNow(){
   let out = '';
   // Add to Home Screen nudge (iPhone/iPad, not installed)
-  if (isIOS && !isStandalone() && !kidMode()) out += `<div class="banner">${icon('home')}<span>Add this guide to the Home Screen so his progress is kept safe.</span><button class="btn small gold" data-act="homeguide">Show me how</button></div>`;
+  if (isIOS && !isStandalone() && !kidMode() && !updateReady && !saveFailed) out += `<div class="banner">${icon('home')}<span>Add this guide to the Home Screen so his progress is kept safe.</span><button class="btn small gold" data-act="homeguide">Show me how</button></div>`;
   // Backup nudge (parent)
   if (!kidMode()){
     const doneCh = STORY_CH().filter(chapterDone).length;
-    if (doneCh > 0 && (now() - (S.lastBackup||0)) > 3*864e5 && !(S.backupNudge['ch'+doneCh] && S.backupNudge['ch'+doneCh].v))
+    if (!out && !updateReady && !saveFailed && doneCh > 0 && (now() - (S.lastBackup||0)) > 3*864e5 && !(S.backupNudge['ch'+doneCh] && S.backupNudge['ch'+doneCh].v))
       out += `<div class="banner">${icon('chest')}<span>Chapter finished! Save a backup of Taner's progress.</span><button class="btn small gold" data-act="backup">Save backup</button><button class="btn small" data-act="nudgeoff" data-k="ch${doneCh}">Later</button></div>`;
   }
   // Chapter progress
@@ -421,17 +572,18 @@ function viewNow(){
     return out + `<section class="card now"><div class="bigicon">${icon('star')}</div><h2>You beat the game!</h2><p class="say">Amazing job, hero! Now hunt for hearts and spiders in Collect.</p>${canSpeak?`<div class="row"><button class="btn blue" data-act="say" data-text="You beat the game! Amazing job, hero! Now hunt for hearts and spiders in Collect.">${icon('speaker')} Read it to me</button></div>`:''}<button class="did" data-act="tab" data-t="collect">${icon('heart')} Go collecting</button></section>`;
   }
   const st = cur;
-  const text = kidMode() ? `${st.kidTitle}. ${st.kidSay}` : `${st.kidTitle}. ${st.detail || st.kidSay}`;
+  const text = kidMode() ? `${norm(st.kidTitle)}. ${norm(st.kidSay)}` : `${st.kidTitle}. ${st.detail || st.kidSay}`;
+  const kt = norm(st.kidTitle);
   out += `<section class="card now" aria-labelledby="nowTitle">
     <div class="chap">${icon(st.age==='adult'?'adult':'child')} ${esc(st.chapter)}${areaName(st.area) !== st.chapter ? ' · ' + esc(areaName(st.area)) : ''}</div>
     <div class="bigicon">${icon(st.icon)}</div>
-    <h2 id="nowTitle" tabindex="-1">${esc(st.kidTitle)}</h2>
-    <p class="say">${esc(st.kidSay)}</p>
+    <h2 id="nowTitle" tabindex="-1">${kidMode() ? wordsHTML(kt, 0) : esc(st.kidTitle)}</h2>
+    <p class="say">${kidMode() ? wordsHTML(st.kidSay, kt.length + 2) : esc(st.kidSay)}</p>
     ${!kidMode() && st.detail ? `<p class="detail">${esc(st.detail)}</p>` : ''}
     ${!kidMode() && st.remakeNote ? `<p class="note"><b>Switch 2 change:</b> ${esc(st.remakeNote)}</p>` : ''}
     ${confTag(st)}
     <div class="row">
-      ${canSpeak ? `<button class="btn blue" data-act="say" data-text="${esc(text)}">${icon('speaker')} Read it to me</button>` : ''}
+      ${canSpeak ? `<button class="btn blue" data-act="say" ${kidMode()?'data-hl="1"':''} data-text="${esc(text)}">${icon('speaker')} Read it to me</button>` : ''}
       <button class="btn" data-act="tab" data-t="map">${icon('map')} Map</button>
       <button class="btn" data-act="photo" data-id="${st.id}" aria-label="Add a photo to this step">${icon('camera')} Photo</button>
     </div>
@@ -453,14 +605,16 @@ let openChapters = new Set();
 document.addEventListener('toggle', e => { const d = e.target; if (d.matches && d.matches('details.chapter')){ const i = +d.dataset.ch; d.open ? openChapters.add(i) : openChapters.delete(i); } }, true);
 function viewJourney(){
   const cur = currentStep();
-  let out = `<h2 class="sec">${icon('list')} The whole journey</h2>`;
+  let out = `<h2 class="sec">${icon('list')} The whole journey</h2>
+   <div class="card searchbox" role="search"><label for="jsearch" class="sr">Search the journey</label>${icon('search')}<input type="search" id="jsearch" placeholder="Search: boomerang, Saria, key…" value="${esc(jq)}" autocomplete="off" enterkeyhint="search"><button class="btn small" data-act="jclear" aria-label="Clear search" ${jq?'':'hidden'}>${icon('x')}</button></div>
+   <p id="jcount" class="progtxt" role="status" aria-live="polite"></p>`;
   CHAPTERS.forEach((c, ci) => {
     const main = c.steps.filter(s=>!s.optional), d = main.filter(s=>isDone('step:'+s.id)).length;
     const open = (cur ? c.steps.includes(cur) : false) || openChapters.has(ci);
     out += `<details data-ch="${ci}" class="chapter ${main.length && chapterDone(c)?'done':''}" ${open?'open':''}><summary>${icon(c.age==='adult'?'adult':'child')} ${esc(c.name)}<span class="cnt">${main.length ? d+'/'+main.length : 'extras'}</span></summary>`;
     c.steps.forEach(st => {
       const id = 'step:'+st.id, done = isDone(id);
-      out += `<div class="step ${cur===st?'cur':''}"><button class="tick" role="checkbox" aria-checked="${done}" data-act="tick" data-id="${id}" aria-label="${esc(st.kidTitle)} done">${icon('check')}</button>
+      out += `<div class="step ${cur===st?'cur':''}" data-sid="${st.id}"><button class="tick" role="checkbox" aria-checked="${done}" data-act="tick" data-id="${id}" aria-label="Done: ${esc(st.kidTitle)}">${icon('check')}</button>
         <div><h3 class="h4">${icon(st.icon)} ${esc(st.kidTitle)} ${st.optional?'<span class="tag opt">extra</span>':''} ${confTag(st)}</h3>
         <div>${esc(st.detail || st.kidSay)}</div>
         ${st.gets && st.gets.length ? `<div class="note"><b>You get:</b> ${st.gets.map(esc).join(', ')}</div>`:''}
@@ -481,6 +635,28 @@ function viewJourney(){
   return out;
 }
 
+let jq = '', SEARCH = null;
+function stepBlob(st){ return [st.kidTitle, st.kidSay, st.detail, st.chapter, areaName(st.area), (st.gets||[]).join(' '), (st.tips||[]).join(' '), (st.hints||[]).join(' '), st.boss && st.boss.name, st.remakeNote].filter(Boolean).join(' ').toLowerCase(); }
+function applySearch(){
+  if (!SEARCH){ SEARCH = {}; for (const st of STEPS) SEARCH[st.id] = stepBlob(st); }
+  const words = jq.toLowerCase().split(/\s+/).filter(Boolean);
+  let n = 0;
+  document.querySelectorAll('details.chapter').forEach(d => {
+    let any = 0;
+    d.querySelectorAll('.step').forEach(el => { const ok = !words.length || words.every(w => (SEARCH[el.dataset.sid]||'').includes(w)); el.classList.toggle('hide', !ok); if (ok) any++; });
+    d.classList.toggle('hide', !!words.length && !any);
+    if (words.length && any) d.open = true;
+    n += words.length ? any : 0;
+  });
+  const c = $('#jcount'); if (c) c.textContent = words.length ? (n ? `${n} step${n===1?'':'s'} found` : 'Nothing found. Try another word.') : '';
+  const x = $('[data-act=jclear]'); if (x) x.hidden = !jq;
+}
+function wireJourney(){
+  const i = $('#jsearch'); if (!i) return;
+  i.addEventListener('input', () => { jq = i.value; applySearch(); });
+  if (jq) applySearch();
+}
+
 /* ================= Map view ================= */
 const DUNGEON_AT = {dekutree:'kokiri', dodongo:'dmtrail', jabu:'zorasfountain', forest:'meadow', fire:'dmcrater', ice:'zorasfountain', water:'lakehylia', well:'kakariko', shadow:'graveyard', spirit:'colossus', gtg:'gerudofortress', ganon:'castle'};
 function mapAreas(){ return (G.areas) || {}; }
@@ -491,11 +667,12 @@ function viewMap(){
   const hereXY = here && A[here] && A[here].x != null ? A[here] : (here && DUNGEON_AT[here] && A[DUNGEON_AT[here]]) || null;
   let svg = `<svg viewBox="-20 -10 1040 750" role="group" aria-label="Simple map of Hyrule. You are here: ${esc(here?areaName(here):'')}">`;
   svg += `<defs><pattern id="tr" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="3" fill="#b5d6a7"/><circle cx="30" cy="28" r="2" fill="#b5d6a7"/></pattern></defs>`;
-  svg += `<rect width="1000" height="720" fill="url(#tr)"/>`;
+  svg += `<g aria-hidden="true"><rect width="1000" height="720" fill="url(#tr)"/>`;
   // decorative regions
   svg += `<path d="M0 0h330v720H0z" fill="#ead3a1" opacity=".7"/><path d="M640 0h360v200H640z" fill="#c9b49a" opacity=".55"/><ellipse cx="470" cy="650" rx="140" ry="60" fill="#8fd0f0"/>`;
   svg += `<path d="M880 0c-20 120 10 220-60 330s-110 200-140 390" fill="none" stroke="#8fd0f0" stroke-width="14" opacity=".8"/>`;
   for (const [a,b,dash] of (G.paths||[])){ if (!A[a]||!A[b]) continue; svg += `<line x1="${A[a].x}" y1="${A[a].y}" x2="${A[b].x}" y2="${A[b].y}" stroke="#8a6a3d" stroke-width="7" stroke-linecap="round" ${dash?'stroke-dasharray="4 14"':''} opacity=".75"/>`; }
+  svg += `</g>`;
   for (const [id, a] of Object.entries(A)){
     if (a.dungeon) continue;
     const isHere = id === here || DUNGEON_AT[here] === id;
@@ -517,10 +694,10 @@ function viewMap(){
   if (hereXY){
     const hx = here && DUNGEON_AT[here] ? hereXY.x + ((G.dungeonOffset&&G.dungeonOffset[here])||[30,-30])[0] : hereXY.x;
     const hy = here && DUNGEON_AT[here] ? hereXY.y + ((G.dungeonOffset&&G.dungeonOffset[here])||[30,-30])[1] : hereXY.y;
-    svg += `<circle class="pulse" cx="${hx}" cy="${hy}" r="16" fill="none" stroke="#c8463b" stroke-width="6"/>`;
-    svg += `<g transform="translate(${hx} ${hy - 60})"><path d="M0 46L-18 14a20 20 0 1 1 36 0z" fill="#c8463b" stroke="#fff" stroke-width="4"/><circle cx="0" cy="6" r="7" fill="#fff"/></g>`;
+    svg += `<circle class="pulse" aria-hidden="true" cx="${hx}" cy="${hy}" r="16" fill="none" stroke="#c8463b" stroke-width="6"/>`;
+    svg += `<g aria-hidden="true" transform="translate(${hx} ${hy - 60})"><path d="M0 46L-18 14a20 20 0 1 1 36 0z" fill="#c8463b" stroke="#fff" stroke-width="4"/><circle cx="0" cy="6" r="7" fill="#fff"/></g>`;
   }
-  svg += `<text x="990" y="710" text-anchor="end" font-size="16" fill="#3b2f22" opacity=".7">Simple drawing, not to scale</text></svg>`;
+  svg += `<text aria-hidden="true" x="990" y="710" text-anchor="end" font-size="16" fill="#3b2f22" opacity=".7">Simple drawing, not to scale</text></svg>`;
   let out = `<h2 class="sec">${icon('mapt')} Map of Hyrule</h2>${here?`<p style="color:#fff;margin:0 4px 6px;font-weight:800;display:flex;align-items:center;gap:8px"><svg viewBox="0 0 40 52" width="22" height="28" aria-hidden="true"><path d="M20 50L2 18a18 18 0 1 1 36 0z" fill="#c8463b" stroke="#fff" stroke-width="3"/><circle cx="20" cy="18" r="6" fill="#fff"/></svg> You are here: ${esc(areaName(here))}</p>`:''}<p style="color:#cfe0ea;margin:0 4px 8px;font-size:.9em">Slide the map with your finger. Tap a place.</p><div class="mapwrap" id="mapwrap"><div class="mapinner">${svg}</div></div>
    <div class="legend"><span>● Place</span><span style="color:#c9a7ff">◆ Dungeon</span><span style="color:#8fe0a9">◆ Dungeon done</span><span>Dotted line = secret path</span></div>
    <div class="card"><h3 style="margin-top:0">Places</h3><div class="placelist">${Object.entries(A).filter(([id,a])=>!a.dungeon).map(([id,a])=>`<button class="btn small" data-act="area" data-id="${id}">${esc(a.name)}</button>`).join('')}</div><h3>Dungeons</h3><div class="placelist">${Object.keys(DUNGEON_AT).map(d=>`<button class="btn small" data-act="area" data-id="${d}">${esc(areaName(d))}${dungeonDone(d)?' ✓':''}</button>`).join('')}</div></div>
@@ -544,14 +721,14 @@ function showArea(id, quiet){
   const hps = ((G.collect||{}).heartPieces||[]).filter(h => h.area === id);
   const sk = ((G.collect||{}).skulltulasByArea||[]).find(x => x.area === id);
   const dungeonsHere = Object.entries(DUNGEON_AT).filter(([d,p]) => p === id).map(([d]) => d);
-  let h = `<div class="card"><h3 style="margin-top:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap">${esc(areaName(id))}${canSpeak?`<button class="btn small" data-act="say" data-text="${esc(areaName(id)+'. '+((G.areas[id]&&G.areas[id].blurb)||''))}" aria-label="Read about ${esc(areaName(id))}">${icon('speaker')}</button>`:''}</h3>`;
+  let h = `<div class="card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h3 id="areaTitle" tabindex="-1" style="margin:0">${esc(areaName(id))}</h3>${canSpeak?`<button class="btn small" data-act="say" data-text="${esc(areaName(id)+'. '+((G.areas[id]&&G.areas[id].blurb)||''))}" aria-label="Read about ${esc(areaName(id))}">${icon('speaker')}</button>`:''}</div>`;
   if (G.areas[id] && G.areas[id].blurb) h += `<p>${esc(G.areas[id].blurb)}</p>`;
   if (dungeonsHere.length) h += `<p><b>Dungeon here:</b> ${dungeonsHere.map(d => `<button class="btn small" data-act="area" data-id="${d}">${esc(areaName(d))}</button>`).join(' ')}</p>`;
   if (ss.length) h += ss.map(s => `<div class="listrow">${icon(isDone('step:'+s.id)?'check':s.icon).replace('<svg','<svg style="width:36px;height:36px;'+(isDone('step:'+s.id)?'background:#2f9e5b;border-radius:10px':'')+'"')}<div class="txt"><b>${esc(s.kidTitle)}</b><small>${esc(kidMode()?s.kidSay:(s.detail||s.kidSay))}</small></div></div>`).join('');
   else h += `<p>No story steps here.</p>`;
   if (hps.length || sk) h += `<p style="margin-bottom:0">${hps.length?`${icon('heart').replace('<svg','<svg style="width:26px;height:26px;vertical-align:middle"')} ${hps.filter(x=>isDone('hp:'+x.id)).length}/${hps.length} heart pieces `:''}${sk?` ${icon('skull').replace('<svg','<svg style="width:26px;height:26px;vertical-align:middle"')} ${getCount('skull:'+id)}/${sk.count} spiders`:''}</p>`;
   h += `</div>`;
-  const el = $('#areaInfo'); if (el){ el.innerHTML = h; if (!quiet){ el.scrollIntoView({block:'start'}); el.focus({preventScroll:true}); } }
+  const el = $('#areaInfo'); if (el){ el.innerHTML = h; if (!quiet){ el.scrollIntoView({block:'start', behavior: smooth()}); const t = $('#areaTitle'); (t || el).focus({preventScroll:true}); } }
 }
 
 /* ================= Collect view ================= */
@@ -560,13 +737,13 @@ function viewCollect(){
   const hp = C.heartPieces || [], hc = C.heartContainers || [], sk = C.skulltulasByArea || [], songs = C.songs || [], bottles = C.bottles || [], gf = C.greatFairies || [], items = C.keyItems || [];
   const skTotal = sk.reduce((a,x)=>a+(x.count||0),0), skHave = sk.reduce((a,x)=>a+getCount('skull:'+x.area),0);
   const cnt = (list, pre) => list.filter(x => isDone(pre+x.id)).length;
-  let out = `<h2 class="sec">${icon('bag')} Collect</h2><div class="grid2">
-    <button class="counter" data-act="jump" data-to="c-hp" style="border:0">${icon('heart')}<div class="big">${cnt(hp,'hp:')}</div><div class="of">of ${C.heartPiecesTotal||hp.length} heart pieces</div></button>
-    <button class="counter" data-act="jump" data-to="c-sk" style="border:0">${icon('skull')}<div class="big">${skHave}</div><div class="of">of ${C.skulltulaTotal||skTotal} gold spiders</div></button>
-    <button class="counter" data-act="jump" data-to="c-song" style="border:0">${icon('song')}<div class="big">${cnt(songs,'song:')}</div><div class="of">of ${songs.length} songs</div></button>
-    <button class="counter" data-act="jump" data-to="c-bot" style="border:0">${icon('water')}<div class="big">${cnt(bottles,'bottle:')}</div><div class="of">of ${bottles.length} bottles</div></button>
-    <button class="counter" data-act="jump" data-to="c-gf" style="border:0">${icon('fairy')}<div class="big">${cnt(gf,'gf:')}</div><div class="of">of ${gf.length} Great Fairies</div></button>
-    <button class="counter" data-act="jump" data-to="c-hc" style="border:0">${icon('boss')}<div class="big">${cnt(hc,'hc:')}</div><div class="of">of ${hc.length} boss hearts</div></button>
+  let out = `<h2 class="sec">${icon('bag')} Collect</h2>${kidMode() ? '' : stickerStrip()}<div class="grid2">
+    <button class="counter" data-act="jump" data-to="c-hp" style="border:0">${icon('heart')}<span class="big">${cnt(hp,'hp:')}</span> <span class="of">of ${C.heartPiecesTotal||hp.length} heart pieces</span></button>
+    <button class="counter" data-act="jump" data-to="c-sk" style="border:0">${icon('skull')}<span class="big">${skHave}</span> <span class="of">of ${C.skulltulaTotal||skTotal} gold spiders</span></button>
+    <button class="counter" data-act="jump" data-to="c-song" style="border:0">${icon('song')}<span class="big">${cnt(songs,'song:')}</span> <span class="of">of ${songs.length} songs</span></button>
+    <button class="counter" data-act="jump" data-to="c-bot" style="border:0">${icon('water')}<span class="big">${cnt(bottles,'bottle:')}</span> <span class="of">of ${bottles.length} bottles</span></button>
+    <button class="counter" data-act="jump" data-to="c-gf" style="border:0">${icon('fairy')}<span class="big">${cnt(gf,'gf:')}</span> <span class="of">of ${gf.length} Great Fairies</span></button>
+    <button class="counter" data-act="jump" data-to="c-hc" style="border:0">${icon('boss')}<span class="big">${cnt(hc,'hc:')}</span> <span class="of">of ${hc.length} boss hearts</span></button>
   </div>`;
   const tickRow = (pre, x, title, sub) => `<div class="listrow"><button class="tick" role="checkbox" aria-checked="${isDone(pre+x.id)}" data-act="tick" data-id="${pre+x.id}" aria-label="${esc(title)}">${icon('check')}</button><div class="txt"><b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:''}</div>${canSpeak && kidMode()?`<button class="btn small" data-act="say" data-text="${esc(title+'. '+(sub||''))}" aria-label="Read ${esc(title)}">${icon('speaker')}</button>`:''}</div>`;
   // Heart pieces grouped by area
@@ -579,7 +756,7 @@ function viewCollect(){
   out += `</div>`;
   out += `<h2 class="sec" id="c-song">${icon('song')} Songs</h2><div class="card">${songs.map(x => tickRow('song:', x, x.name, kidMode()? x.use : `${x.from} · ${x.age} · ${x.use}`)).join('')}</div>`;
   out += `<h2 class="sec" id="c-bot">${icon('water')} Bottles</h2><div class="card">${bottles.map((x,i) => tickRow('bottle:', x, 'Bottle '+(i+1), x.text)).join('')}</div>`;
-  out += `<h2 class="sec" id="c-gf">${icon('fairy')} Great Fairies</h2><div class="card">${gf.map(x => tickRow('gf:', x, `${areaName(x.area)}: ${x.reward}`, kidMode()?'':x.text)).join('')}</div>`;
+  out += `<h2 class="sec" id="c-gf">${icon('fairy')} Great Fairies</h2><div class="card">${C.fairyNote && !kidMode() ? `<p class="note">${esc(C.fairyNote)}</p>` : ''}${gf.map(x => tickRow('gf:', x, `${areaName(x.area)}: ${x.reward}`, kidMode()?'':x.text)).join('')}</div>`;
   out += `<h2 class="sec" id="c-hc">${icon('boss')} Boss hearts</h2><div class="card">${hc.map(x => tickRow('hc:', x, x.boss, areaName(x.dungeon))).join('')}</div>`;
   if (!kidMode() && items.length) out += `<h2 class="sec">${icon('chest')} Useful items and upgrades</h2><div class="card">${items.map(x => tickRow('item:', x, x.name, x.where)).join('')}</div>`;
   return out;
@@ -590,7 +767,7 @@ function viewTips(){
   let out = `<h2 class="sec">${icon('tipst')} Tips and tricks</h2>`;
   if ((G.tips||[]).length) out += `<div class="card"><h3 style="margin-top:0">Good to know</h3><ul>${G.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`;
   const bosses = STEPS.filter(s => s.boss);
-  if (bosses.length) out += `<h2 class="sec">${icon('boss')} Boss tips</h2>` + bosses.map(s => `<div class="card" style="padding:10px">${bossHTML(s)}</div>`).join('');
+  if (bosses.length) out += `<h2 class="sec">${icon('boss')} Boss tips</h2>` + bosses.map(s => bossHTML(s)).join('');
   if ((G.changes||[]).length) out += `<h2 class="sec">${icon('star')} What's different on Switch 2</h2><div class="card">${G.changes.map(c => `<div class="listrow"><div class="txt"><b>${esc(c.topic)}</b><small>${esc(c.text)}</small></div></div>`).join('')}</div>`;
   return out;
 }
@@ -602,7 +779,7 @@ function viewSettings(){
     if (!parentGate){ const a = 11 + Math.floor(Math.random()*8), b = 12 + Math.floor(Math.random()*9); parentGate = {a, b}; }
     return `<h2 class="sec">${icon('gear')} For grown-ups</h2><div class="card"><p>Grown-ups only. Answer to open grown-up mode.</p>
       <p style="font-size:1.4em;font-weight:800">What is ${parentGate.a} × ${parentGate.b}?</p>
-      <input type="number" inputmode="numeric" id="gateIn" aria-label="Answer"><div class="row"><button class="btn gold" data-act="gate">Open grown-up mode</button></div></div>`;
+      <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="gateIn" aria-label="What is ${parentGate.a} times ${parentGate.b}?"><div class="row"><button class="btn gold" data-act="gate">Open grown-up mode</button></div></div>`;
   }
   const vs = canSpeak ? englishVoices() : [];
   const autoV = pickVoice();
@@ -611,9 +788,13 @@ function viewSettings(){
   <div class="card">
     <div class="switch"><span><b>Kid mode</b><br><small>Big buttons and few words for Taner</small></span><button class="btn gold small" data-act="kid">Switch to kid mode</button></div>
     <label class="switch"><span><b>Bigger text</b></span><input type="checkbox" data-set="big" ${S.settings.big?'checked':''}></label>
-    <label class="switch"><span><b>Read new steps out loud</b><br><small>After "I did it!", read the next step automatically</small></span><input type="checkbox" data-set="autoRead" ${S.settings.autoRead?'checked':''}></label>
+    <label class="switch"><span><b>Read new steps out loud</b><br><small>After "I did it!", read the next step automatically (in both modes)</small></span><input type="checkbox" data-set="autoRead" ${S.settings.autoRead?'checked':''}></label>
     <label class="switch"><span><b>Keep screen on</b><br><small>Stops the iPad going to sleep by the TV${'wakeLock' in navigator?'':' (not supported on this device)'}</small></span><input type="checkbox" data-set="wake" ${S.settings.wake?'checked':''}></label>
   </div>
+  <div class="card"><h3 style="margin-top:0">${icon('clock').replace('<svg','<svg style="width:28px;height:28px;vertical-align:middle"')} Play-time timer</h3>
+    ${timerLeft() > 0 ? `<p style="margin-top:0"><b>${Math.ceil(timerLeft()/60000)} minutes left.</b> Start a new time below to change it.</p>` : `<p style="margin-top:0">Pick how long Taner can play. He sees the minutes at the top. At 5 minutes left and at the end, the guide chimes and says it out loud.</p>`}
+    <div class="row" style="justify-content:flex-start">${[15,30,45,60].map(m => `<button class="btn small gold" data-act="timer" data-m="${m}">${m} min</button>`).join('')}${timerLeft() > 0 ? `<button class="btn small red" data-act="timerstop">Stop timer</button>` : ''}</div>
+    <p style="font-size:.85em;color:var(--muted)">Leave the guide open on the screen. The screen stays on while the timer runs (if this device allows it). On iPhone, the chime is quiet when the silent switch is on, but the message still shows.</p></div>
   <div class="card"><h3 style="margin-top:0">${icon('speaker').replace('<svg','<svg style="width:28px;height:28px;vertical-align:middle"')} Reading voice</h3>
     ${canSpeak ? `<select id="voiceSel" aria-label="Voice"><option value="">Automatic${autoV?` (${esc(autoV.name)})`:''}</option>${vs.map(v => `<option ${S.settings.voice===v.name?'selected':''} value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select>
     <div class="row" style="justify-content:flex-start"><button class="btn small blue" data-act="say" data-text="Hi Taner! Let's go on an adventure.">Test the voice</button><button class="btn small" data-act="reloadvoices">Refresh voice list</button></div>
@@ -632,6 +813,135 @@ function viewSettings(){
     <button class="btn small red" data-act="reset">Start over…</button></div>`;
 }
 
+/* ================= Stickers (earned from progress, nothing extra is saved) ================= */
+const ST_COL = ['#43a047','#7e57c2','#e53935','#1e88e5','#f4511e','#00897b','#8e24aa','#fb8c00','#3949ab','#c0ca33','#d81b60','#00acc1'];
+let STICKERS = null;
+function stickerDefs(){
+  if (STICKERS) return STICKERS;
+  const C = G.collect || {}, list = [];
+  STORY_CH().forEach((c, i) => {
+    const main = c.steps.filter(s => !s.optional);
+    const boss = main.find(s => s.boss && !/mini-boss/i.test(s.boss.name || ''));
+    const tally = {}; main.forEach(s => { if (!['talk','door','map'].includes(s.icon)) tally[s.icon] = (tally[s.icon]||0) + 1; });
+    const ic = boss ? 'boss' : (Object.entries(tally).sort((a,b) => b[1]-a[1])[0] || ['star'])[0];
+    list.push({k:'ch'+i, name: c.name, icon: ic, col: ST_COL[i % ST_COL.length], how: `Finish "${c.name}"`, got: () => chapterDone(c)});
+  });
+  const all = (arr, pre) => arr.length > 0 && arr.every(x => isDone(pre + x.id));
+  const sk = C.skulltulasByArea || [], skTotal = sk.reduce((a,x) => a + (x.count||0), 0);
+  const extra = [
+    ['songs','All the songs','song','#3949ab', () => all(C.songs||[], 'song:'), 'Learn every song'],
+    ['hp','All heart pieces','heart','#e53935', () => all(C.heartPieces||[], 'hp:'), 'Find every heart piece'],
+    ['hc','All boss hearts','boss','#6a1b9a', () => all(C.heartContainers||[], 'hc:'), 'Get every boss heart'],
+    ['sk','All gold spiders','skull','#c49000', () => skTotal > 0 && sk.reduce((a,x) => a + getCount('skull:'+x.area), 0) >= skTotal, 'Find every gold spider'],
+    ['bot','All bottles','water','#0288d1', () => all(C.bottles||[], 'bottle:'), 'Find every bottle'],
+    ['gf','All Great Fairies','fairy','#ec407a', () => all(C.greatFairies||[], 'gf:'), 'Visit every Great Fairy'],
+  ];
+  for (const [k, name, ic, col, got, how] of extra) list.push({k, name, icon: ic, col, got, how});
+  return (STICKERS = list);
+}
+const earnedKeys = () => new Set(stickerDefs().filter(x => { try { return x.got(); } catch(e){ return false; } }).map(x => x.k));
+function stickerSVG(x, got, size){
+  return `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true">
+    <circle cx="32" cy="32" r="30" fill="${got ? x.col : '#9aa7af'}" stroke="#fff" stroke-width="3"/>
+    <circle cx="32" cy="32" r="23" fill="${got ? '#ffffff' : '#c9d1d6'}" opacity="${got ? .92 : 1}"/>
+    ${got ? `<g transform="translate(15 15) scale(.53)">${IC[x.icon] || IC.star}</g>` : `<text x="32" y="43" text-anchor="middle" font-size="30" font-weight="800" fill="#6b7780">?</text>`}
+  </svg>`;
+}
+function stickerGrid(big){
+  const e = earnedKeys();
+  return `<div class="stickers ${big?'big':''}">${stickerDefs().map(x => { const g = e.has(x.k);
+    return `<button class="sticker ${g?'got':''}" data-act="sticker" data-k="${x.k}" aria-label="${esc(g ? 'Sticker: ' + x.name : 'Not yet: ' + x.how)}">${stickerSVG(x, g, big ? 84 : 56)}<span>${esc(g ? x.name : '???')}</span></button>`; }).join('')}</div>`;
+}
+function stickerStrip(){
+  const e = earnedKeys(), got = stickerDefs().filter(x => e.has(x.k));
+  return `<div class="card"><h3 style="margin-top:0">Taner's stickers: ${e.size} of ${stickerDefs().length}</h3>${got.length ? `<div class="stickers">${got.map(x => `<button class="sticker got" data-act="sticker" data-k="${x.k}" aria-label="Sticker: ${esc(x.name)}">${stickerSVG(x, true, 48)}<span>${esc(x.name)}</span></button>`).join('')}</div>` : `<p style="margin:0">He gets one for each part of the story he finishes, and for full sets of things. His sticker book is in kid mode.</p>`}</div>`;
+}
+function viewStickers(){
+  const e = earnedKeys(), n = stickerDefs().length;
+  return `<h2 class="sec">${icon('sticker').replace('<svg','<svg style="color:var(--gold)"')} My stickers</h2>
+    <div class="card" style="text-align:center"><div class="big" style="font-size:2em;font-weight:800">${e.size} of ${n}</div><p style="margin:4px 0 0">Finish a part of the adventure to get a new sticker!</p>
+    ${canSpeak?`<div class="row"><button class="btn blue" data-act="say" data-text="${esc(`You have ${e.size} of ${n} stickers. Finish a part of the adventure to get a new sticker!`)}">${icon('speaker')} Read it to me</button></div>`:''}</div>
+    <div class="card">${stickerGrid(true)}</div>`;
+}
+function stickerInfo(k){
+  const x = stickerDefs().find(s => s.k === k); if (!x) return;
+  const g = earnedKeys().has(k);
+  const msg = g ? `You got the ${x.name} sticker!` : `${x.how} to get this sticker.`;
+  toast(msg); if (kidMode()) speak(msg);
+}
+// Show "New sticker!" only for stickers that a tap just earned.
+let celebrateAfter = null, celebrateReady = 0;
+function celebrate(keys, after){
+  const defs = stickerDefs().filter(x => keys.includes(x.k)); if (!defs.length) { after && after(); return; }
+  celebrateAfter = after || null; celebrateReady = now() + 1000;
+  const names = defs.map(x => x.name);
+  const line = defs.length === 1 ? `You got a new sticker: ${names[0]}!` : `You got ${defs.length} new stickers!`;
+  const conf = Array.from({length: 30}, (_, i) => `<i style="left:${(i*37)%100}%;background:${ST_COL[i % ST_COL.length]};animation-delay:${(i%10)*90}ms;animation-duration:${1400 + (i%7)*160}ms"></i>`).join('');
+  modal(`<div class="confetti" aria-hidden="true">${conf}</div><div style="text-align:center"><h2 id="dlgTitle" style="margin:0 0 8px">New sticker!</h2>
+    <div class="newst">${defs.slice(0, 4).map(x => stickerSVG(x, true, defs.length > 1 ? 110 : 160)).join('')}</div>
+    <p class="say" style="font-size:1.25em">${esc(line)}</p>
+    <button class="did" data-act="yay">${icon('star')} Yay!</button></div>`, 'celebrate');
+  announce(line);
+  if (kidMode()) speak(line);
+}
+function closeCelebrate(){
+  if (now() < celebrateReady) return; // a second fast tap on "I did it!" must not close it straight away
+  closeModal(); const f = celebrateAfter; celebrateAfter = null; f && f();
+}
+
+/* ================= Play-time timer (its own key, separate from progress) ================= */
+const TKEY = P + ':timer';
+function timerGet(){ try { const t = JSON.parse(localStorage.getItem(TKEY) || 'null'); return t && Number.isFinite(t.end) ? t : null; } catch(e){ return null; } }
+function timerPut(t){ try { t ? localStorage.setItem(TKEY, JSON.stringify(t)) : localStorage.removeItem(TKEY); } catch(e){} }
+function timerLeft(){ const t = timerGet(); return t ? t.end - now() : 0; }
+let actx = null;
+function unlockAudio(){
+  try { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; if (!actx) actx = new A(); if (actx.state === 'suspended') actx.resume();
+    const o = actx.createOscillator(), g = actx.createGain(); g.gain.value = 0; o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + 0.05); } catch(e){}
+}
+function chime(){
+  try { if (!actx) return; if (actx.state === 'suspended') actx.resume();
+    [[659, 0], [784, .35], [1047, .7]].forEach(([f, d]) => { const o = actx.createOscillator(), g = actx.createGain(); o.type = 'sine'; o.frequency.value = f;
+      const t0 = actx.currentTime + d; g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.25, t0 + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.6);
+      o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + 0.65); }); } catch(e){}
+}
+function startTimer(m){
+  if (!(m > 0)) return;
+  unlockAudio();
+  timerPut({end: now() + m * 60000, warned: m <= 5, mins: m});
+  speak(`Play timer set for ${m} minutes.`);
+  toast(`Timer set: ${m} minutes.`);
+  applyWake(); render();
+}
+function stopTimer(){ timerPut(null); applyWake(); renderTimerChip(); }
+function renderTimerChip(){
+  const c = $('#timerChip'); if (!c) return;
+  const left = timerLeft();
+  if (left <= 0){ c.classList.add('hide'); c.textContent = ''; return; }
+  const m = Math.ceil(left / 60000);
+  c.classList.remove('hide'); c.textContent = `${m} min`; c.setAttribute('aria-label', `${m} minutes of play time left`);
+}
+function checkTimer(){
+  const t = timerGet(); if (!t){ renderTimerChip(); return; }
+  const left = t.end - now();
+  if (left < -10 * 60000 || left > 61 * 60000){ timerPut(null); renderTimerChip(); applyWake(); return; } // old or broken timer: forget it quietly
+  if (left > 0 && left <= 5 * 60000 && !t.warned){
+    t.warned = true; timerPut(t);
+    const msg = 'Five minutes left. Find a save spot soon.';
+    toast(msg); chime(); speak(msg, {queue: true});
+  }
+  if (left <= 0){
+    if ($('#layer').innerHTML) return; // something else is showing; try again in a few seconds
+    timerPut(null); applyWake();
+    chime(); setTimeout(chime, 1500);
+    modal(`<div style="text-align:center"><div style="width:96px;height:96px;margin:0 auto 8px">${icon('clock')}</div><h2 id="dlgTitle" style="margin:0 0 8px">Time to save and take a break!</h2>
+      <p class="say">Find a save spot, save the game, and give the controller a rest.</p><button class="did" data-act="timerok">${icon('check')} OK</button></div>`);
+    speak('Time to save and take a break! Find a save spot, save the game, and give the controller a rest.', {queue: true});
+  }
+  renderTimerChip();
+}
+setInterval(checkTimer, 10000);
+
 /* ================= Photos ================= */
 let photoFor = null;
 async function addPhoto(file, stepId){
@@ -647,7 +957,7 @@ async function addPhoto(file, stepId){
     if (!blob) throw new Error('no blob');
     const buf = await blob.arrayBuffer();
     await idb('photos','readwrite', s => s.put({id: P+'-'+now()+'-'+Math.random().toString(36).slice(2,7), stepId, buf, type: 'image/jpeg', created: now()}));
-    toast('Photo saved!');
+    photoPack = null; toast('Photo saved!');
     fillPhotos(stepId);
   } catch(e){ toast('Could not add that photo.'); }
 }
@@ -691,7 +1001,14 @@ async function backupPhotos(){
 async function restore(file){
   try {
     const d = JSON.parse(await file.text());
-    if (d.kind === 'ootq-taner-progress' && d.state && typeof d.state === 'object' && !Array.isArray(d.state)){ S = merge(S, d.state); save(); toast('Progress restored!'); render(); }
+    if (d.kind === 'ootq-taner-progress' && d.state && typeof d.state === 'object' && !Array.isArray(d.state)){
+      // A restore only ADDS: every tick in the file comes back, even after "Start over". Nothing here is removed.
+      const b = merge({}, d.state); let n = 0; const t = now();
+      for (const [k, v] of Object.entries(b.ticks)) if (v && v.v === true && !isDone(k)){ S.ticks[k] = {v:true, t}; n++; }
+      for (const [k, v] of Object.entries(b.counts)){ const c = Math.max(0, Math.min(Math.floor(+v.v) || 0, maxCount(k))); if (c > getCount(k)){ S.counts[k] = {v:c, t}; n++; } }
+      S.knownIds = [...new Set([...(S.knownIds||[]), ...(b.knownIds||[])])];
+      S.lastBackup = Math.max(S.lastBackup||0, b.lastBackup||0);
+      save(); toast(n ? `Restored ${n} ${n===1?'tick':'ticks'}!` : 'Nothing new in that backup.'); render(); }
     else if (d.kind === 'ootq-taner-photos' && Array.isArray(d.photos)){
       let good = 0, bad = 0;
       for (const p of d.photos){
@@ -699,7 +1016,7 @@ async function restore(file){
           const r = await fetch(p.data); if (!r.ok) throw 0; const buf = await r.arrayBuffer(); if (!buf.byteLength) throw 0;
           await idb('photos','readwrite', s => s.put({id:p.id, stepId:String(p.stepId), created:+p.created||now(), buf, type:'image/jpeg'})); good++; } catch(e){ bad++; }
       }
-      toast(good + ' photos restored' + (bad ? ', ' + bad + ' skipped' : '') + '!'); render();
+      photoPack = null; toast(good + (good === 1 ? ' photo' : ' photos') + ' restored' + (bad ? ', ' + bad + ' skipped' : '') + '!'); render();
     } else toast('That file is not a Quest Guide backup.');
   } catch(e){ toast('Could not read that backup file.'); }
 }
@@ -707,19 +1024,21 @@ async function restore(file){
 /* ================= Modals & toast ================= */
 function announce(msg){ const l = $('#live'); if (!l) return; l.textContent = ''; setTimeout(() => l.textContent = msg, 50); }
 let modalReturn = null;
-function modal(html){
-  modalReturn = document.activeElement;
-  $('#layer').innerHTML = `<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="dlgTitle"><div class="card" tabindex="-1" id="dlgCard">${html}</div></div>`;
+function modal(html, cls){
+  if (!$('#layer').innerHTML) modalReturn = document.activeElement;
+  $('#layer').innerHTML = `<div class="overlay ${cls||''}" role="dialog" aria-modal="true" aria-labelledby="dlgTitle"><div class="card" tabindex="-1" id="dlgCard">${html}</div></div>`;
   if (!$('#dlgTitle')){ const h = $('#dlgCard h2') || document.createElement('span'); h.id = 'dlgTitle'; if (!h.parentNode){ h.className='sr'; h.textContent='Picture'; $('#dlgCard').prepend(h);} }
   for (const el of [$('main'), $('#tabs'), $('.top')]) el && el.setAttribute('inert','');
-  const c = $('#dlgCard'); c.scrollTop = 0; c.focus({preventScroll:true});
+  const c = $('#dlgCard'); c.scrollTop = 0; const first = $('#askIn'); (first || c).focus({preventScroll:true});
 }
 function closeModal(){ if (!$('#layer').innerHTML) return; $('#layer').innerHTML = ''; for (const el of [$('main'), $('#tabs'), $('.top')]) el && el.removeAttribute('inert'); if (modalReturn && document.contains(modalReturn)) try { modalReturn.focus(); } catch(e){} modalReturn = null; }
 let toastT = null, toastAt = 0, lastDid = 0;
 function toast(msg, actionHTML){
   const old = $('.toast'); if (old) old.remove();
   const t = document.createElement('div'); t.className = 'toast'; announce(msg); t.innerHTML = `<span>${esc(msg)}</span>${actionHTML||''}`;
-  document.body.appendChild(t); toastAt = now(); clearTimeout(toastT); toastT = setTimeout(() => t.remove(), actionHTML ? 7000 : 3000);
+  document.body.insertBefore(t, $('#main')); toastAt = now(); clearTimeout(toastT);
+  const gone = () => { if (t.contains(document.activeElement)) { toastT = setTimeout(gone, 3000); return; } t.remove(); };
+  toastT = setTimeout(gone, actionHTML ? 10000 : 3000);
 }
 let askResolve = null;
 function ask(msg, okLabel, typeWord){
@@ -740,49 +1059,67 @@ function homeGuide(){
 
 /* ================= Actions ================= */
 document.addEventListener('click', async e => {
+  if (e.target.classList && e.target.classList.contains('overlay')){
+    if (e.target.classList.contains('celebrate')) closeCelebrate();
+    else if (askResolve){ const r = askResolve; askResolve = null; closeModal(); r(false); }
+    else closeModal();
+    return;
+  }
   const b = e.target.closest('[data-act],[data-tab]'); if (!b) return;
   if (b.dataset.tab){ go(b.dataset.tab); return; }
   const act = b.dataset.act, id = b.dataset.id;
   switch (act){
     case 'tab': go(b.dataset.t); break;
-    case 'say': speak(b.dataset.text); break;
+    case 'say': speak(b.dataset.text, {hl: b.dataset.hl ? b.closest('.now') : null}); break;
     case 'did': {
       { const c = currentStep(); if (!c || c.id !== id || now() - lastDid < 800) break; } lastDid = now();
-      stopSpeak(); setTick('step:'+id, true); delete hintState[id]; answerArmed = null; focusNext = '#nowTitle'; render(); window.scrollTo({top:0, behavior:'smooth'});
+      const before = earnedKeys();
+      stopSpeak(); setTick('step:'+id, true); delete hintState[id]; answerArmed = null; focusNext = '#nowTitle'; render(); window.scrollTo({top:0, behavior: smooth()});
       const nx = currentStep();
-      toast('Great job!', `<button class="btn small" data-act="undo" data-id="${id}">${icon('undo')} Undo</button>`);
-      if (S.settings.autoRead && kidMode() && nx) setTimeout(() => speak(`Great job! Next: ${nx.kidTitle}. ${nx.kidSay}`), 300);
+      const fresh = [...earnedKeys()].filter(k => !before.has(k));
+      const after = () => {
+        toast('Great job!', `<button class="btn small" data-act="undo" data-id="${id}">${icon('undo')} Undo</button>`);
+        if (S.settings.autoRead && nx) setTimeout(() => speak(`Great job! Next: ${nx.kidTitle}. ${kidMode() ? nx.kidSay : (nx.detail || nx.kidSay)}`, {queue: true}), 300);
+      };
+      if (fresh.length) celebrate(fresh, after); else after();
       break; }
     case 'undo': if (now() - toastAt < 700) break; setTick('step:'+id, false); $('.toast') && $('.toast').remove(); focusNext = '#nowTitle'; render(); announce('Undone'); break;
-    case 'tick': { const v = !isDone(id); setTick(id, v); b.setAttribute('aria-checked', v); if (tab==='journey' || tab==='collect') { const y = window.scrollY; render(); window.scrollTo(0, y); } break; }
-    case 'cnt': { const max = +b.dataset.max, v = Math.max(0, Math.min(max, getCount(id) + (+b.dataset.d))); setCount(id, v); const y = window.scrollY; render(); window.scrollTo(0, y); announce(v + ' of ' + max); break; }
+    case 'tick': { const before = earnedKeys(); const v = !isDone(id); setTick(id, v); b.setAttribute('aria-checked', v); if (tab==='journey' || tab==='collect') { const y = window.scrollY; render(); window.scrollTo(0, y); if (tab==='journey' && jq) applySearch(); }
+      const fresh = [...earnedKeys()].filter(k => !before.has(k)); if (fresh.length) celebrate(fresh); break; }
+    case 'cnt': { const before = earnedKeys(); const max = +b.dataset.max, v = Math.max(0, Math.min(max, getCount(id) + (+b.dataset.d))); setCount(id, v); const y = window.scrollY; render(); window.scrollTo(0, y); announce(v + ' of ' + max);
+      const fresh = [...earnedKeys()].filter(k => !before.has(k)); if (fresh.length) celebrate(fresh); break; }
     case 'hint': {
       const i = +b.dataset.i, st = STEPS.find(s => s.id === id); if (!st) break;
       const shown = hintState[id] || 0;
-      if (i === 2 && shown === 2 && answerArmed !== id){ answerArmed = id; if (kidMode()) speak('Tap the eye again to see the answer.'); }
+      if (i === 2 && shown === 2 && answerArmed !== id){ answerArmed = id; if (kidMode()) speak('Tap the eye again to see the answer.'); announce('Tap the eye again to see the answer.'); }
       else { answerArmed = null; hintState[id] = Math.max(shown, i+1); if (S.settings.autoRead || kidMode()) speak(st.hints[i]); announce(st.hints[i]); }
       const y = window.scrollY; render(); window.scrollTo(0, y); break; }
     case 'photo': photoFor = id; $('#photoIn').value = ''; $('#photoIn').click(); break;
     case 'viewphoto': viewPhoto(b.dataset.pid); break;
-    case 'delphoto': { const pid = b.dataset.pid, stp = b.dataset.step; closeModal(); if (await ask('Delete this photo?', 'Delete')){ await idb('photos','readwrite', s => s.delete(pid)); fillPhotos(stp); } break; }
-    case 'delphoto_old': if (false){ await idb('photos','readwrite', s => s.delete(b.dataset.pid)); closeModal(); fillPhotos(b.dataset.step); } break;
+    case 'delphoto': { const pid = b.dataset.pid, stp = b.dataset.step; closeModal(); if (await ask('Delete this photo?', 'Delete')){ await idb('photos','readwrite', s => s.delete(pid)); photoPack = null; modalReturn = null; fillPhotos(stp); toast('Photo deleted.'); } break; }
     case 'close': closeModal(); break;
     case 'askno': { const r = askResolve; askResolve = null; closeModal(); r && r(false); break; }
     case 'askyes': { const w = b.dataset.w; if (w && ($('#askIn').value||'').trim().toUpperCase() !== w){ toast('Type ' + w + ' first.'); break; } const r = askResolve; askResolve = null; closeModal(); r && r(true); break; }
-    case 'gate': { const v = +($('#gateIn').value||'').trim(); if (parentGate && v === parentGate.a*parentGate.b){ parentGate = null; setSetting('mode','parent'); render(); } else { toast('Not quite. Ask a grown-up!'); } break; }
-    case 'kid': setSetting('mode','kid'); tab = 'now'; render(); break;
-    case 'jump': { const el = document.getElementById(b.dataset.to); if (el) el.scrollIntoView({behavior:'smooth'}); break; }
+    case 'gate': { const v = +($('#gateIn').value||'').trim(); if (parentGate && v === parentGate.a*parentGate.b){ parentGate = null; setSetting('mode','parent'); focusNext = '#main h2.sec'; render(); announce('Grown-up mode is on'); } else { toast('Not quite. Ask a grown-up!'); } break; }
+    case 'kid': setSetting('mode','kid'); tab = 'now'; focusNext = '#nowTitle'; render(); window.scrollTo(0,0); announce('Kid mode is on'); break;
+    case 'jump': { const el = document.getElementById(b.dataset.to); if (el){ el.scrollIntoView({behavior: smooth()}); el.focus({preventScroll:true}); } break; }
     case 'area': showArea(id); break;
+    case 'jclear': { jq = ''; const i = $('#jsearch'); if (i){ i.value = ''; i.focus(); } applySearch(); render(); const j = $('#jsearch'); j && j.focus(); break; }
+    case 'sticker': stickerInfo(b.dataset.k); break;
+    case 'yay': closeCelebrate(); break;
+    case 'timer': startTimer(+b.dataset.m); break;
+    case 'timerstop': stopTimer(); toast('Timer stopped.'); render(); break;
+    case 'timerok': closeModal(); break;
     case 'upto': { const ci = +$('#chapSel').value; const c = CHAPTERS[ci]; if (!c) break; if (!(await ask(`Tick every story step up to the end of "${c.name}"?`, 'Tick them'))) break; const last = STEPS.indexOf(c.steps[c.steps.length-1]); STEPS.forEach((s, i) => { if (i <= last && !s.optional && !isDone('step:'+s.id)) S.ticks['step:'+s.id] = {v:true, t:now()}; }); save(); toast('Done!'); render(); break; }
     case 'backup': await backup(); break;
     case 'backupphotos': await backupPhotos(); break;
     case 'restore': $('#restoreIn').value=''; $('#restoreIn').click(); break;
-    case 'nudgeoff': S.backupNudge[b.dataset.k] = {v:true, t:now()}; save(); render(); break;
+    case 'nudgeoff': S.backupNudge[b.dataset.k] = {v:true, t:now()}; save(); focusNext = '#nowTitle'; render(); break;
     case 'homeguide': homeGuide(); break;
     case 'reloadvoices': render(); break;
     case 'update': doUpdate(); break;
     case 'reset': {
-      if (await ask("This removes ALL of Taner's ticks on this device. Make a backup first!", 'Start over', 'RESET')){ const t = now(); for (const k of Object.keys(S.ticks)) S.ticks[k] = {v:false, t}; for (const k of Object.keys(S.counts)) S.counts[k] = {v:0, t}; S.updated = t; localStorage.setItem(LS_KEY, JSON.stringify(S)); save(); toast('Started over.'); render(); }
+      if (await ask("This removes ALL of Taner's ticks on this device. Make a backup first!", 'Start over', 'RESET')){ const t = now(); for (const k of Object.keys(S.ticks)) S.ticks[k] = {v:false, t}; for (const k of Object.keys(S.counts)) S.counts[k] = {v:0, t}; S.updated = t; save(); toast('Started over.'); render(); }
       break; }
   }
 });
@@ -793,8 +1130,8 @@ document.addEventListener('change', e => {
   if (t.id === 'photoIn' && t.files[0] && photoFor) addPhoto(t.files[0], photoFor);
   if (t.id === 'restoreIn' && t.files[0]) restore(t.files[0]);
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape'){ if (askResolve){ const r = askResolve; askResolve = null; closeModal(); r(false); } else closeModal(); } if (e.key === 'Enter' && e.target && e.target.id === 'gateIn'){ e.preventDefault(); const g = document.querySelector('[data-act=gate]'); g && g.click(); } });
-window.addEventListener('storage', e => { if (e.key === LS_KEY && e.newValue){ try { S = merge(S, JSON.parse(e.newValue)); const y = window.scrollY; render(); window.scrollTo(0, y); } catch(_){} } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape'){ if ($('.overlay.celebrate')) closeCelebrate(); else if (askResolve){ const r = askResolve; askResolve = null; closeModal(); r(false); } else closeModal(); } if (e.key === 'Enter' && e.target && e.target.id === 'gateIn'){ e.preventDefault(); const g = document.querySelector('[data-act=gate]'); g && g.click(); } });
+window.addEventListener('storage', e => { if (e.key === TKEY){ renderTimerChip(); applyWake(); } if (e.key === LS_KEY && e.newValue){ try { S = merge(S, repairClock(JSON.parse(e.newValue))); const y = window.scrollY; render(); window.scrollTo(0, y); } catch(_){} } });
 
 /* ================= Updates (service worker) ================= */
 let updateReady = false, swReg = null;
@@ -811,13 +1148,15 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (askedUpdate && !reloaded){ reloaded = true; location.reload(); } });
   navigator.serviceWorker.register('./sw.js', {updateViaCache:'none'}).then(watchUpdates).catch(()=>{});
 }
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible'){ if (swReg) swReg.update().catch(()=>{}); applyWake(); } else stopSpeak(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible'){ if (swReg) swReg.update().catch(()=>{}); applyWake(); try { actx && actx.state === 'suspended' && actx.resume(); } catch(e){} checkTimer(); } else stopSpeak(); });
+// After a reload, the first tap anywhere wakes the sound up again for the timer chime.
+document.addEventListener('pointerdown', () => { if (timerGet() && (!actx || actx.state !== 'running')) unlockAudio(); }, true);
 
 /* ================= Start ================= */
 (async function start(){
   await load();
   render();
-  applyWake();
+  applyWake(); checkTimer();
   if (isIOS && !isStandalone() && !S.homeSeen) homeGuide();
 })();
 </script>
