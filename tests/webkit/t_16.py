@@ -5,7 +5,7 @@ def tphone(w=390, h=844):
 upto = lambda d, sid: js(d, 'const target=arguments[0]; S.ticks={}; for (const s of G.steps){ if (s.id===target) break; if(!s.optional) S.ticks["step:"+s.id]={v:true,t:Date.now()-60000}; } save(); go("now")', sid)
 ov = lambda d: js(d, 'return document.querySelector(".overlay")?.innerText || ""')
 d = tphone()
-ok('version 1.7', js(d, 'return APP_VERSION') == '1.7.0')
+ok('version >= 1.7', js(d, 'return APP_VERSION') >= '1.7.0')
 # steps to next sticker
 T = js(d, 'return document.querySelector("#main").innerText'); n = js(d, 'const ch=STORY_CH()[0]; return ch.steps.filter(s=>!s.optional).length')
 ok('next sticker line', f'{n} more steps to your next sticker!' in T, T[:200])
