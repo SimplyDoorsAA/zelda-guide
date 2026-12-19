@@ -209,7 +209,32 @@ body.night .gic svg, body.night .pick svg, body.night #dlgTitle svg{filter:drop-
 .swatch.sm{width:46px;height:46px}.swatch.sm svg{width:22px;height:22px}
 .gamegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .gamebtn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;min-height:130px;border-radius:18px;border:3px solid var(--line);background:var(--card);color:var(--ink);text-align:center}
-.gamebtn .gic{width:54px;height:54px}.gamebtn b{font-size:1.1em}.gamebtn small{color:var(--muted)}.gamebtn.off{border-style:dashed}.gamebtn.off .gic{opacity:.6}
+.gamebtn .gic{width:54px;height:54px}.gamebtn b{font-size:1.1em}.gamebtn small{color:var(--muted)}.gamebtn.off{border-style:dashed}
+.gamebtn .medal,.lvlbtn .medal{display:block;font-weight:800;color:#8a5a00;margin-top:2px}
+body.night .gamebtn .medal,body.night .lvlbtn .medal{color:#ffd54f}
+.lvltag{font-size:.55em;vertical-align:middle;background:var(--chip);border-radius:999px;padding:3px 10px;color:var(--muted)}
+.tic svg{width:30px;height:30px;vertical-align:middle}
+.lvlgrid{display:grid;gap:10px}
+.lvlbtn{display:block;width:100%;min-height:64px;text-align:left;padding:10px 16px;border-radius:16px;border:3px solid transparent;background:var(--chip);color:var(--ink);font:inherit}
+.lvlbtn b{font-size:1.2em;display:block}.lvlbtn small{color:var(--muted)}
+.lvl-easy{border-color:#7cb342}.lvl-hard{border-color:#f9a825}.lvl-hero{border-color:#c62828}
+.bossbars{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.hearts{font-size:1.6em;letter-spacing:2px;color:#c7cdd1}.hearts .on{color:#e53935}
+.hpwrap{flex:1;max-width:220px;text-align:right}.hpwrap small{font-weight:800;color:var(--muted)}
+.hpbar{display:block;height:14px;border-radius:7px;background:#d7dde1;overflow:hidden;border:2px solid #4e5b66}.hpbar span{display:block;height:100%;background:#7e57c2;transition:width .3s}
+.bossstage{display:flex;justify-content:center}.bossart{width:min(240px,60vw);height:auto}
+.ph-windup .bossart{animation:bshake .18s infinite alternate}.ph-hit .bossart,.ph-hurt .bossart{animation:bflash .3s 2}
+@keyframes bshake{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
+@keyframes bflash{50%{opacity:.4}}
+@media (prefers-reduced-motion:reduce){.ph-windup .bossart,.ph-hit .bossart,.ph-hurt .bossart{animation:none}}
+.bosspad{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.bbtn{min-height:84px;border-radius:20px;border:0;font:inherit;font-size:1.15em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff}
+.bbtn svg{width:40px;height:40px}.bshield{background:#1f6fb2}.bsword{background:#b45309}
+.roomgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.roombtn{min-height:72px;border-radius:16px;border:3px solid #a1887f;background:var(--chip);color:var(--ink);font:inherit;font-size:1.4em;display:flex;align-items:center;justify-content:center;gap:6px}
+.roombtn svg{width:26px;height:26px}.roombtn.done{border-color:#7cb342}.roombtn.locked{opacity:.6;border-style:dashed}
+.pushmap{display:block;width:100%;max-width:360px;margin:6px auto;max-height:min(300px,calc(100vh - 400px));max-height:min(300px,calc(100dvh - 400px));min-height:120px}
+@media (orientation:landscape) and (max-height:520px){.dashbox .pushmap{max-height:calc(100dvh - 140px);margin:0}}.gamebtn.off .gic{opacity:.6}
 .scbtn.lit{background:#fff3cf;box-shadow:0 0 0 4px var(--gold);transform:scale(1.08)}
 @media (prefers-reduced-motion:reduce){.scbtn.lit{transform:none}}
 .pn .dot{display:block;width:18px;height:18px;border-radius:50%;background:#c9d1d6}.pn.ok .dot{background:var(--green)}
@@ -406,7 +431,7 @@ const LS_KEY = lsKeyOf(PLAYER), IDB_KEY = idbKeyOf(PLAYER);
 const his = () => PLAYER === 'taner' ? 'his' : NAME + "'s";      // Taner's texts stay as they were
 const He = () => PLAYER === 'taner' ? 'He' : NAME;
 const G = window.GUIDE || {steps:[],collect:{},tips:[],changes:[],maps:[],areas:{}};
-const APP_VERSION = '2.1.0';
+const APP_VERSION = '2.2.0';
 
 /* ================= Icons (original shapes) ================= */
 const IC = {
@@ -465,13 +490,13 @@ const isStandalone = () => window.matchMedia('(display-mode: standalone)').match
 
 /* ================= Storage ================= */
 function defaultState(){
-  return {schema:1, updated:0, knownIds:[], ticks:{}, counts:{}, settings:{mode:'kid', voice:'', big:false, autoRead:false, wake:false, t:0}, lastBackup:0, homeSeen:0, backupNudge:{}};
+  return {schema:1, updated:0, knownIds:[], ticks:{}, counts:{}, settings:{mode:'kid', voice:'', big:false, autoRead:false, wake:false, t:0}, lastBackup:0, homeSeen:0, backupNudge:{}, games:{}};
 }
 // Merge two saved copies: for every item the most recent change wins. Nothing is ever dropped.
 function merge(a, b){
   a = a || {}; b = b || {};
   const out = defaultState();
-  for (const k of ['ticks','counts','backupNudge']){
+  for (const k of ['ticks','counts','backupNudge','games']){
     const ka = a[k] || {}, kb = b[k] || {};
     // Any entry with a real time stamp is kept, even one "from the future" (iPad clock set back). Never drop progress.
     const okv = v => v && typeof v === 'object' && Number.isFinite(v.t);
@@ -1778,8 +1803,10 @@ function gamesHTML(){
   const n = Math.min(quizPool().length, quizPool().filter(quizAskable).length + 2);
   return `<h2 class="sec" id="games" tabindex="-1">${icon('star').replace('<svg','<svg style="color:var(--gold)"')} Games</h2>
     <div class="card gamegrid">
-      <button class="gamebtn" data-act="echo"><span class="gic">${icon('song')}</span><b>Ocarina echo</b><small>Listen, then copy the tune</small></button>
-      <button class="gamebtn" data-act="dash"><span class="gic">${icon('key')}</span><b>Dungeon dash</b><small>Find the key, then the door</small></button>
+      <button class="gamebtn" data-act="gpick" data-g="echo"><span class="gic">${icon('song')}</span><b>Ocarina echo</b><small>Listen, then copy the tune</small>${medalLine('echo')}</button>
+      <button class="gamebtn" data-act="gpick" data-g="dash"><span class="gic">${icon('key')}</span><b>Dungeon dash</b><small>Find the key, then the door</small>${medalLine('dash')}</button>
+      <button class="gamebtn" data-act="gpick" data-g="boss"><span class="gic">${BOSS_ICON}</span><b>Boss battle</b><small>Block, then strike!</small>${medalLine('boss')}</button>
+      <button class="gamebtn" data-act="push"><span class="gic">${BLOCK_ICON}</span><b>Temple puzzle</b><small>Push blocks onto the switches</small>${medalLine('push')}</button>
       ${n >= 3 ? `<button class="gamebtn" data-act="quiz"><span class="gic">${icon('bag')}</span><b>Item quiz</b><small>Pick the right thing</small></button>`
         : `<div class="gamebtn off"><span class="gic">${icon('bag')}</span><b>Item quiz</b><small>Find ${3 - n} more ${3 - n === 1 ? 'thing' : 'things'} to play</small></div>`}
     </div>`;
@@ -1788,22 +1815,24 @@ function gamesHTML(){
 /* ----- Ocarina echo: copy longer and longer tunes ----- */
 let echo = null;
 const ECHO_ROUNDS = 6;
-function echoStart(){ unlockAudio(); stopTones(); echo = {round: 1, seq: [], i: 0, miss: 0, msg: '', busy: true}; echoNewRound(); }
-function echoNewRound(){ const e = echo, codes = Object.keys(NOTE_BTN); while (e.seq.length < e.round + 1) e.seq.push(codes[Math.floor(Math.random() * codes.length)]); e.i = 0; e.msg = 'Listen…'; e.busy = true; echoModal('[data-act=elisten]'); pracTimers.push(setTimeout(() => { if (echo === e) echoPlay(); }, 500)); }
+const ECHO_CFG = {easy: {start: 2, gap: 0.55, lit: true}, hard: {start: 3, gap: 0.45, lit: true}, hero: {start: 4, gap: 0.42, lit: false}};
+function echoStart(lvl){ unlockAudio(); stopTones(); echo = {lvl: ECHO_CFG[lvl] ? lvl : 'easy', round: 1, seq: [], i: 0, miss: 0, msg: '', busy: true}; echoNewRound(); }
+function echoNewRound(){ const e = echo, codes = Object.keys(NOTE_BTN); while (e.seq.length < e.round + ECHO_CFG[e.lvl].start - 1) e.seq.push(codes[Math.floor(Math.random() * codes.length)]); e.i = 0; e.msg = 'Listen…'; e.busy = true; echoModal('[data-act=elisten]'); pracTimers.push(setTimeout(() => { if (echo === e) echoPlay(); }, 500)); }
 function echoPlay(){
   if (!echo) return; stopTones(); echo.busy = true; echo.i = 0; echo.msg = 'Listen…'; const pm = $('#echoMsg'); if (pm) pm.textContent = echo.msg; document.querySelectorAll('.pnotes .pn.ok').forEach(x => x.classList.remove('ok'));
-  echo.seq.forEach((c, k) => { tone(c, k * 0.55, 0.45); pracTimers.push(setTimeout(() => { const el = document.querySelector(`.scpad [data-n="${c}"]`); if (el){ el.classList.add('lit'); setTimeout(() => el.classList.remove('lit'), 430); } }, k * 550)); });
-  pracTimers.push(setTimeout(() => { if (echo && echo.msg === 'Listen…'){ echo.busy = false; echo.msg = 'Your turn! Copy the tune.'; const p = $('#echoMsg'); if (p) p.textContent = echo.msg; announce(echo.msg); } }, echo.seq.length * 550 + 100));
+  const cf = ECHO_CFG[echo.lvl], gap = cf.gap, lit = cf.lit || S.settings.sounds === false;
+  echo.seq.forEach((c, k) => { tone(c, k * gap, gap - 0.08); if (lit) pracTimers.push(setTimeout(() => { const el = document.querySelector(`.scpad [data-n="${c}"]`); if (el){ el.classList.add('lit'); setTimeout(() => el.classList.remove('lit'), gap * 1000 - 100); } }, k * gap * 1000)); });
+  pracTimers.push(setTimeout(() => { if (echo && echo.msg === 'Listen…'){ echo.busy = false; echo.msg = 'Your turn! Copy the tune.'; const p = $('#echoMsg'); if (p) p.textContent = echo.msg; announce(echo.msg); } }, echo.seq.length * gap * 1000 + 100));
 }
 function echoModal(keepFocus){
   const e = echo, done = e.round > ECHO_ROUNDS, stars = e.miss <= 1 ? 3 : e.miss <= 4 ? 2 : 1;
-  remodal(`<h2 id="dlgTitle" style="margin-top:0">${icon('song').replace('<svg','<svg style="width:30px;height:30px;vertical-align:middle"')} Ocarina echo</h2>
-    ${done ? `<div style="text-align:center">${starsHTML(stars)}<p class="say">You copied all ${ECHO_ROUNDS} tunes!</p></div>`
-      : `<p style="margin:0;color:var(--muted);font-weight:700;text-align:center">Tune ${e.round} of ${ECHO_ROUNDS} · ${e.seq.length} notes</p>${S.settings.sounds === false ? '<p style="margin:4px 0 0;text-align:center">Sounds are off, so watch the buttons light up.</p>' : ''}
+  remodal(`<h2 id="dlgTitle" style="margin-top:0">${icon('song').replace('<svg','<svg style="width:30px;height:30px;vertical-align:middle"')} Ocarina echo <span class="lvltag">${LEVEL_NAMES[e.lvl]}</span></h2>
+    ${done ? `<div style="text-align:center">${starsHTML(stars)}<p class="say">You copied all ${ECHO_ROUNDS} tunes!${e.best ? ' New best!' : ''}</p></div>`
+      : `<p style="margin:0;color:var(--muted);font-weight:700;text-align:center">Tune ${e.round} of ${ECHO_ROUNDS} · ${e.seq.length} notes</p>${S.settings.sounds === false ? '<p style="margin:4px 0 0;text-align:center">Sounds are off, so watch the buttons light up.</p>' : !ECHO_CFG[e.lvl].lit ? '<p style="margin:4px 0 0;text-align:center">Hero level: no lights. Listen with your ears!</p>' : ''}
          <div class="pnotes" aria-hidden="true">${e.seq.map((c, k) => `<span class="pn ${k < e.i ? 'ok' : ''}"><span class="dot"></span></span>`).join('')}</div>
          <p class="say" id="echoMsg" style="text-align:center;margin:6px 0">${esc(e.msg)}</p>`}
     ${done ? '' : `<div class="scpad">${['L','R','A','Y','X'].map(b => `<button class="scbtn" data-act="enote" data-n="${BTN_NOTE[b]}" aria-label="${b} button">${noteSVG(BTN_NOTE[b], 60)}</button>`).join('')}</div>`}
-    <div class="row prow">${done ? `<button class="btn gold" data-act="echo">${icon('undo')} Play again</button>` : `<button class="btn" data-act="elisten">${icon('speaker')} Listen again</button>`}<button class="btn" data-act="close">${icon('x')} Close</button></div>`, keepFocus);
+    <div class="row prow">${done ? `<button class="btn gold" data-act="gpick" data-g="echo">${icon('undo')} Play again</button>` : `<button class="btn" data-act="elisten">${icon('speaker')} Listen again</button>`}<button class="btn" data-act="close">${icon('x')} Close</button></div>`, keepFocus);
 }
 function echoNote(code){
   const e = echo; if (!e || e.round > ECHO_ROUNDS) return;
@@ -1813,7 +1842,7 @@ function echoNote(code){
     e.i++;
     if (e.i >= e.seq.length){
       e.round++;
-      if (e.round > ECHO_ROUNDS){ echoModal('[data-act=echo]'); setTimeout(chimeIfOn, 400); const s = e.miss <= 1 ? 3 : e.miss <= 4 ? 2 : 1; const m = `You did it! ${s} ${s === 1 ? 'star' : 'stars'}!`; speak(m); announce(m); return; }
+      if (e.round > ECHO_ROUNDS){ const s = e.miss <= 1 ? 3 : e.miss <= 4 ? 2 : 1; e.best = setBest('echo:' + e.lvl, s); echoModal('[data-act=gpick]'); setTimeout(chimeIfOn, 400); const m = `You did it! ${s} ${s === 1 ? 'star' : 'stars'}!`; speak(m); announce(m); return; }
       const codes = Object.keys(NOTE_BTN); e.seq.push(codes[Math.floor(Math.random() * codes.length)]); e.i = 0;
       e.busy = true; e.msg = 'Great! Now a longer one.'; announce(e.msg); echoModal(`[data-act=enote][data-n="${code}"]`); speakThen(e.msg, () => { if (echo === e){ e.msg = 'Listen…'; echoModal(`[data-act=enote][data-n="${code}"]`); echoPlay(); } }, 1400); return;
     }
@@ -1828,10 +1857,20 @@ const MAZES = [
   ['#########', '#S..#...#', '##.##.#.#', '#..#..#.#', '#.##.##.#', '#....#..#', '####.#.##', '#K...#.D#', '#########'],
   ['###########', '#S#.....#K#', '#.#.###.#.#', '#...#...#.#', '###.#.###.#', '#...#.....#', '#.###.#.###', '#.#...#...#', '#.#.#####.#', '#...#....D#', '###########'],
 ];
+const BIG_MAZES = [
+  ["#############", "#S..#.......#", "###.#####.#.#", "#.#.....#.#.#", "#.#####.#.#.#", "#....D#.#K#.#", "#..####.###.#", "#...#...#...#", "#.#.#.###.#.#", "#...#...#.#.#", "#.#.###.#...#", "#.#.......#.#", "#############"],
+  ["#############", "#S#.....#...#", "#.##..#.###.#", "#....D#.....#", "###########.#", "#K#.......#.#", "#.#.###.#.#.#", "#.#...#...#.#", "#.###.#.#.#.#", "#...#...#.#.#", "#.#.#.#.###.#", "#.#...#.....#", "#############"],
+  ["#############", "#S#.........#", "#.#.#######.#", "#.#.#.......#", "#.#.#.#######", "#...#.#.....#", "#####.#.###.#", "#.....#.#...#", "#.#####.#.###", "#...#...#...#", "###.#.#####.#", "#D....#K....#", "#############"],
+];
+const DASH_SETS = {easy: MAZES, hard: BIG_MAZES, hero: BIG_MAZES};
+const clock = sec => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
 let dash = null;
-function dashStart(level){
-  const m = MAZES[level], at = c => { for (let r = 0; r < m.length; r++){ const x = m[r].indexOf(c); if (x >= 0) return [r, x]; } };
-  dash = {level, m, pos: at('S'), key: at('K'), door: at('D'), hasKey: false, moves: 0, msg: level === 0 ? 'Find the key, then go to the door!' : `Level ${level + 1}! Find the key, then the door.`, won: false};
+function dashStart(level, lvl, t0){
+  lvl = DASH_SETS[lvl] ? lvl : (dash && dash.lvl) || 'easy';
+  if (dash && dash.tick) clearInterval(dash.tick);
+  const m = DASH_SETS[lvl][level], at = c => { for (let r = 0; r < m.length; r++){ const x = m[r].indexOf(c); if (x >= 0) return [r, x]; } };
+  dash = {lvl, level, m, pos: at('S'), key: at('K'), door: at('D'), hasKey: false, moves: 0, msg: level === 0 ? (lvl === 'hero' ? "It's dark in here! Find the key, then the door. Go fast!" : 'Find the key, then go to the door!') : `Level ${level + 1}! Find the key, then the door.`, won: false, t0: t0 || Date.now()};
+  if (lvl === 'hero'){ const d = dash; d.tick = setInterval(() => { if (dash !== d || d.won){ clearInterval(d.tick); return; } const el = $('#dashTime'); if (el) el.textContent = 'Time ' + clock((Date.now() - d.t0) / 1000); }, 1000); }
   dashModal(); speak(dash.msg);
 }
 function dashOpen(){ const d = dash; return ['up', 'down', 'left', 'right'].filter(k => { const [a, b] = {up: [-1, 0], down: [1, 0], left: [0, -1], right: [0, 1]}[k]; return d.m[d.pos[0] + a][d.pos[1] + b] !== '#'; }); }
@@ -1846,16 +1885,17 @@ function dashSVG(){
   const put = ([r, x], svg) => `<g transform="translate(${x * c} ${r * c}) scale(${c / 64})">${svg}</g>`;
   if (!d.hasKey) g += put(d.key, IC.key);
   g += put(d.door, d.hasKey ? IC.door.replace('#795548', '#8bc34a') : IC.door);
+  if (d.lvl === 'hero') for (let r = 0; r < n; r++) for (let x = 0; x < m[r].length; x++) if (Math.max(Math.abs(r - d.pos[0]), Math.abs(x - d.pos[1])) > 2) g += `<rect x="${x * c}" y="${r * c}" width="${c + .3}" height="${c + .3}" fill="#141d24"/>`;
   g += `<g transform="translate(${d.pos[1] * c} ${d.pos[0] * c})">${heroSVG(heroOf(), c, true).replace(/width="[^"]*" height="[^"]*"/, `width="${c}" height="${c}"`)}</g>`;
   return `<svg viewBox="0 0 ${m[0].length * c} ${n * c}" class="dashmap" role="img" aria-label="Maze, level ${d.level + 1}. You can go ${dashOpen().join(', ')}. ${d.hasKey ? 'You have the key. Find the door.' : 'Find the key.'}">${g}</svg>`;
 }
 function dashModal(keepFocus){
   const d = dash;
-  remodal(`<h2 id="dlgTitle" style="margin-top:0">${icon('key').replace('<svg','<svg style="width:30px;height:30px;vertical-align:middle"')} Dungeon dash</h2>
-    <p style="margin:0;color:var(--muted);font-weight:700;text-align:center">Level ${d.level + 1} of ${MAZES.length}${d.hasKey ? ' · You have the key!' : ''}</p>
+  remodal(`<h2 id="dlgTitle" style="margin-top:0">${icon('key').replace('<svg','<svg style="width:30px;height:30px;vertical-align:middle"')} Dungeon dash <span class="lvltag">${LEVEL_NAMES[d.lvl]}</span></h2>
+    <p style="margin:0;color:var(--muted);font-weight:700;text-align:center">Level ${d.level + 1} of ${DASH_SETS[d.lvl].length}${d.hasKey ? ' · You have the key!' : ''}${d.lvl === 'hero' ? ` · <span id="dashTime">Time ${clock(((d.won ? d.t1 : Date.now()) - d.t0) / 1000)}</span>` : ''}</p>
     <div class="dashbox">${dashSVG()}<div class="dashside">
     <p class="say" style="text-align:center;margin:6px 0">${esc(d.msg)}</p>
-    ${d.won ? `<div class="row">${d.level + 1 < MAZES.length ? `<button class="btn gold" data-act="dashnext">${icon('star')} Next level</button>` : `<button class="btn gold" data-act="dash">${icon('undo')} Play again</button>`}</div>`
+    ${d.won ? `<div class="row">${d.level + 1 < DASH_SETS[d.lvl].length ? `<button class="btn gold" data-act="dashnext">${icon('star')} Next level</button>` : `<button class="btn gold" data-act="gpick" data-g="dash">${icon('undo')} Play again</button>`}</div>`
       : `<div class="dpad" role="group" aria-label="Move">${[['up', '▲', 'Up'], ['left', '◀', 'Left'], ['right', '▶', 'Right'], ['down', '▼', 'Down']].map(([k, s, l]) => `<button class="dbtn d-${k}" data-act="move" data-d="${k}" aria-label="${l}">${s}</button>`).join('')}</div>`}</div></div>
     <div class="row prow"><button class="btn" data-act="close">${icon('x')} Close</button></div>`, keepFocus);
 }
@@ -1869,12 +1909,201 @@ function dashMove(dir){
   if (!d.hasKey && r === d.key[0] && c === d.key[1]){ d.hasKey = true; d.msg = 'You got the key! Now find the door.'; chimeIfOn(); speak(d.msg); }
   else if (r === d.door[0] && c === d.door[1]){
     if (!d.hasKey){ d.msg = 'The door is locked. Find the key first!'; speak(d.msg); }
-    else { d.won = true; d.msg = d.level + 1 < MAZES.length ? 'You opened the door! Level done!' : 'You beat every maze! Amazing!'; chimeIfOn(); speak(d.msg); dashModal(d.level + 1 < MAZES.length ? '[data-act=dashnext]' : '[data-act=dash]'); return; }
+    else { d.won = true; d.t1 = Date.now(); const last = d.level + 1 >= DASH_SETS[d.lvl].length;
+      if (!last) d.msg = 'You opened the door! Level done!';
+      else if (d.lvl === 'hero'){ const sec = Math.max(1, Math.round((d.t1 - d.t0) / 1000)); const nb = setBest('dash:hero', sec, true); d.msg = `You escaped the dark mazes in ${clock(sec)}!${nb ? ' New best time!' : ''}`; clearInterval(d.tick); }
+      else { setBest('dash:' + d.lvl, 1); d.msg = 'You beat every maze! Amazing!'; }
+      chimeIfOn(); speak(d.msg); announce(d.msg); dashModal(last ? '[data-act=gpick]' : '[data-act=dashnext]'); return; }
   }
   announce(d.msg || ('You can go ' + dashOpen().join(', ') + '.'));
   dashModal(`[data-act=move][data-d="${dir}"]`);
 }
-document.addEventListener('keydown', e => { if (!dash || dash.won || !$('.dashmap')) return; const k = {ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right'}[e.key]; if (!k) return; e.preventDefault(); dashMove(k); });
+document.addEventListener('keydown', e => {
+  const k = {ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right'}[e.key]; if (!k) return;
+  if (dash && !dash.won && $('.dashmap')){ e.preventDefault(); dashMove(k); }
+  else if (push && !push.won && $('.pushmap')){ e.preventDefault(); pushMove(k); }
+  else if (boss && $('.bossstage') && (k === 'left' || k === 'right')){ e.preventDefault(); bossAct(k === 'left' ? 'shield' : 'sword'); }
+});
+
+/* ----- Shared: levels, best scores and medals (saved per player in S.games) ----- */
+const LEVEL_NAMES = {easy: 'Easy', hard: 'Hard', hero: 'Hero'};
+const GAME_KEYS = ['echo:easy', 'echo:hard', 'echo:hero', 'dash:easy', 'dash:hard', 'dash:hero', 'boss:easy', 'boss:hard', 'boss:hero', 'push:rooms'];
+const GAME_LOW = ['dash:hero']; // a best time: lower wins
+function gameBest(k){ const v = (S.games || {})[k]; return v && Number.isFinite(+v.v) && +v.v > 0 ? +v.v : null; }
+let gamesDirty = false;
+function setBest(k, v, low){ const old = gameBest(k); if (old !== null && (low ? v >= old : v <= old)) return false; if (!S.games || typeof S.games !== 'object' || Array.isArray(S.games)) S.games = {}; S.games[k] = {v, t: now()}; save(); gamesDirty = true; return true; }
+function medalHTML(k){
+  const v = gameBest(k); if (v === null) return '';
+  if (k === 'dash:hero') return `${clock(v)}`;
+  if (k.startsWith('dash:')) return `<span aria-hidden="true">✓</span><span class="sr">done</span>`;
+  if (k === 'push:rooms') return `${v} of ${ROOMS.length}`;
+  return `<span aria-hidden="true">${'★'.repeat(v)}${'☆'.repeat(3 - v)}</span><span class="sr">${v} ${v === 1 ? 'star' : 'stars'}</span>`;
+}
+function medalLine(g){
+  if (g === 'push'){ const v = gameBest('push:rooms'); return v ? `<small class="medal">${v} of ${ROOMS.length} rooms done</small>` : ''; }
+  const parts = ['easy', 'hard', 'hero'].filter(l => gameBest(g + ':' + l) !== null).map(l => `${LEVEL_NAMES[l]} ${medalHTML(g + ':' + l)}`);
+  return parts.length ? `<small class="medal">${parts.join(' · ')}</small>` : '';
+}
+const ticon = svg => `<span class="tic" aria-hidden="true">${svg}</span>`;
+const GAME_NAMES = {echo: 'Ocarina echo', dash: 'Dungeon dash', boss: 'Boss battle'};
+const PICK_TIPS = {
+  echo: {easy: 'Short tunes. The buttons light up.', hard: 'Longer, faster tunes.', hero: 'No lights! Listen with your ears.'},
+  dash: {easy: '3 small mazes.', hard: '3 big mazes.', hero: 'Big mazes in the dark. Beat the clock!'},
+  boss: {easy: 'A slow rock troll. 3 hits to win.', hard: 'Faster! 5 hits to win.', hero: 'Super fast! 7 hits to win.'},
+};
+function pickModal(g){
+  const ic = {echo: icon('song'), dash: icon('key'), boss: BOSS_ICON}[g];
+  remodal(`<h2 id="dlgTitle" style="margin-top:0">${ticon(ic)} ${GAME_NAMES[g]}</h2>
+    <p class="say" style="margin:0 0 8px">How hard?</p>
+    <div class="lvlgrid">${['easy', 'hard', 'hero'].map(l => `<button class="lvlbtn lvl-${l}" data-act="gstart" data-g="${g}" data-l="${l}"><b>${LEVEL_NAMES[l]}</b><small>${PICK_TIPS[g][l]}</small>${gameBest(g + ':' + l) !== null ? `<small class="medal">Best: ${medalHTML(g + ':' + l)}</small>` : ''}</button>`).join('')}</div>
+    <div class="row prow"><button class="btn" data-act="close">${icon('x')} Close</button></div>`, '[data-act=gstart][data-l=easy]');
+}
+
+/* ----- Boss battle: block when Grumble swings, strike when he is dizzy. Grumble is our own made-up rock troll. ----- */
+const BOSS_ICON = `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 58 Q6 26 24 16 Q32 10 40 16 Q58 26 54 58 Z" fill="#8d9aa5" stroke="#4e5b66" stroke-width="3"/><path d="M24 16 Q32 9 40 16 Q36 20 32 17 Q28 20 24 16Z" fill="#7cb342"/><circle cx="25" cy="34" r="5" fill="#fff"/><circle cx="39" cy="34" r="5" fill="#fff"/><circle cx="26" cy="35" r="2.4" fill="#1e2a33"/><circle cx="38" cy="35" r="2.4" fill="#1e2a33"/><path d="M19 27 l10 4 M45 27 l-10 4" stroke="#37414a" stroke-width="3" stroke-linecap="round"/><path d="M24 47 Q32 43 40 47" fill="none" stroke="#37414a" stroke-width="3" stroke-linecap="round"/></svg>`;
+function bossSVG(ph){
+  const up = ph === 'windup', dizzy = ph === 'open', ko = ph === 'won', body = up ? '#a3685d' : '#8d9aa5', edge = up ? '#6d3a31' : '#4e5b66';
+  const arms = up ? `<ellipse cx="44" cy="44" rx="13" ry="16" fill="${body}" stroke="${edge}" stroke-width="3"/><ellipse cx="156" cy="44" rx="13" ry="16" fill="${body}" stroke="${edge}" stroke-width="3"/><path d="M52 58 L64 78 M148 58 L136 78" stroke="${edge}" stroke-width="10" stroke-linecap="round"/>`
+    : `<ellipse cx="34" cy="112" rx="14" ry="17" fill="${body}" stroke="${edge}" stroke-width="3"/><ellipse cx="166" cy="112" rx="14" ry="17" fill="${body}" stroke="${edge}" stroke-width="3"/>`;
+  const eyes = ko ? `<path d="M72 78 l14 14 M86 78 l-14 14 M114 78 l14 14 M128 78 l-14 14" stroke="#37414a" stroke-width="4" stroke-linecap="round"/>`
+    : dizzy ? `<circle cx="80" cy="85" r="11" fill="#fff8d6"/><circle cx="120" cy="85" r="11" fill="#fff8d6"/><path d="M80 85 m-6 0 a6 6 0 1 1 6 6 a3 3 0 1 1 -2 -4 M120 85 m-6 0 a6 6 0 1 1 6 6 a3 3 0 1 1 -2 -4" fill="none" stroke="#e6a100" stroke-width="2.5"/>`
+    : `<circle cx="80" cy="85" r="11" fill="#fff"/><circle cx="120" cy="85" r="11" fill="#fff"/><circle cx="82" cy="87" r="5" fill="#1e2a33"/><circle cx="118" cy="87" r="5" fill="#1e2a33"/><path d="M64 68 l22 9 M136 68 l-22 9" stroke="#37414a" stroke-width="5" stroke-linecap="round"/>`;
+  const mouth = dizzy || ko ? `<path d="M86 114 q7 -6 14 0 q7 6 14 0" fill="none" stroke="#37414a" stroke-width="4" stroke-linecap="round"/>`
+    : `<path d="M80 116 Q100 104 120 116" fill="none" stroke="#37414a" stroke-width="5" stroke-linecap="round"/><path d="M88 112 l3 6 3 -7 M106 109 l3 7 3 -5" fill="#fff"/>`;
+  const extra = up ? `<text x="100" y="26" text-anchor="middle" font-size="30" font-weight="900" fill="#d32f2f">!</text>`
+    : dizzy ? [[70, 36], [100, 26], [130, 36]].map(([x, y]) => `<path d="M${x} ${y - 7} l2 5 6 .5 -4.5 4 1.5 6 -5 -3 -5 3 1.5 -6 -4.5 -4 6 -.5z" fill="#ffd54f" stroke="#f9a825"/>`).join('') : '';
+  return `<svg viewBox="0 0 200 160" class="bossart" aria-hidden="true">${dizzy ? '<ellipse cx="100" cy="95" rx="80" ry="62" fill="#ffe082" opacity=".45"/>' : ''}
+    <ellipse cx="100" cy="152" rx="70" ry="6" fill="#000" opacity=".15"/>${up ? '' : arms}
+    <path d="M38 150 Q26 82 66 54 Q100 34 134 54 Q174 82 162 150 Z" fill="${body}" stroke="${edge}" stroke-width="4"/>
+    <path d="M66 54 Q100 36 134 54 Q118 62 100 55 Q82 62 66 54Z" fill="#7cb342"/><path d="M52 120 l12 -8 M142 128 l8 -12 M96 140 l6 -10" stroke="${edge}" stroke-width="2.5" stroke-linecap="round"/>
+    ${up ? arms : ''}${eyes}${mouth}${extra}</svg>`;
+}
+const BOSS_CFG = {easy: {hp: 3, win: 1800, idle: [1500, 2600], dbl: 0}, hard: {hp: 5, win: 1150, idle: [1000, 2000], dbl: 0.25}, hero: {hp: 7, win: 800, idle: [650, 1500], dbl: 0.4}};
+let boss = null;
+function bossStart(lvl){
+  unlockAudio(); stopTones(); if (boss) clearTimeout(boss.timer);
+  boss = {lvl: BOSS_CFG[lvl] ? lvl : 'easy', hearts: 3, ph: 'ready', msg: 'Get ready! Shield when Grumble swings. Then strike!', timer: 0, done: false, again: false};
+  boss.hp = BOSS_CFG[boss.lvl].hp;
+  bossModal('[data-act=bshield]'); speak(boss.msg); bossLater(3200, bossIdle);
+}
+function bossLater(ms, fn){ const b = boss; clearTimeout(b.timer); b.timer = setTimeout(() => { if (boss === b && !b.done) fn(); }, ms); }
+function bossIdle(){ const b = boss, cf = BOSS_CFG[b.lvl]; b.ph = 'idle'; b.msg = 'Watch Grumble…'; bossDraw(); bossLater(cf.idle[0] + Math.random() * (cf.idle[1] - cf.idle[0]), bossWindup); }
+function bossWindup(){ const b = boss; b.ph = 'windup'; b.msg = 'He is swinging! Shield!'; tone('A', 0, 0.3); announce(b.msg); bossDraw(); bossLater(BOSS_CFG[b.lvl].win, () => bossHurt('Ouch! Shield up when he swings.')); }
+function bossHurt(m){
+  const b = boss; clearTimeout(b.timer); b.hearts--; boop();
+  if (b.hearts <= 0){ b.ph = 'lost'; b.done = true; b.msg = 'Grumble won this time. Try again!'; speak(b.msg); announce(b.msg); bossModal('[data-act=gpick]'); return; }
+  b.ph = 'hurt'; b.msg = m; announce(m); bossDraw(); bossLater(1200, bossIdle);
+}
+function bossOpen(){ const b = boss; b.ph = 'open'; b.msg = 'Blocked! He is dizzy. Strike!'; tone('U', 0, 0.3); announce(b.msg); bossDraw(); bossLater(BOSS_CFG[b.lvl].win, () => { b.ph = 'idle'; b.msg = 'Too slow! He woke up.'; announce(b.msg); bossDraw(); bossLater(1000, bossIdle); }); }
+function bossAct(a){
+  const b = boss; if (!b || b.done) return;
+  const say = t => { const p = $('#bossMsg'); if (p) p.textContent = t; };
+  if (b.ph === 'windup'){
+    clearTimeout(b.timer);
+    if (a !== 'shield') return bossHurt('Ouch! Use your shield when he swings.');
+    tone('R', 0, 0.15);
+    if (!b.again && Math.random() < BOSS_CFG[b.lvl].dbl){ b.again = true; b.ph = 'blocked'; b.msg = 'Blocked! Watch out, he swings again!'; announce(b.msg); bossDraw(); bossLater(450, bossWindup); return; }
+    b.again = false; bossOpen(); return;
+  }
+  if (b.ph === 'open'){
+    if (a !== 'sword') return say('Now strike with your sword!');
+    clearTimeout(b.timer); b.hp--;
+    if (b.hp <= 0){ b.ph = 'won'; b.done = true; b.best = setBest('boss:' + b.lvl, b.hearts); b.msg = `You beat Grumble! ${b.hearts} ${b.hearts === 1 ? 'star' : 'stars'}!`; chimeIfOn(); speak(b.msg); announce(b.msg); bossModal('[data-act=gpick]'); return; }
+    b.ph = 'hit'; b.msg = `Hit! ${b.hp} more to go.`; tone('L', 0, 0.2); announce(b.msg); bossDraw(); bossLater(900, bossIdle); return;
+  }
+  say(a === 'sword' ? 'Wait until he is dizzy, then strike!' : 'Wait until he swings, then shield!');
+}
+function bossInner(){
+  const b = boss, mx = BOSS_CFG[b.lvl].hp;
+  return `<div class="bossbars"><span class="hearts" role="img" aria-label="You have ${b.hearts} of 3 hearts">${[1, 2, 3].map(i => `<span class="${i <= b.hearts ? 'on' : ''}">♥</span>`).join('')}</span>
+    <span class="hpwrap"><small>Grumble</small><span class="hpbar" role="img" aria-label="Grumble has ${b.hp} of ${mx} hits left"><span style="width:${b.hp / mx * 100}%"></span></span></span></div>
+    <div class="bossstage ph-${b.ph}">${bossSVG(b.ph)}</div>
+    <p class="say" id="bossMsg" style="text-align:center;margin:6px 0;min-height:2.6em">${esc(b.msg)}</p>`;
+}
+function bossDraw(){ const x = $('#bossBox'); if (x && boss) x.innerHTML = bossInner(); }
+function bossModal(keepFocus){
+  const b = boss;
+  remodal(`<h2 id="dlgTitle" style="margin-top:0">${ticon(BOSS_ICON)} Boss battle <span class="lvltag">${LEVEL_NAMES[b.lvl]}</span></h2>
+    <div id="bossBox">${bossInner()}</div>
+    ${b.done ? `${b.ph === 'won' ? `<div style="text-align:center">${starsHTML(b.hearts)}${b.best ? '<p class="say" style="margin:0">New best!</p>' : ''}</div>` : ''}
+      <div class="row prow"><button class="btn gold" data-act="gpick" data-g="boss">${icon('undo')} Play again</button><button class="btn" data-act="close">${icon('x')} Close</button></div>`
+    : `<div class="bosspad"><button class="bbtn bshield" data-act="bshield">${icon('shield')}<b>Shield</b></button><button class="bbtn bsword" data-act="bsword">${icon('sword')}<b>Sword</b></button></div>
+      <div class="row prow"><button class="btn" data-act="close">${icon('x')} Close</button></div>`}`, keepFocus);
+}
+
+/* ----- Temple puzzle: push stone blocks onto the gold switches ----- */
+const ROOMS = [
+  ['#######', '#P.B.o#', '#######'],
+  ['#######', '#P....#', '#.B.B.#', '#.o.o.#', '#######'],
+  ['#######', '#o...o#', '#.B.B.#', '#..P..#', '#######'],
+  ['########', '#P..#..#', '#.BB...#', '##..#..#', '#o..o..#', '########'],
+  ['########', '#..#...#', '#.B..B.#', '#P#oo..#', '########'],
+  ['#########', '#o..#..o#', '#..B.B..#', '##.#P#.##', '#..B.B..#', '#o..#..o#', '#########'],
+];
+const BLOCK_ICON = `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="44" rx="6" fill="#a1887f" stroke="#5d4037" stroke-width="3"/><rect x="18" y="22" width="28" height="24" rx="3" fill="none" stroke="#5d4037" stroke-width="3"/><circle cx="32" cy="34" r="5" fill="#ffd54f"/></svg>`;
+let push = null;
+function pushRooms(){
+  const done = gameBest('push:rooms') || 0;
+  remodal(`<h2 id="dlgTitle" style="margin-top:0">${ticon(BLOCK_ICON)} Temple puzzle</h2>
+    <p class="say" style="margin:0 0 8px">Push every stone block onto a gold switch to open the door. Pick a room!</p>
+    <div class="roomgrid">${ROOMS.map((r, i) => i <= done ? `<button class="roombtn ${i < done ? 'done' : ''}" data-act="proom" data-i="${i}" aria-label="Room ${i + 1}${i < done ? ', done' : ''}"><b>${i + 1}</b>${i < done ? icon('check') : ''}</button>`
+      : `<span class="roombtn locked" role="img" aria-label="Room ${i + 1}, locked"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="28" width="36" height="28" rx="5" fill="#9aa7af" stroke="#4e5b66" stroke-width="3"/><path d="M22 28v-8a10 10 0 0 1 20 0v8" fill="none" stroke="#4e5b66" stroke-width="5"/></svg></span>`).join('')}</div>
+    <div class="row prow"><button class="btn" data-act="close">${icon('x')} Close</button></div>`, `[data-act=proom][data-i="${Math.min(done, ROOMS.length - 1)}"]`);
+}
+function pushStart(i){
+  i = Math.max(0, Math.min(Number.isInteger(i) ? i : 0, ROOMS.length - 1));
+  const L = ROOMS[i], walls = new Set(), goals = new Set(), boxes = []; let pos = [1, 1];
+  L.forEach((row, r) => [...row].forEach((ch, c) => { const k = r + ',' + c; if (ch === '#') walls.add(k); if ('o*+'.includes(ch)) goals.add(k); if ('B*'.includes(ch)) boxes.push(k); if ('P+'.includes(ch)) pos = [r, c]; }));
+  push = {room: i, L, walls, goals, boxes, pos, hist: [], moves: 0, won: false, msg: i === 0 ? 'Push the block onto the gold switch!' : 'Push every block onto a switch. Stuck? Tap Undo.'};
+  pushModal('[data-act=pmove][data-d="right"]'); speak(push.msg);
+}
+const DIRS = {up: [-1, 0], down: [1, 0], left: [0, -1], right: [0, 1]};
+function pushOpen(){ const P = push; return Object.keys(DIRS).filter(k => !P.walls.has((P.pos[0] + DIRS[k][0]) + ',' + (P.pos[1] + DIRS[k][1]))); }
+function pushNear(){ const P = push; return Object.keys(DIRS).filter(k => P.boxes.includes((P.pos[0] + DIRS[k][0]) + ',' + (P.pos[1] + DIRS[k][1]))); }
+function pushSVG(){
+  const P = push, c = 10, h = P.L.length, w = P.L[0].length; let g = '';
+  for (let r = 0; r < h; r++) for (let x = 0; x < w; x++){
+    const k = r + ',' + x;
+    g += P.walls.has(k) ? `<rect x="${x * c}" y="${r * c}" width="${c}" height="${c}" fill="#5d6b78"/><path d="M${x * c} ${r * c + 5}h${c}M${x * c + 5} ${r * c}v5M${x * c + 2} ${r * c + 5}v5" stroke="#47535e" stroke-width=".8"/>`
+      : `<rect x="${x * c}" y="${r * c}" width="${c}" height="${c}" fill="#e9dcc0"/>`;
+    if (P.goals.has(k)) g += `<circle cx="${x * c + 5}" cy="${r * c + 5}" r="3.2" fill="#fff3c4" stroke="#e6a100" stroke-width="1.3"/>`;
+  }
+  for (const b of P.boxes){ const [r, x] = b.split(',').map(Number), on = P.goals.has(b);
+    g += `<rect x="${x * c + .8}" y="${r * c + .8}" width="${c - 1.6}" height="${c - 1.6}" rx="1.2" fill="${on ? '#9ccc65' : '#a1887f'}" stroke="${on ? '#33691e' : '#5d4037'}" stroke-width=".9"/><rect x="${x * c + 3}" y="${r * c + 3}" width="4" height="4" fill="none" stroke="${on ? '#33691e' : '#5d4037'}" stroke-width=".7"/>`; }
+  g += `<g transform="translate(${P.pos[1] * c} ${P.pos[0] * c})">${heroSVG(heroOf(), c, true).replace(/width="[^"]*" height="[^"]*"/, `width="${c}" height="${c}"`)}</g>`;
+  const on = P.boxes.filter(b => P.goals.has(b)).length, near = pushNear();
+  return `<svg viewBox="0 0 ${w * c} ${h * c}" class="pushmap" role="img" aria-label="Room ${P.room + 1}. ${on} of ${P.goals.size} switches pressed. You can go ${pushOpen().join(', ')}.${near.length ? ' A block is ' + near.join(' and ') + ' of you.' : ''}">${g}</svg>`;
+}
+function pushModal(keepFocus){
+  const P = push, last = P.room + 1 >= ROOMS.length;
+  remodal(`<h2 id="dlgTitle" style="margin-top:0">${ticon(BLOCK_ICON)} Temple puzzle</h2>
+    <p style="margin:0;color:var(--muted);font-weight:700;text-align:center">Room ${P.room + 1} of ${ROOMS.length} · Moves ${P.moves}</p>
+    <div class="dashbox">${pushSVG()}<div class="dashside">
+    <p class="say" style="text-align:center;margin:6px 0">${esc(P.msg)}</p>
+    ${P.won ? `<div class="row">${last ? `<button class="btn gold" data-act="push">${icon('star')} All rooms</button>` : `<button class="btn gold" data-act="pnext">${icon('star')} Next room</button>`}</div>`
+      : `<div class="dpad" role="group" aria-label="Move">${[['up', '▲', 'Up'], ['left', '◀', 'Left'], ['right', '▶', 'Right'], ['down', '▼', 'Down']].map(([k, s, l]) => `<button class="dbtn d-${k}" data-act="pmove" data-d="${k}" aria-label="${l}">${s}</button>`).join('')}</div>
+      <div class="row"><button class="btn small" data-act="pundo" ${P.hist.length ? '' : 'disabled'}>${icon('undo')} Undo</button><button class="btn small" data-act="preset">Start over</button></div>`}</div></div>
+    <div class="row prow"><button class="btn" data-act="close">${icon('x')} Close</button></div>`, keepFocus);
+}
+function pushMove(dir){
+  const P = push; if (!P || P.won || !DIRS[dir]) return;
+  const [dr, dc] = DIRS[dir], n1 = [P.pos[0] + dr, P.pos[1] + dc], k1 = n1.join(','), foc = `[data-act=pmove][data-d="${dir}"]`;
+  if (P.walls.has(k1)){ P.msg = 'Bump! A wall.'; boop(); announce(P.msg); pushModal(foc); return; }
+  const bi = P.boxes.indexOf(k1); let clicked = false;
+  if (bi >= 0){
+    const k2 = (n1[0] + dr) + ',' + (n1[1] + dc);
+    if (P.walls.has(k2) || P.boxes.includes(k2)){ P.msg = "The block won't move that way."; boop(); announce(P.msg); pushModal(foc); return; }
+    P.hist.push({pos: P.pos, boxes: P.boxes.slice(), moves: P.moves}); P.boxes = P.boxes.slice(); P.boxes[bi] = k2; clicked = P.goals.has(k2);
+  } else P.hist.push({pos: P.pos, boxes: P.boxes.slice(), moves: P.moves});
+  if (P.hist.length > 300) P.hist.shift();
+  P.pos = n1; P.moves++; P.msg = '';
+  const on = P.boxes.filter(b => P.goals.has(b)).length;
+  if (on === P.goals.size){ P.won = true; setBest('push:rooms', P.room + 1); P.msg = `The door opens! Room ${P.room + 1} done in ${P.moves} moves!`; chimeIfOn(); speak(P.msg); announce(P.msg); pushModal(P.room + 1 < ROOMS.length ? '[data-act=pnext]' : '[data-act=push]'); return; }
+  if (clicked){ P.msg = `Click! ${on} of ${P.goals.size} switches.`; tone('R', 0, 0.2); }
+  announce(P.msg || ('You can go ' + pushOpen().join(', ') + '.'));
+  pushModal(foc);
+}
+function pushUndo(){ const P = push; if (!P || P.won || !P.hist.length) return; const h = P.hist.pop(); P.pos = h.pos; P.boxes = h.boxes; P.moves = h.moves; P.msg = 'Took back one move.'; announce(P.msg); pushModal(P.hist.length ? '[data-act=pundo]' : '[data-act=preset]'); }
 
 /* ================= Photos ================= */
 let photoFor = null;
@@ -1943,6 +2172,9 @@ function addFrom(dst, b){
   for (const [k, v] of Object.entries(b.ticks)) if (v && v.v === true && !done(k)){ dst.ticks[k] = {v:true, t: keepT(v)}; n++; }
   for (const [k, v] of Object.entries(b.counts)){ const c = Math.max(0, Math.min(Math.floor(+v.v) || 0, maxCount(k))); if (k.startsWith('keys:') ? (!dst.counts[k] && c > 0) : c > cnt(k)){ /* keys go down as they get used, so a restore only fills in a dungeon with no count yet */ dst.counts[k] = {v:c, t: keepT(v)}; n++; } }
   dst.knownIds = [...new Set([...(dst.knownIds||[]), ...(b.knownIds||[])])];
+  // best game scores come back only when they beat what this device has
+  if (b.games && typeof b.games === 'object' && !Array.isArray(b.games)){ if (!dst.games || typeof dst.games !== 'object') dst.games = {};
+    for (const [k, v] of Object.entries(b.games)) if (GAME_KEYS.includes(k) && v && Number.isFinite(+v.v) && +v.v > 0){ const old = dst.games[k] && Number.isFinite(+dst.games[k].v) ? +dst.games[k].v : null; if (old === null || (GAME_LOW.includes(k) ? +v.v < old : +v.v > old)) dst.games[k] = {v: +v.v, t: keepT(v)}; } }
   dst.lastBackup = Math.max(dst.lastBackup||0, b.lastBackup||0);
   const sc = String((b.settings||{}).scarecrow||''), cur = String((dst.settings||{}).scarecrow||'');
   if (/^[LRAYX]{8}$/.test(sc) && new Set(sc).size >= 2 && !(/^[LRAYX]{8}$/.test(cur) && new Set(cur).size >= 2)){ dst.settings.scarecrow = sc; dst.settings.t = now(); n++; }
@@ -1990,7 +2222,8 @@ function modal(html, cls){
   for (const el of [$('main'), $('#tabs'), $('.top'), $('.toast')]) el && el.setAttribute('inert','');
   const c = $('#dlgCard'); c.scrollTop = 0; const first = $('#askIn'); (first || c).focus({preventScroll:true});
 }
-function closeModal(){ if (!$('#layer').innerHTML) return; if (typeof stopTones === 'function') stopTones(); if (typeof echo !== 'undefined') echo = null; if (typeof dash !== 'undefined') dash = null; $('#layer').innerHTML = ''; for (const el of [$('main'), $('#tabs'), $('.top'), $('.toast')]) el && el.removeAttribute('inert'); const back = modalReturn && document.contains(modalReturn) ? modalReturn : (modalReturn && modalReturn.dataset && modalReturn.dataset.act ? document.querySelector(`[data-act="${modalReturn.dataset.act}"]`) : null) || $('#nowTitle'); if (back) try { back.focus(); } catch(e){} modalReturn = null; }
+function closeModal(){ if (!$('#layer').innerHTML) return; if (typeof stopTones === 'function') stopTones(); if (typeof echo !== 'undefined') echo = null; if (typeof dash !== 'undefined'){ if (dash && dash.tick) clearInterval(dash.tick); dash = null; } if (typeof boss !== 'undefined'){ if (boss) clearTimeout(boss.timer); boss = null; } if (typeof push !== 'undefined') push = null; $('#layer').innerHTML = ''; for (const el of [$('main'), $('#tabs'), $('.top'), $('.toast')]) el && el.removeAttribute('inert'); if (typeof gamesDirty !== 'undefined' && gamesDirty){ gamesDirty = false; if (tab === 'stickers') try { render(); } catch(e){} }
+  const ds = modalReturn && modalReturn.dataset, back = modalReturn && document.contains(modalReturn) ? modalReturn : (ds && ds.act ? document.querySelector(`[data-act="${ds.act}"]${ds.g ? `[data-g="${ds.g}"]` : ''}`) || document.querySelector(`[data-act="${ds.act}"]`) : null) || $('#nowTitle'); if (back) try { back.focus(); } catch(e){} modalReturn = null; }
 let toastT = null, toastAt = 0, lastDid = 0;
 function toast(msg, actionHTML){
   const old = $('.toast');
@@ -2106,11 +2339,21 @@ document.addEventListener('click', async e => {
     case 'heropick': { const k = b.dataset.k, i = +b.dataset.i; if (heroDraft && HERO[k] && i >= 0 && i < HERO[k].length){ heroDraft[k] = i; heroModal(`[data-act=heropick][data-k="${k}"][data-i="${i}"]`); speak(HERO_WORDS[k] ? HERO_WORDS[k][HERO[k][i]] : HERO_NAMES[k][i]); } break; }
     case 'herorandom': if (heroDraft){ for (const k of Object.keys(HERO)) heroDraft[k] = Math.floor(Math.random() * HERO[k].length); heroModal('[data-act=herorandom]'); speak('Ta-da! ' + heroSay(heroDraft)); } break;
     case 'herosave': if (heroDraft){ setSetting('hero', Object.assign({}, heroDraft)); heroDraft = null; closeModal(); focusNext = '[data-act=heromake]'; render(); speak('Your hero is ready!'); } break;
-    case 'echo': echoStart(); break;
+    case 'echo': echoStart('easy'); break;
+    case 'gpick': if (['echo', 'dash', 'boss'].includes(b.dataset.g)) pickModal(b.dataset.g); break;
+    case 'gstart': { const g = b.dataset.g, l = ['easy', 'hard', 'hero'].includes(b.dataset.l) ? b.dataset.l : 'easy'; if (g === 'echo') echoStart(l); else if (g === 'dash') dashStart(0, l); else if (g === 'boss') bossStart(l); break; }
+    case 'bshield': bossAct('shield'); break;
+    case 'bsword': bossAct('sword'); break;
+    case 'push': pushRooms(); break;
+    case 'proom': pushStart(+b.dataset.i); break;
+    case 'pmove': pushMove(b.dataset.d); break;
+    case 'pundo': pushUndo(); break;
+    case 'preset': if (push) pushStart(push.room); break;
+    case 'pnext': if (push) pushStart(push.room + 1); break;
     case 'enote': echoNote(b.dataset.n); break;
     case 'elisten': if (echo && echo.round <= ECHO_ROUNDS){ echo.i = 0; echo.msg = 'Listen…'; echoModal('[data-act=elisten]'); echoPlay(); } break;
-    case 'dash': dashStart(0); break;
-    case 'dashnext': if (dash) dashStart(dash.level + 1); break;
+    case 'dash': dashStart(0, 'easy'); break;
+    case 'dashnext': if (dash && dash.won) dashStart(dash.level + 1, dash.lvl, dash.t0); break;
     case 'move': dashMove(b.dataset.d); break;
     case 'findinfo': findInfo(b.dataset.n); break;
     case 'findmore': findMore = !findMore; focusNext = '[data-act=findmore]'; { const y = window.scrollY; render(); window.scrollTo(0, y); } break;
