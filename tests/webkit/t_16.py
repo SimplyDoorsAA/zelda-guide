@@ -37,7 +37,7 @@ ok('scarecrow practice button', js(d, 'return !!document.querySelector("[data-ac
 click(d, '[data-act=practice][data-id=scarecrow]'); ok('scarecrow practice opens', 'My scarecrow song' in ov(d)); click(d, '.overlay [data-act=close]')
 # quiz
 js(d, 'go("stickers")'); time.sleep(0.3)
-ok('quiz locked with few items', 'more thing' in js(d, 'return document.querySelector("#main").innerText') or 'Play the quiz' in js(d, 'return document.querySelector("#main").innerText'))
+ok('quiz locked with few items', 'more thing' in js(d, 'return document.querySelector("#main").innerText') or 'Item quiz' in js(d, 'return document.querySelector("#main").innerText'))
 upto(d, 'a10'); js(d, 'go("stickers")'); time.sleep(0.3)
 ok('quiz playable', js(d, 'return !!document.querySelector("[data-act=quiz]")'))
 click(d, '[data-act=quiz]'); time.sleep(0.2)
