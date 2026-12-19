@@ -183,7 +183,11 @@ p.notes{display:block;padding:8px 10px;margin-left:64px}
 .routelist li{display:flex;align-items:center;gap:6px;font-weight:700}
 .routelist li span{background:var(--card);border:2px solid #d8c48a;border-radius:999px;padding:4px 12px}
 .routelist li.from span{border-color:#9aa7af}.routelist li.to span{background:var(--gold);border-color:var(--gold);color:#3a2600}
-.routelist li+li::before{content:"➜";color:#8a6a3d;font-weight:900}
+.routelist li+li::before{content:"➜";content:"➜" / "";color:#8a6a3d;font-weight:900}
+.route .btn{background:#fff;border:2px solid #d8c48a}
+body.night .route .btn{background:#16232e;border-color:#6b5a1e;color:#f3ead0}
+#dlgCard .did[data-act=timerok]{position:sticky;bottom:0}
+.todaysum{text-align:left}
 .welcome{border:3px solid var(--sky)}
 .todaysum{background:var(--chip);border-radius:14px;padding:10px 12px;font-weight:600}
 body.night .route{background:#3a3417;color:#f3ead0}
@@ -741,16 +745,16 @@ function viewMap(){
   const cur = currentStep();
   const here = cur ? cur.area : null;
   const A = mapAreas();
+  const rt = cur ? stepRoute(cur) : null;
   const hereXY = here && A[here] && A[here].x != null ? A[here] : (here && DUNGEON_AT[here] && A[DUNGEON_AT[here]]) || null;
-  let svg = `<svg viewBox="-20 -10 1040 750" role="group" aria-label="Simple map of Hyrule. You are here: ${esc(here?areaName(here):'')}">`;
+  let svg = `<svg viewBox="-20 -10 1040 750" role="group" aria-label="Simple map of Hyrule. ${rt ? `The way to go: ${esc(rt.map(areaName).join(', then '))}.` : `You are here: ${esc(here?areaName(here):'')}`}">`;
   svg += `<defs><pattern id="tr" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="3" fill="#b5d6a7"/><circle cx="30" cy="28" r="2" fill="#b5d6a7"/></pattern></defs>`;
   svg += `<g aria-hidden="true"><rect width="1000" height="720" fill="url(#tr)"/>`;
   // decorative regions
   svg += `<path d="M0 0h330v720H0z" fill="#ead3a1" opacity=".7"/><path d="M640 0h360v200H640z" fill="#c9b49a" opacity=".55"/><ellipse cx="470" cy="650" rx="140" ry="60" fill="#8fd0f0"/>`;
   svg += `<path d="M880 0c-20 120 10 220-60 330s-110 200-140 390" fill="none" stroke="#8fd0f0" stroke-width="14" opacity=".8"/>`;
   for (const [a,b,dash] of (G.paths||[])){ if (!A[a]||!A[b]) continue; svg += `<line x1="${A[a].x}" y1="${A[a].y}" x2="${A[b].x}" y2="${A[b].y}" stroke="#8a6a3d" stroke-width="7" stroke-linecap="round" ${dash?'stroke-dasharray="4 14"':''} opacity=".75"/>`; }
-  const rt = cur ? stepRoute(cur) : null;
-  if (rt) for (let i = 1; i < rt.length; i++){ const p = A[rt[i-1]], q = A[rt[i]]; svg += `<line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke="#f2b632" stroke-width="16" stroke-linecap="round" opacity=".9"/><line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke="#c8463b" stroke-width="4" stroke-dasharray="10 10" stroke-linecap="round"/>`; }
+  if (rt) for (let i = 1; i < rt.length; i++){ const p = A[rt[i-1]], q = A[rt[i]]; svg += `<line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke="#6b4a00" stroke-width="22" stroke-linecap="round" opacity=".55"/><line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke="#f2b632" stroke-width="16" stroke-linecap="round" opacity=".9"/><line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke="#c8463b" stroke-width="4" stroke-dasharray="10 10" stroke-linecap="round"/>`; }
   svg += `</g>`;
   for (const [id, a] of Object.entries(A)){
     if (a.dungeon) continue;
@@ -776,9 +780,10 @@ function viewMap(){
     svg += `<circle class="pulse" aria-hidden="true" cx="${hx}" cy="${hy}" r="16" fill="none" stroke="#c8463b" stroke-width="6"/>`;
     svg += `<g aria-hidden="true" transform="translate(${hx} ${hy - 60})"><path d="M0 46L-18 14a20 20 0 1 1 36 0z" fill="#c8463b" stroke="#fff" stroke-width="4"/><circle cx="0" cy="6" r="7" fill="#fff"/></g>`;
   }
+  if (rt && A[rt[0]]){ const s0 = A[rt[0]]; svg += `<g aria-hidden="true" class="startflag"><rect x="${s0.x - 34}" y="${s0.y - 66}" width="68" height="28" rx="8" fill="#2f9e5b" stroke="#fff" stroke-width="3"/><text x="${s0.x}" y="${s0.y - 46}" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">Start</text></g>`; }
   svg += `<text aria-hidden="true" x="990" y="710" text-anchor="end" font-size="16" fill="#3b2f22" opacity=".7" class="mapnote">Simple drawing, not to scale</text></svg>`;
-  let out = `<h2 class="sec">${icon('mapt')} Map of Hyrule</h2>${here?`<p style="color:#fff;margin:0 4px 6px;font-weight:800;display:flex;align-items:center;gap:8px"><svg viewBox="0 0 40 52" width="22" height="28" aria-hidden="true"><path d="M20 50L2 18a18 18 0 1 1 36 0z" fill="#c8463b" stroke="#fff" stroke-width="3"/><circle cx="20" cy="18" r="6" fill="#fff"/></svg> You are here: ${esc(areaName(here))}</p>${cur && stepRoute(cur) ? `<p style="color:#ffe08a;margin:0 4px 6px;font-weight:700">Follow the gold line from ${esc(areaName(stepRoute(cur)[0]))}.</p>` : ''}`:''}<div class="row" style="justify-content:flex-start;margin:4px 0 8px"><button class="btn gold" data-act="hpfind">${icon('heart')} Find a heart piece near me</button></div><div id="hpFind"></div><p style="color:#cfe0ea;margin:0 4px 8px;font-size:.9em">Slide the map with your finger. Tap a place.</p><div class="mapwrap" id="mapwrap"><div class="mapinner">${svg}</div></div>
-   <div class="legend"><span>● Place</span><span style="color:#c9a7ff">◆ Dungeon</span><span style="color:#8fe0a9">◆ Dungeon done</span><span>Dotted line = secret path</span>${cur && stepRoute(cur) ? '<span style="color:#f2b632">▬ Gold line = the way to go</span>' : ''}</div>
+  let out = `<h2 class="sec">${icon('mapt')} Map of Hyrule</h2>${here?`<p style="color:#fff;margin:0 4px 6px;font-weight:800;display:flex;align-items:center;gap:8px"><svg viewBox="0 0 40 52" width="22" height="28" aria-hidden="true"><path d="M20 50L2 18a18 18 0 1 1 36 0z" fill="#c8463b" stroke="#fff" stroke-width="3"/><circle cx="20" cy="18" r="6" fill="#fff"/></svg> ${rt ? `Go here: ${esc(areaName(rt[rt.length-1]))}` : `You are here: ${esc(areaName(here))}`}</p>${rt ? `<p style="color:#ffe08a;margin:0 4px 6px;font-weight:700">Follow the gold line from ${esc(areaName(rt[0]))} to ${esc(areaName(rt[rt.length-1]))}.</p>` : ''}`:''}<div class="row" style="justify-content:flex-start;margin:4px 0 8px"><button class="btn gold" data-act="hpfind">${icon('heart')} Find a heart piece near me</button></div><div id="hpFind"></div><p style="color:#cfe0ea;margin:0 4px 8px;font-size:.9em">Slide the map with your finger. Tap a place.</p><div class="mapwrap" id="mapwrap"><div class="mapinner">${svg}</div></div>
+   <div class="legend"><span>● Place</span><span style="color:#c9a7ff">◆ Dungeon</span><span style="color:#8fe0a9">◆ Dungeon done</span><span>Dotted line = secret path</span>${rt ? '<span style="color:#f2b632">▬ Gold line = the way to go</span>' : ''}</div>
    <div class="card"><h3 style="margin-top:0">Places</h3><div class="placelist">${Object.entries(A).filter(([id,a])=>!a.dungeon).map(([id,a])=>`<button class="btn small" data-act="area" data-id="${id}">${esc(a.name)}</button>`).join('')}</div><h3>Dungeons</h3><div class="placelist">${Object.keys(DUNGEON_AT).map(d=>`<button class="btn small" data-act="area" data-id="${d}">${esc(areaName(d))}${dungeonDone(d)?' ✓':''}</button>`).join('')}</div></div>
    <div id="areaInfo" tabindex="-1"></div>`;
   out += `<div class="card"><h3 style="margin-top:0">Big maps online</h3><p style="margin-top:0">These open the internet. They show every heart and spider for the Switch 2 game.</p>${(G.maps||[]).map(m => `<div class="listrow"><div class="txt"><a href="${esc(m.url)}" target="_blank" rel="noopener"><b>${esc(m.name)}</b></a><small>${esc(m.what)}</small></div></div>`).join('') || '<p>No links yet.</p>'}</div>`;
@@ -792,8 +797,10 @@ function wireMap(){
     g.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' '){ e.preventDefault(); f(); } });
   });
   const cur = currentStep(); if (cur) showArea(cur.area, true);
-  const w = $('#mapwrap'), pin = w && w.querySelector('.pulse');
-  if (w && pin){ const r = pin.getBoundingClientRect(), wr = w.getBoundingClientRect(); w.scrollLeft += (r.left - wr.left) - wr.width/2; w.scrollTop += (r.top - wr.top) - wr.height/2; }
+  const w = $('#mapwrap'), pin = w && w.querySelector('.pulse'), flag = w && w.querySelector('.startflag');
+  if (w && pin){ const r = pin.getBoundingClientRect(), wr = w.getBoundingClientRect(); let cx = r.left + r.width/2, cy = r.top + r.height/2;
+    if (flag){ const f = flag.getBoundingClientRect(); const mx = (cx + f.left + f.width/2) / 2, my = (cy + f.top + f.height/2) / 2; if (Math.abs(cx - mx) < wr.width/2 - 30 && Math.abs(cy - my) < wr.height/2 - 30){ cx = mx; cy = my; } }
+    w.scrollLeft += (cx - wr.left) - wr.width/2; w.scrollTop += (cy - wr.top) - wr.height/2; }
 }
 function showArea(id, quiet){
   const ss = STEPS.filter(s => s.area === id);
@@ -1280,9 +1287,13 @@ async function offlineStatus(){
 }
 
 /* ================= Where do I go? (route from the last place to the next one) ================= */
+// Steps where walking from the last place is not the way the guide tells you to go.
+const ROUTE_FIX = {c29:{via:'kakariko'}, c51:{to:'castletown'}, a28:{warp:'Serenade of Water'}, a42:{warp:'Nocturne of Shadow', first:'First pull the Master Sword at the Temple of Time to grow up again.'}, a61:{warp:'Prelude of Light'}};
+const THE = new Set(['Temple of Time','Lost Woods','Sacred Forest Meadow','Castle Town Market','Haunted Wasteland','Desert Colossus','Great Deku Tree']);
+const theName = a => (THE.has(areaName(a)) ? 'the ' : '') + areaName(a);
 function routeBetween(from, to){
   if (!from || !to || from === to) return null;
-  const g = {}; for (const [a, b, dash] of (G.paths || [])){ const w = dash ? 4 : 1; (g[a] = g[a] || []).push([b, w]); (g[b] = g[b] || []).push([a, w]); }
+  const g = {}; for (const [a, b, dash] of (G.paths || [])){ const w = dash ? 2 : 1; (g[a] = g[a] || []).push([b, w]); (g[b] = g[b] || []).push([a, w]); }
   const dist = {[from]: 0}, prev = {}, todo = new Set([from]);
   while (todo.size){ let x = null; for (const n of todo) if (x === null || dist[n] < dist[x]) x = n; todo.delete(x); if (x === to) break;
     for (const [y, w] of g[x] || []) if (dist[y] == null || dist[x] + w < dist[y]){ dist[y] = dist[x] + w; prev[y] = x; todo.add(y); } }
@@ -1292,45 +1303,71 @@ function routeBetween(from, to){
 }
 function stepRoute(st){
   const ms = mainSteps(), i = ms.indexOf(st); if (i <= 0) return null;
-  const from = placeOf(ms[i - 1].area), to = placeOf(st.area);
+  const fx = ROUTE_FIX[st.id] || {};
+  if (fx.warp) return null;
+  const from = placeOf(ms[i - 1].area), to = fx.to || placeOf(st.area);
   if (!G.areas[from] || !G.areas[to]) return null;
+  if (fx.via){ const a = routeBetween(from, fx.via), b = routeBetween(fx.via, to); return a && b ? a.concat(b.slice(1)) : null; }
   return routeBetween(from, to);
 }
-const routeSay = r => `Go from ${areaName(r[0])}. ` + r.slice(1).map((a, i) => (i === r.length - 2 ? 'Then you get to ' : 'Then go through ') + areaName(a) + '.').join(' ');
+function stepWarp(st){ const fx = ROUTE_FIX[st.id]; return fx && fx.warp ? fx : null; }
+const warpSay = w => (w.first ? w.first + ' ' : '') + `Then play the ${w.warp} to warp there. That's the quick way!`;
+const routeSay = r => `Go from ${theName(r[0])}. ` + r.slice(1).map((a, i) => (i === r.length - 2 ? 'Then you get to ' : 'Then go through ') + theName(a) + '.').join(' ');
 const routeOpen = {};
 function routeHTML(st){
-  const r = stepRoute(st); if (!r) return '';
+  const r = stepRoute(st), w = stepWarp(st); if (!r && !w) return '';
   if (!routeOpen[st.id]) return `<div class="row"><button class="btn" data-act="route" data-id="${st.id}">${icon('mapt')} How do I get there?</button></div>`;
+  if (w) return `<div class="route" id="routeBox" tabindex="-1"><b>How to get there:</b><p style="margin:6px 0">${w.first ? esc(w.first) + ' ' : ''}Then play the <b>${esc(w.warp)}</b> to warp there. That's the quick way!</p>
+    ${canSpeak ? `<div class="row" style="justify-content:flex-start"><button class="btn small" data-act="say" data-text="${esc(warpSay(w))}">${icon('speaker')} Read the way</button></div>` : ''}</div>`;
   return `<div class="route" id="routeBox" tabindex="-1"><b>How to get there:</b>
-    <ol class="routelist">${r.map((a, i) => `<li class="${i === 0 ? 'from' : i === r.length - 1 ? 'to' : ''}"><span>${esc(areaName(a))}</span></li>`).join('')}</ol>
+    <ol class="routelist">${r.map((a, i) => `<li class="${i === 0 ? 'from' : i === r.length - 1 ? 'to' : ''}"><span>${i === 0 ? '<span class="sr">Start: </span>' : i === r.length - 1 ? '<span class="sr">End: </span>' : ''}${esc(areaName(a))}</span></li>`).join('')}</ol>
     <div class="row" style="justify-content:flex-start">${canSpeak ? `<button class="btn small" data-act="say" data-text="${esc(routeSay(r))}">${icon('speaker')} Read the way</button>` : ''}<button class="btn small" data-act="tab" data-t="map">${icon('map')} See it on the map</button></div></div>`;
 }
 
 /* ================= Welcome back + what did I do today ================= */
-let welcomeShown = false, welcomeGone = false;
-function lastPlay(){ let t = 0; for (const v of Object.values(S.ticks)) if (v && v.v && v.t > t) t = v.t; for (const v of Object.values(S.counts)) if (v && v.t > t && v.v > 0) t = v.t; return t; }
+let welcomeGone = '';
 function welcomeHTML(){
-  if (welcomeGone) return '';
-  const lp = lastPlay(); if (!lp) return '';
-  if (!welcomeShown && now() - lp < 4 * 3600e3) return '';
-  welcomeShown = true;
-  const day = diaryDays().find(d => d.k === dayKey(lp)); if (!day) return '';
-  const last = day.list.slice(-3).map(x => x.text);
+  const day = diaryDays()[0]; if (!day) return '';
+  const lp = Math.max(...day.list.map(x => x.t));
+  let anyT = 0; for (const v of Object.values(S.ticks)) if (v && v.v && v.t > anyT) anyT = v.t; for (const v of Object.values(S.counts)) if (v && v.t > anyT) anyT = v.t;
+  if (now() - Math.max(lp, anyT) < 4 * 3600e3 || welcomeGone === day.k + lp) return '';
+  const nonSt = day.list.filter(x => x.kind !== 'sticker'), st = day.list.filter(x => x.kind === 'sticker');
+  const howMany = innerHeight < 600 ? 1 : 3;
+  const pick = (st.length && howMany > 1 ? nonSt.slice(-(howMany - 1)).concat(st.slice(-1)) : nonSt.slice(-howMany));
+  const shown = pick.length ? pick : day.list.slice(-howMany);
+  const last = shown.map(x => x.text);
   const when = dayName(day.k).toLowerCase(), ago = when === 'today' ? 'earlier today' : when === 'yesterday' ? 'yesterday' : 'on ' + dayName(day.k);
   const say = sayJoin([`Welcome back, hero! Last time, ${ago}, you did this`, ...last]);
-  return `<div class="card welcome"><div style="display:flex;gap:10px;align-items:center"><h2 style="margin:0;flex:1;font-size:1.15em">Welcome back, hero!</h2><button class="btn small" data-act="welcomeoff" aria-label="Hide welcome back">${icon('x')}</button></div>
-    <p style="margin:6px 0">Last time (${esc(ago)}) you did this:</p><ul class="dlist">${day.list.slice(-3).map(x => `<li>${icon(x.ic)}<span>${esc(x.text)}</span></li>`).join('')}</ul>
-    ${canSpeak ? `<div class="row" style="justify-content:flex-start"><button class="btn small" data-act="say" data-text="${esc(say)}">${icon('speaker')} Read it to me</button></div>` : ''}</div>`;
+  return `<div class="card welcome"><div style="display:flex;gap:10px;align-items:center"><h2 style="margin:0;flex:1;font-size:1.15em">Welcome back, hero!</h2><button class="btn small" data-act="welcomeoff" data-k="${day.k + lp}" aria-label="Hide welcome back">${icon('x')}</button></div>
+    <p style="margin:6px 0">Last time (${esc(ago)}) you did this:</p><ul class="dlist">${shown.map(x => `<li>${icon(x.ic)}<span>${esc(x.text)}</span></li>`).join('')}</ul>
+    ${canSpeak ? `<div class="row" style="justify-content:flex-start"><button class="btn small" data-act="say" data-text="${esc(say)}" aria-label="Read welcome back">${icon('speaker')} Read it to me</button></div>` : ''}</div>`;
 }
 function todaySummary(){
-  const d = diaryDays().find(x => x.k === dayKey(now())); if (!d) return '';
-  const steps = d.list.filter(x => x.kind === 'step').length, stickers = d.list.filter(x => x.kind === 'sticker').map(x => x.text.replace(/^Got the "(.*)" sticker!$/, '$1'));
-  const t0 = new Date(); t0.setHours(0, 0, 0, 0);
-  const newItems = [];
-  for (const st of STEPS){ const v = S.ticks['step:' + st.id]; if (!v || !v.v || v.t < t0.getTime()) continue; for (const g of (st.gets || [])) if ((G.items || {})[g] || (G.treasures || {})[g]) newItems.push(g); }
-  const parts = [`Great playing today! You did ${d.list.length} ${d.list.length === 1 ? 'thing' : 'things'}.`];
-  if (newItems.length) parts.push(`You got: ${newItems.slice(0, 5).join(', ')}.`);
-  if (stickers.length) parts.push(`New ${stickers.length === 1 ? 'sticker' : 'stickers'}: ${stickers.join(', ')}.`);
+  const t0 = new Date(); t0.setHours(0, 0, 0, 0); const T0 = t0.getTime();
+  const C = G.collect || {}, cnt = {};
+  for (const st of STEPS){ const v = S.ticks['step:' + st.id]; if (v && v.v && v.t >= T0) cnt[v.t] = (cnt[v.t] || 0) + 1; }
+  const batch = new Set(Object.keys(cnt).filter(t => cnt[t] > 4).map(Number)); // a catch-up isn't playing
+  const today = v => v && v.v && v.t >= T0 && !batch.has(v.t);
+  let steps = 0; const got = [];
+  for (const st of STEPS){ const v = S.ticks['step:' + st.id]; if (!today(v)) continue; if (!st.optional) steps++; for (const g of (st.gets || [])) if (((G.items || {})[g] || (G.treasures || {})[g]) && !got.includes(g)) got.push(g); }
+  for (const x of (C.keyItems || [])) if (today(S.ticks['item:' + x.id])){ const n = KEY_ITEM_NAME[x.id] || String(x.name).replace(/ \(.*\)$/, ''); if (!got.includes(n)) got.push(n); }
+  const hp = (C.heartPieces || []).filter(x => today(S.ticks['hp:' + x.id])).length;
+  const songs = (C.songs || []).filter(x => today(S.ticks['song:' + x.id])).map(x => x.name);
+  const gf = (C.greatFairies || []).filter(x => today(S.ticks['gf:' + x.id])).length;
+  const bot = (C.bottles || []).filter(x => today(S.ticks['bottle:' + x.id])).length;
+  const sk = Object.entries(S.counts).filter(([k, v]) => k.startsWith('skull:') && v && v.v > 0 && v.t >= T0).length;
+  const d = diaryDays().find(x => x.k === dayKey(now()));
+  const stickers = d ? d.list.filter(x => x.kind === 'sticker' && !batch.has(x.t)).map(x => x.text.replace(/^Got the "(.*)" sticker!$/, '$1')) : [];
+  if (!steps && !got.length && !hp && !songs.length && !gf && !bot && !sk && !stickers.length) return '';
+  const parts = ['Great playing today!'];
+  if (steps) parts.push(`You did ${steps} ${steps === 1 ? 'step' : 'steps'} of the adventure.`);
+  if (got.length) parts.push(`You got: ${got.slice(0, 5).join(', ')}${got.length > 5 ? `, and ${got.length - 5} more` : ''}.`);
+  if (songs.length) parts.push(`You learned ${songs.join(' and ')}.`);
+  if (hp) parts.push(`You found ${hp === 1 ? 'a heart piece' : hp + ' heart pieces'}.`);
+  if (gf) parts.push(`You met ${gf === 1 ? 'a Great Fairy' : gf + ' Great Fairies'}.`);
+  if (bot) parts.push(`You found ${bot === 1 ? 'a bottle' : bot + ' bottles'}.`);
+  if (sk) parts.push('You found gold spiders.');
+  if (stickers.length) parts.push(`New ${stickers.length === 1 ? 'sticker' : 'stickers'}: ${stickers.slice(0, 3).join(', ')}${stickers.length > 3 ? `, and ${stickers.length - 3} more` : ''}.`);
   const nx = currentStep(); if (nx) parts.push(`Next time: ${norm(nx.kidTitle).replace(/([^.!?])$/, '$1.')}`);
   return parts.join(' ');
 }
@@ -1468,7 +1505,7 @@ document.addEventListener('click', async e => {
   switch (act){
     case 'tab': go(b.dataset.t); break;
     case 'say': speak(b.dataset.text, {hl: b.dataset.hl ? b.closest('.now') : null}); break;
-    case 'did': { welcomeGone = true;
+    case 'did': {
       { const c = currentStep(); if (!c || c.id !== id || now() - lastDid < 800) break; } lastDid = now();
       const before = earnedKeys();
       stopSpeak(); setTick('step:'+id, true); delete hintState[id]; answerArmed = null; focusNext = '#nowTitle'; render(); window.scrollTo({top:0, behavior: smooth()});
@@ -1509,8 +1546,8 @@ document.addEventListener('click', async e => {
     case 'scclear': scDraft = ''; scarecrowModal('[data-act=scnote][data-n="L"]'); break;
     case 'scsave': { const d = scDraft; if (!(d.length === 8 && new Set(d.split('')).size >= 2)) break; setSetting('scarecrow', d); closeModal(); toast('Song saved! Write it down too.'); if (kidMode()) speak('Song saved! ' + scarecrowSay()); const y = window.scrollY; render(); window.scrollTo(0, y); break; }
     case 'coach': bossCoach(id, +b.dataset.i); break;
-    case 'route': routeOpen[id] = true; focusNext = '#routeBox'; { const st = STEPS.find(s => s.id === id), r = st && stepRoute(st); const y = window.scrollY; render(); window.scrollTo(0, y); if (r) speak(routeSay(r)); } break;
-    case 'welcomeoff': welcomeGone = true; focusNext = '#nowTitle'; render(); break;
+    case 'route': routeOpen[id] = true; focusNext = '#routeBox'; { const st = STEPS.find(s => s.id === id), r = st && stepRoute(st), w = st && stepWarp(st); const y = window.scrollY; render(); window.scrollTo(0, y); if (r) speak(routeSay(r)); else if (w) speak(warpSay(w)); } break;
+    case 'welcomeoff': welcomeGone = b.dataset.k; focusNext = '#nowTitle'; render(); break;
     case 'todaysay': speak(todaySummary()); break;
     case 'night': setSetting('night', b.dataset.m); focusNext = `[data-act=night][data-m="${b.dataset.m}"]`; render(); break;
     case 'diarymore': { const ks = diaryDays().map(d => d.k); diaryOpen += 5; focusNext = ks[diaryOpen - 5] ? '#day-' + ks[diaryOpen - 5] : '#diary'; const y = window.scrollY; render(); window.scrollTo(0, y); announce('More days shown'); break; }

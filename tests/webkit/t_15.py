@@ -16,14 +16,22 @@ said = js(d, 'return __said.slice(-1)[0].text'); ok('route read aloud', said.sta
 shot(d, 'route-now')
 click(d, '.route [data-act=tab][data-t=map]'); time.sleep(0.5)
 ok('map draws gold route', js(d, 'return document.querySelectorAll("#mapwrap line[stroke=\\"#f2b632\\"]").length') == 3)
-ok('map tells to follow gold line', 'Follow the gold line from Hyrule Castle' in js(d, 'return document.querySelector("#main").innerText'))
+ok('map: go here + follow line', 'Go here: Kakariko Village' in js(d, 'return document.querySelector("#main").innerText') and 'Follow the gold line from Hyrule Castle to Kakariko Village' in js(d, 'return document.querySelector("#main").innerText'))
 shot(d, 'route-map')
 # no route when same place
 upto(d, 'c06'); time.sleep(0.3); ok('no route inside same place', not js(d, 'return !!document.querySelector("[data-act=route]")'))
 js(d, 'go("map")'); time.sleep(0.3); ok('no gold route on map then', js(d, 'return document.querySelectorAll("#mapwrap line[stroke=\\"#f2b632\\"]").length') == 0)
 # every place change has a route
-bad = js(d, '''const ms=mainSteps(); const out=[]; for (let i=1;i<ms.length;i++){ const a=placeOf(ms[i-1].area), b=placeOf(ms[i].area); if (a!==b && G.areas[a] && G.areas[b] && !stepRoute(ms[i])) out.push(ms[i].id); } return out''')
+bad = js(d, '''const ms=mainSteps(); const out=[]; for (let i=1;i<ms.length;i++){ const a=placeOf(ms[i-1].area), b=placeOf(ms[i].area); if (a!==b && G.areas[a] && G.areas[b] && !stepRoute(ms[i]) && !stepWarp(ms[i])) out.push(ms[i].id); } return out''')
 ok('every place change has a route', not bad, bad)
+upto(d, 'c28'); js(d, 'go("map")'); time.sleep(0.4); ok('start flag on map', js(d, 'return !!document.querySelector(".startflag")'))
+for sid, song in [('a28','Serenade of Water'),('a42','Nocturne of Shadow'),('a61','Prelude of Light')]:
+    upto(d, sid); time.sleep(0.3); click(d, '.now [data-act=route]')
+    ok(f'{sid} says warp song', song in js(d, 'return document.querySelector("#routeBox").innerText') and song in js(d, 'return __said.slice(-1)[0].text'))
+upto(d, 'c41'); ok('c41 dives (direct)', js(d, 'return stepRoute(currentStep())') == ['zorasdomain','lakehylia'], js(d, 'return stepRoute(currentStep())'))
+upto(d, 'c29'); ok('c29 climbs the trail', 'dmtrail' in js(d, 'return stepRoute(currentStep())'), js(d, 'return stepRoute(currentStep())'))
+upto(d, 'c51'); ok('c51 ends at the town', js(d, 'return stepRoute(currentStep())')[-1] == 'castletown')
+upto(d, 'a62'); click(d, '.now [data-act=route]'); ok('says "the Temple of Time"', 'from the Temple of Time' in js(d, 'return __said.slice(-1)[0].text'))
 d.quit()
 # welcome back after a break
 d = tphone()
@@ -43,11 +51,17 @@ ok('welcome gone after I did it', not js(d, 'return !!document.querySelector(".w
 upto(d, 'c10'); js(d, 'location.reload()'); time.sleep(2); wait(d, '#nowTitle')
 ok('no welcome when played just now', not js(d, 'return !!document.querySelector(".welcome")'))
 # time-up summary
-js(d, 'S.ticks["hp:hp01"]={v:true,t:Date.now()}; save(); timerPut({end: Date.now()-1000, mins: 30}); checkTimer()'); time.sleep(0.5)
+js(d, 'S.ticks["hp:hp01"]={v:true,t:Date.now()}; S.ticks["item:hylian_shield"]={v:true,t:Date.now()}; save(); timerPut({end: Date.now()-1000, mins: 30}); checkTimer()'); time.sleep(0.5)
 txt = js(d, 'return document.querySelector(".overlay")?.innerText || ""')
 ok('time-up shows today summary', 'Great playing today!' in txt and 'Next time' in txt, txt[:300])
 ok('summary lists items', 'You got:' in txt, txt[:300])
+ok('summary names heart piece', 'a heart piece' in txt, txt[:300])
+ok('OK reachable', js(d, 'const b=document.querySelector("[data-act=timerok]").getBoundingClientRect(); return b.bottom <= innerHeight'))
 ok('summary spoken after break msg', any('Great playing today' in x['text'] for x in js(d, 'return __said')))
 shot(d, 'timeup-summary')
 ok('no errors', not js(d, 'return __errs'), js(d, 'return __errs')); ok('no sideways scroll', not js(d, 'return document.documentElement.scrollWidth > innerWidth'))
+d.quit()
+# catch-up today is not counted as play
+d = tphone(); upto(d, 'c20'); js(d, 'closeModal(); timerPut({end: Date.now()-1000, mins: 30}); checkTimer()'); time.sleep(0.5)
+ok('catch-up only: no summary', 'Great playing today' not in js(d, 'return document.querySelector(".overlay")?.innerText || ""'))
 d.quit(); summary()
