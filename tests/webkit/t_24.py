@@ -42,10 +42,10 @@ ok('cancel keeps hero', js(d, 'return JSON.stringify(S.settings.hero)') == befor
 ok('restore hero with bad name', js(d, '''const dst = {ticks:{}, counts:{}, settings:{}, games:{}}; addFrom(dst, {ticks:{}, counts:{}, settings:{hero:{skin:1, name:"<img src=x onerror=alert(1)>Bob"}}, games:{}}); return dst.settings.hero.name === "img src=x onerror=alert(1)Bob".slice(0,16)'''))
 # every random hero draws without errors
 ok('200 random heroes draw', js(d, 'for (let n = 0; n < 200; n++){ const h = {}; for (const k of Object.keys(HERO)) h[k] = Math.floor(Math.random() * HERO[k].length); heroSVG(h, 100); heroSVG(h, 30, true); } return true'))
-ok('badge and maze use face', js(d, 'return heroSVG(heroOf(), 10, true).includes("viewBox=\\"26 0 68 72\\"")'))
+ok('badge and maze use face', js(d, 'return heroSVG(heroOf(), 10, true).includes("viewBox=\\"24 0 74 72\\"")'))
 ok('no errors', not js(d, 'return __errs'), js(d, 'return __errs'))
 d.quit()
-for (w, h) in [(844, 390), (320, 568), (1024, 1366)]:
+for (w, h) in [(844, 390), (320, 568), (375, 667), (1024, 1366)]:
     d = tphone(w, h); js(d, 'go("stickers")'); time.sleep(0.2); click(d, '[data-act=heromake]'); time.sleep(0.3)
     ok(f'{w}x{h} no sideways', not js(d, 'return document.querySelector("#dlgCard").scrollWidth <= document.querySelector("#dlgCard").clientWidth + 1 ? false : true'))
     ok(f'{w}x{h} save visible', js(d, 'const r = document.querySelector("[data-act=herosave]").getBoundingClientRect(); return r.bottom <= innerHeight && r.top >= 0'))
