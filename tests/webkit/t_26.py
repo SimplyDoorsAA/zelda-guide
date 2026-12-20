@@ -4,7 +4,7 @@ def tphone(w=390, h=844):
     d.switch_to.frame(d.find_element(By.TAG_NAME, 'iframe')); wait(d, '#nowTitle'); js(d, 'closeModal()'); return d
 ov = lambda d: js(d, 'return document.querySelector(".overlay")?.innerText || ""')
 d = tphone()
-ok('version 2.6', js(d, 'return APP_VERSION') == '2.6.0')
+ok('version 2.6+', js(d, 'return APP_VERSION') >= '2.6.0')
 ok('fresh: 0 coins', js(d, 'return coins()') == 0, js(d, 'return coins()'))
 # coins from steps
 js(d, 'const ids = STEPS.slice(0, 4).map(s => s.id); ids.forEach(id => setTick("step:" + id, true)); coinArmed = true; render()'); time.sleep(0.3)

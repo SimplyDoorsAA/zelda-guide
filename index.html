@@ -276,7 +276,14 @@ body.night .gamebtn .medal,body.night .lvlbtn .medal{color:#ffd54f}
 .hearts{font-size:1.6em;letter-spacing:2px;color:#c7cdd1}.hearts .on{color:#e53935}
 .hpwrap{flex:1;max-width:220px;text-align:right}.hpwrap small{font-weight:800;color:var(--muted)}
 .hpbar{display:block;height:14px;border-radius:7px;background:#d7dde1;overflow:hidden;border:2px solid #4e5b66}.hpbar span{display:block;height:100%;background:#7e57c2;transition:width .3s}
-.bossstage{display:flex;justify-content:center}.bossart{width:min(240px,60vw);height:auto}
+.bossstage{display:flex;justify-content:center;align-items:flex-end;gap:2px}.bossart{width:min(220px,52vw);height:auto}.bhero svg{width:min(96px,24vw);height:auto;display:block}
+.bh-hit{animation:blunge .45s}@keyframes blunge{40%{transform:translateX(22px) rotate(8deg)}}
+.bh-hurt{animation:bhurt .45s}@keyframes bhurt{25%{transform:translateX(-10px);filter:drop-shadow(0 0 6px #e53935)}75%{transform:translateX(4px)}}
+.bh-blocked svg,.bh-open svg{filter:drop-shadow(0 0 7px #64b5f6)}.bh-won{animation:bjump .5s 3}@keyframes bjump{50%{transform:translateY(-14px)}}.bh-lost{transform:rotate(-8deg);opacity:.75}
+@media (prefers-reduced-motion:reduce){.bh-hit,.bh-hurt,.bh-won{animation:none}}
+.daily{display:flex;gap:10px;align-items:center;background:#fff8e1;border:3px solid #f9a825;border-radius:18px;padding:10px 12px;margin:0 0 10px;color:#3e2723}.daily .dic svg{width:40px;height:40px;display:block}.daily small{font-weight:800;color:#7a4a00}
+.daily.done{background:#e8f5e9;border-color:#43a047}.daily.done .dic{background:#43a047;border-radius:50%;padding:4px}.daily.done .dic svg{width:30px;height:30px}
+body.night .daily{background:#3a3417;color:#fff8e1}body.night .daily small{color:#ffe082}body.night .daily.done{background:#1b3a20}
 .ph-windup .bossart{animation:bshake .18s infinite alternate}.ph-hit .bossart,.ph-hurt .bossart{animation:bflash .3s 2}
 @keyframes bshake{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
 @keyframes bflash{50%{opacity:.4}}
@@ -498,7 +505,7 @@ const LS_KEY = lsKeyOf(PLAYER), IDB_KEY = idbKeyOf(PLAYER);
 const his = () => PLAYER === 'taner' ? 'his' : NAME + "'s";      // Taner's texts stay as they were
 const He = () => PLAYER === 'taner' ? 'He' : NAME;
 const G = window.GUIDE || {steps:[],collect:{},tips:[],changes:[],maps:[],areas:{}};
-const APP_VERSION = '2.6.0';
+const APP_VERSION = '2.7.0';
 
 /* ================= Icons (original shapes) ================= */
 const IC = {
@@ -1725,7 +1732,7 @@ function quizStart(){
 const quizSayQ = () => { const q = quiz.qs[quiz.i]; return `Which one is it? ${q.clue} Is it ${q.choices.slice(0, -1).join(', ')}, or ${q.choices[q.choices.length - 1]}?`; };
 function quizModal(keepFocus){
   const z = quiz;
-  if (z.i >= z.qs.length){ const n = z.qs.length, s = z.score === n ? 3 : z.score >= Math.ceil(n / 2) ? 2 : 1; if (!z.done){ z.done = true; setBest('quiz', s); gameDone(); }
+  if (z.i >= z.qs.length){ const n = z.qs.length, s = z.score === n ? 3 : z.score >= Math.ceil(n / 2) ? 2 : 1; if (!z.done){ z.done = true; setBest('quiz', s); gameDone('quiz', s); }
     remodal(`<div style="text-align:center"><h2 id="dlgTitle" style="margin-top:0">Quiz done!</h2>${starsHTML(s)}<p class="say">You got ${z.score} of ${n} right the first time!</p>
       <button class="did" data-act="quiz">${icon('star')} Play again</button><div class="row"><button class="btn small" data-act="close">Close</button></div></div>`, '[data-act=quiz]');
     return; }
@@ -2069,6 +2076,7 @@ function coinsEarned(st){
   n += (b('quiz') || 0) * 10;
   n += Math.floor((b('fish:big') || 0) / 10) * 5;
   n += Math.min(b('wins') || 0, 300) * 2;
+  n += Math.min(b('daily') || 0, 3650) * DAILY_COINS;
   return n;
 }
 const coinsSpent = () => SHOP.filter(x => owns(x.id)).reduce((a, x) => a + x.price, 0);
@@ -2076,7 +2084,37 @@ const coinsSpent = () => SHOP.filter(x => owns(x.id)).reduce((a, x) => a + x.pri
 function coinsTotal(){ const e = coinsEarned(), hi = gameBest('earned') || 0; if (e > hi && e > 0){ if (!S.games || typeof S.games !== 'object' || Array.isArray(S.games)) S.games = {}; S.games.earned = {v: e, t: now()}; save(); } return Math.max(e, hi); }
 const coins = () => Math.max(0, coinsTotal() - coinsSpent());
 // every finished game adds to a "games finished" count (it only goes up)
-function gameDone(){ setBest('wins', (gameBest('wins') || 0) + 1); setTimeout(() => { coinArmed = true; coinCheck(); }, 900); }
+function gameDone(k, st){
+  setBest('wins', (gameBest('wins') || 0) + 1);
+  const c = dailyToday(), bonus = !!(k && c.k === k && (st || 0) >= c.stars && !dailyDone());
+  if (bonus){ setBest('daily', (gameBest('daily') || 0) + 1); setBest('dailyday', dayNum()); }
+  setTimeout(() => { coinArmed = true; coinCheck(); if (bonus){ const m = `Daily challenge done! You got ${DAILY_COINS} bonus coins!`; toast(m); announce(m); setTimeout(() => { if (kidMode()) speak(m); }, 1800); } }, 900);
+}
+// One challenge a day, the same all day, different for each player. Done = bonus coins.
+const DAILY_COINS = 25;
+const DAILY = [
+  {k: 'echo:easy', stars: 2, g: 'echo', text: 'Get 2 stars in Ocarina echo on Easy'},
+  {k: 'dash:easy', stars: 1, g: 'dash', text: 'Escape the Easy mazes in Dungeon dash'},
+  {k: 'boss:easy', stars: 1, g: 'boss', text: 'Beat Grumble on Easy'},
+  {k: 'push', stars: 1, g: 'push', text: 'Finish a room in the Temple puzzle'},
+  {k: 'sling:easy', stars: 2, g: 'sling', text: 'Get 2 stars on the Easy slingshot'},
+  {k: 'fish:easy', stars: 2, g: 'fish', text: 'Catch 3 fish on Easy'},
+  {k: 'match:easy', stars: 3, g: 'match', text: 'Get 3 stars in Memory match on Easy'},
+  {k: 'spot', stars: 1, g: 'spot', text: 'Finish a Spot the difference picture'},
+  {k: 'echo:hard', stars: 1, g: 'echo', text: 'Finish Ocarina echo on Hard'},
+  {k: 'dash:hard', stars: 1, g: 'dash', text: 'Escape the Hard mazes in Dungeon dash'},
+  {k: 'boss:hard', stars: 1, g: 'boss', text: 'Beat Grumble on Hard'},
+  {k: 'fish:hard', stars: 1, g: 'fish', text: 'Catch a fish on Hard'},
+  {k: 'match:hard', stars: 1, g: 'match', text: 'Finish Memory match on Hard'},
+  {k: 'sling:hard', stars: 1, g: 'sling', text: 'Get a star on the Hard slingshot'},
+];
+const dayNum = () => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 864e5); };
+const dailyToday = () => DAILY[(dayNum() * 5 + (PLAYER === 'taner' ? 0 : 7)) % DAILY.length];
+const dailyDone = () => gameBest('dailyday') === dayNum();
+function dailyHTML(){
+  const c = dailyToday(), done = dailyDone(), act = c.g === 'push' ? 'data-act="push"' : c.g === 'spot' ? 'data-act="spots"' : `data-act="gpick" data-g="${c.g}"`;
+  return `<div class="daily ${done ? 'done' : ''}"><span class="dic">${done ? icon('check') : COIN_SVG}</span><div style="flex:1"><b>Today's challenge</b><p style="margin:2px 0 0">${esc(c.text)}</p><small>${done ? 'Done! A new one comes tomorrow.' : `+${DAILY_COINS} bonus coins`}</small></div>${done ? '' : `<button class="btn gold small" ${act} aria-label="Play: ${esc(c.text)}">${icon('star')} Play</button>`}</div>`;
+}
 let coinSeen = null, coinSeenFor = null, shopFromHero = false, coinArmed = false;
 function coinQuiet(){ try { const c = coins(); coinSeen = Math.max(coinSeen || 0, c); coinSeenFor = PLAYER; } catch(e){} }
 function coinCheck(){
@@ -2124,11 +2162,11 @@ function trophyTier(g){
   const b = k => gameBest(k), beat = l => g === 'sling' ? (b('sling:' + l) || 0) >= SLING_CFG[l].stars[0] : b(g + ':' + l) !== null;
   if (['echo', 'dash', 'boss', 'sling', 'fish', 'match'].includes(g)) return beat('hero') ? 3 : beat('hard') ? 2 : beat('easy') ? 1 : 0;
   if (g === 'push'){ const v = b('push:rooms') || 0; return v >= 6 ? 3 : v >= 4 ? 2 : v >= 2 ? 1 : 0; }
-  if (g === 'spot') return [1, 2, 3].filter(i => b('spot:' + i) !== null).length;
+  if (g === 'spot') return Math.min(3, SCENES.filter((x, i) => b('spot:' + (i + 1)) !== null).length);
   if (g === 'quiz') return b('quiz') || 0;
   return 0;
 }
-const TROPHY_GAMES = [['echo', 'Ocarina echo', 'Beat Easy, then Hard, then Hero'], ['dash', 'Dungeon dash', 'Beat Easy, then Hard, then Hero'], ['boss', 'Boss battle', 'Beat Easy, then Hard, then Hero'], ['push', 'Temple puzzle', 'Finish rooms 2, 4 and 6'], ['sling', 'Slingshot', 'Get a star on Easy, Hard and Hero'], ['fish', 'Fishing pond', 'Catch fish on Easy, Hard and Hero'], ['match', 'Memory match', 'Beat Easy, then Hard, then Hero'], ['spot', 'Spot the difference', 'Finish all 3 pictures'], ['quiz', 'Item quiz', 'Get 1, 2, then 3 stars']];
+const TROPHY_GAMES = [['echo', 'Ocarina echo', 'Beat Easy, then Hard, then Hero'], ['dash', 'Dungeon dash', 'Beat Easy, then Hard, then Hero'], ['boss', 'Boss battle', 'Beat Easy, then Hard, then Hero'], ['push', 'Temple puzzle', 'Finish rooms 2, 4 and 6'], ['sling', 'Slingshot', 'Get a star on Easy, Hard and Hero'], ['fish', 'Fishing pond', 'Catch fish on Easy, Hard and Hero'], ['match', 'Memory match', 'Beat Easy, then Hard, then Hero'], ['spot', 'Spot the difference', 'Finish 1, then 2, then 3 pictures'], ['quiz', 'Item quiz', 'Get 1, 2, then 3 stars']];
 const trophySVG = t => `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 10 h28 v10 q0 16 -14 18 q-14 -2 -14 -18z" fill="${TROPHY_COL[t]}" stroke="${t ? '#5d4037' : '#9aa7af'}" stroke-width="2.5" ${t ? '' : 'stroke-dasharray="4 3"'}/><path d="M18 14 q-9 0 -8 7 q1 7 10 7 M46 14 q9 0 8 7 q-1 7 -10 7" fill="none" stroke="${t ? '#5d4037' : '#9aa7af'}" stroke-width="2.5"/><rect x="28" y="38" width="8" height="8" fill="${TROPHY_COL[t]}"/><rect x="20" y="46" width="24" height="8" rx="2" fill="${t ? '#6d4c41' : '#c7cdd1'}"/>${t === 3 ? '<path d="M32 15 l2.4 4.8 5.3 .8 -3.8 3.7 .9 5.2 -4.8 -2.5 -4.8 2.5 .9 -5.2 -3.8 -3.7 5.3 -.8z" fill="#fff8e1"/>' : ''}</svg>`;
 function trophyHTML(){
   const ts = TROPHY_GAMES.map(([g, name]) => [g, name, trophyTier(g)]), gold = ts.filter(x => x[2] === 3).length;
@@ -2147,6 +2185,7 @@ function gamesHTML(){
   const n = Math.min(quizPool().length, quizPool().filter(quizAskable).length + 2);
   const t = (attrs, ic, name, sub, medal) => `<button class="gamebtn" ${attrs}><span class="gic">${ic}</span><b>${name}</b><small>${sub}</small>${medal}</button>`;
   return `<h2 class="sec" id="games" tabindex="-1">${icon('star').replace('<svg','<svg style="color:var(--gold)"')} Games</h2>
+    ${dailyHTML()}
     <div class="card gamegrid">
       ${t('data-act="gpick" data-g="echo"', icon('song'), 'Ocarina echo', 'Copy the tune', medalLine('echo'))}
       ${t('data-act="gpick" data-g="dash"', icon('key'), 'Dungeon dash', 'Key, then door', medalLine('dash'))}
@@ -2192,7 +2231,7 @@ function echoNote(code){
     e.i++;
     if (e.i >= e.seq.length){
       e.round++;
-      if (e.round > echoRounds(e)){ const s = e.miss <= 1 ? 3 : e.miss <= 4 ? 2 : 1; e.best = setBest('echo:' + e.lvl, s); gameDone(); echoModal('[data-act=gpick]'); setTimeout(() => { sfx('win'); burst($('#dlgCard .stars')); starFill(s); }, 400); const m = `You did it! ${s} ${s === 1 ? 'star' : 'stars'}!`; speak(m); announce(m); return; }
+      if (e.round > echoRounds(e)){ const s = e.miss <= 1 ? 3 : e.miss <= 4 ? 2 : 1; e.best = setBest('echo:' + e.lvl, s); gameDone('echo:' + e.lvl, s); echoModal('[data-act=gpick]'); setTimeout(() => { sfx('win'); burst($('#dlgCard .stars')); starFill(s); }, 400); const m = `You did it! ${s} ${s === 1 ? 'star' : 'stars'}!`; speak(m); announce(m); return; }
       const codes = Object.keys(NOTE_BTN); e.seq.push(codes[Math.floor(Math.random() * codes.length)]); e.i = 0;
       e.busy = true; e.msg = 'Great! Now a longer one.'; announce(e.msg); echoModal(`[data-act=enote][data-n="${code}"]`); const gen = e.gen; speakThen(e.msg, () => { if (echo === e && e.gen === gen){ e.msg = 'Listen…'; echoModal(`[data-act=enote][data-n="${code}"]`); echoPlay(); } }, 1400); return;
     }
@@ -2212,11 +2251,19 @@ const BIG_MAZES = [
   ["#############", "#S#.....#...#", "#.##..#.###.#", "#....D#.....#", "###########.#", "#K#.......#.#", "#.#.###.#.#.#", "#.#...#...#.#", "#.###.#.#.#.#", "#...#...#.#.#", "#.#.#.#.###.#", "#.#...#.....#", "#############"],
   ["#############", "#S#.........#", "#.#.#######.#", "#.#.#.......#", "#.#.#.#######", "#...#.#.....#", "#####.#.###.#", "#.....#.#...#", "#.#####.#.###", "#...#...#...#", "###.#.#####.#", "#D....#K....#", "#############"],
 ];
-const DASH_SETS = {easy: MAZES, hard: BIG_MAZES, hero: BIG_MAZES};
+const MAZES_B = [["#######", "#S#K..#", "#.###.#", "#...#.#", "###.#.#", "#D....#", "#######"], ["#########", "#S....#D#", "#####.#.#", "#K#...#.#", "#.#.###.#", "#.#.....#", "#.#.###.#", "#.......#", "#########"], ["###########", "#S......#K#", "#.###.#.#.#", "#.....#.#.#", "#####.#.#.#", "#...#.#.#.#", "#.#.#.#.#.#", "#.#..D#.#.#", "#.#####.#.#", "#.........#", "###########"]];
+BIG_MAZES.push(...[["#############", "#S..#.#.....#", "###.#...###.#", "#.....#...#.#", "#.###.#.#.#.#", "#..D#.#.#...#", "###.#.#.#.###", "#...#...#...#", "#.###.#####.#", "#...#...#...#", "###.#.#.#.#.#", "#.........#K#", "#############"], ["#############", "#S......#..K#", "#####.#.#.###", "#.....#.#...#", "#.#.#.#.#.#.#", "#...#...#.#.#", "#.###.###.#.#", "#.....#.....#", "#.#.#.#.#####", "#.#.#.#.....#", "#.#.#.#####.#", "#D#.........#", "#############"], ["#############", "#S....#.....#", "#####.#.#.#.#", "#...#.....#.#", "#.#.#######.#", "#.#...#.....#", "#.###.#.#.###", "#K#.........#", "###.#.#.#.#.#", "#...#...#.#.#", "#.###.#####.#", "#D..........#", "#############"]]);
+// each game picks its mazes, so playing again is a new adventure (always 3 levels, so best times stay fair)
+const DASH_SETS = {easy: MAZES.slice(), hard: BIG_MAZES.slice(0, 3), hero: BIG_MAZES.slice(0, 3)};
+function dashPick(lvl){
+  if (lvl === 'easy'){ DASH_SETS.easy = MAZES.map((m, i) => Math.random() < .5 ? m : MAZES_B[i]); return; }
+  const p = BIG_MAZES.slice(); for (let i = p.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } DASH_SETS[lvl] = p.slice(0, 3);
+}
 const clock = sec => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
 let dash = null;
 function dashStart(level, lvl, t0){
   lvl = DASH_SETS[lvl] ? lvl : (dash && dash.lvl) || 'easy';
+  if (!level) dashPick(lvl);
   if (dash && dash.tick) clearInterval(dash.tick);
   const m = DASH_SETS[lvl][level], at = c => { for (let r = 0; r < m.length; r++){ const x = m[r].indexOf(c); if (x >= 0) return [r, x]; } };
   dash = {lvl, level, m, pos: at('S'), key: at('K'), door: at('D'), hasKey: false, moves: 0, msg: level === 0 ? (lvl === 'hero' ? "It's dark in here! Find the key, then the door. Go fast!" : 'Find the key, then go to the door!') : `Level ${level + 1}! Find the key, then the door.`, won: false, t0: t0 || Date.now()};
@@ -2261,8 +2308,8 @@ function dashMove(dir){
     if (!d.hasKey){ d.msg = 'The door is locked. Find the key first!'; speak(d.msg); }
     else { d.won = true; d.t1 = Date.now(); const last = d.level + 1 >= DASH_SETS[d.lvl].length;
       if (!last) d.msg = 'You opened the door! Level done!';
-      else if (d.lvl === 'hero'){ const sec = Math.max(1, Math.round((d.t1 - d.t0) / 1000)); const nb = setBest('dash:hero', sec, true); gameDone(); d.msg = `You escaped the dark mazes in ${clock(sec)}!${nb ? ' New best time!' : ''}`; clearInterval(d.tick); }
-      else { setBest('dash:' + d.lvl, 1); gameDone(); d.msg = 'You beat every maze! Amazing!'; }
+      else if (d.lvl === 'hero'){ const sec = Math.max(1, Math.round((d.t1 - d.t0) / 1000)); const nb = setBest('dash:hero', sec, true); gameDone('dash:hero', 1); d.msg = `You escaped the dark mazes in ${clock(sec)}!${nb ? ' New best time!' : ''}`; clearInterval(d.tick); }
+      else { setBest('dash:' + d.lvl, 1); gameDone('dash:' + d.lvl, 1); d.msg = 'You beat every maze! Amazing!'; }
       sfx('win'); speak(d.msg); announce(d.msg); dashModal(last ? '[data-act=gpick]' : '[data-act=dashnext]'); setTimeout(() => burst($('.dashmap')), 50); return; }
   }
   if (!d.msg && d.lvl !== 'hero'){
@@ -2284,7 +2331,7 @@ document.addEventListener('keydown', e => {
 /* ----- Shared: levels, best scores and medals (saved per player in S.games) ----- */
 const LEVEL_NAMES = {easy: 'Easy', hard: 'Hard', hero: 'Hero'};
 const GAME_KEYS = ['echo:easy', 'echo:hard', 'echo:hero', 'dash:easy', 'dash:hard', 'dash:hero', 'boss:easy', 'boss:hard', 'boss:hero', 'push:rooms',
-  'sling:easy', 'sling:hard', 'sling:hero', 'fish:easy', 'fish:hard', 'fish:hero', 'fish:big', 'match:easy', 'match:hard', 'match:hero', 'spot:1', 'spot:2', 'spot:3', 'wins', 'quiz', 'earned', ...['shades', 'net', 'tophat', 'heart', 'pirate', 'wand', 'bunny', 'turtle', 'viking', 'ninja', 'wings', 'gold', 'jetpack'].map(x => 'shop:' + x)];
+  'sling:easy', 'sling:hard', 'sling:hero', 'fish:easy', 'fish:hard', 'fish:hero', 'fish:big', 'match:easy', 'match:hard', 'match:hero', 'spot:1', 'spot:2', 'spot:3', 'wins', 'quiz', 'earned', 'daily', 'dailyday', 'spot:4', 'spot:5', ...['shades', 'net', 'tophat', 'heart', 'pirate', 'wand', 'bunny', 'turtle', 'viking', 'ninja', 'wings', 'gold', 'jetpack'].map(x => 'shop:' + x)];
 const GAME_LOW = ['dash:hero']; // a best time: lower wins
 function gameBest(k, st){ const g = (st || S).games, v = g && typeof g === 'object' ? g[k] : null; return v && Number.isFinite(+v.v) && +v.v > 0 ? +v.v : null; }
 // keeps a score from a backup inside what the game can really give
@@ -2297,6 +2344,8 @@ function gameCap(k, v){
   if (k === 'fish:big') return Math.min(99, Math.round(v));
   if (k === 'wins') return Math.min(100000, Math.floor(v));
   if (k === 'earned') return Math.min(20000, Math.floor(v));
+  if (k === 'daily') return Math.min(3650, Math.floor(v));
+  if (k === 'dailyday') return Math.min(200000, Math.floor(v));
   if (k.startsWith('shop:')) return 1;
   return Math.min(3, Math.max(1, Math.round(v)));
 }
@@ -2386,7 +2435,7 @@ function bossAct(a){
   if (b.ph === 'open'){
     if (a !== 'sword') return say('Now strike with your sword!');
     clearTimeout(b.timer); b.hp--;
-    if (b.hp <= 0){ b.ph = 'won'; b.done = true; b.best = setBest('boss:' + b.lvl, b.hearts); gameDone(); setTimeout(() => { sfx('win'); burst($('.bossstage'), null, 26); starFill(b.hearts); }, 150); b.msg = `You beat Grumble! ${b.hearts} ${b.hearts === 1 ? 'star' : 'stars'}!`; chimeIfOn(); speak(b.msg); announce(b.msg); bossModal('[data-act=gpick]'); return; }
+    if (b.hp <= 0){ b.ph = 'won'; b.done = true; b.best = setBest('boss:' + b.lvl, b.hearts); gameDone('boss:' + b.lvl, b.hearts); setTimeout(() => { sfx('win'); burst($('.bossstage'), null, 26); starFill(b.hearts); }, 150); b.msg = `You beat Grumble! ${b.hearts} ${b.hearts === 1 ? 'star' : 'stars'}!`; chimeIfOn(); speak(b.msg); announce(b.msg); bossModal('[data-act=gpick]'); return; }
     b.ph = 'hit'; b.msg = `Hit! ${b.hp} more to go.`; sfx('hit'); announce(b.msg); bossDraw(); burst($('.bossstage'), ['#ffd54f', '#ff7043', '#fff'], 12); bossLater(900, bossIdle); return;
   }
   say(a === 'sword' ? 'Wait until he is dizzy, then strike!' : 'Wait until he swings, then shield!');
@@ -2395,7 +2444,7 @@ function bossInner(){
   const b = boss, mx = BOSS_CFG[b.lvl].hp;
   return `<div class="bossbars"><span class="hearts" role="img" aria-label="You have ${b.hearts} of 3 hearts">${[1, 2, 3].map(i => `<span class="${i <= b.hearts ? 'on' : ''}">♥</span>`).join('')}</span>
     <span class="hpwrap"><small>Grumble</small><span class="hpbar" role="img" aria-label="Grumble has ${b.hp} of ${mx} hits left"><span style="width:${b.hp / mx * 100}%"></span></span></span></div>
-    <div class="bossstage ph-${b.ph}">${bossSVG(b.ph)}</div>
+    <div class="bossstage ph-${b.ph}"><div class="bhero bh-${b.ph}">${heroSVG(heroOf(), 100)}</div>${bossSVG(b.ph)}</div>
     <p class="say" id="bossMsg" style="text-align:center;margin:6px 0;min-height:2.6em">${esc(b.msg)}</p>`;
 }
 function bossDraw(){ const x = $('#bossBox'); if (x && boss) x.innerHTML = bossInner(); }
@@ -2417,6 +2466,9 @@ const ROOMS = [
   ['########', '#P..#..#', '#.BB...#', '##..#..#', '#o..o..#', '########'],
   ['########', '#..#...#', '#.B..B.#', '#P#oo..#', '########'],
   ['#########', '#o..#..o#', '#..B.B..#', '##.#P#.##', '#..B.B..#', '#o..#..o#', '#########'],
+  ['########', '#o.#...#', '#.B..B.#', '#..#P..#', '###..#.#', '#o.B..o#', '#..#...#', '########'],
+  ['#########', '##o...o##', '#..B#B..#', '#.#.P.#.#', '#..B#B..#', '##o...o##', '#########'],
+  ['#########', '#...o...#', '#.#B#B#.#', '#o..P..o#', '#.#B#B#.#', '#...o...#', '#########'],
 ];
 const BLOCK_ICON = `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="44" rx="6" fill="#a1887f" stroke="#5d4037" stroke-width="3"/><rect x="18" y="22" width="28" height="24" rx="3" fill="none" stroke="#5d4037" stroke-width="3"/><circle cx="32" cy="34" r="5" fill="#ffd54f"/></svg>`;
 let push = null;
@@ -2485,7 +2537,7 @@ function pushMove(dir){
   if (P.hist.length > 300) P.hist.shift();
   P.pos = n1; P.moves++; P.msg = '';
   const on = P.boxes.filter(b => P.goals.has(b)).length;
-  if (on === P.goals.size){ P.won = true; setBest('push:rooms', P.room + 1); gameDone(); P.msg = `The door opens! Room ${P.room + 1} done in ${P.moves} moves!`; pushPatch(); sfx('click'); setTimeout(() => { if (push !== P) return; sfx('win'); speak(P.msg); announce(P.msg); pushModal(P.room + 1 < ROOMS.length ? '[data-act=pnext]' : '[data-act=push]'); burst($('.pushmap')); }, 260); return; }
+  if (on === P.goals.size){ P.won = true; setBest('push:rooms', P.room + 1); gameDone('push', 1); P.msg = `The door opens! Room ${P.room + 1} done in ${P.moves} moves!`; pushPatch(); sfx('click'); setTimeout(() => { if (push !== P) return; sfx('win'); speak(P.msg); announce(P.msg); pushModal(P.room + 1 < ROOMS.length ? '[data-act=pnext]' : '[data-act=push]'); burst($('.pushmap')); }, 260); return; }
   if (clicked){ P.msg = `Click! ${on} of ${P.goals.size} switches.`; sfx('click'); } else sfx(bi >= 0 ? 'scrape' : 'step', 1 + (P.moves % 2) * .12);
   announce(P.msg || ('You can go ' + pushOpen().join(', ') + '.'));
   if (!pushPatch()) pushModal(foc);
@@ -2521,6 +2573,7 @@ function slingSVG(){
     <g id="slTarget" transform="translate(${S2.x.toFixed(1)} 0)"><path d="M0 18 V36" stroke="#8d6e63" stroke-width="2"/>
       <circle cx="0" cy="${36 + r}" r="${r}" fill="#fff" stroke="#c62828" stroke-width="2"/><circle cx="0" cy="${36 + r}" r="${r * .62}" fill="#ef5350"/><circle cx="0" cy="${36 + r}" r="${r * .28}" fill="#fff"/></g>
     <path d="M100 30 V100" stroke="#1e2a33" stroke-width="1.2" stroke-dasharray="4 4" opacity=".55"/>
+    ${heroSVG(heroOf(), 34).replace('<svg ', '<svg x="52" y="104" ')}
     <path d="M100 148 V120 M100 120 L88 98 M100 120 L112 98" stroke="#8d6e63" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M88 100 Q100 112 112 100" stroke="#5d4037" stroke-width="2.5" fill="none"/></svg>`;
 }
 function slingModal(keepFocus){
@@ -2542,7 +2595,7 @@ function slingFire(){
   sfx('whoosh'); if (pts){ setTimeout(() => { sfx(pts === 3 ? 'ding' : 'hit', pts === 3 ? 1 : 1.4); const t = document.querySelector('#slTarget circle'); if (t) burst(t, pts === 3 ? ['#ffd54f', '#fff59d', '#ff8a65'] : ['#90caf9', '#fff'], pts === 3 ? 16 : 8); }, 90); } else setTimeout(() => sfx('thud'), 120);
   S2.cool = true; setTimeout(() => { if (sling === S2) S2.cool = false; }, 350);
   if (S2.shot >= SLING_SHOTS){
-    S2.done = true; cancelAnimationFrame(S2.raf); S2.best = S2.score > 0 && setBest('sling:' + S2.lvl, S2.score); if (S2.score >= SLING_CFG[S2.lvl].stars[0]) gameDone();
+    S2.done = true; cancelAnimationFrame(S2.raf); S2.best = S2.score > 0 && setBest('sling:' + S2.lvl, S2.score); { const st = SLING_CFG[S2.lvl].stars, n = S2.score >= st[2] ? 3 : S2.score >= st[1] ? 2 : S2.score >= st[0] ? 1 : 0; if (n) gameDone('sling:' + S2.lvl, n); }
     S2.msg = `All done! You scored ${S2.score} points.`; speak(S2.msg); announce(S2.msg); slingModal('[data-act=gpick]'); const st0 = SLING_CFG[S2.lvl].stars, ns = S2.score >= st0[2] ? 3 : S2.score >= st0[1] ? 2 : S2.score >= st0[0] ? 1 : 0; setTimeout(() => { sfx('win'); if (ns){ burst($('#dlgCard .stars')); starFill(ns); } }, 300); return;
   }
   announce(S2.msg); const m = $('#slMsg'); if (m) m.textContent = S2.msg; const sc = $('#slScore'); if (sc) sc.textContent = S2.score;
@@ -2583,12 +2636,13 @@ function fishEnd(got, why){
   if (got){ f.caught.push(f.hook); f.msg = `You caught a ${f.hook.kind[0]}! ${f.hook.size} cm!`; sfx('coin'); setTimeout(() => burst($('.fishmap'), ['#4fc3f7', '#fff', '#ffd54f'], 14), 60); if (f.hook.size > (gameBest('fish:big') || 0)){ setBest('fish:big', f.hook.size); f.msg += ' Your biggest ever!'; } }
   else { f.msg = why; sfx('miss'); }
   speak(f.msg); announce(f.msg);
-  if (f.cast >= FISH_CASTS){ f.done = true; const n = f.caught.length, st = n >= 5 ? 3 : n >= 3 ? 2 : n >= 1 ? 1 : 0; f.stars = st; f.best = st > 0 && setBest('fish:' + f.lvl, st); if (st > 0) gameDone(); fishModal('[data-act=gpick]'); if (st) setTimeout(() => { sfx('win'); starFill(st); }, 500); return; }
+  if (f.cast >= FISH_CASTS){ f.done = true; const n = f.caught.length, st = n >= 5 ? 3 : n >= 3 ? 2 : n >= 1 ? 1 : 0; f.stars = st; f.best = st > 0 && setBest('fish:' + f.lvl, st); if (st > 0) gameDone('fish:' + f.lvl, st); fishModal('[data-act=gpick]'); if (st) setTimeout(() => { sfx('win'); starFill(st); }, 500); return; }
   fishDraw('[data-act=fcast]');
 }
 function fishSVG(){
   const f = fish, dy = f.ph === 'bite' || f.ph === 'tug' ? 10 : f.ph === 'nibble' ? 3 : 0, cast = f.ph !== 'ready';
   return `<svg viewBox="0 0 200 130" class="fishmap" aria-hidden="true"><rect width="200" height="130" fill="#c8e6c9"/><ellipse cx="110" cy="80" rx="95" ry="42" fill="#4fc3f7"/><ellipse cx="110" cy="80" rx="80" ry="32" fill="#29b6f6" opacity=".5"/>
+    ${heroSVG(heroOf(), 34).replace('<svg ', '<svg x="-4" y="90" ')}
     <path d="M18 120 Q16 70 30 40" stroke="#6d4c41" stroke-width="4" fill="none"/>
     ${cast ? `<path d="M30 40 Q90 10 120 ${70 + dy}" stroke="#37474f" stroke-width="1" fill="none"/><g transform="translate(120 ${70 + dy})"><circle r="5" fill="#fff" stroke="#c62828" stroke-width="1.5"/><path d="M-5 0 h10" stroke="#c62828" stroke-width="3"/></g>
       ${f.ph === 'bite' || f.ph === 'tug' ? '<path d="M104 80 q6 -10 12 0 M124 80 q6 -10 12 0" stroke="#fff" stroke-width="2.5" fill="none"/>' : ''}` : '<path d="M30 40 Q34 70 36 90" stroke="#37474f" stroke-width="1" fill="none"/>'}
@@ -2625,7 +2679,7 @@ function matchFlip(i){
   if (m.up.length === 2){
     const [a, b] = m.up;
     if (m.cards[a] === m.cards[b]){ m.found.push(a, b); m.up = []; m.msg = `A pair of ${MATCH_NAMES[m.cards[a]].toLowerCase()}s!`;
-      if (m.found.length === m.cards.length){ const pairs = MATCH_PAIRS[m.lvl]; m.done = true; m.stars = m.lvl === 'easy' ? (m.miss <= pairs ? 3 : m.miss <= pairs * 2 ? 2 : 1) : (m.miss <= pairs / 2 ? 3 : m.miss <= pairs ? 2 : 1); m.best = setBest('match:' + m.lvl, m.stars); gameDone(); m.msg = `You found all ${pairs} pairs!`; setTimeout(() => { sfx('win'); burst($('#dlgCard .stars'), null, 20); starFill(m.stars); }, 200); speak(m.msg); announce(m.msg); matchModal('[data-act=gpick]'); return; }
+      if (m.found.length === m.cards.length){ const pairs = MATCH_PAIRS[m.lvl]; m.done = true; m.stars = m.lvl === 'easy' ? (m.miss <= pairs ? 3 : m.miss <= pairs * 2 ? 2 : 1) : (m.miss <= pairs / 2 ? 3 : m.miss <= pairs ? 2 : 1); m.best = setBest('match:' + m.lvl, m.stars); gameDone('match:' + m.lvl, m.stars); m.msg = `You found all ${pairs} pairs!`; setTimeout(() => { sfx('win'); burst($('#dlgCard .stars'), null, 20); starFill(m.stars); }, 200); speak(m.msg); announce(m.msg); matchModal('[data-act=gpick]'); return; }
       sfx('coin'); setTimeout(() => { burst(document.querySelector(`[data-act=mflip][data-i="${a}"]`), null, 8); burst(document.querySelector(`[data-act=mflip][data-i="${b}"]`), null, 8); }, 30);
     } else { m.miss++; m.busy = true; setTimeout(() => sfx('miss'), 250); m.msg = 'Not a pair. Remember where they are!'; m.timer = setTimeout(() => { if (match !== m) return; m.up = []; m.busy = false; m.msg = 'Try two more.'; matchModal(`[data-act=mflip][data-i="${i}"]`); }, 1100); }
   } else m.msg = `${MATCH_NAMES[m.cards[i]]}. Now find its pair.`;
@@ -2679,6 +2733,24 @@ const SCENES = [
     {l: '<path d="M98 132 q7 -6 14 0 q7 -6 14 0" stroke="#fff" stroke-width="3.5" fill="none"/>', r: '', hit: [112, 129, 18], say: 'the little wave'},
   ]},
 ];
+SCENES.push(
+  {name: 'Mountain trail', bg: '<rect width="200" height="140" fill="#ffe0b2"/><path d="M0 100 L50 40 L100 100Z" fill="#90a4ae"/><path d="M60 100 L120 30 L180 100Z" fill="#78909c"/><path d="M110 42 L120 30 L130 42 L125 40 L120 45 L115 40Z" fill="#fff"/><rect y="98" width="200" height="42" fill="#a5d6a7"/><path d="M100 140 Q86 122 112 100" stroke="#d7ccc8" stroke-width="10" fill="none"/>', items: [
+    {l: '', r: '<path d="M42 50 L50 40 L58 50 L54 48 L50 53 L46 48Z" fill="#fff"/>', hit: [50, 46, 18], say: 'snow on the mountain'},
+    {l: '<circle cx="172" cy="22" r="10" fill="#ff8a65"/>', r: '<circle cx="172" cy="22" r="10" fill="#fff176"/>', hit: [172, 22, 18], say: 'the sun color'},
+    {l: '<ellipse cx="40" cy="118" rx="10" ry="7" fill="#fafafa" stroke="#bdbdbd"/><circle cx="49" cy="113" r="4" fill="#424242"/><path d="M34 124 v5 M44 124 v5" stroke="#424242" stroke-width="2"/>', r: '', hit: [41, 116, 18], say: 'the sheep'},
+    {l: tree(152, 96, '#66bb6a') + '<circle cx="146" cy="90" r="2.5" fill="#e53935"/><circle cx="157" cy="86" r="2.5" fill="#e53935"/><circle cx="153" cy="96" r="2.5" fill="#e53935"/>', r: tree(152, 96, '#66bb6a'), hit: [152, 92, 18], say: 'the apples'},
+    {l: '', r: '<path d="M80 24 q5 -6 10 0 q5 -6 10 0" stroke="#5d4037" stroke-width="3" fill="none"/>', hit: [90, 22, 18], say: 'a bird in the sky'},
+    {l: flower(180, 122, '#ba68c8') + flower(190, 128, '#f06292')},
+  ]},
+  {name: 'Castle garden', bg: '<rect width="200" height="140" fill="#c5cae9"/><rect y="98" width="200" height="42" fill="#aed581"/>', items: [
+    {l: '<rect x="70" y="40" width="60" height="60" fill="#cfd8dc" stroke="#78909c" stroke-width="2"/><rect x="62" y="28" width="18" height="72" fill="#b0bec5" stroke="#78909c" stroke-width="2"/><rect x="120" y="28" width="18" height="72" fill="#b0bec5" stroke="#78909c" stroke-width="2"/><path d="M92 100 v-20 q8 -10 16 0 v20z" fill="#6d4c41"/><path d="M62 28 h4 v-5 h5 v5 h4 M120 28 h4 v-5 h5 v5 h4" stroke="#78909c" stroke-width="2" fill="none"/>'},
+    {l: '<rect x="70" y="8" width="2" height="20" fill="#5d4037"/><path d="M72 9 l12 4 -12 4z" fill="#e53935"/>', r: '<rect x="70" y="8" width="2" height="20" fill="#5d4037"/><path d="M72 9 l12 4 -12 4z" fill="#fdd835"/>', hit: [76, 15, 18], say: 'the flag color'},
+    {l: '<rect x="125" y="44" width="8" height="12" rx="4" fill="#37474f"/>', r: '', hit: [129, 50, 18], say: 'the window'},
+    {l: '<ellipse cx="30" cy="120" rx="18" ry="6" fill="#4fc3f7" stroke="#90a4ae" stroke-width="3"/><path d="M30 118 v-12 M23 108 q7 -9 14 0" stroke="#81d4fa" stroke-width="3" fill="none"/>', r: '<ellipse cx="30" cy="120" rx="18" ry="6" fill="#4fc3f7" stroke="#90a4ae" stroke-width="3"/>', hit: [30, 110, 18], say: 'the water spray'},
+    {l: '', r: '<path d="M172 70 q-9 -9 -9 2 q0 7 9 -2 q9 -9 9 2 q0 7 -9 -2z" fill="#ba68c8"/>', hit: [172, 70, 18], say: 'a butterfly'},
+    {l: '<ellipse cx="152" cy="120" rx="10" ry="8" fill="#ff9800"/><path d="M152 112 v-4" stroke="#558b2f" stroke-width="2.5"/>', r: '<ellipse cx="152" cy="120" rx="10" ry="8" fill="#9ccc65"/><path d="M152 112 v-4" stroke="#558b2f" stroke-width="2.5"/>', hit: [152, 119, 18], say: 'the pumpkin color'},
+    {l: '<ellipse cx="34" cy="20" rx="14" ry="6" fill="#fff"/><ellipse cx="180" cy="34" rx="12" ry="5" fill="#fff"/>'},
+  ]});
 let spot = null, lastTapXY = null;
 function spotScenes(){
   remodal(`<h2 id="dlgTitle" style="margin-top:0">${ticon(SPOT_ICON)} Spot the difference</h2>
@@ -2711,7 +2783,7 @@ function spotTap(x, y){
   const k = diffs.findIndex((d, j) => !sp.found.includes(j) && Math.hypot(d.hit[0] - x, d.hit[1] - y) <= d.hit[2] + 4);
   if (k < 0){ if (diffs.some((d, j) => sp.found.includes(j) && Math.hypot(d.hit[0] - x, d.hit[1] - y) <= d.hit[2] + 4)) return; sp.miss++; sp.X.push([Math.round(x), Math.round(y)]); if (sp.X.length > 6) sp.X.shift(); sp.msg = 'Nothing changed there. Keep looking!'; sfx('thud'); announce(sp.msg); spotModal(); return; }
   sp.found.push(k); if (sp.hint === k) sp.hint = -1; sfx('ding'); const tapAt = lastTapXY;
-  if (sp.found.length >= 5){ sp.done = true; sp.stars = sp.miss + sp.hints <= 2 ? 3 : sp.miss + sp.hints <= 5 ? 2 : 1; sp.best = setBest('spot:' + (sp.i + 1), sp.stars); gameDone(); sp.msg = 'You found all 5 changes!'; setTimeout(() => { sfx('win'); burst($('#dlgCard .stars'), null, 20); starFill(sp.stars); }, 250); speak(sp.msg); announce(sp.msg); spotModal('[data-act=spots]'); return; }
+  if (sp.found.length >= 5){ sp.done = true; sp.stars = sp.miss + sp.hints <= 2 ? 3 : sp.miss + sp.hints <= 5 ? 2 : 1; sp.best = setBest('spot:' + (sp.i + 1), sp.stars); gameDone('spot', sp.stars); sp.msg = 'You found all 5 changes!'; setTimeout(() => { sfx('win'); burst($('#dlgCard .stars'), null, 20); starFill(sp.stars); }, 250); speak(sp.msg); announce(sp.msg); spotModal('[data-act=spots]'); return; }
   sp.msg = `Yes! You found ${diffs[k].say}. ${5 - sp.found.length} more.`; announce(sp.msg); spotModal(); if (tapAt) burst(tapAt, null, 10);
 }
 function spotHint(){ const sp = spot; if (!sp || sp.done || sp.hint >= 0) return; const diffs = SCENES[sp.i].items.filter(it => it.hit); const k = diffs.findIndex((d, j) => !sp.found.includes(j)); if (k < 0) return; sp.hint = k; sp.hints++; sp.msg = 'Look inside the yellow ring!'; announce(sp.msg); spotModal('[data-act=shint]'); }
