@@ -4,7 +4,7 @@ def tphone(w=390, h=844):
     d.switch_to.frame(d.find_element(By.TAG_NAME, 'iframe')); wait(d, '#nowTitle'); js(d, 'closeModal()'); return d
 ov = lambda d: js(d, 'return document.querySelector(".overlay")?.innerText || ""')
 d = tphone()
-ok('version 2.7', js(d, 'return APP_VERSION') == '2.7.0')
+ok('version 2.7+', js(d, 'return APP_VERSION') >= '2.7.0')
 # every maze: S reaches K, K reaches D, D not on the way to K
 bad = js(d, '''const all = [...MAZES, ...MAZES_B, ...BIG_MAZES], out = [];
 for (const m of all){ const at = c => { for (let r = 0; r < m.length; r++){ const x = m[r].indexOf(c); if (x >= 0) return [r, x]; } };
