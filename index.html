@@ -293,7 +293,20 @@ body.couch .now .say{font-size:1.7em;line-height:1.35}
 body.couch .now .readbig{font-size:1.3em;min-height:76px}
 body.couch .now .did{font-size:1.6em;min-height:92px}
 body.night .helpbox{background:#2a2410;border-color:#6b5a1e}
-.stars{font-size:3em;letter-spacing:6px;line-height:1.1}.stars span{color:#7d8a93}.stars span.on{color:#f2b632;text-shadow:0 2px 0 #b07d00}
+.stars{font-size:3em;letter-spacing:6px;line-height:1.1}
+.stars.pop span{display:inline-block;animation:starpop .45s cubic-bezier(.2,1.6,.4,1) both}.stars.pop span:not(.on){animation-name:stardim}
+@keyframes starpop{0%{transform:scale(0) rotate(-40deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}@keyframes stardim{0%{opacity:0}100%{opacity:1}}
+.mover{transition:transform .14s ease-out}
+.fxburst{position:fixed;width:0;height:0;pointer-events:none;z-index:9999}
+.fxburst i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;animation:fxfly .75s ease-out forwards}
+.fxburst i.st{border-radius:2px;width:10px;height:10px;transform:rotate(45deg)}
+@keyframes fxfly{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+.fxshake{animation:fxshake .4s ease-in-out}
+@keyframes fxshake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.btn,.bbtn,.dbtn,.dsm,.htile,.gamebtn,.mcard,.lvlbtn,.roombtn,.scbtn,.did,.htab,.hicon,.swatch{transition:transform .08s ease-out}
+.btn:active,.bbtn:active,.dbtn:active,.dsm:active,.htile:active,.gamebtn:active,.mcard:active,.lvlbtn:active,.roombtn:active,.scbtn:active,.did:active,.htab:active,.hicon:active,.swatch:active{transform:scale(.94)}
+.mcard.up{animation:mflip .25s ease-out}@keyframes mflip{0%{transform:rotateY(90deg)}100%{transform:rotateY(0)}}
+@media (prefers-reduced-motion:reduce){.stars.pop span,.mcard.up,.fxshake{animation:none}.mover{transition:none}}.stars span{color:#7d8a93}.stars span.on{color:#f2b632;text-shadow:0 2px 0 #b07d00}
 .pnotes{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:4px 0 6px}
 .pn{border-radius:12px;padding:2px;opacity:.45;border:3px solid transparent}.pn.ok{opacity:1;background:#d9f2e2}.pn.next{opacity:1;border-color:var(--gold)}.pn.hear{opacity:1;background:#fff3cf;transform:scale(1.12)}
 @media (prefers-reduced-motion:reduce){.pn.hear{transform:none}}
@@ -469,7 +482,7 @@ const LS_KEY = lsKeyOf(PLAYER), IDB_KEY = idbKeyOf(PLAYER);
 const his = () => PLAYER === 'taner' ? 'his' : NAME + "'s";      // Taner's texts stay as they were
 const He = () => PLAYER === 'taner' ? 'He' : NAME;
 const G = window.GUIDE || {steps:[],collect:{},tips:[],changes:[],maps:[],areas:{}};
-const APP_VERSION = '2.4.0';
+const APP_VERSION = '2.5.0';
 
 /* ================= Icons (original shapes) ================= */
 const IC = {
@@ -1580,9 +1593,61 @@ function tone(code, when, dur){
 }
 let toneOsc = [];
 function stopTones(){ toneOsc.forEach(o => { try { o.stop(); } catch(e){} }); toneOsc = []; if (typeof pracTimers !== 'undefined'){ pracTimers.forEach(clearTimeout); pracTimers = []; } }
+/* ----- Game feel: little sound effects, sparkles and shakes (all made in code, no sound files) ----- */
+const SFX = {
+  tap: [['sine', 520, 380, .06, .12]],
+  step: [['triangle', 300, 260, .05, .08]],
+  bump: [['square', 140, 90, .12, .08]],
+  coin: [['square', 988, 988, .07, .1], ['square', 1319, 1319, .18, .1, .07]],
+  ding: [['sine', 1175, 1175, .35, .18], ['sine', 1760, 1760, .3, .1, .05]],
+  hit: [['square', 220, 80, .14, .16], ['noise', 0, 0, .1, .18]],
+  clang: [['square', 880, 620, .12, .12], ['triangle', 1320, 1100, .2, .08]],
+  hurt: [['sawtooth', 300, 110, .25, .14]],
+  whoosh: [['noise', 0, 0, .22, .12, 0, 'hp']],
+  splash: [['noise', 0, 0, .35, .2, 0, 'lp']],
+  thud: [['sine', 160, 70, .16, .2]],
+  flip: [['triangle', 660, 880, .06, .1]],
+  scrape: [['noise', 0, 0, .12, .1, 0, 'lp'], ['triangle', 180, 160, .1, .08]],
+  click: [['square', 1400, 1400, .03, .08], ['sine', 700, 700, .12, .12, .03]],
+  miss: [['triangle', 330, 220, .2, .14]],
+  win: [['triangle', 523, 523, .14, .16], ['triangle', 659, 659, .14, .16, .12], ['triangle', 784, 784, .14, .16, .24], ['triangle', 1047, 1047, .4, .18, .36]],
+  star: [['sine', 880, 1320, .22, .16]],
+  pop: [['sine', 600, 900, .08, .14]],
+};
+let noiseBuf = null;
+function sfx(name, pitch){
+  if (!soundsOn() || !SFX[name]) return;
+  try { unlockAudio(); if (!actx) return; const now0 = actx.currentTime, p = pitch || 1;
+    for (const [type, f1, f2, dur, vol, at, filt] of SFX[name]){
+      const t0 = now0 + (at || 0), g = actx.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur); g.connect(actx.destination);
+      if (type === 'noise'){
+        if (!noiseBuf){ noiseBuf = actx.createBuffer(1, actx.sampleRate * 0.5, actx.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+        const src = actx.createBufferSource(); src.buffer = noiseBuf; let node = src;
+        if (filt){ const bq = actx.createBiquadFilter(); bq.type = filt === 'hp' ? 'highpass' : 'lowpass'; bq.frequency.value = filt === 'hp' ? 1800 : 700; src.connect(bq); node = bq; }
+        node.connect(g); src.start(t0); src.stop(t0 + dur + .02);
+      } else { const o = actx.createOscillator(); o.type = type; o.frequency.setValueAtTime(f1 * p, t0); o.frequency.exponentialRampToValueAtTime(Math.max(30, f2 * p), t0 + dur); o.connect(g); o.start(t0); o.stop(t0 + dur + .02); }
+    } } catch(e){}
+}
+const calmMotion = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){ return false; } };
+// a burst of sparkles at a spot on the screen (x, y in page pixels) or over an element
+function burst(at, colors, n){
+  if (calmMotion()) return;
+  let x = at && at.x, y = at && at.y;
+  if (at && at.getBoundingClientRect){ const r = at.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + r.height / 2; }
+  if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+  const box = document.createElement('div'); box.className = 'fxburst'; box.setAttribute('aria-hidden', 'true'); box.style.left = x + 'px'; box.style.top = y + 'px';
+  const cs = colors || ['#ffd54f', '#ff8a65', '#4fc3f7', '#aed581', '#f06292'];
+  for (let i = 0; i < (n || 14); i++){ const s = document.createElement('i'), a = Math.random() * Math.PI * 2, d = 30 + Math.random() * 50;
+    s.style.setProperty('--dx', Math.cos(a) * d + 'px'); s.style.setProperty('--dy', Math.sin(a) * d + 'px'); s.style.background = cs[i % cs.length]; if (i % 3 === 0) s.className = 'st'; box.appendChild(s); }
+  document.body.appendChild(box); setTimeout(() => box.remove(), 900);
+}
+function shake(el){ el = el || $('#dlgCard'); if (!el || calmMotion()) return; el.classList.remove('fxshake'); void el.offsetWidth; el.classList.add('fxshake'); setTimeout(() => el.classList.remove('fxshake'), 420); }
+// stars on a result screen fill in one at a time, each with a little sound
+function starFill(n){ for (let i = 0; i < n; i++) setTimeout(() => sfx('star', 1 + i * .2), 250 + i * 280); }
+
 function boop(){ if (!soundsOn()) return; try { unlockAudio(); if (!actx) return; const o = actx.createOscillator(), g = actx.createGain(), t0 = actx.currentTime; o.type = 'sine'; o.frequency.setValueAtTime(260, t0); o.frequency.exponentialRampToValueAtTime(170, t0 + 0.25);
   g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.2, t0 + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.3); o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + 0.32); } catch(e){} }
-const starsHTML = n => `<div class="stars" role="img" aria-label="${n} of 3 stars">${[1,2,3].map(i => `<span class="${i <= n ? 'on' : ''}">★</span>`).join('')}</div>`;
+const starsHTML = n => `<div class="stars pop" role="img" aria-label="${n} of 3 stars">${[1,2,3].map(i => `<span style="animation-delay:${.25 + (i - 1) * .28}s" class="${i <= n ? 'on' : ''}">★</span>`).join('')}</div>`;
 
 // Redraw a modal and keep where it was scrolled; then focus a button and make sure it can be seen.
 function remodal(html, keepFocus){
@@ -1659,8 +1724,8 @@ function quizModal(keepFocus){
 }
 function quizPick(n){
   const q = quiz && quiz.qs[quiz.i]; if (!q || q.right) return;
-  if (n === q.ans){ q.right = true; if (!q.wrong.length) quiz.score++; chimeIfOn(); quizModal('[data-act=qnext]'); speak(`Yes! It's the ${q.ans}!`); announce(`Yes! It's the ${q.ans}!`); }
-  else { q.wrong.push(n); boop(); quizModal('.qchoice:not([disabled])'); speak('Not that one. Try again!'); announce('Not that one. Try again!'); }
+  if (n === q.ans){ q.right = true; if (!q.wrong.length) quiz.score++; sfx('coin'); setTimeout(() => burst(document.activeElement), 30); quizModal('[data-act=qnext]'); speak(`Yes! It's the ${q.ans}!`); announce(`Yes! It's the ${q.ans}!`); }
+  else { q.wrong.push(n); sfx('miss'); quizModal('.qchoice:not([disabled])'); speak('Not that one. Try again!'); announce('Not that one. Try again!'); }
 }
 function quizCardHTML(){
   const n = Math.min(quizPool().length, quizPool().filter(quizAskable).length + 2);
@@ -1934,7 +1999,7 @@ function heroReveal(){
     <h2 id="dlgTitle" style="margin:4px 0">${esc(line)}</h2>
     <button class="did" data-act="close">${icon('star')} Let's go!</button></div>`, 'celebrate');
   try { $('#dlgCard [data-act=close]').focus(); } catch(e){}
-  chimeIfOn(); speak(line + ' Your hero is ready for adventure!'); announce(line);
+  sfx('win'); speak(line + ' Your hero is ready for adventure!'); announce(line);
 }
 
 /* ================= Games ================= */
@@ -1987,12 +2052,12 @@ function echoNote(code){
     e.i++;
     if (e.i >= e.seq.length){
       e.round++;
-      if (e.round > echoRounds(e)){ const s = e.miss <= 1 ? 3 : e.miss <= 4 ? 2 : 1; e.best = setBest('echo:' + e.lvl, s); echoModal('[data-act=gpick]'); setTimeout(chimeIfOn, 400); const m = `You did it! ${s} ${s === 1 ? 'star' : 'stars'}!`; speak(m); announce(m); return; }
+      if (e.round > echoRounds(e)){ const s = e.miss <= 1 ? 3 : e.miss <= 4 ? 2 : 1; e.best = setBest('echo:' + e.lvl, s); echoModal('[data-act=gpick]'); setTimeout(() => { sfx('win'); burst($('#dlgCard .stars')); starFill(s); }, 400); const m = `You did it! ${s} ${s === 1 ? 'star' : 'stars'}!`; speak(m); announce(m); return; }
       const codes = Object.keys(NOTE_BTN); e.seq.push(codes[Math.floor(Math.random() * codes.length)]); e.i = 0;
       e.busy = true; e.msg = 'Great! Now a longer one.'; announce(e.msg); echoModal(`[data-act=enote][data-n="${code}"]`); const gen = e.gen; speakThen(e.msg, () => { if (echo === e && e.gen === gen){ e.msg = 'Listen…'; echoModal(`[data-act=enote][data-n="${code}"]`); echoPlay(); } }, 1400); return;
     }
     e.msg = `Yes! ${e.seq.length - e.i} more.`; announce(e.msg);
-  } else { e.miss++; e.i = 0; e.busy = true; e.msg = 'Oops! Listen again.'; announce(e.msg); boop(); echoModal(`[data-act=enote][data-n="${code}"]`); const gen = e.gen; speakThen(e.msg, () => { if (echo === e && e.gen === gen) echoPlay(); }, 1600); return; }
+  } else { e.miss++; e.i = 0; e.busy = true; e.msg = 'Oops! Listen again.'; announce(e.msg); sfx('miss'); echoModal(`[data-act=enote][data-n="${code}"]`); const gen = e.gen; speakThen(e.msg, () => { if (echo === e && e.gen === gen) echoPlay(); }, 1600); return; }
   echoModal(`[data-act=enote][data-n="${code}"]`);
 }
 
@@ -2031,7 +2096,7 @@ function dashSVG(){
   if (!d.hasKey) g += put(d.key, IC.key);
   g += put(d.door, d.hasKey ? IC.door.replace('#795548', '#8bc34a') : IC.door);
   if (d.lvl === 'hero') for (let r = 0; r < n; r++) for (let x = 0; x < m[r].length; x++) if (Math.max(Math.abs(r - d.pos[0]), Math.abs(x - d.pos[1])) > 2) g += `<rect x="${x * c}" y="${r * c}" width="${c + .3}" height="${c + .3}" fill="#141d24"/>`;
-  g += `<g transform="translate(${d.pos[1] * c} ${d.pos[0] * c})">${heroSVG(heroOf(), c, true).replace(/width="[^"]*" height="[^"]*"/, `width="${c}" height="${c}"`)}</g>`;
+  g += `<g id="dashHero" class="mover" style="transform:translate(${d.pos[1] * c}px,${d.pos[0] * c}px)">${heroSVG(heroOf(), c, true).replace(/width="[^"]*" height="[^"]*"/, `width="${c}" height="${c}"`)}</g>`;
   return `<svg viewBox="0 0 ${m[0].length * c} ${n * c}" class="dashmap" role="img" aria-label="Maze, level ${d.level + 1}. You can go ${dashOpen().join(', ')}. ${d.hasKey ? 'You have the key. Find the door.' : 'Find the key.'}">${g}</svg>`;
 }
 function dashModal(keepFocus){
@@ -2039,7 +2104,7 @@ function dashModal(keepFocus){
   remodal(`<h2 id="dlgTitle" style="margin-top:0">${icon('key').replace('<svg','<svg style="width:30px;height:30px;vertical-align:middle"')} Dungeon dash <span class="lvltag">${LEVEL_NAMES[d.lvl]}</span></h2>
     <p style="margin:0;color:var(--muted);font-weight:700;text-align:center">Level ${d.level + 1} of ${DASH_SETS[d.lvl].length}${d.hasKey ? ' · You have the key!' : ''}${d.lvl === 'hero' ? ` · <span id="dashTime">Time ${clock(((d.won ? d.t1 : Date.now()) - d.t0) / 1000)}</span>` : ''}</p>
     <div class="dashbox">${dashSVG()}<div class="dashside">
-    <p class="say" style="text-align:center;margin:6px 0">${esc(d.msg)}</p>
+    <p class="say" id="dashMsg" style="text-align:center;margin:6px 0;min-height:1.4em">${esc(d.msg)}</p>
     ${d.won ? `<div class="row">${d.level + 1 < DASH_SETS[d.lvl].length ? `<button class="btn gold" data-act="dashnext">${icon('star')} Next level</button>` : `<button class="btn gold" data-act="gpick" data-g="dash">${icon('undo')} Play again</button>`}</div>`
       : `<div class="dpad" role="group" aria-label="Move">${[['up', '▲', 'Up'], ['left', '◀', 'Left'], ['right', '▶', 'Right'], ['down', '▼', 'Down']].map(([k, s, l]) => `<button class="dbtn d-${k}" data-act="move" data-d="${k}" aria-label="${l}">${s}</button>`).join('')}</div>`}</div></div>
     <div class="row prow"><button class="btn" data-act="close">${icon('x')} Close</button></div>`, keepFocus);
@@ -2048,18 +2113,24 @@ function dashMove(dir){
   const d = dash; if (!d || d.won) return;
   const [dr, dc] = {up: [-1, 0], down: [1, 0], left: [0, -1], right: [0, 1]}[dir] || [0, 0];
   const r = d.pos[0] + dr, c = d.pos[1] + dc;
-  if (d.m[r][c] === '#'){ d.msg = 'Bump! A wall.'; boop(); announce(d.msg); dashModal(`[data-act=move][data-d="${dir}"]`); return; }
-  if (!d.hasKey && r === d.door[0] && c === d.door[1]){ d.msg = 'The door is locked. Find the key first!'; boop(); speak(d.msg); announce(d.msg); dashModal(`[data-act=move][data-d="${dir}"]`); return; }
+  if (d.m[r][c] === '#'){ d.msg = 'Bump! A wall.'; sfx('bump'); announce(d.msg); const p = $('#dashMsg'); if (p) p.textContent = d.msg; shake($('.dashmap')); return; }
+  if (!d.hasKey && r === d.door[0] && c === d.door[1]){ d.msg = 'The door is locked. Find the key first!'; sfx('bump'); speak(d.msg); announce(d.msg); const p = $('#dashMsg'); if (p) p.textContent = d.msg; shake($('.dashmap')); return; }
   d.pos = [r, c]; d.moves++; d.msg = '';
-  if (!d.hasKey && r === d.key[0] && c === d.key[1]){ d.hasKey = true; d.msg = 'You got the key! Now find the door.'; chimeIfOn(); speak(d.msg); }
+  if (!d.hasKey && r === d.key[0] && c === d.key[1]){ d.hasKey = true; d.msg = 'You got the key! Now find the door.'; sfx('coin'); speak(d.msg); setTimeout(() => burst($('#dashHero')), 60); }
   else if (r === d.door[0] && c === d.door[1]){
     if (!d.hasKey){ d.msg = 'The door is locked. Find the key first!'; speak(d.msg); }
     else { d.won = true; d.t1 = Date.now(); const last = d.level + 1 >= DASH_SETS[d.lvl].length;
       if (!last) d.msg = 'You opened the door! Level done!';
       else if (d.lvl === 'hero'){ const sec = Math.max(1, Math.round((d.t1 - d.t0) / 1000)); const nb = setBest('dash:hero', sec, true); d.msg = `You escaped the dark mazes in ${clock(sec)}!${nb ? ' New best time!' : ''}`; clearInterval(d.tick); }
       else { setBest('dash:' + d.lvl, 1); d.msg = 'You beat every maze! Amazing!'; }
-      chimeIfOn(); speak(d.msg); announce(d.msg); dashModal(last ? '[data-act=gpick]' : '[data-act=dashnext]'); return; }
+      sfx('win'); speak(d.msg); announce(d.msg); dashModal(last ? '[data-act=gpick]' : '[data-act=dashnext]'); setTimeout(() => burst($('.dashmap')), 50); return; }
   }
+  if (!d.msg && d.lvl !== 'hero'){
+    // a plain step: slide the hero instead of drawing the whole maze again
+    const h = $('#dashHero'), svg = $('.dashmap'), p = $('#dashMsg');
+    if (h && svg){ sfx('step', 1 + (d.moves % 2) * .12); h.style.transform = `translate(${c * 10}px,${r * 10}px)`; svg.setAttribute('aria-label', `Maze, level ${d.level + 1}. You can go ${dashOpen().join(', ')}. ${d.hasKey ? 'You have the key. Find the door.' : 'Find the key.'}`); if (p) p.textContent = ''; announce('You can go ' + dashOpen().join(', ') + '.'); return; }
+  }
+  if (!d.msg) sfx('step');
   announce(d.msg || ('You can go ' + dashOpen().join(', ') + '.'));
   dashModal(`[data-act=move][data-d="${dir}"]`);
 }
@@ -2152,28 +2223,28 @@ function bossStart(lvl){
 }
 function bossLater(ms, fn){ const b = boss; clearTimeout(b.timer); b.timer = setTimeout(() => { if (boss === b && !b.done) fn(); }, ms); }
 function bossIdle(){ const b = boss, cf = BOSS_CFG[b.lvl]; b.ph = 'idle'; b.msg = 'Watch Grumble…'; bossDraw(); bossLater(cf.idle[0] + Math.random() * (cf.idle[1] - cf.idle[0]), bossWindup); }
-function bossWindup(){ const b = boss; b.ph = 'windup'; b.msg = 'He is swinging! Shield!'; tone('A', 0, 0.3); announce(b.msg); bossDraw(); bossLater(BOSS_CFG[b.lvl].win, () => bossHurt('Ouch! Shield up when he swings.')); }
+function bossWindup(){ const b = boss; b.ph = 'windup'; b.msg = 'He is swinging! Shield!'; tone('A', 0, 0.3); sfx('whoosh'); announce(b.msg); bossDraw(); bossLater(BOSS_CFG[b.lvl].win, () => bossHurt('Ouch! Shield up when he swings.')); }
 function bossHurt(m){
-  const b = boss; clearTimeout(b.timer); b.hearts--; boop();
+  const b = boss; clearTimeout(b.timer); b.hearts--; sfx('hurt'); shake(); 
   if (b.hearts <= 0){ b.ph = 'lost'; b.done = true; b.msg = 'Grumble won this time. Try again!'; speak(b.msg); announce(b.msg); bossModal('[data-act=gpick]'); return; }
   b.ph = 'hurt'; b.msg = m; announce(m); bossDraw(); bossLater(1200, bossIdle);
 }
-function bossOpen(){ const b = boss; b.ph = 'open'; b.msg = 'Blocked! He is dizzy. Strike!'; tone('U', 0, 0.3); announce(b.msg); bossDraw(); bossLater(BOSS_CFG[b.lvl].win, () => { b.ph = 'idle'; b.msg = 'Too slow! He woke up.'; announce(b.msg); bossDraw(); bossLater(1000, bossIdle); }); }
+function bossOpen(){ const b = boss; b.ph = 'open'; b.msg = 'Blocked! He is dizzy. Strike!'; tone('U', 0, 0.3); sfx('ding'); announce(b.msg); bossDraw(); bossLater(BOSS_CFG[b.lvl].win, () => { b.ph = 'idle'; b.msg = 'Too slow! He woke up.'; announce(b.msg); bossDraw(); bossLater(1000, bossIdle); }); }
 function bossAct(a){
   const b = boss; if (!b || b.done) return;
   const say = t => { const p = $('#bossMsg'); if (p) p.textContent = t; };
   if (b.ph === 'windup'){
     clearTimeout(b.timer);
     if (a !== 'shield') return bossHurt('Ouch! Use your shield when he swings.');
-    tone('R', 0, 0.15);
+    sfx('clang'); burst($('.bossstage'), ['#cfd8dc', '#90caf9', '#fff'], 8);
     if (!b.again && Math.random() < BOSS_CFG[b.lvl].dbl){ b.again = true; b.ph = 'blocked'; b.msg = 'Blocked! Watch out, he swings again!'; announce(b.msg); bossDraw(); bossLater(450, bossWindup); return; }
     b.again = false; bossOpen(); return;
   }
   if (b.ph === 'open'){
     if (a !== 'sword') return say('Now strike with your sword!');
     clearTimeout(b.timer); b.hp--;
-    if (b.hp <= 0){ b.ph = 'won'; b.done = true; b.best = setBest('boss:' + b.lvl, b.hearts); b.msg = `You beat Grumble! ${b.hearts} ${b.hearts === 1 ? 'star' : 'stars'}!`; chimeIfOn(); speak(b.msg); announce(b.msg); bossModal('[data-act=gpick]'); return; }
-    b.ph = 'hit'; b.msg = `Hit! ${b.hp} more to go.`; tone('L', 0, 0.2); announce(b.msg); bossDraw(); bossLater(900, bossIdle); return;
+    if (b.hp <= 0){ b.ph = 'won'; b.done = true; b.best = setBest('boss:' + b.lvl, b.hearts); setTimeout(() => { sfx('win'); burst($('.bossstage'), null, 26); starFill(b.hearts); }, 150); b.msg = `You beat Grumble! ${b.hearts} ${b.hearts === 1 ? 'star' : 'stars'}!`; chimeIfOn(); speak(b.msg); announce(b.msg); bossModal('[data-act=gpick]'); return; }
+    b.ph = 'hit'; b.msg = `Hit! ${b.hp} more to go.`; sfx('hit'); announce(b.msg); bossDraw(); burst($('.bossstage'), ['#ffd54f', '#ff7043', '#fff'], 12); bossLater(900, bossIdle); return;
   }
   say(a === 'sword' ? 'Wait until he is dizzy, then strike!' : 'Wait until he swings, then shield!');
 }
@@ -2224,6 +2295,18 @@ function pushStart(i){
 const DIRS = {up: [-1, 0], down: [1, 0], left: [0, -1], right: [0, 1]};
 function pushOpen(){ const P = push; return Object.keys(DIRS).filter(k => !P.walls.has((P.pos[0] + DIRS[k][0]) + ',' + (P.pos[1] + DIRS[k][1]))); }
 function pushNear(){ const P = push; return Object.keys(DIRS).filter(k => P.boxes.includes((P.pos[0] + DIRS[k][0]) + ',' + (P.pos[1] + DIRS[k][1]))); }
+const pushBlock = on => `<rect x=".8" y=".8" width="8.4" height="8.4" rx="1.2" fill="${on ? '#9ccc65' : '#a1887f'}" stroke="${on ? '#33691e' : '#5d4037'}" stroke-width=".9"/><rect x="3" y="3" width="4" height="4" fill="none" stroke="${on ? '#33691e' : '#5d4037'}" stroke-width=".7"/>`;
+const pushLabel = () => { const P = push, on = P.boxes.filter(b => P.goals.has(b)).length, near = pushNear(); return `Room ${P.room + 1}. ${on} of ${P.goals.size} switches pressed. You can go ${pushOpen().join(', ')}.${near.length ? ' A block is ' + near.join(' and ') + ' of you.' : ''}`; };
+// after a plain move: slide the hero and blocks instead of drawing the room again
+function pushPatch(){
+  const P = push, svg = $('.pushmap'); if (!svg) return false;
+  const h = $('#pushHero'); if (h) h.style.transform = `translate(${P.pos[1] * 10}px,${P.pos[0] * 10}px)`;
+  document.querySelectorAll('.pushmap .pb').forEach(g => { const b = P.boxes[+g.dataset.i]; if (!b) return; const [r, x] = b.split(',').map(Number), on = P.goals.has(b); g.style.transform = `translate(${x * 10}px,${r * 10}px)`; if (g.dataset.on !== String(on)){ g.dataset.on = String(on); g.innerHTML = pushBlock(on); } });
+  svg.setAttribute('aria-label', pushLabel());
+  const mv = $('#pushMoves'); if (mv) mv.textContent = P.moves; const m = $('#pushMsg'); if (m) m.textContent = P.msg;
+  const u = $('[data-act=pundo]'); if (u) u.disabled = !P.hist.length;
+  return true;
+}
 function pushSVG(){
   const P = push, c = 10, h = P.L.length, w = P.L[0].length; let g = '';
   for (let r = 0; r < h; r++) for (let x = 0; x < w; x++){
@@ -2232,18 +2315,16 @@ function pushSVG(){
       : `<rect x="${x * c}" y="${r * c}" width="${c}" height="${c}" fill="#e9dcc0"/>`;
     if (P.goals.has(k)) g += `<circle cx="${x * c + 5}" cy="${r * c + 5}" r="3.2" fill="#fff3c4" stroke="#e6a100" stroke-width="1.3"/>`;
   }
-  for (const b of P.boxes){ const [r, x] = b.split(',').map(Number), on = P.goals.has(b);
-    g += `<rect x="${x * c + .8}" y="${r * c + .8}" width="${c - 1.6}" height="${c - 1.6}" rx="1.2" fill="${on ? '#9ccc65' : '#a1887f'}" stroke="${on ? '#33691e' : '#5d4037'}" stroke-width=".9"/><rect x="${x * c + 3}" y="${r * c + 3}" width="4" height="4" fill="none" stroke="${on ? '#33691e' : '#5d4037'}" stroke-width=".7"/>`; }
-  g += `<g transform="translate(${P.pos[1] * c} ${P.pos[0] * c})">${heroSVG(heroOf(), c, true).replace(/width="[^"]*" height="[^"]*"/, `width="${c}" height="${c}"`)}</g>`;
-  const on = P.boxes.filter(b => P.goals.has(b)).length, near = pushNear();
-  return `<svg viewBox="0 0 ${w * c} ${h * c}" class="pushmap" role="img" aria-label="Room ${P.room + 1}. ${on} of ${P.goals.size} switches pressed. You can go ${pushOpen().join(', ')}.${near.length ? ' A block is ' + near.join(' and ') + ' of you.' : ''}">${g}</svg>`;
+  P.boxes.forEach((b, i) => { g += `<g class="mover pb" data-i="${i}" style="transform:translate(${b.split(',')[1] * c}px,${b.split(',')[0] * c}px)">${pushBlock(P.goals.has(b))}</g>`; });
+  g += `<g id="pushHero" class="mover" style="transform:translate(${P.pos[1] * c}px,${P.pos[0] * c}px)">${heroSVG(heroOf(), c, true).replace(/width="[^"]*" height="[^"]*"/, `width="${c}" height="${c}"`)}</g>`;
+  return `<svg viewBox="0 0 ${w * c} ${h * c}" class="pushmap" role="img" aria-label="${pushLabel()}">${g}</svg>`;
 }
 function pushModal(keepFocus){
   const P = push, last = P.room + 1 >= ROOMS.length;
   remodal(`<h2 id="dlgTitle" style="margin-top:0">${ticon(BLOCK_ICON)} Temple puzzle</h2>
-    <p style="margin:0;color:var(--muted);font-weight:700;text-align:center">Room ${P.room + 1} of ${ROOMS.length} · Moves ${P.moves}</p>
+    <p style="margin:0;color:var(--muted);font-weight:700;text-align:center">Room ${P.room + 1} of ${ROOMS.length} · Moves <span id="pushMoves">${P.moves}</span></p>
     <div class="dashbox">${pushSVG()}<div class="dashside">
-    <p class="say" style="text-align:center;margin:6px 0">${esc(P.msg)}</p>
+    <p class="say" id="pushMsg" style="text-align:center;margin:6px 0;min-height:1.4em">${esc(P.msg)}</p>
     ${P.won ? `<div class="row">${last ? `<button class="btn gold" data-act="push">${icon('star')} All rooms</button>` : `<button class="btn gold" data-act="pnext">${icon('star')} Next room</button>`}</div>`
       : `<div class="dpad" role="group" aria-label="Move">${[['up', '▲', 'Up'], ['left', '◀', 'Left'], ['right', '▶', 'Right'], ['down', '▼', 'Down']].map(([k, s, l]) => `<button class="dbtn d-${k}" data-act="pmove" data-d="${k}" aria-label="${l}">${s}</button>`).join('')}<button class="dsm d-undo" data-act="pundo" ${P.hist.length ? '' : 'disabled'}>${icon('undo')}Undo</button><button class="dsm d-reset" data-act="preset">Start<br>over</button></div>`}</div></div>
     <div class="row prow"><button class="btn" data-act="close">${icon('x')} Close</button></div>`, keepFocus);
@@ -2251,22 +2332,22 @@ function pushModal(keepFocus){
 function pushMove(dir){
   const P = push; if (!P || P.won || !DIRS[dir]) return;
   const [dr, dc] = DIRS[dir], n1 = [P.pos[0] + dr, P.pos[1] + dc], k1 = n1.join(','), foc = `[data-act=pmove][data-d="${dir}"]`;
-  if (P.walls.has(k1)){ P.msg = 'Bump! A wall.'; boop(); announce(P.msg); pushModal(foc); return; }
+  if (P.walls.has(k1)){ P.msg = 'Bump! A wall.'; sfx('bump'); announce(P.msg); if (!pushPatch()) pushModal(foc); shake($('.pushmap')); return; }
   const bi = P.boxes.indexOf(k1); let clicked = false;
   if (bi >= 0){
     const k2 = (n1[0] + dr) + ',' + (n1[1] + dc);
-    if (P.walls.has(k2) || P.boxes.includes(k2)){ P.msg = "The block won't move that way."; boop(); announce(P.msg); pushModal(foc); return; }
+    if (P.walls.has(k2) || P.boxes.includes(k2)){ P.msg = "The block won't move that way."; sfx('bump'); announce(P.msg); if (!pushPatch()) pushModal(foc); shake($('.pushmap')); return; }
     P.hist.push({pos: P.pos, boxes: P.boxes.slice(), moves: P.moves}); P.boxes = P.boxes.slice(); P.boxes[bi] = k2; clicked = P.goals.has(k2);
   } else P.hist.push({pos: P.pos, boxes: P.boxes.slice(), moves: P.moves});
   if (P.hist.length > 300) P.hist.shift();
   P.pos = n1; P.moves++; P.msg = '';
   const on = P.boxes.filter(b => P.goals.has(b)).length;
-  if (on === P.goals.size){ P.won = true; setBest('push:rooms', P.room + 1); P.msg = `The door opens! Room ${P.room + 1} done in ${P.moves} moves!`; chimeIfOn(); speak(P.msg); announce(P.msg); pushModal(P.room + 1 < ROOMS.length ? '[data-act=pnext]' : '[data-act=push]'); return; }
-  if (clicked){ P.msg = `Click! ${on} of ${P.goals.size} switches.`; tone('R', 0, 0.2); }
+  if (on === P.goals.size){ P.won = true; setBest('push:rooms', P.room + 1); P.msg = `The door opens! Room ${P.room + 1} done in ${P.moves} moves!`; pushPatch(); sfx('click'); setTimeout(() => { if (push !== P) return; sfx('win'); speak(P.msg); announce(P.msg); pushModal(P.room + 1 < ROOMS.length ? '[data-act=pnext]' : '[data-act=push]'); burst($('.pushmap')); }, 260); return; }
+  if (clicked){ P.msg = `Click! ${on} of ${P.goals.size} switches.`; sfx('click'); } else sfx(bi >= 0 ? 'scrape' : 'step', 1 + (P.moves % 2) * .12);
   announce(P.msg || ('You can go ' + pushOpen().join(', ') + '.'));
-  pushModal(foc);
+  if (!pushPatch()) pushModal(foc);
 }
-function pushUndo(){ const P = push; if (!P || P.won || !P.hist.length) return; const h = P.hist.pop(); P.pos = h.pos; P.boxes = h.boxes; P.moves = h.moves; P.msg = 'Took back one move.'; announce(P.msg); pushModal(P.hist.length ? '[data-act=pundo]' : '[data-act=preset]'); }
+function pushUndo(){ const P = push; if (!P || P.won || !P.hist.length) return; const h = P.hist.pop(); P.pos = h.pos; P.boxes = h.boxes; P.moves = h.moves; P.msg = 'Took back one move.'; announce(P.msg); sfx('flip'); if (!pushPatch()) pushModal('[data-act=pundo]'); if (!P.hist.length){ const r0 = $('[data-act=preset]'); if (r0) r0.focus(); } }
 
 /* ----- Slingshot: fire when the swinging target lines up with your aim ----- */
 const SLING_ICON = `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 60 V36 M32 36 L18 10 M32 36 L46 10" stroke="#8d6e63" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M18 12 Q32 30 46 12" stroke="#6d4c41" stroke-width="3" fill="none"/><circle cx="32" cy="22" r="5" fill="#90a4ae"/></svg>`;
@@ -2315,11 +2396,11 @@ function slingFire(){
   const r = SLING_CFG[S2.lvl].r, off = Math.abs(S2.x - 100), pts = off <= r * SLING_CFG[S2.lvl].bull ? 3 : off <= r ? 1 : 0;
   S2.score += pts; S2.shot++;
   S2.msg = pts === 3 ? 'Bullseye! 3 points!' : pts ? 'Hit! 1 point.' : 'Missed! Wait for the line.';
-  if (pts) tone(pts === 3 ? 'U' : 'R', 0, 0.2); else boop();
+  sfx('whoosh'); if (pts){ setTimeout(() => { sfx(pts === 3 ? 'ding' : 'hit', pts === 3 ? 1 : 1.4); const t = document.querySelector('#slTarget circle'); if (t) burst(t, pts === 3 ? ['#ffd54f', '#fff59d', '#ff8a65'] : ['#90caf9', '#fff'], pts === 3 ? 16 : 8); }, 90); } else setTimeout(() => sfx('thud'), 120);
   S2.cool = true; setTimeout(() => { if (sling === S2) S2.cool = false; }, 350);
   if (S2.shot >= SLING_SHOTS){
     S2.done = true; cancelAnimationFrame(S2.raf); S2.best = S2.score > 0 && setBest('sling:' + S2.lvl, S2.score);
-    S2.msg = `All done! You scored ${S2.score} points.`; chimeIfOn(); speak(S2.msg); announce(S2.msg); slingModal('[data-act=gpick]'); return;
+    S2.msg = `All done! You scored ${S2.score} points.`; speak(S2.msg); announce(S2.msg); slingModal('[data-act=gpick]'); const st0 = SLING_CFG[S2.lvl].stars, ns = S2.score >= st0[2] ? 3 : S2.score >= st0[1] ? 2 : S2.score >= st0[0] ? 1 : 0; setTimeout(() => { sfx('win'); if (ns){ burst($('#dlgCard .stars')); starFill(ns); } }, 300); return;
   }
   announce(S2.msg); const m = $('#slMsg'); if (m) m.textContent = S2.msg; const sc = $('#slScore'); if (sc) sc.textContent = S2.score;
   const p = $('#dlgCard p'); if (p) p.innerHTML = `Shot ${S2.shot + 1} of ${SLING_SHOTS} · Score <span id="slScore">${S2.score}</span>`;
@@ -2336,12 +2417,12 @@ function fishStart(lvl){ unlockAudio(); if (fish) clearTimeout(fish.timer); fish
 function fishLater(ms, fn){ const f = fish; clearTimeout(f.timer); f.timer = setTimeout(() => { if (fish === f && !f.done) fn(); }, ms); }
 function fishCast(){
   const f = fish; if (!f || f.done || f.ph !== 'ready') return;
-  f.cast++; f.ph = 'wait'; f.msg = 'Shh… wait for the float to dip.'; f.nibbled = false; fishDraw('[data-act=freel]'); announce(f.msg);
+  f.cast++; sfx('whoosh'); setTimeout(() => sfx('splash'), 350); f.ph = 'wait'; f.msg = 'Shh… wait for the float to dip.'; f.nibbled = false; fishDraw('[data-act=freel]'); announce(f.msg);
   const cf = FISH_CFG[f.lvl], w = cf.wait[0] + Math.random() * (cf.wait[1] - cf.wait[0]);
-  if (Math.random() < cf.nib) fishLater(w * 0.45, () => { f.ph = 'nibble'; f.msg = 'A nibble… not yet!'; fishDraw(); fishLater(700, () => { f.ph = 'wait'; f.msg = 'Shh… wait for the float to dip.'; fishDraw(); fishLater(w * 0.55, fishBite); }); });
+  if (Math.random() < cf.nib) fishLater(w * 0.45, () => { f.ph = 'nibble'; f.msg = 'A nibble… not yet!'; sfx('tap', .7); fishDraw(); fishLater(700, () => { f.ph = 'wait'; f.msg = 'Shh… wait for the float to dip.'; fishDraw(); fishLater(w * 0.55, fishBite); }); });
   else fishLater(w, fishBite);
 }
-function fishBite(){ const f = fish; f.ph = 'bite'; f.msg = 'Splash! Reel it in!'; tone('U', 0, 0.2); announce(f.msg); fishDraw(); fishLater(FISH_CFG[f.lvl].win, () => fishEnd(false, 'Too slow! The fish swam away.')); }
+function fishBite(){ const f = fish; f.ph = 'bite'; f.msg = 'Splash! Reel it in!'; sfx('splash'); tone('U', 0, 0.2); announce(f.msg); fishDraw(); fishLater(FISH_CFG[f.lvl].win, () => fishEnd(false, 'Too slow! The fish swam away.')); }
 function fishReel(){
   const f = fish; if (!f || f.done) return;
   if (f.ph === 'wait' || f.ph === 'nibble'){ clearTimeout(f.timer); return fishEnd(false, f.ph === 'nibble' ? 'Oops, too soon! You scared it away.' : 'Too soon! Wait for the splash.'); }
@@ -2352,14 +2433,14 @@ function fishReel(){
     if (FISH_CFG[f.lvl].tug && size >= 30){ f.ph = 'tug'; f.tugs = 0; f.msg = `A big one! Tap Reel ${FISH_CFG[f.lvl].tug} times fast!`; announce(f.msg); fishDraw(); fishLater(2600, () => fishEnd(false, 'It got away! Big fish are strong.')); return; }
     return fishEnd(true);
   }
-  if (f.ph === 'tug'){ f.tugs++; tone('R', 0, 0.08); const m = $('#fishMsg'); if (m) m.textContent = `Pull! ${Math.max(0, FISH_CFG[f.lvl].tug - f.tugs)} more!`; if (f.tugs >= FISH_CFG[f.lvl].tug){ clearTimeout(f.timer); fishEnd(true); } }
+  if (f.ph === 'tug'){ f.tugs++; sfx('tap', 1 + f.tugs * .15); const m = $('#fishMsg'); if (m) m.textContent = `Pull! ${Math.max(0, FISH_CFG[f.lvl].tug - f.tugs)} more!`; if (f.tugs >= FISH_CFG[f.lvl].tug){ clearTimeout(f.timer); fishEnd(true); } }
 }
 function fishEnd(got, why){
   const f = fish; f.ph = 'ready';
-  if (got){ f.caught.push(f.hook); f.msg = `You caught a ${f.hook.kind[0]}! ${f.hook.size} cm!`; chimeIfOn(); if (f.hook.size > (gameBest('fish:big') || 0)){ setBest('fish:big', f.hook.size); f.msg += ' Your biggest ever!'; } }
-  else { f.msg = why; boop(); }
+  if (got){ f.caught.push(f.hook); f.msg = `You caught a ${f.hook.kind[0]}! ${f.hook.size} cm!`; sfx('coin'); setTimeout(() => burst($('.fishmap'), ['#4fc3f7', '#fff', '#ffd54f'], 14), 60); if (f.hook.size > (gameBest('fish:big') || 0)){ setBest('fish:big', f.hook.size); f.msg += ' Your biggest ever!'; } }
+  else { f.msg = why; sfx('miss'); }
   speak(f.msg); announce(f.msg);
-  if (f.cast >= FISH_CASTS){ f.done = true; const n = f.caught.length, st = n >= 5 ? 3 : n >= 3 ? 2 : n >= 1 ? 1 : 0; f.stars = st; f.best = st > 0 && setBest('fish:' + f.lvl, st); fishModal('[data-act=gpick]'); return; }
+  if (f.cast >= FISH_CASTS){ f.done = true; const n = f.caught.length, st = n >= 5 ? 3 : n >= 3 ? 2 : n >= 1 ? 1 : 0; f.stars = st; f.best = st > 0 && setBest('fish:' + f.lvl, st); fishModal('[data-act=gpick]'); if (st) setTimeout(() => { sfx('win'); starFill(st); }, 500); return; }
   fishDraw('[data-act=fcast]');
 }
 function fishSVG(){
@@ -2397,13 +2478,13 @@ function matchStart(lvl){
 }
 function matchFlip(i){
   const m = match; if (!m || m.done || m.busy || !(i >= 0 && i < m.cards.length) || m.up.includes(i) || m.found.includes(i)) return;
-  m.up.push(i); m.flips++; tone(['D', 'R', 'L'][m.up.length % 3], 0, 0.12);
+  m.up.push(i); m.flips++; sfx('flip', m.up.length === 2 ? 1.2 : 1);
   if (m.up.length === 2){
     const [a, b] = m.up;
     if (m.cards[a] === m.cards[b]){ m.found.push(a, b); m.up = []; m.msg = `A pair of ${MATCH_NAMES[m.cards[a]].toLowerCase()}s!`;
-      if (m.found.length === m.cards.length){ const pairs = MATCH_PAIRS[m.lvl]; m.done = true; m.stars = m.lvl === 'easy' ? (m.miss <= pairs ? 3 : m.miss <= pairs * 2 ? 2 : 1) : (m.miss <= pairs / 2 ? 3 : m.miss <= pairs ? 2 : 1); m.best = setBest('match:' + m.lvl, m.stars); m.msg = `You found all ${pairs} pairs!`; chimeIfOn(); speak(m.msg); announce(m.msg); matchModal('[data-act=gpick]'); return; }
-      chimeIfOn();
-    } else { m.miss++; m.busy = true; m.msg = 'Not a pair. Remember where they are!'; m.timer = setTimeout(() => { if (match !== m) return; m.up = []; m.busy = false; m.msg = 'Try two more.'; matchModal(`[data-act=mflip][data-i="${i}"]`); }, 1100); }
+      if (m.found.length === m.cards.length){ const pairs = MATCH_PAIRS[m.lvl]; m.done = true; m.stars = m.lvl === 'easy' ? (m.miss <= pairs ? 3 : m.miss <= pairs * 2 ? 2 : 1) : (m.miss <= pairs / 2 ? 3 : m.miss <= pairs ? 2 : 1); m.best = setBest('match:' + m.lvl, m.stars); m.msg = `You found all ${pairs} pairs!`; setTimeout(() => { sfx('win'); burst($('#dlgCard .stars'), null, 20); starFill(m.stars); }, 200); speak(m.msg); announce(m.msg); matchModal('[data-act=gpick]'); return; }
+      sfx('coin'); setTimeout(() => { burst(document.querySelector(`[data-act=mflip][data-i="${a}"]`), null, 8); burst(document.querySelector(`[data-act=mflip][data-i="${b}"]`), null, 8); }, 30);
+    } else { m.miss++; m.busy = true; setTimeout(() => sfx('miss'), 250); m.msg = 'Not a pair. Remember where they are!'; m.timer = setTimeout(() => { if (match !== m) return; m.up = []; m.busy = false; m.msg = 'Try two more.'; matchModal(`[data-act=mflip][data-i="${i}"]`); }, 1100); }
   } else m.msg = `${MATCH_NAMES[m.cards[i]]}. Now find its pair.`;
   announce(m.msg); matchModal(`[data-act=mflip][data-i="${i}"]`);
 }
@@ -2455,7 +2536,7 @@ const SCENES = [
     {l: '<path d="M98 132 q7 -6 14 0 q7 -6 14 0" stroke="#fff" stroke-width="3.5" fill="none"/>', r: '', hit: [112, 129, 18], say: 'the little wave'},
   ]},
 ];
-let spot = null;
+let spot = null, lastTapXY = null;
 function spotScenes(){
   remodal(`<h2 id="dlgTitle" style="margin-top:0">${ticon(SPOT_ICON)} Spot the difference</h2>
     <p class="say" style="margin:0 0 8px">Each picture has 5 changes. Pick a picture!</p>
@@ -2479,16 +2560,16 @@ function spotModal(keepFocus){
     <p class="say" style="text-align:center;margin:6px 0">${esc(sp.msg)}</p>
     ${sp.done ? `<div style="text-align:center">${starsHTML(sp.stars)}${sp.best ? '<p class="say" style="margin:0">New best!</p>' : ''}</div><div class="row prow"><button class="btn gold" data-act="spots">${icon('star')} More pictures</button><button class="btn" data-act="close">${icon('x')} Close</button></div>`
       : `<div class="row prow"><button class="btn" data-act="shint">${icon('bulb')} Hint</button><button class="btn" data-act="close">${icon('x')} Close</button></div>`}`, keepFocus);
-  if (!sp.done) for (const r of [$('#spotL'), $('#spotR')]) if (r) r.addEventListener('click', ev => { const pt = r.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; const m = r.getScreenCTM(); if (!m) return; const q = pt.matrixTransform(m.inverse()); spotTap(q.x, q.y); });
+  if (!sp.done) for (const r of [$('#spotL'), $('#spotR')]) if (r) r.addEventListener('click', ev => { const pt = r.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; const m = r.getScreenCTM(); if (!m) return; const q = pt.matrixTransform(m.inverse()); lastTapXY = {x: ev.clientX, y: ev.clientY}; spotTap(q.x, q.y); lastTapXY = null; });
 }
 function spotTap(x, y){
   const sp = spot; if (!sp || sp.done) return;
   const diffs = SCENES[sp.i].items.filter(it => it.hit);
   const k = diffs.findIndex((d, j) => !sp.found.includes(j) && Math.hypot(d.hit[0] - x, d.hit[1] - y) <= d.hit[2] + 4);
-  if (k < 0){ if (diffs.some((d, j) => sp.found.includes(j) && Math.hypot(d.hit[0] - x, d.hit[1] - y) <= d.hit[2] + 4)) return; sp.miss++; sp.X.push([Math.round(x), Math.round(y)]); if (sp.X.length > 6) sp.X.shift(); sp.msg = 'Nothing changed there. Keep looking!'; boop(); announce(sp.msg); spotModal(); return; }
-  sp.found.push(k); if (sp.hint === k) sp.hint = -1; tone('U', 0, 0.15);
-  if (sp.found.length >= 5){ sp.done = true; sp.stars = sp.miss + sp.hints <= 2 ? 3 : sp.miss + sp.hints <= 5 ? 2 : 1; sp.best = setBest('spot:' + (sp.i + 1), sp.stars); sp.msg = 'You found all 5 changes!'; chimeIfOn(); speak(sp.msg); announce(sp.msg); spotModal('[data-act=spots]'); return; }
-  sp.msg = `Yes! You found ${diffs[k].say}. ${5 - sp.found.length} more.`; announce(sp.msg); spotModal();
+  if (k < 0){ if (diffs.some((d, j) => sp.found.includes(j) && Math.hypot(d.hit[0] - x, d.hit[1] - y) <= d.hit[2] + 4)) return; sp.miss++; sp.X.push([Math.round(x), Math.round(y)]); if (sp.X.length > 6) sp.X.shift(); sp.msg = 'Nothing changed there. Keep looking!'; sfx('thud'); announce(sp.msg); spotModal(); return; }
+  sp.found.push(k); if (sp.hint === k) sp.hint = -1; sfx('ding'); const tapAt = lastTapXY;
+  if (sp.found.length >= 5){ sp.done = true; sp.stars = sp.miss + sp.hints <= 2 ? 3 : sp.miss + sp.hints <= 5 ? 2 : 1; sp.best = setBest('spot:' + (sp.i + 1), sp.stars); sp.msg = 'You found all 5 changes!'; setTimeout(() => { sfx('win'); burst($('#dlgCard .stars'), null, 20); starFill(sp.stars); }, 250); speak(sp.msg); announce(sp.msg); spotModal('[data-act=spots]'); return; }
+  sp.msg = `Yes! You found ${diffs[k].say}. ${5 - sp.found.length} more.`; announce(sp.msg); spotModal(); if (tapAt) burst(tapAt, null, 10);
 }
 function spotHint(){ const sp = spot; if (!sp || sp.done || sp.hint >= 0) return; const diffs = SCENES[sp.i].items.filter(it => it.hit); const k = diffs.findIndex((d, j) => !sp.found.includes(j)); if (k < 0) return; sp.hint = k; sp.hints++; sp.msg = 'Look inside the yellow ring!'; announce(sp.msg); spotModal('[data-act=shint]'); }
 
@@ -2729,7 +2810,7 @@ document.addEventListener('click', async e => {
     case 'yay': closeCelebrate(); break;
     case 'heromake': heroDraft = Object.assign({}, heroOf()); heroTab = 'face'; heroHist = []; heroModal('[data-act=herotab][data-t=face]'); break;
     case 'herotab': if (heroDraft && HERO_PARTS[b.dataset.t]){ heroTab = b.dataset.t; const c0 = $('#dlgCard'); if (c0) c0.scrollTop = 0; heroModal(`[data-act=herotab][data-t="${heroTab}"]`); const c1 = $('#dlgCard'); if (c1) c1.scrollTop = 0; } break;
-    case 'heropick': { const k = b.dataset.k, i = +b.dataset.i; if (heroDraft && HERO[k] && i >= 0 && i < HERO[k].length && heroDraft[k] !== i){ heroHist.push(Object.assign({}, heroDraft)); if (heroHist.length > 50) heroHist.shift(); heroDraft[k] = i; heroModal(`[data-act=heropick][data-k="${k}"][data-i="${i}"]`); speak(HERO_WORDS[k] ? HERO_WORDS[k][HERO[k][i]] : HERO_NAMES[k][i]); } break; }
+    case 'heropick': { const k = b.dataset.k, i = +b.dataset.i; if (heroDraft && HERO[k] && i >= 0 && i < HERO[k].length && heroDraft[k] !== i){ heroHist.push(Object.assign({}, heroDraft)); if (heroHist.length > 50) heroHist.shift(); heroDraft[k] = i; heroModal(`[data-act=heropick][data-k="${k}"][data-i="${i}"]`); sfx('pop' in SFX ? 'pop' : 'tap'); speak(HERO_WORDS[k] ? HERO_WORDS[k][HERO[k][i]] : HERO_NAMES[k][i]); } break; }
     case 'heroundo': if (heroDraft && heroHist.length){ heroDraft = Object.assign(heroHist.pop(), {name: heroDraft.name}); heroModal(heroHist.length ? '[data-act=heroundo]' : '[data-act=herorandom]'); } break;
     case 'herorandom': if (heroDraft){ heroHist.push(Object.assign({}, heroDraft)); for (const k of Object.keys(HERO)) heroDraft[k] = Math.floor(Math.random() * HERO[k].length); heroModal('[data-act=herorandom]'); speak('Ta-da! ' + heroSay(Object.assign({}, heroDraft, {name: ''}))); } break;
     case 'herosave': if (heroDraft){ const inp = $('#heroName'); if (inp) heroDraft.name = heroName({name: inp.value}); const hv = {}; for (const k of Object.keys(HERO)) hv[k] = heroDraft[k]; if (heroDraft.name) hv.name = heroDraft.name; setSetting('hero', hv); heroDraft = null; closeModal(); focusNext = '[data-act=heromake]'; render(); heroReveal(); } break;
@@ -2747,7 +2828,7 @@ document.addEventListener('click', async e => {
     case 'bsword': bossAct('sword'); break;
     case 'push': pushRooms(); break;
     case 'proom': pushStart(+b.dataset.i); break;
-    case 'pmove': pushMove(b.dataset.d); break;
+    case 'pmove': pushMove(b.dataset.d); if (document.contains(b)) b.focus({preventScroll: true}); break;
     case 'pundo': pushUndo(); break;
     case 'preset': if (push) pushStart(push.room); break;
     case 'pnext': if (push) pushStart(push.room + 1); break;
@@ -2755,7 +2836,7 @@ document.addEventListener('click', async e => {
     case 'elisten': if (echo && echo.round <= echoRounds(echo)){ echo.i = 0; echo.msg = 'Listen…'; echoModal('[data-act=elisten]'); echoPlay(); } break;
     case 'dash': dashStart(0, 'easy'); break;
     case 'dashnext': if (dash && dash.won) dashStart(dash.level + 1, dash.lvl, dash.t0 + (Date.now() - (dash.t1 || Date.now()))); break;
-    case 'move': dashMove(b.dataset.d); break;
+    case 'move': dashMove(b.dataset.d); if (document.contains(b)) b.focus({preventScroll: true}); break;
     case 'findinfo': findInfo(b.dataset.n); break;
     case 'findmore': findMore = !findMore; focusNext = '[data-act=findmore]'; { const y = window.scrollY; render(); window.scrollTo(0, y); } break;
     case 'look': lookModal(); break;
