@@ -1,7 +1,7 @@
 /* Guide content. Written in our own words. Unofficial; not affiliated with Nintendo. */
 window.GUIDE = {
  "contentVersion": 4,
- "researched": "2026-12-19",
+ "researched": "2026-12-20",
  "areas": {
   "castle": {
    "name": "Hyrule Castle",
