@@ -1,0 +1,13 @@
+from common import *
+xvfb(); d = driver(1000, 1000); d.get(U + '_frame.html?w=390&h=844&src=_t.html'); time.sleep(1.5)
+d.switch_to.frame(d.find_element(By.TAG_NAME, 'iframe')); wait(d, '#nowTitle'); js(d, 'closeModal()')
+click(d, '.did'); time.sleep(0.6)
+ok('I did it pops coins', js(d, 'return !!document.querySelector(".fxcoin")'), js(d, 'return [coins(), coinSeen]'))
+js(d, 'closeCelebrate && closeModal()')
+js(d, 'S.games.wins = {v: 100, t: now()}; save(); go("stickers")'); time.sleep(0.3)
+click(d, '[data-act=heromake]'); click(d, '[data-act=herotab][data-t=buddy]'); click(d, '.htile.lock[data-id=turtle]'); click(d, '[data-act=shopback]'); time.sleep(0.2)
+ok('back lands on turtle tile in buddy tab', js(d, 'return document.activeElement.dataset.id') == 'turtle' and js(d, 'return heroTab') == 'buddy')
+js(d, 'closeModal()'); click(d, '[data-act=shop]'); click(d, '[data-act=shoppick][data-id=jetpack]'); click(d, '[data-act=shopback]')
+ok('shop back lands on jetpack', js(d, 'return document.activeElement.dataset.id') == 'jetpack')
+ok('no errors', not js(d, 'return __errs'), js(d, 'return __errs'))
+d.quit(); summary()

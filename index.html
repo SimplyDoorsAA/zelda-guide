@@ -213,6 +213,22 @@ body.night .hstage{background:radial-gradient(circle at 50% 38%,#2c3440 0,var(--
 .htile{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border-radius:16px;border:3px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:.85em;font-weight:800;min-height:96px}
 .htile.on{border-color:var(--gold);background:#fff6d8;box-shadow:0 0 0 2px var(--gold)}body.night .htile.on{background:#3a3417}
 .htile svg{max-width:100%;height:auto}
+.htile{position:relative}.htile.lock>svg{opacity:.55;filter:grayscale(.5)}.lockb{position:absolute;top:4px;right:4px;display:flex;align-items:center;gap:2px;background:#1e2a33;color:#fff;border-radius:10px;padding:1px 6px;font-size:.8em}.lockb svg{width:14px;height:14px}
+.heroanim .hflap{animation:hflap 1.6s ease-in-out infinite;transform-origin:60px 78px}@keyframes hflap{50%{transform:scaleX(1.08) translateY(-1px)}}
+.heroanim .hflame{animation:hflame .3s ease-in-out infinite alternate;transform-origin:60px 98px}@keyframes hflame{to{transform:scaleY(1.25)}}
+.heroanim .hspark{animation:hspark 1.4s ease-in-out infinite;transform-origin:99px 50px}@keyframes hspark{50%{transform:rotate(14deg) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.heroanim .hflap,.heroanim .hflame,.heroanim .hspark{animation:none}}
+.fxcoin{position:fixed;left:50%;top:34%;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:6px;background:#fff8e1;color:#7a4a00;border:3px solid #f9a825;border-radius:999px;padding:6px 16px 6px 8px;font-weight:900;font-size:1.4em;box-shadow:0 6px 18px #0004;pointer-events:none;animation:fxcoin 1.6s ease-out forwards}.fxcoin svg{width:34px;height:34px}
+@keyframes fxcoin{0%{opacity:0;transform:translate(-50%,20px) scale(.6)}15%{opacity:1;transform:translate(-50%,0) scale(1.1)}25%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-40px)}}
+@media (prefers-reduced-motion:reduce){.fxcoin{animation:fxcoinr 1.6s forwards}@keyframes fxcoinr{0%,85%{opacity:1}100%{opacity:0}}}
+.coinbar{text-align:center;margin:0 0 6px}.coinbig{display:inline-flex;align-items:center;gap:6px;background:#fff8e1;color:#7a4a00;border:3px solid #f9a825;border-radius:999px;padding:4px 16px 4px 6px;font-weight:900;font-size:1.3em}.coinbig svg{width:34px;height:34px}body.night .coinbig{background:#3a3417;color:#ffe082}
+.coinchip{display:inline-flex;align-items:center;gap:4px;font-weight:900;color:#7a4a00;background:#fff8e1;border:2px solid #f9a825;border-radius:999px;padding:1px 10px 1px 3px}.coinchip svg{width:22px;height:22px}body.night .coinchip{background:#3a3417;color:#ffe082}
+.shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-bottom:8px}
+.shopitem{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border-radius:16px;border:3px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:.85em;min-height:120px}
+.shopitem svg{max-width:100%;height:auto}.shopitem small{display:flex;align-items:center;gap:3px;font-weight:900}.shopitem small svg{width:16px;height:16px}
+.shopitem.can{border-color:#f9a825}.shopitem.own{border-color:var(--green,#2e7d32);background:#e8f5e9}body.night .shopitem.own{background:#1b3a20}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.trophy{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:16px;border:3px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:.8em;min-height:110px}
+.trophy svg{width:52px;height:52px}.trophy small{color:var(--muted);font-weight:800}.trophy.t3{border-color:#f9a825;background:#fff8e1}body.night .trophy.t3{background:#3a3417}
 .hcolors{justify-content:flex-start;gap:8px;flex-wrap:wrap}
 .hsave .btn{white-space:nowrap}.hbar input::placeholder{color:#5f6b73;opacity:1}body.night .hbar input::placeholder{color:#b8c2c8}
 @media (max-height:700px) and (orientation:portrait){.hstage .heroprev svg{width:110px}.htabs{gap:4px}.htab{min-height:44px}.hbar{margin-bottom:6px}.hbar input,.hicon{min-height:44px;height:44px}.hsave{padding:6px 18px}.hsave .btn{min-height:48px}.htile{min-height:84px}}
@@ -482,7 +498,7 @@ const LS_KEY = lsKeyOf(PLAYER), IDB_KEY = idbKeyOf(PLAYER);
 const his = () => PLAYER === 'taner' ? 'his' : NAME + "'s";      // Taner's texts stay as they were
 const He = () => PLAYER === 'taner' ? 'He' : NAME;
 const G = window.GUIDE || {steps:[],collect:{},tips:[],changes:[],maps:[],areas:{}};
-const APP_VERSION = '2.5.0';
+const APP_VERSION = '2.6.0';
 
 /* ================= Icons (original shapes) ================= */
 const IC = {
@@ -774,6 +790,7 @@ function render(){
   if (tab === 'settings' && !kidMode()) offlineStatus();
   renderTimerChip();
   if (fk){ const el = document.querySelector(fk); if (el) try { el.focus({preventScroll:true}); if (sel && el.setSelectionRange) el.setSelectionRange(sel[0], sel[1]); } catch(e){} }
+  coinCheck();
 }
 function footer(){ return `<p class="foot">Unofficial fan guide made for ${MULTI ? Object.values(PLAYERS).map(x => x.name).join(' and ') : 'Taner'}. Not made by or connected to Nintendo. All words and pictures here are original. Version ${APP_VERSION} · guide ${esc(G.contentVersion||'?')}</p>`; }
 
@@ -1159,7 +1176,7 @@ function viewStickers(){
     <div class="card" style="text-align:center"><div class="big" style="font-size:2em;font-weight:800">${e.size} of ${n}</div><p style="margin:4px 0 0">Finish a part of the adventure to get a new sticker!</p>
     ${canSpeak?`<div class="row"><button class="btn blue" data-act="say" data-text="${esc(`You have ${e.size} of ${n} stickers. Finish a part of the adventure to get a new sticker!`)}">${icon('speaker')} Read it to me</button></div>`:''}</div>
     <div class="card">${stickerGridSplit()}</div>
-    ${bagHTML()}${gamesHTML()}${diaryHTML()}`;
+    ${bagHTML()}${gamesHTML()}${trophyHTML()}${diaryHTML()}`;
 }
 function stickerInfo(k){
   const x = stickerDefs().find(s => s.k === k); if (!x) return;
@@ -1708,7 +1725,7 @@ function quizStart(){
 const quizSayQ = () => { const q = quiz.qs[quiz.i]; return `Which one is it? ${q.clue} Is it ${q.choices.slice(0, -1).join(', ')}, or ${q.choices[q.choices.length - 1]}?`; };
 function quizModal(keepFocus){
   const z = quiz;
-  if (z.i >= z.qs.length){ const n = z.qs.length, s = z.score === n ? 3 : z.score >= Math.ceil(n / 2) ? 2 : 1;
+  if (z.i >= z.qs.length){ const n = z.qs.length, s = z.score === n ? 3 : z.score >= Math.ceil(n / 2) ? 2 : 1; if (!z.done){ z.done = true; setBest('quiz', s); gameDone(); }
     remodal(`<div style="text-align:center"><h2 id="dlgTitle" style="margin-top:0">Quiz done!</h2>${starsHTML(s)}<p class="say">You got ${z.score} of ${n} right the first time!</p>
       <button class="did" data-act="quiz">${icon('star')} Play again</button><div class="row"><button class="btn small" data-act="close">Close</button></div></div>`, '[data-act=quiz]');
     return; }
@@ -1858,16 +1875,16 @@ const HERO = {
   hair: ['#3b2a20', '#7a4a24', '#d9a441', '#b5432b', '#1d1d24', '#e6e1d3', '#7e57c2', '#2e86de', '#e84393'],
   style: ['short', 'long', 'curly', 'spiky', 'ponytail', 'buns'],
   outfit: ['#1f6fb2', '#c62828', '#6d28d9', '#e07a10', '#d81b60', '#d4a017', '#546e7a', '#6d4c41'],
-  hat: ['none', 'cap', 'bandana', 'helmet', 'flowers', 'crown', 'beanie', 'goggles'],
-  shield: ['round', 'square', 'none', 'star'],
-  pet: ['star', 'bird', 'cat', 'none', 'dog', 'dragon'],
-  eyes: ['round', 'happy', 'sparkle', 'sleepy'],
-  clothes: ['tunic', 'armor', 'robe'],
-  back: ['none', 'cape', 'backpack'],
-  weapon: ['sword', 'hammer', 'staff', 'none'],
+  hat: ['none', 'cap', 'bandana', 'helmet', 'flowers', 'crown', 'beanie', 'goggles', 'pirate', 'tophat', 'viking'],
+  shield: ['round', 'square', 'none', 'star', 'heart'],
+  pet: ['star', 'bird', 'cat', 'none', 'dog', 'dragon', 'bunny', 'turtle'],
+  eyes: ['round', 'happy', 'sparkle', 'sleepy', 'shades'],
+  clothes: ['tunic', 'armor', 'robe', 'gold', 'ninja'],
+  back: ['none', 'cape', 'backpack', 'wings', 'jetpack'],
+  weapon: ['sword', 'hammer', 'staff', 'none', 'wand', 'net'],
 };
 const HERO_NAMES = {skin: ['Light', 'Medium', 'Tan', 'Deep', 'Pale', 'Dark'], hair: ['Dark brown', 'Brown', 'Blond', 'Red', 'Black', 'Silver', 'Purple', 'Blue', 'Pink'], outfit: ['Blue', 'Red', 'Purple', 'Orange', 'Pink', 'Gold', 'Gray', 'Brown']};
-const HERO_WORDS = {style: {short: 'Short', long: 'Long', curly: 'Curly', spiky: 'Spiky', ponytail: 'Ponytail', buns: 'Buns'}, hat: {none: 'No hat', cap: 'Cap', bandana: 'Bandana', helmet: 'Helmet', flowers: 'Flowers', crown: 'Crown', beanie: 'Beanie', goggles: 'Goggles'}, shield: {round: 'Round shield', square: 'Pointy shield', none: 'No shield', star: 'Star shield'}, pet: {star: 'Star buddy', bird: 'Bird', cat: 'Cat', none: 'No buddy', dog: 'Puppy', dragon: 'Baby dragon'}, eyes: {round: 'Round eyes', happy: 'Happy eyes', sparkle: 'Sparkly eyes', sleepy: 'Sleepy eyes'}, clothes: {tunic: 'Tunic', armor: 'Armor', robe: 'Robe'}, back: {none: 'Nothing on back', cape: 'Cape', backpack: 'Backpack'}, weapon: {sword: 'Sword', hammer: 'Hammer', staff: 'Magic staff', none: 'Nothing'}};
+const HERO_WORDS = {style: {short: 'Short', long: 'Long', curly: 'Curly', spiky: 'Spiky', ponytail: 'Ponytail', buns: 'Buns'}, hat: {none: 'No hat', cap: 'Cap', bandana: 'Bandana', helmet: 'Helmet', flowers: 'Flowers', crown: 'Crown', beanie: 'Beanie', goggles: 'Goggles', pirate: 'Pirate hat', tophat: 'Top hat', viking: 'Horn helmet'}, shield: {round: 'Round shield', square: 'Pointy shield', none: 'No shield', star: 'Star shield', heart: 'Heart shield'}, pet: {star: 'Star buddy', bird: 'Bird', cat: 'Cat', none: 'No buddy', dog: 'Puppy', dragon: 'Baby dragon', bunny: 'Bunny', turtle: 'Turtle'}, eyes: {round: 'Round eyes', happy: 'Happy eyes', sparkle: 'Sparkly eyes', sleepy: 'Sleepy eyes', shades: 'Cool shades'}, clothes: {tunic: 'Tunic', armor: 'Armor', robe: 'Robe', gold: 'Gold armor', ninja: 'Ninja suit'}, back: {none: 'Nothing on back', cape: 'Cape', backpack: 'Backpack', wings: 'Wings', jetpack: 'Jetpack'}, weapon: {sword: 'Sword', hammer: 'Hammer', staff: 'Magic staff', none: 'Nothing', wand: 'Star wand', net: 'Bug net'}};
 const heroName = h => String((h && h.name) || '').replace(/[<>&"'`\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16);
 function heroOf(){
   const h = S.settings.hero || {}, pick = (k, d) => (Number.isInteger(h[k]) && h[k] >= 0 && h[k] < HERO[k].length) ? h[k] : d;
@@ -1890,11 +1907,12 @@ function heroSVG(h, size, faceOnly, anim, view){
     curly: [[38, 34], [44, 24], [53, 18], [63, 17], [73, 21], [80, 29], [83, 39], [37, 43]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="${hc}"/>`).join(''),
     spiky: `<path d="M36 46 L32 28 L42 30 L42 14 L52 22 L60 6 L68 22 L78 14 L78 30 L88 28 L84 46 Q78 30 60 30 Q42 30 36 46 Z" fill="${hc}"/>`,
   };
-  const hairTop = (st === 'spiky' && ['cap', 'helmet', 'beanie', 'crown'].includes(hat) ? fringe.short : (fringe[st] || fringe.short)) + `<path d="M46 21 Q56 16 66 18" stroke="#fff" stroke-width="2.5" fill="none" opacity=".35" stroke-linecap="round"/>`;
+  const hairTop = (st === 'spiky' && ['cap', 'helmet', 'beanie', 'crown', 'pirate', 'tophat', 'viking'].includes(hat) ? fringe.short : (fringe[st] || fringe.short)) + `<path d="M46 21 Q56 16 66 18" stroke="#fff" stroke-width="2.5" fill="none" opacity=".35" stroke-linecap="round"/>`;
   const eyesD = {
     round: [51, 69].map(x => `<g class="hblink"><ellipse cx="${x}" cy="46" rx="4.2" ry="5.2" fill="#fff"/><circle cx="${x}" cy="47" r="3.1" fill="${ink}"/><circle cx="${x + 1.2}" cy="45.4" r="1.2" fill="#fff"/></g>`).join(''),
     happy: [51, 69].map(x => `<path d="M${x - 4.5} 48 Q${x} 41 ${x + 4.5} 48" stroke="${ink}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`).join(''),
     sparkle: [51, 69].map(x => `<g class="hblink"><ellipse cx="${x}" cy="46" rx="5" ry="6" fill="#fff"/><circle cx="${x}" cy="47" r="4" fill="#3949ab"/><circle cx="${x}" cy="47.5" r="2" fill="${ink}"/><circle cx="${x + 1.6}" cy="44.8" r="1.5" fill="#fff"/><circle cx="${x - 1.4}" cy="49" r=".8" fill="#fff"/></g>`).join(''),
+    shades: `<rect x="43" y="40" width="15" height="11" rx="4.5" fill="#1e2a33"/><rect x="62" y="40" width="15" height="11" rx="4.5" fill="#1e2a33"/><path d="M58 44.5 h4 M37 43 l6 1 M83 43 l-6 1" stroke="#1e2a33" stroke-width="2.4" stroke-linecap="round"/><path d="M46 43.5 h5 M65 43.5 h5" stroke="#fff" stroke-width="1.8" opacity=".55" stroke-linecap="round"/>`,
     sleepy: [51, 69].map(x => `<path d="M${x - 4.5} 46 Q${x} 50 ${x + 4.5} 46" stroke="${ink}" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M${x - 4.5} 45 h9" stroke="${ink}" stroke-width="1.4" opacity=".5"/>`).join(''),
   };
  const mouth = ey === 'happy' || dark ? `<path d="M52 55 Q60 64 68 55 Z" fill="#c62828"/><path d="M55 58 Q60 62 65 58" fill="#f48fb1"/>` : `<path d="M53 56 Q60 62 67 56" fill="none" stroke="${ink}" stroke-width="2.3" stroke-linecap="round"/>`;
@@ -1906,6 +1924,9 @@ function heroSVG(h, size, faceOnly, anim, view){
     flowers: [34, 43, 52, 61, 70, 79].map((x, i) => `<circle cx="${x + 3}" cy="${24 - Math.sin(i / 5 * Math.PI) * 7}" r="5.5" fill="${['#f06292', '#ffd54f', '#81d4fa', '#ffb74d', '#ce93d8', '#aed581'][i]}"/><circle cx="${x + 3}" cy="${24 - Math.sin(i / 5 * Math.PI) * 7}" r="2" fill="#fff"/>`).join(''),
     crown: `<path d="M40 26 L42 8 L51 18 L60 4 L69 18 L78 8 L80 26 Z" fill="#fbc02d" stroke="#e65100" stroke-width="2" stroke-linejoin="round"/><circle cx="60" cy="19" r="3" fill="#e53935"/><circle cx="48" cy="21" r="2" fill="#1e88e5"/><circle cx="72" cy="21" r="2" fill="#1e88e5"/>`,
     beanie: `<path d="M34 34 Q34 8 60 8 Q86 8 86 34 Z" fill="${ocD}"/><rect x="33" y="28" width="54" height="9" rx="4.5" fill="${oc}"/><path d="M40 30 v6 M48 30 v6 M56 30 v6 M64 30 v6 M72 30 v6 M80 30 v6" stroke="${ocD}" stroke-width="1.5"/><circle cx="60" cy="7" r="6" fill="#eceff1" stroke="${ocD}" stroke-width="1.5"/>`,
+    pirate: `<path d="M28 33 Q32 12 60 10 Q88 12 92 33 Q76 26 60 27 Q44 26 28 33Z" fill="#263238"/><path d="M29 32 Q60 21 91 32" stroke="#fbc02d" stroke-width="2.2" fill="none"/><circle cx="60" cy="18" r="4.5" fill="#fff"/><circle cx="58.4" cy="17.6" r="1" fill="#263238"/><circle cx="61.6" cy="17.6" r="1" fill="#263238"/><path d="M55 24 l10 -2 M55 22 l10 2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`,
+    tophat: `<rect x="41" y="2" width="38" height="28" rx="3" fill="#212121"/><rect x="41" y="20" width="38" height="6" fill="${oc}"/><path d="M45 6 v12" stroke="#fff" stroke-width="2" opacity=".25"/><rect x="30" y="28" width="60" height="7" rx="3.5" fill="#212121"/>`,
+    viking: `<path d="M36 25 Q20 22 21 4 Q28 15 40 17Z M84 25 Q100 22 99 4 Q92 15 80 17Z" fill="#fff8e1" stroke="#a1887f" stroke-width="1.6" stroke-linejoin="round"/><path d="M34 36 Q34 10 60 10 Q86 10 86 36 Z" fill="#a1887f" stroke="#5d4037" stroke-width="2"/><rect x="33" y="30" width="54" height="7" rx="3" fill="#d7ccc8" stroke="#5d4037" stroke-width="1.5"/><circle cx="42" cy="33.5" r="1.6" fill="#5d4037"/><circle cx="60" cy="33.5" r="1.6" fill="#5d4037"/><circle cx="78" cy="33.5" r="1.6" fill="#5d4037"/>`,
     goggles: `<rect x="34" y="26" width="52" height="6" rx="3" fill="#5d4037"/><circle cx="50" cy="28" r="7.5" fill="#80deea" stroke="#455a64" stroke-width="3"/><circle cx="70" cy="28" r="7.5" fill="#80deea" stroke="#455a64" stroke-width="3"/><path d="M47 25 l3 -2 M67 25 l3 -2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>`,
   };
   const headIn = `<rect x="55" y="62" width="10" height="9" fill="${skD}"/><circle cx="36" cy="47" r="5" fill="${sk}"/><circle cx="84" cy="47" r="5" fill="${sk}"/>
@@ -1915,17 +1936,21 @@ function heroSVG(h, size, faceOnly, anim, view){
     <circle cx="45" cy="54" r="3.4" fill="#f48fb1" opacity=".5"/><circle cx="75" cy="54" r="3.4" fill="#f48fb1" opacity=".5"/>${hats[hat] || ''}`;
   if (faceOnly && faceOnly !== 'pet') return `<svg viewBox="24 0 74 72" width="${size}" height="${Math.round(size * 72 / 74)}" aria-hidden="true">${hairBack}${headIn}</svg>`;
   const capeC = shade(oc, .5);
-  const backs = {none: '', cape: `<path d="M40 66 Q60 60 80 66 L98 124 Q60 132 22 124 Z" fill="${capeC}"/><path d="M40 66 L26 120" stroke="#fff" stroke-width="2" opacity=".15"/>`, backpack: `<rect x="34" y="56" width="52" height="48" rx="11" fill="#8d6e63" stroke="#5d4037" stroke-width="2.5"/><rect x="40" y="58" width="40" height="10" rx="4" fill="#a1887f"/>`};
-  const fronts = {cape: `<path d="M44 68 Q60 75 76 68" stroke="${capeC}" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="60" cy="72" r="3.5" fill="#ffd54f" stroke="#e65100" stroke-width="1"/>`, backpack: `<path d="M47 67 Q45 82 47 96 M73 67 Q75 82 73 96" stroke="#5d4037" stroke-width="4" fill="none" stroke-linecap="round"/>`};
+  const backs = {none: '', cape: `<path d="M40 66 Q60 60 80 66 L98 124 Q60 132 22 124 Z" fill="${capeC}"/><path d="M40 66 L26 120" stroke="#fff" stroke-width="2" opacity=".15"/>`, backpack: `<rect x="34" y="56" width="52" height="48" rx="11" fill="#8d6e63" stroke="#5d4037" stroke-width="2.5"/><rect x="40" y="58" width="40" height="10" rx="4" fill="#a1887f"/>`,
+    wings: `<g class="hflap"><path d="M46 74 Q16 48 6 66 Q12 74 18 73 Q9 84 22 87 Q17 96 32 94 Q40 86 48 82Z" fill="#fff" stroke="#90a4ae" stroke-width="2" stroke-linejoin="round"/><path d="M74 74 Q104 48 114 66 Q108 74 102 73 Q111 84 98 87 Q103 96 88 94 Q80 86 72 82Z" fill="#fff" stroke="#90a4ae" stroke-width="2" stroke-linejoin="round"/><path d="M40 76 Q26 70 16 70 M40 82 Q28 84 22 86 M80 76 Q94 70 104 70 M80 82 Q92 84 98 86" stroke="#cfd8dc" stroke-width="1.6" fill="none"/></g>`,
+    jetpack: `<path d="M34 98 q5 16 10 0z M76 98 q5 16 10 0z" fill="#ff9800" class="hflame"/><path d="M36.5 98 q2.5 9 5 0z M78.5 98 q2.5 9 5 0z" fill="#ffeb3b"/><rect x="31" y="60" width="16" height="40" rx="8" fill="#b0bec5" stroke="#455a64" stroke-width="2.5"/><rect x="73" y="60" width="16" height="40" rx="8" fill="#b0bec5" stroke="#455a64" stroke-width="2.5"/><rect x="31" y="70" width="16" height="5" fill="#e53935"/><rect x="73" y="70" width="16" height="5" fill="#e53935"/>`};
+  const fronts = {cape: `<path d="M44 68 Q60 75 76 68" stroke="${capeC}" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="60" cy="72" r="3.5" fill="#ffd54f" stroke="#e65100" stroke-width="1"/>`, backpack: `<path d="M47 67 Q45 82 47 96 M73 67 Q75 82 73 96" stroke="#5d4037" stroke-width="4" fill="none" stroke-linecap="round"/>`, jetpack: `<path d="M47 67 Q45 80 47 92 M73 67 Q75 80 73 92" stroke="#455a64" stroke-width="4" fill="none" stroke-linecap="round"/>`};
   const legs = cl === 'robe' ? `<rect x="49" y="118" width="9" height="6" fill="#37474f"/><rect x="62" y="118" width="9" height="6" fill="#37474f"/>`
     : `<rect x="48" y="100" width="11" height="20" rx="4" fill="#37474f"/><rect x="61" y="100" width="11" height="20" rx="4" fill="#37474f"/>`;
   const boots = `<path d="M45 118 h15 v8 h-17 q0 -6 2 -8z M60 118 h15 q2 2 2 8 h-17z" fill="#6d4c41"/>`;
   const bodies = {
     tunic: `<path d="M43 67 Q60 62 77 67 L84 106 Q60 112 36 106 Z" fill="${oc}"/><path d="M54 66 L60 74 L66 66" fill="${skD}"/><rect x="39" y="90" width="42" height="6" fill="#6d4c41"/><rect x="56" y="89" width="8" height="8" rx="1.5" fill="#ffd54f"/><path d="M70 72 Q76 86 78 100" stroke="#fff" stroke-width="2" opacity=".2" fill="none"/>`,
     armor: `<path d="M43 67 Q60 62 77 67 L84 106 Q60 112 36 106 Z" fill="#b0bec5" stroke="#546e7a" stroke-width="2"/><path d="M47 72 Q60 68 73 72 L75 90 Q60 94 45 90 Z" fill="#cfd8dc" stroke="#78909c" stroke-width="1.5"/><path d="M37 100 Q60 106 83 100 L84 106 Q60 112 36 106 Z" fill="${oc}"/><circle cx="60" cy="80" r="4" fill="${oc}"/><circle cx="43" cy="70" r="6" fill="#90a4ae" stroke="#546e7a" stroke-width="1.5"/><circle cx="77" cy="70" r="6" fill="#90a4ae" stroke="#546e7a" stroke-width="1.5"/>`,
+    gold: `<path d="M43 67 Q60 62 77 67 L84 106 Q60 112 36 106 Z" fill="#fbc02d" stroke="#e65100" stroke-width="2"/><path d="M47 72 Q60 68 73 72 L75 90 Q60 94 45 90 Z" fill="#ffe082" stroke="#f57f17" stroke-width="1.5"/><path d="M37 100 Q60 106 83 100 L84 106 Q60 112 36 106 Z" fill="${oc}"/><path d="M60 75 l2.4 4.8 5.3 .8 -3.8 3.7 .9 5.2 -4.8 -2.5 -4.8 2.5 .9 -5.2 -3.8 -3.7 5.3 -.8z" fill="#fff8e1"/><circle cx="43" cy="70" r="6" fill="#f9a825" stroke="#e65100" stroke-width="1.5"/><circle cx="77" cy="70" r="6" fill="#f9a825" stroke="#e65100" stroke-width="1.5"/><path d="M70 74 Q75 86 77 98" stroke="#fff" stroke-width="2" opacity=".35" fill="none"/>`,
+    ninja: `<path d="M43 67 Q60 62 77 67 L84 106 Q60 112 36 106 Z" fill="#263238"/><path d="M50 66 L60 80 L70 66" fill="#37474f"/><path d="M48 66 L60 82 L72 66" stroke="${oc}" stroke-width="2" fill="none"/><rect x="39" y="90" width="42" height="6" fill="${oc}"/><path d="M78 93 l7 11 M80 93 l3 13" stroke="${oc}" stroke-width="3" stroke-linecap="round"/>`,
     robe: `<path d="M43 67 Q60 62 77 67 L88 122 Q60 128 32 122 Z" fill="${oc}"/><path d="M54 66 L60 74 L66 66" fill="${skD}"/><path d="M33 117 Q60 123 87 117" stroke="#ffd54f" stroke-width="3" fill="none"/><path d="M60 74 V118" stroke="${ocD}" stroke-width="2"/><rect x="40" y="88" width="40" height="5" rx="2.5" fill="#ffd54f"/>`,
   };
-  const armCol = cl === 'armor' ? '#90a4ae' : oc;
+  const armCol = cl === 'armor' ? '#90a4ae' : cl === 'gold' ? '#f9a825' : cl === 'ninja' ? '#263238' : oc;
   const arms = `<path d="M44 71 Q36 82 33 94" stroke="${armCol}" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M76 71 Q84 80 87 90" stroke="${armCol}" stroke-width="10" fill="none" stroke-linecap="round"/>`;
   const hands = `<circle cx="33" cy="96" r="5.5" fill="${sk}"/><circle cx="87" cy="92" r="5.5" fill="${sk}"/>`;
   const weapons = {
@@ -1933,12 +1958,15 @@ function heroSVG(h, size, faceOnly, anim, view){
     hammer: `<path d="M84 100 L98 56" stroke="#8d6e63" stroke-width="5" stroke-linecap="round"/><g transform="rotate(18 99 52)"><rect x="87" y="44" width="24" height="16" rx="3" fill="#90a4ae" stroke="#455a64" stroke-width="2.5"/><path d="M92 47 v10" stroke="#fff" stroke-width="2" opacity=".4"/></g>`,
     staff: `<path d="M84 106 L96 44" stroke="#8d6e63" stroke-width="5" stroke-linecap="round"/><circle cx="97" cy="39" r="11" fill="#80deea" opacity=".35"/><circle cx="97" cy="39" r="7" fill="#4dd0e1" stroke="#00838f" stroke-width="2"/><circle cx="95" cy="37" r="2.2" fill="#fff"/><path d="M108 28 l1.5 3 3 1.5 -3 1.5 -1.5 3 -1.5 -3 -3 -1.5 3 -1.5z" fill="#fff59d"/>`,
     none: '',
+    wand: `<path d="M86 92 L97 58" stroke="#6d4c41" stroke-width="4" stroke-linecap="round"/><g class="hspark"><path d="M99 38 l3.8 7.6 8.4 1.2 -6.1 5.9 1.4 8.4 -7.5 -3.9 -7.5 3.9 1.4 -8.4 -6.1 -5.9 8.4 -1.2z" fill="#ffd54f" stroke="#f57f17" stroke-width="1.6" stroke-linejoin="round"/><circle cx="112" cy="36" r="1.8" fill="#fff59d"/><circle cx="88" cy="42" r="1.4" fill="#fff59d"/></g>`,
+    net: `<path d="M86 96 L100 54" stroke="#a1887f" stroke-width="4" stroke-linecap="round"/><ellipse cx="104" cy="44" rx="11" ry="9.5" fill="#fff" fill-opacity=".3" stroke="#78909c" stroke-width="2.5"/><path d="M94 44 h20 M104 35 v19 M96 38 l16 12 M112 38 l-16 12" stroke="#b0bec5" stroke-width="1.1"/>`,
   };
   const shields = {
     round: `<circle cx="30" cy="94" r="14" fill="#90a4ae" stroke="#455a64" stroke-width="3"/><circle cx="30" cy="94" r="8" fill="none" stroke="#cfd8dc" stroke-width="2"/><circle cx="30" cy="94" r="4" fill="#ffd54f"/>`,
     square: `<path d="M17 80 h26 v14 q0 13 -13 18 q-13 -5 -13 -18 z" fill="${oc}" stroke="${ocD}" stroke-width="3"/><path d="M30 85 l2.4 4.8 5.3 .8 -3.8 3.7 .9 5.2 -4.8 -2.5 -4.8 2.5 .9 -5.2 -3.8 -3.7 5.3 -.8z" fill="#ffd54f"/>`,
     none: '',
     star: `<circle cx="30" cy="94" r="14" fill="#fbc02d" stroke="#e65100" stroke-width="3"/><path d="M30 84 l3 6 6.5 .9 -4.7 4.5 1.1 6.4 -5.9 -3.1 -5.9 3.1 1.1 -6.4 -4.7 -4.5 6.5 -.9z" fill="#fff"/>`,
+    heart: `<path d="M30 111 Q13 99 15 86 Q17 77 25 78 Q29 79 30 84 Q31 79 35 78 Q43 77 45 86 Q47 99 30 111Z" fill="#e53935" stroke="#b71c1c" stroke-width="3" stroke-linejoin="round"/><path d="M21 87 q2 -5 7 -4" stroke="#fff" stroke-width="2.2" opacity=".6" fill="none" stroke-linecap="round"/>`,
   };
   const pets = {
     star: `<g class="hfloat" transform="translate(-84 0)"><path d="M102 20 l3.5 7.2 7.9 1.1 -5.7 5.6 1.3 7.9 -7 -3.7 -7 3.7 1.3 -7.9 -5.7 -5.6 7.9 -1.1z" fill="#ffe082" stroke="#f9a825" stroke-width="1.6" stroke-linejoin="round"/><circle cx="99.5" cy="30" r="1.1" fill="#5d4037"/><circle cx="104.5" cy="30" r="1.1" fill="#5d4037"/><path d="M100 33 q2 2 4 0" fill="none" stroke="#5d4037" stroke-width="1"/><circle cx="97.5" cy="32.5" r="1.3" fill="#f48fb1"/><circle cx="106.5" cy="32.5" r="1.3" fill="#f48fb1"/></g>`,
@@ -1947,6 +1975,8 @@ function heroSVG(h, size, faceOnly, anim, view){
     none: '',
     dog: `<ellipse cx="101" cy="124" rx="10" ry="6.5" fill="#d7ccc8"/><circle cx="109" cy="114" r="7" fill="#d7ccc8"/><ellipse cx="103.5" cy="114" rx="3" ry="6" fill="#8d6e63" transform="rotate(20 103.5 114)"/><ellipse cx="114.5" cy="114" rx="3" ry="6" fill="#8d6e63" transform="rotate(-20 114.5 114)"/><circle cx="107" cy="113" r="1.1" fill="#1e2a33"/><circle cx="111" cy="113" r="1.1" fill="#1e2a33"/><ellipse cx="109" cy="117" rx="1.8" ry="1.3" fill="#1e2a33"/><circle cx="96" cy="122" r="3" fill="#8d6e63"/><path d="M91 122 q-5 -4 -3 -8" stroke="#d7ccc8" stroke-width="3" fill="none" stroke-linecap="round"/>`,
     dragon: `<path d="M94 112 q-6 -10 2 -12 q2 6 6 8z M110 108 q8 -8 8 2 q-4 2 -8 2z" fill="#b39ddb"/><ellipse cx="102" cy="122" rx="10" ry="8" fill="#9575cd"/><ellipse cx="102" cy="124" rx="6" ry="5" fill="#fff59d"/><circle cx="104" cy="110" r="7" fill="#9575cd"/><path d="M100 104 l-1 -4 3 3 M107 104 l2 -4 0 4" fill="#fff59d" stroke="#fff59d" stroke-width="1.5"/><circle cx="102" cy="109" r="1.2" fill="#1e2a33"/><circle cx="107" cy="109" r="1.2" fill="#1e2a33"/><path d="M103 113 q2 1.5 4 0" stroke="#1e2a33" stroke-width=".9" fill="none"/><path d="M92 124 q-8 0 -8 -6" stroke="#9575cd" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
+    bunny: `<circle cx="93" cy="123" r="3" fill="#fff" stroke="#bdbdbd" stroke-width="1"/><ellipse cx="102" cy="124" rx="9" ry="6.5" fill="#f5f5f5" stroke="#bdbdbd" stroke-width="1"/><ellipse cx="105" cy="104" rx="2.8" ry="7" fill="#f5f5f5" stroke="#bdbdbd" stroke-width="1" transform="rotate(-8 105 104)"/><ellipse cx="111" cy="104" rx="2.8" ry="7" fill="#f5f5f5" stroke="#bdbdbd" stroke-width="1" transform="rotate(8 111 104)"/><ellipse cx="105" cy="104" rx="1.2" ry="4.5" fill="#f8bbd0" transform="rotate(-8 105 104)"/><ellipse cx="111" cy="104" rx="1.2" ry="4.5" fill="#f8bbd0" transform="rotate(8 111 104)"/><circle cx="108" cy="115" r="6.5" fill="#f5f5f5" stroke="#bdbdbd" stroke-width="1"/><circle cx="106" cy="114" r="1.1" fill="#1e2a33"/><circle cx="110" cy="114" r="1.1" fill="#1e2a33"/><circle cx="108" cy="117" r="1.1" fill="#f48fb1"/>`,
+    turtle: `<ellipse cx="92" cy="129" rx="3" ry="2" fill="#9ccc65"/><ellipse cx="107" cy="129" rx="3" ry="2" fill="#9ccc65"/><circle cx="113" cy="120" r="5.5" fill="#9ccc65"/><circle cx="114.5" cy="119" r="1.1" fill="#1e2a33"/><path d="M113 122.5 q1.5 1 3 0" stroke="#1e2a33" stroke-width=".9" fill="none"/><path d="M88 126 Q88 112 100 112 Q112 112 112 126 Z" fill="#66bb6a" stroke="#2e7d32" stroke-width="2"/><path d="M94 116 l6 -2 6 2 -1 6 h-10z" fill="#81c784" stroke="#2e7d32" stroke-width="1.2"/>`,
   };
   if (faceOnly === 'pet') return `<svg viewBox="${view}" width="${size}" height="${size}" aria-hidden="true">${pets[pet] || ''}</svg>`;
   const vb = view || '0 0 120 132', [, , vw, vh] = vb.split(' ').map(Number);
@@ -1954,16 +1984,17 @@ function heroSVG(h, size, faceOnly, anim, view){
     <ellipse cx="60" cy="127" rx="32" ry="4" fill="#000" opacity=".12"/>
     <g class="hbob">${hairBack}${backs[bk] || ''}${legs}${boots}${bodies[cl] || bodies.tunic}${fronts[bk] || ''}${arms}${weapons[wp] || ''}${hands}${shields[sh] || ''}${headIn}</g>${pets[pet] || ''}</svg>`;
 }
-const heroSay = h => `${heroName(h) ? heroName(h) + '. ' : ''}${HERO_NAMES.outfit[h.outfit]} ${HERO_WORDS.clothes[HERO.clothes[h.clothes || 0]].toLowerCase()}, ${HERO_WORDS.hat[HERO.hat[h.hat]].toLowerCase()}, ${HERO_NAMES.hair[h.hair].toLowerCase()} hair (${HERO_WORDS.style[HERO.style[h.style]].toLowerCase()}), ${HERO_WORDS.weapon[HERO.weapon[h.weapon || 0]].toLowerCase()} and ${HERO_WORDS.shield[HERO.shield[h.shield]].toLowerCase()}${HERO.pet[h.pet] !== 'none' ? ', with a ' + HERO_WORDS.pet[HERO.pet[h.pet]].toLowerCase() : ''}.`;
+const heroSay = h => `${heroName(h) ? heroName(h) + '. ' : ''}${HERO.clothes[h.clothes || 0] === 'gold' ? 'Shiny' : HERO_NAMES.outfit[h.outfit]} ${HERO_WORDS.clothes[HERO.clothes[h.clothes || 0]].toLowerCase()}, ${HERO_WORDS.hat[HERO.hat[h.hat]].toLowerCase()}, ${HERO_NAMES.hair[h.hair].toLowerCase()} hair (${HERO_WORDS.style[HERO.style[h.style]].toLowerCase()}), ${HERO_WORDS.weapon[HERO.weapon[h.weapon || 0]].toLowerCase()} and ${HERO_WORDS.shield[HERO.shield[h.shield]].toLowerCase()}${HERO.pet[h.pet] !== 'none' ? ', with a ' + HERO_WORDS.pet[HERO.pet[h.pet]].toLowerCase() : ''}.`;
 function heroCardHTML(){
   const h = heroOf(), nm = heroName(h);
-  return `<div class="card herocard"><div class="heroart">${heroSVG(h, 120, false, heroMade())}</div><div style="flex:1"><h3 style="margin:0 0 4px">${nm ? esc(nm) : esc(NAME) + "'s hero"}</h3><p style="margin:0 0 8px">${heroMade() ? esc(heroSay(Object.assign({}, h, {name: ''}))) : 'Make your very own adventurer!'}</p><button class="btn gold small" data-act="heromake">${icon('star')} ${heroMade() ? 'Change my hero' : 'Make my hero'}</button></div></div>`;
+  return `<div class="card herocard"><div class="heroart">${heroSVG(h, 120, false, heroMade())}</div><div style="flex:1"><h3 style="margin:0 0 4px">${nm ? esc(nm) : esc(NAME) + "'s hero"}</h3><p style="margin:0 0 8px">${heroMade() ? esc(heroSay(Object.assign({}, h, {name: ''}))) : 'Make your very own adventurer!'}</p><div class="row" style="justify-content:flex-start;gap:8px;margin:0"><button class="btn gold small" data-act="heromake">${icon('star')} ${heroMade() ? 'Change my hero' : 'Make my hero'}</button><button class="btn small" data-act="shop" aria-label="Hero shop. You have ${coins()} coins.">${COIN_SVG.replace('<svg', '<svg style="width:24px;height:24px"')} Shop · ${coins()}</button></div></div></div>`;
 }
 let heroDraft = null, heroTab = 'face', heroHist = [];
 // a close-up of the part being picked, so the small pictures show the difference
 function heroView(k, v){
   if (k === 'weapon') return '58 22 62 86';
   if (k === 'shield') return '8 70 46 46';
+  if (k === 'back' && (v === 'wings' || v === 'jetpack')) return '0 40 120 92';
   if (k === 'pet') return v === 'star' ? '6 14 30 30' : v === 'bird' ? '4 14 34 34' : '82 96 38 38';
   return '14 52 92 80';
 }
@@ -1976,6 +2007,8 @@ function heroModal(keepFocus){
     if (kind === 'color') return `<button class="swatch ${on ? 'on' : ''}" data-act="heropick" data-k="${k}" data-i="${i}" style="background:${HERO[k][i]}" aria-pressed="${on}" aria-label="${lab}">${on ? (parseInt(HERO[k][i].slice(1, 3), 16) + parseInt(HERO[k][i].slice(3, 5), 16) + parseInt(HERO[k][i].slice(5, 7), 16) > 560 ? icon('check').replace(/stroke="#fff"/g, 'stroke="#1e2a33"') : icon('check')) : ''}</button>`;
     const t = Object.assign({}, h, {[k]: i}, k === 'pet' ? {} : {pet: 3}, k === 'weapon' || k === 'shield' ? {back: 0} : {}), v = heroView(k, HERO[k][i]), none = HERO[k][i] === 'none' && k !== 'hat' && k !== 'back';
     const pic = none ? NONE_PIC : kind === 'face' ? heroSVG(t, 64, true) : k === 'pet' ? heroSVG(t, 64, 'pet', false, v) : heroSVG(t, 70, false, false, v);
+    const lk = heroLocked(k, i), it = lk && shopOf(k, HERO[k][i]);
+    if (lk) return `<button class="htile lock" data-act="shoppick" data-id="${it.id}" aria-label="${lab}. In the Hero shop for ${it.price} coins">${pic}<span>${lab}</span><i class="lockb" aria-hidden="true">${COIN_SVG}${it.price}</i></button>`;
     return `<button class="htile ${on ? 'on' : ''}" data-act="heropick" data-k="${k}" data-i="${i}" aria-pressed="${on}">${pic}<span>${lab}</span></button>`; };
   remodal(`<div class="hmaker"><div class="hstage"><h2 id="dlgTitle" class="sr">Make my hero</h2>
       <div class="heroprev" role="img" aria-label="${esc(heroSay(h))}">${heroSVG(h, 190, false, true)}</div>
@@ -2002,6 +2035,113 @@ function heroReveal(){
   sfx('win'); speak(line + ' Your hero is ready for adventure!'); announce(line);
 }
 
+/* ----- Coins, the Hero shop and the trophy shelf (2.6) ----- */
+// Coins are worked out from what was done (steps, stickers, game medals, games finished), never stored, so they can't get lost or go wrong.
+// What was bought is kept with the best scores (S.games "shop:..."), which only ever go up and come back from a backup.
+const SHOP = [
+  {id: 'shades', k: 'eyes', v: 'shades', price: 40, name: 'Cool shades'},
+  {id: 'net', k: 'weapon', v: 'net', price: 40, name: 'Bug net'},
+  {id: 'tophat', k: 'hat', v: 'tophat', price: 50, name: 'Top hat'},
+  {id: 'heart', k: 'shield', v: 'heart', price: 50, name: 'Heart shield'},
+  {id: 'pirate', k: 'hat', v: 'pirate', price: 60, name: 'Pirate hat'},
+  {id: 'wand', k: 'weapon', v: 'wand', price: 60, name: 'Star wand'},
+  {id: 'bunny', k: 'pet', v: 'bunny', price: 70, name: 'Bunny'},
+  {id: 'turtle', k: 'pet', v: 'turtle', price: 70, name: 'Turtle'},
+  {id: 'viking', k: 'hat', v: 'viking', price: 80, name: 'Horn helmet'},
+  {id: 'ninja', k: 'clothes', v: 'ninja', price: 100, name: 'Ninja suit'},
+  {id: 'wings', k: 'back', v: 'wings', price: 120, name: 'Wings'},
+  {id: 'gold', k: 'clothes', v: 'gold', price: 140, name: 'Gold armor'},
+  {id: 'jetpack', k: 'back', v: 'jetpack', price: 150, name: 'Jetpack'},
+];
+const shopOf = (k, v) => SHOP.find(x => x.k === k && x.v === v);
+const owns = id => gameBest('shop:' + id) !== null;
+const heroLocked = (k, i) => { const it = shopOf(k, HERO[k][i]); return !!(it && !owns(it.id)); };
+function coinsEarned(st){
+  st = st || S; let n = 0;
+  for (const [k, v] of Object.entries(st.ticks || {})) if (v && v.v === true && !k.startsWith('bosskey:')) n += k.startsWith('step:') ? 5 : 2;
+  try { if (st === S) n += earnedKeys().size * 15; } catch(e){}
+  const b = k => gameBest(k, st);
+  for (const g of ['echo', 'boss', 'fish', 'match']) for (const l of ['easy', 'hard', 'hero']) n += (b(g + ':' + l) || 0) * 10;
+  for (const l of ['easy', 'hard', 'hero']){ const v = b('sling:' + l), t = SLING_CFG[l].stars; if (v) n += (v >= t[2] ? 3 : v >= t[1] ? 2 : v >= t[0] ? 1 : 0) * 10; }
+  if (b('dash:easy')) n += 30; if (b('dash:hard')) n += 30; if (b('dash:hero')) n += b('dash:hero') <= 180 ? 60 : 40;
+  n += (b('push:rooms') || 0) * 15;
+  for (let i = 1; i <= SCENES.length; i++) n += (b('spot:' + i) || 0) * 10;
+  n += (b('quiz') || 0) * 10;
+  n += Math.floor((b('fish:big') || 0) / 10) * 5;
+  n += Math.min(b('wins') || 0, 300) * 2;
+  return n;
+}
+const coinsSpent = () => SHOP.filter(x => owns(x.id)).reduce((a, x) => a + x.price, 0);
+// the most coins ever earned is kept (it only goes up), so Start over or an untick never makes bought things eat new coins
+function coinsTotal(){ const e = coinsEarned(), hi = gameBest('earned') || 0; if (e > hi && e > 0){ if (!S.games || typeof S.games !== 'object' || Array.isArray(S.games)) S.games = {}; S.games.earned = {v: e, t: now()}; save(); } return Math.max(e, hi); }
+const coins = () => Math.max(0, coinsTotal() - coinsSpent());
+// every finished game adds to a "games finished" count (it only goes up)
+function gameDone(){ setBest('wins', (gameBest('wins') || 0) + 1); setTimeout(() => { coinArmed = true; coinCheck(); }, 900); }
+let coinSeen = null, coinSeenFor = null, shopFromHero = false, coinArmed = false;
+function coinQuiet(){ try { const c = coins(); coinSeen = Math.max(coinSeen || 0, c); coinSeenFor = PLAYER; } catch(e){} }
+function coinCheck(){
+  let now0; try { now0 = coins(); } catch(e){ return; }
+  if (coinSeenFor !== PLAYER){ coinSeenFor = PLAYER; coinSeen = now0; return; }
+  const armed = coinArmed; coinArmed = false;
+  if (now0 > coinSeen){ const d = now0 - coinSeen; coinSeen = now0; if (armed) coinPop(d); }
+}
+const COIN_SVG = `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#fbc02d" stroke="#e65100" stroke-width="4"/><circle cx="32" cy="32" r="17" fill="none" stroke="#fff59d" stroke-width="3"/><path d="M32 20 l3.5 7.2 7.9 1.1 -5.7 5.6 1.3 7.9 -7 -3.7 -7 3.7 1.3 -7.9 -5.7 -5.6 7.9 -1.1z" fill="#fff8e1"/></svg>`;
+function coinPop(d){
+  const el = document.createElement('div'); el.className = 'fxcoin'; el.setAttribute('aria-hidden', 'true'); el.innerHTML = `${COIN_SVG}+${d}`;
+  document.body.appendChild(el); setTimeout(() => el.remove(), 1700); sfx('coin'); announce(`You earned ${d} ${d === 1 ? 'coin' : 'coins'}!`);
+}
+function shopModal(keepFocus, pick){
+  const c = coins(), h = heroOf();
+  if (pick){ const it = SHOP.find(x => x.id === pick); if (it){ const i = HERO[it.k].indexOf(it.v), t = Object.assign({}, h, {[it.k]: i}), can = c >= it.price;
+    remodal(`<div style="text-align:center"><h2 id="dlgTitle" style="margin-top:0">${esc(it.name)}</h2>
+      <div class="heroprev">${heroSVG(t, 170, false, true)}</div>
+      ${can ? `<p class="say">Buy it for <b>${it.price} coins</b>? You have ${c}.</p><div class="row prow"><button class="btn" data-act="shopback" data-id="${it.id}">${icon('x')} Not now</button><button class="btn gold" data-act="shopbuy" data-id="${it.id}">${COIN_SVG} Buy it!</button></div>`
+        : `<p class="say">You need <b>${it.price - c} more coins</b>. Finish steps and play games to earn coins!</p><div class="row prow"><button class="btn gold" data-act="shopback" data-id="${it.id}">${icon('undo')} ${shopFromHero && heroDraft ? 'Back to my hero' : 'Back to the shop'}</button></div>`}</div>`, can ? '[data-act=shopbuy]' : '[data-act=shopback]');
+    return; } }
+  remodal(`<h2 id="dlgTitle" style="margin-top:0">${ticon(COIN_SVG)} Hero shop</h2>
+    <p class="coinbar"><span class="coinbig">${COIN_SVG}<b>${c}</b> coins</span></p>
+    <p style="margin:0 0 8px">Earn coins by finishing steps, getting stickers and playing games. Then get new things for ${esc(heroName(h) || 'your hero')}!</p>
+    <div class="shopgrid">${SHOP.map(it => { const i = HERO[it.k].indexOf(it.v), t = Object.assign({}, h, {[it.k]: i}, it.k === 'pet' ? {} : {pet: 3}), own = owns(it.id), worn = own && h[it.k] === i;
+      const pic = it.k === 'eyes' || it.k === 'hat' ? heroSVG(t, 70, true) : it.k === 'pet' ? heroSVG(t, 70, 'pet', false, heroView('pet', it.v)) : heroSVG(t, 74, false, false, heroView(it.k, it.v));
+      return `<button class="shopitem ${own ? 'own' : ''} ${!own && c >= it.price ? 'can' : ''}" data-act="${own ? 'shopwear' : 'shoppick'}" data-id="${it.id}" aria-label="${esc(it.name)}, ${own ? (worn ? 'wearing it' : 'yours, tap to wear it') : it.price + ' coins'}">${pic}<b>${esc(it.name)}</b><small>${own ? (worn ? 'Wearing it' : 'Yours! Tap to wear') : `${COIN_SVG}${it.price}`}</small></button>`; }).join('')}</div>
+    <div class="row prow"><button class="btn" data-act="close">${icon('x')} Close</button></div>`, keepFocus);
+}
+function shopBuy(id){
+  const it = SHOP.find(x => x.id === id); if (!it || owns(id) || coins() < it.price) return shopModal();
+  setBest('shop:' + id, 1); coinSeen = coins();
+  const h = Object.assign({}, S.settings.hero || heroOf()); h[it.k] = HERO[it.k].indexOf(it.v); setSetting('hero', h);
+  sfx('win'); const line = `You got the ${it.name}!`; speak(line); announce(line);
+  shopModal(`[data-act=shopwear][data-id="${id}"]`); burst($('#dlgCard .shopgrid'), null, 24); render();
+}
+function shopWear(id){
+  const it = SHOP.find(x => x.id === id); if (!it || !owns(id)) return;
+  const h = Object.assign({}, S.settings.hero || heroOf()), i = HERO[it.k].indexOf(it.v);
+  h[it.k] = h[it.k] === i ? 0 : i; setSetting('hero', h); sfx('pop'); shopModal(`[data-act=shopwear][data-id="${id}"]`); render();
+}
+// Trophy shelf: one cup per game. Bronze for Easy, silver for Hard, gold for Hero.
+const TROPHY_TIERS = ['Not yet', 'Bronze', 'Silver', 'Gold'], TROPHY_COL = ['#c7cdd1', '#cd7f32', '#b0bec5', '#fbc02d'];
+function trophyTier(g){
+  const b = k => gameBest(k), beat = l => g === 'sling' ? (b('sling:' + l) || 0) >= SLING_CFG[l].stars[0] : b(g + ':' + l) !== null;
+  if (['echo', 'dash', 'boss', 'sling', 'fish', 'match'].includes(g)) return beat('hero') ? 3 : beat('hard') ? 2 : beat('easy') ? 1 : 0;
+  if (g === 'push'){ const v = b('push:rooms') || 0; return v >= 6 ? 3 : v >= 4 ? 2 : v >= 2 ? 1 : 0; }
+  if (g === 'spot') return [1, 2, 3].filter(i => b('spot:' + i) !== null).length;
+  if (g === 'quiz') return b('quiz') || 0;
+  return 0;
+}
+const TROPHY_GAMES = [['echo', 'Ocarina echo', 'Beat Easy, then Hard, then Hero'], ['dash', 'Dungeon dash', 'Beat Easy, then Hard, then Hero'], ['boss', 'Boss battle', 'Beat Easy, then Hard, then Hero'], ['push', 'Temple puzzle', 'Finish rooms 2, 4 and 6'], ['sling', 'Slingshot', 'Get a star on Easy, Hard and Hero'], ['fish', 'Fishing pond', 'Catch fish on Easy, Hard and Hero'], ['match', 'Memory match', 'Beat Easy, then Hard, then Hero'], ['spot', 'Spot the difference', 'Finish all 3 pictures'], ['quiz', 'Item quiz', 'Get 1, 2, then 3 stars']];
+const trophySVG = t => `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 10 h28 v10 q0 16 -14 18 q-14 -2 -14 -18z" fill="${TROPHY_COL[t]}" stroke="${t ? '#5d4037' : '#9aa7af'}" stroke-width="2.5" ${t ? '' : 'stroke-dasharray="4 3"'}/><path d="M18 14 q-9 0 -8 7 q1 7 10 7 M46 14 q9 0 8 7 q-1 7 -10 7" fill="none" stroke="${t ? '#5d4037' : '#9aa7af'}" stroke-width="2.5"/><rect x="28" y="38" width="8" height="8" fill="${TROPHY_COL[t]}"/><rect x="20" y="46" width="24" height="8" rx="2" fill="${t ? '#6d4c41' : '#c7cdd1'}"/>${t === 3 ? '<path d="M32 15 l2.4 4.8 5.3 .8 -3.8 3.7 .9 5.2 -4.8 -2.5 -4.8 2.5 .9 -5.2 -3.8 -3.7 5.3 -.8z" fill="#fff8e1"/>' : ''}</svg>`;
+function trophyHTML(){
+  const ts = TROPHY_GAMES.map(([g, name]) => [g, name, trophyTier(g)]), gold = ts.filter(x => x[2] === 3).length;
+  return `<h2 class="sec" id="trophies" tabindex="-1">${trophySVG(3).replace('<svg', '<svg style="width:28px;height:28px;vertical-align:middle"')} Trophy shelf</h2>
+    <div class="card"><p style="margin:0 0 8px;text-align:center;font-weight:800">${gold} of ${ts.length} gold</p>
+    <div class="shelf">${ts.map(([g, name, t]) => `<button class="trophy t${t}" data-act="trophy" data-g="${g}" aria-label="${esc(name)}: ${TROPHY_TIERS[t]}">${trophySVG(t)}<b>${esc(name)}</b><small>${TROPHY_TIERS[t]}</small></button>`).join('')}</div></div>`;
+}
+function trophyInfo(g){
+  const x = TROPHY_GAMES.find(y => y[0] === g); if (!x) return; const t = trophyTier(g);
+  const msg = t === 3 ? `Gold! You are a ${x[1]} champion!` : t === 0 ? `${x[1]}: no trophy yet. ${x[2]} to get bronze, silver and gold.` : `${x[1]}: ${TROPHY_TIERS[t].toLowerCase()} trophy! ${x[2]} to get ${TROPHY_TIERS[t + 1].toLowerCase()}.`;
+  toast(msg); if (kidMode()) speak(msg); if (t === 3) burst(document.activeElement);
+}
+
 /* ================= Games ================= */
 function gamesHTML(){
   const n = Math.min(quizPool().length, quizPool().filter(quizAskable).length + 2);
@@ -2016,7 +2156,7 @@ function gamesHTML(){
       ${t('data-act="gpick" data-g="fish"', FISH_ICON, 'Fishing pond', 'Wait for a bite', medalLine('fish'))}
       ${t('data-act="gpick" data-g="match"', MATCH_ICON, 'Memory match', 'Find the pairs', medalLine('match'))}
       ${t('data-act="spots"', SPOT_ICON, 'Spot the difference', 'Find 5 changes', medalLine('spot'))}
-      ${n >= 3 ? t('data-act="quiz"', icon('bag'), 'Item quiz', 'Pick the right thing', '')
+      ${n >= 3 ? t('data-act="quiz"', icon('bag'), 'Item quiz', 'Pick the right thing', gameBest('quiz') ? `<small class="medal">${medalHTML('quiz')}</small>` : '')
         : `<div class="gamebtn off"><span class="gic">${icon('bag')}</span><b>Item quiz</b><small>Find ${3 - n} more ${3 - n === 1 ? 'thing' : 'things'} to play</small></div>`}
     </div>`;
 }
@@ -2052,7 +2192,7 @@ function echoNote(code){
     e.i++;
     if (e.i >= e.seq.length){
       e.round++;
-      if (e.round > echoRounds(e)){ const s = e.miss <= 1 ? 3 : e.miss <= 4 ? 2 : 1; e.best = setBest('echo:' + e.lvl, s); echoModal('[data-act=gpick]'); setTimeout(() => { sfx('win'); burst($('#dlgCard .stars')); starFill(s); }, 400); const m = `You did it! ${s} ${s === 1 ? 'star' : 'stars'}!`; speak(m); announce(m); return; }
+      if (e.round > echoRounds(e)){ const s = e.miss <= 1 ? 3 : e.miss <= 4 ? 2 : 1; e.best = setBest('echo:' + e.lvl, s); gameDone(); echoModal('[data-act=gpick]'); setTimeout(() => { sfx('win'); burst($('#dlgCard .stars')); starFill(s); }, 400); const m = `You did it! ${s} ${s === 1 ? 'star' : 'stars'}!`; speak(m); announce(m); return; }
       const codes = Object.keys(NOTE_BTN); e.seq.push(codes[Math.floor(Math.random() * codes.length)]); e.i = 0;
       e.busy = true; e.msg = 'Great! Now a longer one.'; announce(e.msg); echoModal(`[data-act=enote][data-n="${code}"]`); const gen = e.gen; speakThen(e.msg, () => { if (echo === e && e.gen === gen){ e.msg = 'Listen…'; echoModal(`[data-act=enote][data-n="${code}"]`); echoPlay(); } }, 1400); return;
     }
@@ -2121,8 +2261,8 @@ function dashMove(dir){
     if (!d.hasKey){ d.msg = 'The door is locked. Find the key first!'; speak(d.msg); }
     else { d.won = true; d.t1 = Date.now(); const last = d.level + 1 >= DASH_SETS[d.lvl].length;
       if (!last) d.msg = 'You opened the door! Level done!';
-      else if (d.lvl === 'hero'){ const sec = Math.max(1, Math.round((d.t1 - d.t0) / 1000)); const nb = setBest('dash:hero', sec, true); d.msg = `You escaped the dark mazes in ${clock(sec)}!${nb ? ' New best time!' : ''}`; clearInterval(d.tick); }
-      else { setBest('dash:' + d.lvl, 1); d.msg = 'You beat every maze! Amazing!'; }
+      else if (d.lvl === 'hero'){ const sec = Math.max(1, Math.round((d.t1 - d.t0) / 1000)); const nb = setBest('dash:hero', sec, true); gameDone(); d.msg = `You escaped the dark mazes in ${clock(sec)}!${nb ? ' New best time!' : ''}`; clearInterval(d.tick); }
+      else { setBest('dash:' + d.lvl, 1); gameDone(); d.msg = 'You beat every maze! Amazing!'; }
       sfx('win'); speak(d.msg); announce(d.msg); dashModal(last ? '[data-act=gpick]' : '[data-act=dashnext]'); setTimeout(() => burst($('.dashmap')), 50); return; }
   }
   if (!d.msg && d.lvl !== 'hero'){
@@ -2144,7 +2284,7 @@ document.addEventListener('keydown', e => {
 /* ----- Shared: levels, best scores and medals (saved per player in S.games) ----- */
 const LEVEL_NAMES = {easy: 'Easy', hard: 'Hard', hero: 'Hero'};
 const GAME_KEYS = ['echo:easy', 'echo:hard', 'echo:hero', 'dash:easy', 'dash:hard', 'dash:hero', 'boss:easy', 'boss:hard', 'boss:hero', 'push:rooms',
-  'sling:easy', 'sling:hard', 'sling:hero', 'fish:easy', 'fish:hard', 'fish:hero', 'fish:big', 'match:easy', 'match:hard', 'match:hero', 'spot:1', 'spot:2', 'spot:3'];
+  'sling:easy', 'sling:hard', 'sling:hero', 'fish:easy', 'fish:hard', 'fish:hero', 'fish:big', 'match:easy', 'match:hard', 'match:hero', 'spot:1', 'spot:2', 'spot:3', 'wins', 'quiz', 'earned', ...['shades', 'net', 'tophat', 'heart', 'pirate', 'wand', 'bunny', 'turtle', 'viking', 'ninja', 'wings', 'gold', 'jetpack'].map(x => 'shop:' + x)];
 const GAME_LOW = ['dash:hero']; // a best time: lower wins
 function gameBest(k, st){ const g = (st || S).games, v = g && typeof g === 'object' ? g[k] : null; return v && Number.isFinite(+v.v) && +v.v > 0 ? +v.v : null; }
 // keeps a score from a backup inside what the game can really give
@@ -2155,6 +2295,9 @@ function gameCap(k, v){
   if (k === 'push:rooms') return Math.min(ROOMS.length, Math.max(1, Math.floor(v)));
   if (k.startsWith('sling:')) return Math.min(SLING_SHOTS * 3, Math.round(v));
   if (k === 'fish:big') return Math.min(99, Math.round(v));
+  if (k === 'wins') return Math.min(100000, Math.floor(v));
+  if (k === 'earned') return Math.min(20000, Math.floor(v));
+  if (k.startsWith('shop:')) return 1;
   return Math.min(3, Math.max(1, Math.round(v)));
 }
 let gamesDirty = false;
@@ -2243,7 +2386,7 @@ function bossAct(a){
   if (b.ph === 'open'){
     if (a !== 'sword') return say('Now strike with your sword!');
     clearTimeout(b.timer); b.hp--;
-    if (b.hp <= 0){ b.ph = 'won'; b.done = true; b.best = setBest('boss:' + b.lvl, b.hearts); setTimeout(() => { sfx('win'); burst($('.bossstage'), null, 26); starFill(b.hearts); }, 150); b.msg = `You beat Grumble! ${b.hearts} ${b.hearts === 1 ? 'star' : 'stars'}!`; chimeIfOn(); speak(b.msg); announce(b.msg); bossModal('[data-act=gpick]'); return; }
+    if (b.hp <= 0){ b.ph = 'won'; b.done = true; b.best = setBest('boss:' + b.lvl, b.hearts); gameDone(); setTimeout(() => { sfx('win'); burst($('.bossstage'), null, 26); starFill(b.hearts); }, 150); b.msg = `You beat Grumble! ${b.hearts} ${b.hearts === 1 ? 'star' : 'stars'}!`; chimeIfOn(); speak(b.msg); announce(b.msg); bossModal('[data-act=gpick]'); return; }
     b.ph = 'hit'; b.msg = `Hit! ${b.hp} more to go.`; sfx('hit'); announce(b.msg); bossDraw(); burst($('.bossstage'), ['#ffd54f', '#ff7043', '#fff'], 12); bossLater(900, bossIdle); return;
   }
   say(a === 'sword' ? 'Wait until he is dizzy, then strike!' : 'Wait until he swings, then shield!');
@@ -2342,7 +2485,7 @@ function pushMove(dir){
   if (P.hist.length > 300) P.hist.shift();
   P.pos = n1; P.moves++; P.msg = '';
   const on = P.boxes.filter(b => P.goals.has(b)).length;
-  if (on === P.goals.size){ P.won = true; setBest('push:rooms', P.room + 1); P.msg = `The door opens! Room ${P.room + 1} done in ${P.moves} moves!`; pushPatch(); sfx('click'); setTimeout(() => { if (push !== P) return; sfx('win'); speak(P.msg); announce(P.msg); pushModal(P.room + 1 < ROOMS.length ? '[data-act=pnext]' : '[data-act=push]'); burst($('.pushmap')); }, 260); return; }
+  if (on === P.goals.size){ P.won = true; setBest('push:rooms', P.room + 1); gameDone(); P.msg = `The door opens! Room ${P.room + 1} done in ${P.moves} moves!`; pushPatch(); sfx('click'); setTimeout(() => { if (push !== P) return; sfx('win'); speak(P.msg); announce(P.msg); pushModal(P.room + 1 < ROOMS.length ? '[data-act=pnext]' : '[data-act=push]'); burst($('.pushmap')); }, 260); return; }
   if (clicked){ P.msg = `Click! ${on} of ${P.goals.size} switches.`; sfx('click'); } else sfx(bi >= 0 ? 'scrape' : 'step', 1 + (P.moves % 2) * .12);
   announce(P.msg || ('You can go ' + pushOpen().join(', ') + '.'));
   if (!pushPatch()) pushModal(foc);
@@ -2399,7 +2542,7 @@ function slingFire(){
   sfx('whoosh'); if (pts){ setTimeout(() => { sfx(pts === 3 ? 'ding' : 'hit', pts === 3 ? 1 : 1.4); const t = document.querySelector('#slTarget circle'); if (t) burst(t, pts === 3 ? ['#ffd54f', '#fff59d', '#ff8a65'] : ['#90caf9', '#fff'], pts === 3 ? 16 : 8); }, 90); } else setTimeout(() => sfx('thud'), 120);
   S2.cool = true; setTimeout(() => { if (sling === S2) S2.cool = false; }, 350);
   if (S2.shot >= SLING_SHOTS){
-    S2.done = true; cancelAnimationFrame(S2.raf); S2.best = S2.score > 0 && setBest('sling:' + S2.lvl, S2.score);
+    S2.done = true; cancelAnimationFrame(S2.raf); S2.best = S2.score > 0 && setBest('sling:' + S2.lvl, S2.score); if (S2.score >= SLING_CFG[S2.lvl].stars[0]) gameDone();
     S2.msg = `All done! You scored ${S2.score} points.`; speak(S2.msg); announce(S2.msg); slingModal('[data-act=gpick]'); const st0 = SLING_CFG[S2.lvl].stars, ns = S2.score >= st0[2] ? 3 : S2.score >= st0[1] ? 2 : S2.score >= st0[0] ? 1 : 0; setTimeout(() => { sfx('win'); if (ns){ burst($('#dlgCard .stars')); starFill(ns); } }, 300); return;
   }
   announce(S2.msg); const m = $('#slMsg'); if (m) m.textContent = S2.msg; const sc = $('#slScore'); if (sc) sc.textContent = S2.score;
@@ -2440,7 +2583,7 @@ function fishEnd(got, why){
   if (got){ f.caught.push(f.hook); f.msg = `You caught a ${f.hook.kind[0]}! ${f.hook.size} cm!`; sfx('coin'); setTimeout(() => burst($('.fishmap'), ['#4fc3f7', '#fff', '#ffd54f'], 14), 60); if (f.hook.size > (gameBest('fish:big') || 0)){ setBest('fish:big', f.hook.size); f.msg += ' Your biggest ever!'; } }
   else { f.msg = why; sfx('miss'); }
   speak(f.msg); announce(f.msg);
-  if (f.cast >= FISH_CASTS){ f.done = true; const n = f.caught.length, st = n >= 5 ? 3 : n >= 3 ? 2 : n >= 1 ? 1 : 0; f.stars = st; f.best = st > 0 && setBest('fish:' + f.lvl, st); fishModal('[data-act=gpick]'); if (st) setTimeout(() => { sfx('win'); starFill(st); }, 500); return; }
+  if (f.cast >= FISH_CASTS){ f.done = true; const n = f.caught.length, st = n >= 5 ? 3 : n >= 3 ? 2 : n >= 1 ? 1 : 0; f.stars = st; f.best = st > 0 && setBest('fish:' + f.lvl, st); if (st > 0) gameDone(); fishModal('[data-act=gpick]'); if (st) setTimeout(() => { sfx('win'); starFill(st); }, 500); return; }
   fishDraw('[data-act=fcast]');
 }
 function fishSVG(){
@@ -2482,7 +2625,7 @@ function matchFlip(i){
   if (m.up.length === 2){
     const [a, b] = m.up;
     if (m.cards[a] === m.cards[b]){ m.found.push(a, b); m.up = []; m.msg = `A pair of ${MATCH_NAMES[m.cards[a]].toLowerCase()}s!`;
-      if (m.found.length === m.cards.length){ const pairs = MATCH_PAIRS[m.lvl]; m.done = true; m.stars = m.lvl === 'easy' ? (m.miss <= pairs ? 3 : m.miss <= pairs * 2 ? 2 : 1) : (m.miss <= pairs / 2 ? 3 : m.miss <= pairs ? 2 : 1); m.best = setBest('match:' + m.lvl, m.stars); m.msg = `You found all ${pairs} pairs!`; setTimeout(() => { sfx('win'); burst($('#dlgCard .stars'), null, 20); starFill(m.stars); }, 200); speak(m.msg); announce(m.msg); matchModal('[data-act=gpick]'); return; }
+      if (m.found.length === m.cards.length){ const pairs = MATCH_PAIRS[m.lvl]; m.done = true; m.stars = m.lvl === 'easy' ? (m.miss <= pairs ? 3 : m.miss <= pairs * 2 ? 2 : 1) : (m.miss <= pairs / 2 ? 3 : m.miss <= pairs ? 2 : 1); m.best = setBest('match:' + m.lvl, m.stars); gameDone(); m.msg = `You found all ${pairs} pairs!`; setTimeout(() => { sfx('win'); burst($('#dlgCard .stars'), null, 20); starFill(m.stars); }, 200); speak(m.msg); announce(m.msg); matchModal('[data-act=gpick]'); return; }
       sfx('coin'); setTimeout(() => { burst(document.querySelector(`[data-act=mflip][data-i="${a}"]`), null, 8); burst(document.querySelector(`[data-act=mflip][data-i="${b}"]`), null, 8); }, 30);
     } else { m.miss++; m.busy = true; setTimeout(() => sfx('miss'), 250); m.msg = 'Not a pair. Remember where they are!'; m.timer = setTimeout(() => { if (match !== m) return; m.up = []; m.busy = false; m.msg = 'Try two more.'; matchModal(`[data-act=mflip][data-i="${i}"]`); }, 1100); }
   } else m.msg = `${MATCH_NAMES[m.cards[i]]}. Now find its pair.`;
@@ -2568,7 +2711,7 @@ function spotTap(x, y){
   const k = diffs.findIndex((d, j) => !sp.found.includes(j) && Math.hypot(d.hit[0] - x, d.hit[1] - y) <= d.hit[2] + 4);
   if (k < 0){ if (diffs.some((d, j) => sp.found.includes(j) && Math.hypot(d.hit[0] - x, d.hit[1] - y) <= d.hit[2] + 4)) return; sp.miss++; sp.X.push([Math.round(x), Math.round(y)]); if (sp.X.length > 6) sp.X.shift(); sp.msg = 'Nothing changed there. Keep looking!'; sfx('thud'); announce(sp.msg); spotModal(); return; }
   sp.found.push(k); if (sp.hint === k) sp.hint = -1; sfx('ding'); const tapAt = lastTapXY;
-  if (sp.found.length >= 5){ sp.done = true; sp.stars = sp.miss + sp.hints <= 2 ? 3 : sp.miss + sp.hints <= 5 ? 2 : 1; sp.best = setBest('spot:' + (sp.i + 1), sp.stars); sp.msg = 'You found all 5 changes!'; setTimeout(() => { sfx('win'); burst($('#dlgCard .stars'), null, 20); starFill(sp.stars); }, 250); speak(sp.msg); announce(sp.msg); spotModal('[data-act=spots]'); return; }
+  if (sp.found.length >= 5){ sp.done = true; sp.stars = sp.miss + sp.hints <= 2 ? 3 : sp.miss + sp.hints <= 5 ? 2 : 1; sp.best = setBest('spot:' + (sp.i + 1), sp.stars); gameDone(); sp.msg = 'You found all 5 changes!'; setTimeout(() => { sfx('win'); burst($('#dlgCard .stars'), null, 20); starFill(sp.stars); }, 250); speak(sp.msg); announce(sp.msg); spotModal('[data-act=spots]'); return; }
   sp.msg = `Yes! You found ${diffs[k].say}. ${5 - sp.found.length} more.`; announce(sp.msg); spotModal(); if (tapAt) burst(tapAt, null, 10);
 }
 function spotHint(){ const sp = spot; if (!sp || sp.done || sp.hint >= 0) return; const diffs = SCENES[sp.i].items.filter(it => it.hit); const k = diffs.findIndex((d, j) => !sp.found.includes(j)); if (k < 0) return; sp.hint = k; sp.hints++; sp.msg = 'Look inside the yellow ring!'; announce(sp.msg); spotModal('[data-act=shint]'); }
@@ -2644,7 +2787,7 @@ function addFrom(dst, b){
   dst.knownIds = [...new Set([...(dst.knownIds||[]), ...(b.knownIds||[])])];
   // best game scores come back only when they beat what this device has
   if (b.games && typeof b.games === 'object' && !Array.isArray(b.games)){ if (!dst.games || typeof dst.games !== 'object') dst.games = {};
-    for (const [k, v] of Object.entries(b.games)){ const c = v && gameCap(k, +v.v); if (c === null) continue; const old = gameBest(k, dst); if (old === null || (GAME_LOW.includes(k) ? c < old : c > old)){ dst.games[k] = {v: c, t}; g++; } } }
+    for (const [k, v] of Object.entries(b.games)){ const c = v && gameCap(k, +v.v); if (c === null) continue; const old = gameBest(k, dst); if (old === null || (GAME_LOW.includes(k) ? c < old : c > old)){ dst.games[k] = {v: c, t}; if (!k.startsWith('shop:') && k !== 'wins' && k !== 'earned') g++; } } }
   addFrom.games = g;
   dst.lastBackup = Math.max(dst.lastBackup||0, b.lastBackup||0);
   const sc = String((b.settings||{}).scarecrow||''), cur = String((dst.settings||{}).scarecrow||'');
@@ -2671,7 +2814,7 @@ async function restore(file){
           db().then(dd => { try { const tx = dd.transaction('kv', 'readwrite'), os = tx.objectStore('kv'), r = os.get(idbKeyOf(pl)); r.onsuccess = () => { try { os.put(r.result ? merge(repairClock(r.result), JSON.parse(json)) : JSON.parse(json), idbKeyOf(pl)); } catch(e){} }; } catch(e){} }).catch(() => {}); }
       }
       save(); const who = Object.keys(sets).length > 1 ? ' for ' + Object.keys(sets).map(pl => PLAYERS[pl].name).join(' and ') : '';
-      toast(n ? `Restored ${n} ${n===1?'tick':'ticks'}${gs ? ` and ${gs} game ${gs === 1 ? 'score' : 'scores'}` : ''}${who}!` : gs ? `Restored ${gs} game ${gs === 1 ? 'score' : 'scores'}${who}!` : 'Nothing new in that backup.'); render(); }
+      toast(n ? `Restored ${n} ${n===1?'tick':'ticks'}${gs ? ` and ${gs} game ${gs === 1 ? 'score' : 'scores'}` : ''}${who}!` : gs ? `Restored ${gs} game ${gs === 1 ? 'score' : 'scores'}${who}!` : 'Nothing new in that backup.'); coinArmed = false; render(); }
     else if (d.kind === 'ootq-taner-photos' && Array.isArray(d.photos)){
       let good = 0, bad = 0;
       for (const p of d.photos){
@@ -2725,6 +2868,7 @@ function homeGuide(){
 
 /* ================= Actions ================= */
 document.addEventListener('click', async e => {
+  coinArmed = true;
   if (e.target.classList && e.target.classList.contains('overlay')){
     if ($('.hmaker') && heroDraft && (heroHist.length || heroName(heroDraft) !== heroName(heroOf()))){ toast('Tap Save to keep your hero, or Cancel.'); return; }
     if (e.target.classList.contains('celebrate')) closeCelebrate();
@@ -2808,12 +2952,18 @@ document.addEventListener('click', async e => {
     case 'hpgot': { const before = earnedKeys(); setTick('hp:' + id, true); hpFindIdx = 0; showHeartFind(true); toast('Heart piece ticked!', `<button class="btn small" data-act="hpundo" data-id="${esc(id)}">${icon('undo')} Undo</button>`);
       const fresh = [...earnedKeys()].filter(k => !before.has(k)); if (fresh.length) celebrate(fresh); break; }
     case 'yay': closeCelebrate(); break;
-    case 'heromake': heroDraft = Object.assign({}, heroOf()); heroTab = 'face'; heroHist = []; heroModal('[data-act=herotab][data-t=face]'); break;
+    case 'heromake': shopFromHero = false; heroDraft = Object.assign({}, heroOf()); heroTab = 'face'; heroHist = []; heroModal('[data-act=herotab][data-t=face]'); break;
+    case 'shop': shopFromHero = false; shopModal('[data-act=close]'); break;
+    case 'shopback': { const sel = SHOP.some(x => x.id === b.dataset.id) ? `[data-act=shoppick][data-id="${b.dataset.id}"]` : null; if (shopFromHero && heroDraft){ const it = SHOP.find(x => x.id === b.dataset.id); if (it) heroTab = Object.keys(HERO_PARTS).find(t => HERO_PARTS[t].some(p => p[0] === it.k)) || heroTab; const c0 = $('#dlgCard'); if (c0) c0.scrollTop = 0; heroModal(sel); } else { const c0 = $('#dlgCard'); if (c0) c0.scrollTop = 0; shopModal(sel); } const el = sel && document.querySelector(sel); if (el) try { el.scrollIntoView({block: 'center'}); el.focus(); } catch(e){} break; }
+    case 'shoppick': if (b.closest('.hpanel')) shopFromHero = true; shopModal(null, b.dataset.id); break;
+    case 'shopbuy': { const id = b.dataset.id; if (shopFromHero && heroDraft){ const it = SHOP.find(x => x.id === id); if (it && !owns(id) && coins() >= it.price){ setBest('shop:' + id, 1); coinSeen = coins(); heroHist.push(Object.assign({}, heroDraft)); heroDraft[it.k] = HERO[it.k].indexOf(it.v); sfx('win'); speak(`You got the ${it.name}!`); announce(`You got the ${it.name}!`); heroModal(`[data-act=heropick][data-k="${it.k}"][data-i="${heroDraft[it.k]}"]`); burst($('.heroprev'), null, 24); render(); } else heroModal(); } else shopBuy(id); break; }
+    case 'shopwear': shopWear(b.dataset.id); break;
+    case 'trophy': trophyInfo(b.dataset.g); break;
     case 'herotab': if (heroDraft && HERO_PARTS[b.dataset.t]){ heroTab = b.dataset.t; const c0 = $('#dlgCard'); if (c0) c0.scrollTop = 0; heroModal(`[data-act=herotab][data-t="${heroTab}"]`); const c1 = $('#dlgCard'); if (c1) c1.scrollTop = 0; } break;
     case 'heropick': { const k = b.dataset.k, i = +b.dataset.i; if (heroDraft && HERO[k] && i >= 0 && i < HERO[k].length && heroDraft[k] !== i){ heroHist.push(Object.assign({}, heroDraft)); if (heroHist.length > 50) heroHist.shift(); heroDraft[k] = i; heroModal(`[data-act=heropick][data-k="${k}"][data-i="${i}"]`); sfx('pop' in SFX ? 'pop' : 'tap'); speak(HERO_WORDS[k] ? HERO_WORDS[k][HERO[k][i]] : HERO_NAMES[k][i]); } break; }
     case 'heroundo': if (heroDraft && heroHist.length){ heroDraft = Object.assign(heroHist.pop(), {name: heroDraft.name}); heroModal(heroHist.length ? '[data-act=heroundo]' : '[data-act=herorandom]'); } break;
-    case 'herorandom': if (heroDraft){ heroHist.push(Object.assign({}, heroDraft)); for (const k of Object.keys(HERO)) heroDraft[k] = Math.floor(Math.random() * HERO[k].length); heroModal('[data-act=herorandom]'); speak('Ta-da! ' + heroSay(Object.assign({}, heroDraft, {name: ''}))); } break;
-    case 'herosave': if (heroDraft){ const inp = $('#heroName'); if (inp) heroDraft.name = heroName({name: inp.value}); const hv = {}; for (const k of Object.keys(HERO)) hv[k] = heroDraft[k]; if (heroDraft.name) hv.name = heroDraft.name; setSetting('hero', hv); heroDraft = null; closeModal(); focusNext = '[data-act=heromake]'; render(); heroReveal(); } break;
+    case 'herorandom': if (heroDraft){ heroHist.push(Object.assign({}, heroDraft)); for (const k of Object.keys(HERO)){ const ok = HERO[k].map((v, i) => i).filter(i => !heroLocked(k, i)); heroDraft[k] = ok[Math.floor(Math.random() * ok.length)]; } heroModal('[data-act=herorandom]'); speak('Ta-da! ' + heroSay(Object.assign({}, heroDraft, {name: ''}))); } break;
+    case 'herosave': if (heroDraft){ const inp = $('#heroName'); if (inp) heroDraft.name = heroName({name: inp.value}); const hv = {}; for (const k of Object.keys(HERO)) hv[k] = heroLocked(k, heroDraft[k]) ? 0 : heroDraft[k]; if (heroDraft.name) hv.name = heroDraft.name; setSetting('hero', hv); heroDraft = null; closeModal(); focusNext = '[data-act=heromake]'; render(); heroReveal(); } break;
     case 'echo': echoStart('easy'); break;
     case 'gpick': if (['echo', 'dash', 'boss', 'sling', 'fish', 'match'].includes(b.dataset.g)) pickModal(b.dataset.g); break;
     case 'gstart': { const g = b.dataset.g, l = ['easy', 'hard', 'hero'].includes(b.dataset.l) ? b.dataset.l : 'easy'; if (g === 'echo') echoStart(l); else if (g === 'dash') dashStart(0, l); else if (g === 'boss') bossStart(l); else if (g === 'sling') slingStart(l); else if (g === 'fish') fishStart(l); else if (g === 'match') matchStart(l); break; }
@@ -2845,7 +2995,7 @@ document.addEventListener('click', async e => {
     case 'timer': startTimer(+b.dataset.m); break;
     case 'timerstop': stopTimer(); toast('Timer stopped.'); focusNext = '[data-act=timer][data-m="15"]'; render(); break;
     case 'timerok': closeModal(); break;
-    case 'upto': { const ci = +$('#chapSel').value; const c = CHAPTERS[ci]; if (!c) break; if (!(await ask(`Tick every story step up to the end of "${c.name}"?`, 'Tick them'))) break; const last = STEPS.indexOf(c.steps[c.steps.length-1]), t0 = now(); STEPS.forEach((s, i) => { if (i <= last && !s.optional && !isDone('step:'+s.id)) S.ticks['step:'+s.id] = {v:true, t:t0}; }); save(); toast('Done!'); render(); break; }
+    case 'upto': { const ci = +$('#chapSel').value; const c = CHAPTERS[ci]; if (!c) break; if (!(await ask(`Tick every story step up to the end of "${c.name}"?`, 'Tick them'))) break; const last = STEPS.indexOf(c.steps[c.steps.length-1]), t0 = now(); STEPS.forEach((s, i) => { if (i <= last && !s.optional && !isDone('step:'+s.id)) S.ticks['step:'+s.id] = {v:true, t:t0}; }); save(); toast('Done!'); coinArmed = false; render(); break; }
     case 'backup': await backup(); break;
     case 'backupphotos': await backupPhotos(); break;
     case 'restore': $('#restoreIn').value=''; $('#restoreIn').click(); break;
