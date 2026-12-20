@@ -488,6 +488,44 @@ body.kid .pm button{width:60px;height:60px}
   .tabs button{min-height:44px;flex-direction:row;gap:6px}
   main{padding-top:6px;padding-bottom:calc(70px + var(--safeb))}
 }
+
+/* 3.0 Jelly King, Mole boss, picture book */
+.jellyart{width:min(220px,52vw);height:auto}.ph-glow .jellyart{animation:jpulse .5s ease-in-out infinite alternate}.ph-idle .jellyart{animation:jwob 1.2s ease-in-out infinite alternate;transform-origin:50% 100%}.ph-hit .jellyart,.ph-hurt .jellyart{animation:bflash .3s 2}
+@keyframes jpulse{from{transform:scale(1)}to{transform:scale(1.05)}}@keyframes jwob{from{transform:scaleX(1) scaleY(1)}to{transform:scaleX(1.05) scaleY(.95)}}
+.jpad{display:grid;gap:10px;margin:8px 0}.jbtn{min-height:84px;border-radius:20px;border:3px solid #1e2a33;font:inherit;font-size:1.1em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.mhero svg{width:48px;height:auto;display:block}.mstage{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px auto;max-width:420px;padding:10px;border-radius:18px;background:#9ccc65}
+.mhole{flex:0 0 calc(33% - 8px);min-width:64px;min-height:84px;padding:0;border-radius:16px;border:3px solid #558b2f;background:#c5e1a5;font:inherit}.mh4 .mhole{flex-basis:calc(50% - 8px)}
+.mhole svg{width:100%;height:auto;display:block}.mhole.up.mole{border-color:#f9a825;background:#fff8e1}.mhole.up.rock{border-color:#c62828;background:#ffebee}.mhole.up svg>g:first-child{animation:mpop .14s ease-out}
+@media (max-height:500px){.jellyart{width:140px}.jbtn{min-height:64px}.mstage{max-width:520px}.mh4 .mhole,.mh5 .mhole{flex-basis:calc(20% - 8px)}}
+@keyframes mpop{from{transform:translateY(30px)}to{transform:none}}
+body.night .mstage{background:#33691e}body.night .mhole{background:#558b2f}
+.bookbtn{margin-top:8px}.bookbtn .tic svg{width:28px;height:28px}
+.bkpage{min-height:300px;border-radius:18px;border:3px solid #6d4c41;background:#fff8e1;color:#3e2723;padding:14px;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:inset 8px 0 0 #d7ccc8}
+body.night .bkpage{background:#2d2614;color:#fff8e1}
+.turn-fwd{animation:bkfwd .35s ease-out}.turn-back{animation:bkback .35s ease-out}@keyframes bkfwd{from{transform:perspective(900px) rotateY(-25deg) translateX(30px);opacity:.3}}@keyframes bkback{from{transform:perspective(900px) rotateY(25deg) translateX(-30px);opacity:.3}}
+.bkcover h3{font-size:1.8em;margin:0 0 6px;line-height:1.1}.bkhero{display:flex;justify-content:center}.bkname{font-weight:900;font-size:1.2em;margin:4px 0}
+.bkstats{display:flex;justify-content:center;gap:16px;font-weight:900;font-size:1.25em;margin:8px 0 0}.bkstats span{display:flex;align-items:center;gap:4px}.bkstats svg{width:30px;height:30px}
+.bkitem h3{font-size:1.5em;margin:8px 0 4px}.bkitem p{margin:0;font-size:1.15em}.bktr svg{width:150px;height:150px}
+.bkshop{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.bkshop span{display:flex;flex-direction:column;align-items:center;width:84px}.bkshop small{font-weight:800}
+.bknum{text-align:center;font-weight:800;color:var(--muted);margin:6px 0}.bknav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.bknav .btn{padding:8px 4px;gap:4px;white-space:nowrap;min-width:0}.bknav .btn svg{width:22px;height:22px}.bknav .btn:disabled{opacity:.4}
+@media (prefers-reduced-motion:reduce){.ph-glow .jellyart,.ph-idle .jellyart,.ph-hit .jellyart,.ph-hurt .jellyart,.mhole.up svg>g:first-child,.turn-fwd,.turn-back{animation:none}}
+
+.jbtn{padding:4px 2px;min-width:0;overflow-wrap:normal;word-break:keep-all}.jbtn b{white-space:nowrap;font-size:clamp(14px,4.2vw,1.1em)}
+.mhole{border-color:#33691e}body.night .mhole{border-color:#aed581}
+.bkshop{align-items:flex-end}.bkshop span{width:96px}
+@media (max-width:360px){.bknav .btn{font-size:.85em;padding:8px 2px}.bknav .btn svg{width:18px;height:18px}.prow .btn{white-space:nowrap}}
+@media (max-height:640px){.bkpage{min-height:0;padding:8px}.bkitem>svg,.bktr svg{width:min(150px,24vh)!important;height:auto}.bkhero svg{width:min(150px,26vh)!important;height:auto}.bkcover h3{font-size:1.3em}.bkitem h3{font-size:1.2em;margin:4px 0 2px}.overlay .card:has(.bkpage)>h2{font-size:1.2em}}
+@media (orientation:landscape) and (max-height:500px){
+ .overlay .card:has(.bkpage){max-width:min(760px,96vw);display:grid;grid-template-columns:1fr 210px;grid-template-rows:auto auto auto 1fr;column-gap:12px}
+ .overlay .card:has(.bkpage)>h2{grid-column:1/3}.bkpage{grid-column:1;grid-row:2/5}.bknum{grid-column:2;grid-row:2;margin:0}
+ .bknav{grid-column:2;grid-row:3;grid-template-columns:1fr;align-content:start}.overlay .card:has(.bkpage)>.row.prow{grid-column:2;grid-row:4;align-self:start}
+ .overlay .card:has(.bkpage) .btn{min-height:50px}.bkitem>svg,.bktr svg,.bkhero svg{width:min(120px,30vh)!important;height:auto}
+ .overlay .card:has(.jstage),.overlay .card:has(.mstage){max-width:min(760px,96vw);display:grid;grid-template-columns:1.25fr 1fr;column-gap:14px;align-items:center}
+ .overlay .card:has(.jstage)>h2,.overlay .card:has(.mstage)>h2{grid-column:1/3;font-size:1.2em;margin-bottom:2px}
+ #jellyBox,#moleBox{grid-column:1;grid-row:2/6}.overlay .card:has(.jstage)>:not(h2):not(#jellyBox),.overlay .card:has(.mstage)>:not(h2):not(#moleBox){grid-column:2}
+ #jellyMsg,#moleMsg{min-height:0!important}
+}
+@media (min-width:700px) and (min-height:700px){.overlay .card:has(.jstage),.overlay .card:has(.mstage),.overlay .card:has(.bkpage){max-width:680px}.jellyart{width:300px}.mstage{max-width:600px}.mhole{min-width:110px}}
 </style>
 </head>
 <body>
@@ -523,7 +561,7 @@ const LS_KEY = lsKeyOf(PLAYER), IDB_KEY = idbKeyOf(PLAYER);
 const his = () => PLAYER === 'taner' ? 'his' : NAME + "'s";      // Taner's texts stay as they were
 const He = () => PLAYER === 'taner' ? 'He' : NAME;
 const G = window.GUIDE || {steps:[],collect:{},tips:[],changes:[],maps:[],areas:{}};
-const APP_VERSION = '2.9.0';
+const APP_VERSION = '3.0.0';
 
 /* ================= Icons (original shapes) ================= */
 const IC = {
@@ -1199,6 +1237,7 @@ function viewStickers(){
     ${heroCardHTML()}
     <h2 class="sec" id="stickers-top" tabindex="-1">${icon('sticker').replace('<svg','<svg style="color:var(--gold)"')} My stickers</h2>
     <div class="card" style="text-align:center"><div class="big" style="font-size:2em;font-weight:800">${e.size} of ${n}</div><p style="margin:4px 0 0">Finish a part of the adventure to get a new sticker!</p>
+    <div class="row"><button class="btn gold bookbtn" data-act="book">${ticon(BOOK_ICON)} My picture book</button></div>
     ${canSpeak?`<div class="row"><button class="btn blue" data-act="say" data-text="${esc(`You have ${e.size} of ${n} stickers. Finish a part of the adventure to get a new sticker!`)}">${icon('speaker')} Read it to me</button></div>`:''}</div>
     <div class="card">${stickerGridSplit()}</div>
     ${bagHTML()}${gamesHTML()}${trophyHTML()}${diaryHTML()}`;
@@ -2104,7 +2143,7 @@ function coinsEarned(st){
   for (const [k, v] of Object.entries(st.ticks || {})) if (v && v.v === true && !k.startsWith('bosskey:')) n += k.startsWith('step:') ? 5 : 2;
   try { if (st === S) n += earnedKeys().size * 15; } catch(e){}
   const b = k => gameBest(k, st);
-  for (const g of ['echo', 'boss', 'fish', 'match', 'dig']) for (const l of ['easy', 'hard', 'hero']) n += (b(g + ':' + l) || 0) * 10;
+  for (const g of ['echo', 'boss', 'fish', 'match', 'dig', 'jelly', 'mole']) for (const l of ['easy', 'hard', 'hero']) n += (b(g + ':' + l) || 0) * 10;
   for (const l of ['easy', 'hard', 'hero']){ const v = b('sling:' + l), t = SLING_CFG[l].stars; if (v) n += (v >= t[2] ? 3 : v >= t[1] ? 2 : v >= t[0] ? 1 : 0) * 10; }
   if (b('dash:easy')) n += 30; if (b('dash:hard')) n += 30; if (b('dash:hero')) n += b('dash:hero') <= 180 ? 60 : 40;
   n += (b('push:rooms') || 0) * 15;
@@ -2157,7 +2196,12 @@ const DAILY = [
   {k: 'sling:hard', stars: 1, g: 'sling', text: 'Get a star on the Hard slingshot'},
   {k: 'dig:easy', stars: 2, g: 'dig', text: 'Get 2 stars in Treasure dig on Easy'},
   {k: 'dig:hard', stars: 1, g: 'dig', text: 'Find the treasure on Hard'},
-];
+  {k: 'jelly:easy', stars: 2, g: 'jelly', text: 'Get 2 stars against the Jelly King on Easy'},
+  {k: 'mole:easy', stars: 1, g: 'mole', text: 'Beat Snuffle the mole on Easy'},
+  {k: 'jelly:hard', stars: 1, g: 'jelly', text: 'Beat the Jelly King on Hard'},
+  {k: 'mole:hard', stars: 1, g: 'mole', text: 'Beat Snuffle the mole on Hard'},
+  {k: 'jelly:easy', stars: 3, g: 'jelly', text: 'Get 3 stars against the Jelly King on Easy'},
+]; // keep the count not a multiple of 5, so every challenge comes round
 const dayNum = () => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 864e5); };
 const dailyToday = () => DAILY[(dayNum() * 5 + (PLAYER === 'taner' ? 0 : 7)) % DAILY.length];
 const dailyDone = () => gameBest('dailyday') === dayNum();
@@ -2212,13 +2256,13 @@ function shopWear(id){
 const TROPHY_TIERS = ['Not yet', 'Bronze', 'Silver', 'Gold'], TROPHY_COL = ['#c7cdd1', '#cd7f32', '#b0bec5', '#fbc02d'];
 function trophyTier(g){
   const b = k => gameBest(k), beat = l => g === 'sling' ? (b('sling:' + l) || 0) >= SLING_CFG[l].stars[0] : b(g + ':' + l) !== null;
-  if (['echo', 'dash', 'boss', 'sling', 'fish', 'match', 'dig'].includes(g)) return beat('hero') ? 3 : beat('hard') ? 2 : beat('easy') ? 1 : 0;
+  if (['echo', 'dash', 'boss', 'sling', 'fish', 'match', 'dig', 'jelly', 'mole'].includes(g)) return beat('hero') ? 3 : beat('hard') ? 2 : beat('easy') ? 1 : 0;
   if (g === 'push'){ const v = b('push:rooms') || 0; return v >= 6 ? 3 : v >= 4 ? 2 : v >= 2 ? 1 : 0; }
   if (g === 'spot') return Math.min(3, SCENES.filter((x, i) => b('spot:' + (i + 1)) !== null).length);
   if (g === 'quiz') return b('quiz') || 0;
   return 0;
 }
-const TROPHY_GAMES = [['echo', 'Ocarina echo', 'Beat Easy, then Hard, then Hero'], ['dash', 'Dungeon dash', 'Beat Easy, then Hard, then Hero'], ['boss', 'Boss battle', 'Beat Easy, then Hard, then Hero'], ['push', 'Temple puzzle', 'Finish rooms 2, 4 and 6'], ['sling', 'Slingshot', 'Get a star on Easy, Hard and Hero'], ['fish', 'Fishing pond', 'Catch fish on Easy, Hard and Hero'], ['match', 'Memory match', 'Beat Easy, then Hard, then Hero'], ['spot', 'Spot the difference', 'Finish 1, then 2, then 3 pictures'], ['dig', 'Treasure dig', 'Find the treasure on Easy, Hard and Hero'], ['quiz', 'Item quiz', 'Get 1, 2, then 3 stars']];
+const TROPHY_GAMES = [['echo', 'Ocarina echo', 'Beat Easy, then Hard, then Hero'], ['dash', 'Dungeon dash', 'Beat Easy, then Hard, then Hero'], ['boss', 'Boss battle', 'Beat Easy, then Hard, then Hero'], ['push', 'Temple puzzle', 'Finish rooms 2, 4 and 6'], ['sling', 'Slingshot', 'Get a star on Easy, Hard and Hero'], ['fish', 'Fishing pond', 'Catch fish on Easy, Hard and Hero'], ['match', 'Memory match', 'Beat Easy, then Hard, then Hero'], ['spot', 'Spot the difference', 'Finish 1, then 2, then 3 pictures'], ['dig', 'Treasure dig', 'Find the treasure on Easy, Hard and Hero'], ['jelly', 'Jelly King', 'Beat Easy, then Hard, then Hero'], ['mole', 'Mole boss', 'Beat Easy, then Hard, then Hero'], ['quiz', 'Item quiz', 'Get 1, 2, then 3 stars']];
 const trophySVG = t => `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 10 h28 v10 q0 16 -14 18 q-14 -2 -14 -18z" fill="${TROPHY_COL[t]}" stroke="${t ? '#5d4037' : '#9aa7af'}" stroke-width="2.5" ${t ? '' : 'stroke-dasharray="4 3"'}/><path d="M18 14 q-9 0 -8 7 q1 7 10 7 M46 14 q9 0 8 7 q-1 7 -10 7" fill="none" stroke="${t ? '#5d4037' : '#9aa7af'}" stroke-width="2.5"/><rect x="28" y="38" width="8" height="8" fill="${TROPHY_COL[t]}"/><rect x="20" y="46" width="24" height="8" rx="2" fill="${t ? '#6d4c41' : '#c7cdd1'}"/>${t === 3 ? '<path d="M32 15 l2.4 4.8 5.3 .8 -3.8 3.7 .9 5.2 -4.8 -2.5 -4.8 2.5 .9 -5.2 -3.8 -3.7 5.3 -.8z" fill="#fff8e1"/>' : ''}</svg>`;
 function trophyHTML(){
   const ts = TROPHY_GAMES.map(([g, name]) => [g, name, trophyTier(g)]), gold = ts.filter(x => x[2] === 3).length;
@@ -2242,6 +2286,8 @@ function gamesHTML(){
       ${t('data-act="gpick" data-g="echo"', icon('song'), 'Ocarina echo', 'Copy the tune', medalLine('echo'))}
       ${t('data-act="gpick" data-g="dash"', icon('key'), 'Dungeon dash', 'Key, then door', medalLine('dash'))}
       ${t('data-act="gpick" data-g="boss"', BOSS_ICON, 'Boss battle', 'Block, then strike', medalLine('boss'))}
+      ${t('data-act="gpick" data-g="jelly"', JELLY_ICON, 'Jelly King', 'Tap the same color', medalLine('jelly'))}
+      ${t('data-act="gpick" data-g="mole"', MOLE_ICON, 'Mole boss', 'Bonk, but not rocks', medalLine('mole'))}
       ${t('data-act="push"', BLOCK_ICON, 'Temple puzzle', 'Push the blocks', medalLine('push'))}
       ${t('data-act="gpick" data-g="sling"', SLING_ICON, 'Slingshot', 'Hit the target', medalLine('sling'))}
       ${t('data-act="gpick" data-g="fish"', FISH_ICON, 'Fishing pond', 'Wait for a bite', medalLine('fish'))}
@@ -2374,17 +2420,25 @@ function dashMove(dir){
   announce(d.msg || ('You can go ' + dashOpen().join(', ') + '.'));
   dashModal(`[data-act=move][data-d="${dir}"]`);
 }
+// number keys play the new boss games (1 = first color or hole)
+document.addEventListener('keydown', e => { const n = '12345'.indexOf(e.key); if (n < 0 || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (jelly && !jelly.done && $('.jstage')){ e.preventDefault(); jellyTap(n); } else if (mole && !mole.done && $('.mstage')){ e.preventDefault(); moleTap(n); } });
+// leaving the app pauses the new boss games, so no hearts are lost while away
+document.addEventListener('visibilitychange', () => { const away = document.visibilityState !== 'visible';
+  if (jelly && !jelly.done){ if (away) clearTimeout(jelly.timer); else { jelly.ph = 'idle'; jelly.c = -1; jellyDraw(); jellyLater(1200, jellyIdle); } }
+  if (mole && !mole.done){ if (away) clearTimeout(mole.timer); else { mole.ph = 'wait'; mole.hole = -1; moleDraw(); moleLater(1200, moleGap); } } });
 document.addEventListener('keydown', e => {
   const k = {ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right'}[e.key]; if (!k) return;
   if (dash && !dash.won && $('.dashmap')){ e.preventDefault(); dashMove(k); }
   else if (push && !push.won && $('.pushmap')){ e.preventDefault(); pushMove(k); }
   else if (boss && $('.bossstage') && (k === 'left' || k === 'right')){ e.preventDefault(); bossAct(k === 'left' ? 'shield' : 'sword'); }
+  else if (book && $('#bkPage') && (k === 'left' || k === 'right')){ e.preventDefault(); bookGo(k === 'left' ? -1 : 1); }
 });
 
 /* ----- Shared: levels, best scores and medals (saved per player in S.games) ----- */
 const LEVEL_NAMES = {easy: 'Easy', hard: 'Hard', hero: 'Hero'};
 const GAME_KEYS = ['echo:easy', 'echo:hard', 'echo:hero', 'dash:easy', 'dash:hard', 'dash:hero', 'boss:easy', 'boss:hard', 'boss:hero', 'push:rooms',
-  'sling:easy', 'sling:hard', 'sling:hero', 'fish:easy', 'fish:hard', 'fish:hero', 'fish:big', 'match:easy', 'match:hard', 'match:hero', 'spot:1', 'spot:2', 'spot:3', 'wins', 'quiz', 'earned', 'daily', 'dailyday', 'spot:4', 'spot:5', ...['shades', 'net', 'tophat', 'heart', 'pirate', 'wand', 'bunny', 'turtle', 'viking', 'ninja', 'wings', 'gold', 'jetpack', 'stars', 'scarf', 'candy', 'winter', 'snowflake', 'antlers', 'snowman', 'penguin'].map(x => 'shop:' + x), 'dig:easy', 'dig:hard', 'dig:hero'];
+  'sling:easy', 'sling:hard', 'sling:hero', 'fish:easy', 'fish:hard', 'fish:hero', 'fish:big', 'match:easy', 'match:hard', 'match:hero', 'spot:1', 'spot:2', 'spot:3', 'wins', 'quiz', 'earned', 'daily', 'dailyday', 'spot:4', 'spot:5', ...['shades', 'net', 'tophat', 'heart', 'pirate', 'wand', 'bunny', 'turtle', 'viking', 'ninja', 'wings', 'gold', 'jetpack', 'stars', 'scarf', 'candy', 'winter', 'snowflake', 'antlers', 'snowman', 'penguin'].map(x => 'shop:' + x), 'dig:easy', 'dig:hard', 'dig:hero', 'jelly:easy', 'jelly:hard', 'jelly:hero', 'mole:easy', 'mole:hard', 'mole:hero'];
 const GAME_LOW = ['dash:hero']; // a best time: lower wins
 function gameBest(k, st){ const g = (st || S).games, v = g && typeof g === 'object' ? g[k] : null; return v && Number.isFinite(+v.v) && +v.v > 0 ? +v.v : null; }
 // keeps a score from a backup inside what the game can really give
@@ -2422,7 +2476,7 @@ function medalLine(g){
   return parts.length ? `<small class="medal">${parts.join(' · ')}</small>` : '';
 }
 const ticon = svg => `<span class="tic" aria-hidden="true">${svg}</span>`;
-const GAME_NAMES = {echo: 'Ocarina echo', dash: 'Dungeon dash', boss: 'Boss battle', sling: 'Slingshot', fish: 'Fishing pond', match: 'Memory match', dig: 'Treasure dig'};
+const GAME_NAMES = {echo: 'Ocarina echo', dash: 'Dungeon dash', boss: 'Boss battle', sling: 'Slingshot', fish: 'Fishing pond', match: 'Memory match', dig: 'Treasure dig', jelly: 'Jelly King', mole: 'Mole boss'};
 const PICK_TIPS = {
   echo: {easy: 'Short tunes. The buttons light up.', hard: 'Longer, faster tunes.', hero: 'No lights! Listen with your ears.'},
   dash: {easy: '3 small mazes.', hard: '3 big mazes.', hero: 'Big mazes in the dark. Beat the clock!'},
@@ -2431,9 +2485,11 @@ const PICK_TIPS = {
   fish: {easy: 'Fish bite slowly. Lots of time.', hard: 'Quick bites. Watch for nibbles!', hero: 'Super quick! Big fish fight back.'},
   match: {easy: '6 pairs to find.', hard: '8 pairs to find.', hero: '10 pairs to find!'},
   dig: {easy: 'A small beach. Hot, warm, cool or cold.', hard: 'A bigger beach.', hero: 'Biggest beach! Only warmer or colder.'},
+  jelly: {easy: '3 colors, lots of time. 3 hits to win.', hard: 'Faster! Sometimes it changes color.', hero: '4 colors and super fast! 7 hits to win.'},
+  mole: {easy: '3 holes. 4 bonks to win.', hard: '4 holes and spiky rocks. Only tap Snuffle!', hero: '5 holes, super quick! 8 bonks to win.'},
 };
 function pickModal(g){
-  const ic = {echo: icon('song'), dash: icon('key'), boss: BOSS_ICON, sling: SLING_ICON, fish: FISH_ICON, match: MATCH_ICON, dig: DIG_ICON}[g];
+  const ic = {echo: icon('song'), dash: icon('key'), boss: BOSS_ICON, sling: SLING_ICON, fish: FISH_ICON, match: MATCH_ICON, dig: DIG_ICON, jelly: JELLY_ICON, mole: MOLE_ICON}[g];
   remodal(`<h2 id="dlgTitle" style="margin-top:0">${ticon(ic)} ${GAME_NAMES[g]}</h2>
     <p class="say" style="margin:0 0 8px">How hard?</p>
     <div class="lvlgrid">${['easy', 'hard', 'hero'].map(l => `<button class="lvlbtn lvl-${l}" data-act="gstart" data-g="${g}" data-l="${l}"><b>${LEVEL_NAMES[l]}</b><small>${PICK_TIPS[g][l]}</small>${gameBest(g + ':' + l) !== null ? `<small class="medal">Best: ${medalHTML(g + ':' + l)}</small>` : ''}</button>`).join('')}</div>
@@ -2510,6 +2566,197 @@ function bossModal(keepFocus){
       <div class="row prow"><button class="btn gold" data-act="gpick" data-g="boss">${icon('undo')} Play again</button><button class="btn" data-act="close">${icon('x')} Close</button></div>`
     : `<div class="bosspad"><button class="bbtn bshield" data-act="bshield">${icon('shield')}<b>Shield</b></button><button class="bbtn bsword" data-act="bsword">${icon('sword')}<b>Sword</b></button></div>
       <div class="row prow"><button class="btn" data-act="close">${icon('x')} Close</button></div>`}`, keepFocus);
+}
+
+/* ----- 3.0 Jelly King: tap the color and shape the jelly glows. Wobble is our own made-up jelly king. ----- */
+const JELLY_COLS = [['red', 'Red', '#e53935', 'circle'], ['blue', 'Blue', '#1565c0', 'square'], ['yellow', 'Yellow', '#fdd835', 'triangle'], ['green', 'Green', '#2e7d32', 'star']];
+const JELLY_SHAPE = {circle: '<circle cx="0" cy="0" r="10"/>', square: '<rect x="-9" y="-9" width="18" height="18" rx="2"/>', triangle: '<path d="M0 -11 L11 9 L-11 9Z"/>', star: '<path d="M0 -12 l3.5 7.2 7.9 1.1 -5.7 5.6 1.3 7.9 -7 -3.7 -7 3.7 1.3 -7.9 -5.7 -5.6 7.9 -1.1z"/>'};
+const jellyShape = (i, fill, size) => `<svg viewBox="-14 -14 28 28" width="${size}" height="${size}" aria-hidden="true"><g fill="${fill}" stroke="#1e2a33" stroke-width="1.6">${JELLY_SHAPE[JELLY_COLS[i][3]]}</g></svg>`;
+const JELLY_CFG = {easy: {hp: 3, n: 3, win: 2600, idle: [1300, 2300], swap: 0}, hard: {hp: 5, n: 3, win: 1700, idle: [900, 1700], swap: 0.25}, hero: {hp: 7, n: 4, win: 1250, idle: [700, 1300], swap: 0.4}};
+const JELLY_ICON = `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 54 Q6 22 32 18 Q58 22 56 54 Q50 50 44 54 Q38 50 32 54 Q26 50 20 54 Q14 50 8 54Z" fill="#f48fb1" stroke="#ad1457" stroke-width="3"/><path d="M20 20 L22 8 L28 15 L32 6 L36 15 L42 8 L44 20Z" fill="#fbc02d" stroke="#e65100" stroke-width="2"/><circle cx="25" cy="34" r="4" fill="#1e2a33"/><circle cx="39" cy="34" r="4" fill="#1e2a33"/><path d="M26 43 Q32 47 38 43" fill="none" stroke="#1e2a33" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+function jellySVG(ph, c){
+  const glow = ph === 'glow' && c >= 0, ko = ph === 'won', col = glow ? JELLY_COLS[c][2] : '#f48fb1', edge = glow ? shade(JELLY_COLS[c][2], .6) : '#ad1457';
+  const eyes = ko ? `<path d="M74 76 l12 12 M86 76 l-12 12 M114 76 l12 12 M126 76 l-12 12" stroke="#1e2a33" stroke-width="4" stroke-linecap="round"/>`
+    : `<circle cx="80" cy="82" r="10" fill="#fff"/><circle cx="120" cy="82" r="10" fill="#fff"/><circle cx="${glow ? 82 : 80}" cy="84" r="5" fill="#1e2a33"/><circle cx="${glow ? 118 : 120}" cy="84" r="5" fill="#1e2a33"/>`;
+  const mouth = ko ? `<path d="M86 108 q7 -6 14 0 q7 6 14 0" fill="none" stroke="#1e2a33" stroke-width="4" stroke-linecap="round"/>`
+    : glow ? `<ellipse cx="100" cy="108" rx="12" ry="8" fill="#5d1a2e"/>` : `<path d="M84 104 Q100 116 116 104" fill="none" stroke="#1e2a33" stroke-width="4" stroke-linecap="round"/>`;
+  const belly = glow ? `<g transform="translate(100 128) scale(1.3)" fill="#fff" stroke="#1e2a33" stroke-width="1.8">${JELLY_SHAPE[JELLY_COLS[c][3]]}</g>` : '';
+  const flat = ko ? ' transform="translate(0 30) scale(1 .8)"' : '';
+  return `<svg viewBox="0 0 200 160" class="jellyart" aria-hidden="true">${glow ? `<ellipse cx="100" cy="98" rx="86" ry="64" fill="${col}" opacity=".28"/>` : ''}
+    <ellipse cx="100" cy="153" rx="72" ry="6" fill="#000" opacity=".15"/><g${flat}>
+    <path d="M30 150 Q22 60 100 48 Q178 60 170 150 Q160 142 148 150 Q136 142 124 150 Q112 142 100 150 Q88 142 76 150 Q64 142 52 150 Q40 142 30 150Z" fill="${col}" fill-opacity=".9" stroke="${edge}" stroke-width="4"/>
+    <ellipse cx="72" cy="74" rx="12" ry="7" fill="#fff" opacity=".45"/>
+    <path d="M70 52 L74 24 L88 40 L100 18 L112 40 L126 24 L130 52Z" fill="#fbc02d" stroke="#e65100" stroke-width="3"/><circle cx="100" cy="30" r="4" fill="#e53935"/>
+    ${eyes}${mouth}${belly}</g></svg>`;
+}
+let jelly = null;
+// only one of the new boss games runs at a time
+function stopOtherBoss(keep){ if (keep !== 'jelly' && jelly){ clearTimeout(jelly.timer); jelly = null; } if (keep !== 'mole' && typeof mole !== 'undefined' && mole){ clearTimeout(mole.timer); mole = null; } if (boss){ clearTimeout(boss.timer); boss = null; } }
+const heartsLeft = n => ` ${n} ${n === 1 ? 'heart' : 'hearts'} left.`;
+function jellyStart(lvl){
+  unlockAudio(); stopTones(); if (jelly) clearTimeout(jelly.timer); stopOtherBoss('jelly');
+  lvl = JELLY_CFG[lvl] ? lvl : 'easy';
+  jelly = {lvl, hearts: 3, hp: JELLY_CFG[lvl].hp, ph: 'ready', c: -1, swapped: false, timer: 0, done: false, msg: 'Get ready! When Wobble glows, tap the same color and shape.'};
+  jellyModal('[data-act=jtap][data-i="0"]'); speak(jelly.msg); jellyLater(3400, jellyIdle);
+}
+function jellyLater(ms, fn){ const b = jelly; clearTimeout(b.timer); b.timer = setTimeout(() => { if (jelly === b && !b.done) fn(); }, ms); }
+function jellyIdle(){ const b = jelly, cf = JELLY_CFG[b.lvl]; b.ph = 'idle'; b.c = -1; b.msg = 'Watch Wobble…'; jellyDraw(); jellyLater(cf.idle[0] + Math.random() * (cf.idle[1] - cf.idle[0]), jellyGlow); }
+function jellyGlow(){
+  const b = jelly, cf = JELLY_CFG[b.lvl]; b.ph = 'glow'; b.swapped = false; b.c = Math.floor(Math.random() * cf.n);
+  const C = JELLY_COLS[b.c]; b.msg = `${C[1]} ${C[3]}! Tap ${C[1].toLowerCase()}!`; sfx('whoosh'); tone('A', 0, 0.25); announce(b.msg); jellyDraw();
+  if (Math.random() < cf.swap){ jellyLater(cf.win * 0.45, () => { let n; do n = Math.floor(Math.random() * cf.n); while (n === b.c); b.prev = b.c; b.swapAt = now(); b.c = n; b.swapped = true; const D = JELLY_COLS[n]; b.msg = `It changed! Now ${D[1].toLowerCase()} ${D[3]}!`; sfx('flip'); announce(b.msg); jellyDraw(); jellyLater(cf.win * 0.85, jellyMiss); }); }
+  else jellyLater(cf.win, jellyMiss);
+}
+function jellyMiss(){ jellyHurt('Splat! Wobble bounced on you. Tap faster next time.'); }
+function jellyHurt(m){
+  const b = jelly; clearTimeout(b.timer); b.hearts--; sfx('hurt'); shake();
+  if (b.hearts <= 0){ b.ph = 'lost'; b.done = true; b.msg = 'Wobble won this time. Try again!'; speak(b.msg); announce(b.msg); jellyModal('[data-act=gpick]'); return; }
+  b.ph = 'hurt'; b.c = -1; b.msg = m + heartsLeft(b.hearts); announce(m); jellyDraw(); jellyLater(1300, jellyIdle);
+}
+function jellyTap(i){
+  const b = jelly; if (!b || b.done || !Number.isInteger(i) || i < 0 || i >= JELLY_CFG[b.lvl].n) return;
+  const say = t => { const p = $('#jellyMsg'); if (p) p.textContent = t; announce(t); };
+  if (b.ph !== 'glow') return say(b.ph === 'ready' ? 'Not yet! Wait until Wobble glows.' : 'Wait until Wobble glows a color!');
+  clearTimeout(b.timer);
+  if (i !== b.c && !(b.swapped && i === b.prev && now() - b.swapAt < 300)) return jellyHurt(`Oops! That was ${JELLY_COLS[i][1].toLowerCase()}. Wobble was ${JELLY_COLS[b.c][1].toLowerCase()}.`);
+  b.hp--;
+  if (b.hp <= 0){ b.ph = 'won'; b.done = true; b.c = -1; b.best = setBest('jelly:' + b.lvl, b.hearts); gameDone('jelly:' + b.lvl, b.hearts); setTimeout(() => { sfx('win'); burst($('.jstage'), null, 26); starFill(b.hearts); }, 150); b.msg = `You beat the Jelly King! ${b.hearts} ${b.hearts === 1 ? 'star' : 'stars'}!`; chimeIfOn(); speak(b.msg); announce(b.msg); jellyModal('[data-act=gpick]'); return; }
+  const col = JELLY_COLS[b.c][2]; b.ph = 'hit'; b.c = -1; b.msg = `Splosh! ${b.hp} more to go.`; sfx('hit'); announce(b.msg); jellyDraw(); burst($('.jstage'), [col, '#fff', '#f8bbd0'], 12); jellyLater(900, jellyIdle);
+}
+function jellyInner(){
+  const b = jelly, mx = JELLY_CFG[b.lvl].hp;
+  return `<div class="bossbars"><span class="hearts" role="img" aria-label="You have ${b.hearts} of 3 hearts">${[1, 2, 3].map(i => `<span class="${i <= b.hearts ? 'on' : ''}">♥</span>`).join('')}</span>
+    <span class="hpwrap"><small>Wobble</small><span class="hpbar" role="img" aria-label="Wobble has ${b.hp} of ${mx} hits left"><span style="width:${b.hp / mx * 100}%"></span></span></span></div>
+    <div class="bossstage jstage ph-${b.ph}"><div class="bhero bh-${b.ph === 'glow' ? 'open' : b.ph}">${heroSVG(heroOf(), 100)}</div>${jellySVG(b.ph, b.c)}</div>
+    <p class="say" id="jellyMsg" style="text-align:center;margin:6px 0;min-height:2.6em">${esc(b.msg)}</p>`;
+}
+function jellyDraw(){ const x = $('#jellyBox'); if (x && jelly) x.innerHTML = jellyInner(); }
+function jellyModal(keepFocus){
+  const b = jelly, n = JELLY_CFG[b.lvl].n;
+  remodal(`<h2 id="dlgTitle" style="margin-top:0">${ticon(JELLY_ICON)} Jelly King <span class="lvltag">${LEVEL_NAMES[b.lvl]}</span></h2>
+    <div id="jellyBox">${jellyInner()}</div>
+    ${b.done ? `${b.ph === 'won' ? `<div style="text-align:center">${starsHTML(b.hearts)}${b.best ? '<p class="say" style="margin:0">New best!</p>' : ''}</div>` : ''}
+      <div class="row prow"><button class="btn gold" data-act="gpick" data-g="jelly">${icon('undo')} Play again</button><button class="btn" data-act="close">${icon('x')} Close</button></div>`
+    : `<div class="jpad" style="grid-template-columns:repeat(${n},1fr)">${JELLY_COLS.slice(0, n).map((C, i) => `<button class="jbtn" data-act="jtap" data-i="${i}" style="background:${C[2]};color:${C[0] === 'yellow' ? '#1e2a33' : '#fff'}" aria-label="${C[1]} ${C[3]}">${jellyShape(i, '#fff', 40)}<b>${C[1]}</b></button>`).join('')}</div>
+      <div class="row prow"><button class="btn" data-act="close">${icon('x')} Close</button></div>`}`, keepFocus);
+}
+
+/* ----- 3.0 Mole boss: bonk Snuffle when he pops up. Leave the spiky rocks alone! Snuffle is our own made-up mole. ----- */
+const MOLE_CFG = {easy: {hp: 4, holes: 3, up: 1700, gap: [700, 1400], rock: 0, wrongHurts: false}, hard: {hp: 6, holes: 4, up: 1100, gap: [500, 1100], rock: 0.25, wrongHurts: true}, hero: {hp: 8, holes: 5, up: 800, gap: [350, 850], rock: 0.35, wrongHurts: true}};
+const MOLE_ICON = `<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="54" rx="28" ry="8" fill="#6d4c41"/><path d="M14 54 Q12 22 32 18 Q52 22 50 54Z" fill="#8d6e63" stroke="#4e342e" stroke-width="3"/><circle cx="25" cy="33" r="3.5" fill="#1e2a33"/><circle cx="39" cy="33" r="3.5" fill="#1e2a33"/><ellipse cx="32" cy="41" rx="6" ry="4.5" fill="#f48fb1" stroke="#ad1457" stroke-width="2"/><path d="M14 22 Q32 4 50 22 Q32 16 14 22Z" fill="#fbc02d" stroke="#e65100" stroke-width="2"/></svg>`;
+const MOLE_ART = `<g><path d="M22 66 Q20 24 50 18 Q80 24 78 66Z" fill="#8d6e63" stroke="#4e342e" stroke-width="3"/><path d="M24 26 Q50 2 76 26 Q50 18 24 26Z" fill="#fbc02d" stroke="#e65100" stroke-width="2.5"/><circle cx="39" cy="38" r="5" fill="#1e2a33"/><circle cx="61" cy="38" r="5" fill="#1e2a33"/><circle cx="40.5" cy="36.5" r="1.6" fill="#fff"/><circle cx="62.5" cy="36.5" r="1.6" fill="#fff"/><ellipse cx="50" cy="49" rx="8" ry="6" fill="#f48fb1" stroke="#ad1457" stroke-width="2"/><path d="M30 50 l-12 -3 M30 54 l-12 2 M70 50 l12 -3 M70 54 l12 2" stroke="#4e342e" stroke-width="2" stroke-linecap="round"/><path d="M44 58 h12 v5 h-12z" fill="#fff" stroke="#4e342e" stroke-width="1.5"/></g>`;
+const ROCK_ART = `<g><g transform="translate(0 -8)"><path d="M24 66 L18 46 L30 50 L28 30 L40 40 L50 18 L60 40 L72 30 L70 50 L82 46 L76 66Z" fill="#90a4ae" stroke="#37474f" stroke-width="3" stroke-linejoin="round"/><circle cx="42" cy="52" r="3.5" fill="#37474f"/><circle cx="58" cy="52" r="3.5" fill="#37474f"/><path d="M42 60 l4 -3 4 3 4 -3 4 3" fill="none" stroke="#37474f" stroke-width="2"/></g></g>`;
+const BONK_ART = `<g><path d="M22 66 Q22 44 50 40 Q78 44 78 66Z" fill="#8d6e63" stroke="#4e342e" stroke-width="3"/><path d="M40 50 l6 6 M46 50 l-6 6 M54 50 l6 6 M60 50 l-6 6" stroke="#1e2a33" stroke-width="3" stroke-linecap="round"/>${[[34, 32], [50, 26], [66, 32]].map(([x, y]) => `<path d="M${x} ${y - 6} l1.8 4 4.6 .5 -3.4 3 1 4.6 -4 -2.4 -4 2.4 1 -4.6 -3.4 -3 4.6 -.5z" fill="#ffd54f" stroke="#f9a825"/>`).join('')}</g>`;
+let mole = null;
+function moleStart(lvl){
+  unlockAudio(); stopTones(); if (mole) clearTimeout(mole.timer); stopOtherBoss('mole');
+  lvl = MOLE_CFG[lvl] ? lvl : 'easy'; const cf = MOLE_CFG[lvl];
+  mole = {lvl, hearts: 3, hp: cf.hp, ph: 'ready', hole: -1, what: '', bonked: -1, timer: 0, done: false,
+    msg: cf.rock ? 'Bonk Snuffle when he pops up. Leave the spiky rocks alone!' : 'Get ready! Bonk Snuffle when he pops up out of a hole.'};
+  moleModal(`[data-act=mtap][data-i="${Math.floor(cf.holes / 2)}"]`); speak(mole.msg); moleLater(3400, moleGap);
+}
+function moleLater(ms, fn){ const m = mole; clearTimeout(m.timer); m.timer = setTimeout(() => { if (mole === m && !m.done) fn(); }, ms); }
+function moleGap(){ const m = mole, cf = MOLE_CFG[m.lvl]; m.ph = 'wait'; m.hole = -1; m.what = ''; m.bonked = -1; if (m.msg.startsWith('Get ready') || m.msg.startsWith('Bonk Snuffle when')) m.msg = 'Watch the holes…'; moleDraw(); moleLater(cf.gap[0] + Math.random() * (cf.gap[1] - cf.gap[0]), molePop); }
+function molePop(){
+  const m = mole, cf = MOLE_CFG[m.lvl]; let h; do h = Math.floor(Math.random() * cf.holes); while (cf.holes > 1 && h === m.last);
+  m.last = h; m.hole = h; m.what = Math.random() < cf.rock ? 'rock' : 'mole'; m.ph = 'up';
+  m.msg = m.what === 'rock' ? 'A spiky rock! Leave it alone!' : `Snuffle is up in hole ${h + 1}! Bonk!`; sfx(m.what === 'rock' ? 'thud' : 'pop'); announce(m.msg); moleDraw();
+  moleLater(cf.up, () => { if (m.what === 'mole'){ m.leftHole = h; m.leftAt = now(); } m.msg = m.what === 'rock' ? 'Good! You left the spiky rock alone.' : 'Too slow! Snuffle hid.'; if (m.what === 'rock') sfx('ding'); announce(m.msg); moleGap(); });
+}
+function moleHurt(msg){
+  const m = mole; clearTimeout(m.timer); m.hearts--; sfx('hurt'); shake();
+  if (m.hearts <= 0){ m.ph = 'lost'; m.done = true; m.hole = -1; m.msg = 'Snuffle won this time. Try again!'; speak(m.msg); announce(m.msg); moleModal('[data-act=gpick]'); return; }
+  m.ph = 'hurt'; m.hole = -1; m.msg = msg + heartsLeft(m.hearts); announce(m.msg); moleDraw(); moleLater(1200, moleGap);
+}
+function moleTap(i){
+  const m = mole, cf = m && MOLE_CFG[m.lvl]; if (!m || m.done || !Number.isInteger(i) || i < 0 || i >= cf.holes) return;
+  const say = t => { const p = $('#moleMsg'); if (p) p.textContent = t; announce(t); };
+  if (m.ph === 'ready' || m.ph === 'hit' || m.ph === 'hurt') return say('Wait for Snuffle to pop up!');
+  if (m.ph === 'up' && i === m.hole){
+    if (m.what === 'rock') return moleHurt('Ouch! That was a spiky rock. Only bonk Snuffle!');
+    clearTimeout(m.timer); m.hp--; m.bonked = i;
+    if (m.hp <= 0){ m.ph = 'won'; m.done = true; m.best = setBest('mole:' + m.lvl, m.hearts); gameDone('mole:' + m.lvl, m.hearts); setTimeout(() => { sfx('win'); burst($('.mstage'), null, 26); starFill(m.hearts); }, 150); m.msg = `You beat Snuffle! ${m.hearts} ${m.hearts === 1 ? 'star' : 'stars'}!`; chimeIfOn(); speak(m.msg); announce(m.msg); moleModal('[data-act=gpick]'); return; }
+    m.ph = 'hit'; m.msg = `Bonk! ${m.hp} more to go.`; sfx('hit'); announce(m.msg); moleDraw(); const hb = $(`[data-act=mtap][data-i="${i}"]`); burst(hb, ['#ffd54f', '#fff', '#a1887f'], 12);
+    moleLater(700, moleGap); return;
+  }
+  if (i === m.leftHole && now() - m.leftAt < 450) return say('Too slow! Snuffle hid.');
+  if (cf.wrongHurts) return moleHurt('Nothing there! Only bonk when Snuffle pops up.');
+  sfx('thud'); say('Nothing there. Watch for Snuffle!');
+}
+function moleInner(){
+  const m = mole, cf = MOLE_CFG[m.lvl];
+  const holes = Array.from({length: cf.holes}, (_, i) => { const up = m.hole === i && m.ph === 'up', bonk = m.bonked === i && (m.ph === 'hit' || m.ph === 'won'), what = up ? m.what : '';
+    const say = up ? (what === 'rock' ? 'spiky rock, leave it alone' : 'Snuffle is up, bonk him!') : bonk ? 'bonked' : 'empty';
+    return `<button class="mhole ${up ? 'up ' + what : ''} ${bonk ? 'bonk' : ''}" data-act="mtap" data-i="${i}" aria-label="Hole ${i + 1}: ${say}"><svg viewBox="8 12 84 70" aria-hidden="true">${up ? (what === 'rock' ? ROCK_ART : MOLE_ART) : bonk ? BONK_ART : ''}<ellipse cx="50" cy="68" rx="40" ry="11" fill="#3e2723"/><path d="M6 70 Q50 92 94 70 L94 80 L6 80Z" fill="#a1887f"/></svg></button>`; }).join('');
+  return `<div class="bossbars"><span class="hearts" role="img" aria-label="You have ${m.hearts} of 3 hearts">${[1, 2, 3].map(i => `<span class="${i <= m.hearts ? 'on' : ''}">♥</span>`).join('')}</span>
+    <span class="mhero bh-${m.ph === 'up' ? 'open' : m.ph}">${heroSVG(heroOf(), 56)}</span>
+    <span class="hpwrap"><small>Snuffle</small><span class="hpbar" role="img" aria-label="Snuffle has ${m.hp} of ${cf.hp} bonks left"><span style="width:${m.hp / cf.hp * 100}%"></span></span></span></div>
+    <div class="mstage mh${cf.holes}" role="group" aria-label="Holes">${holes}</div>
+    <p class="say" id="moleMsg" style="text-align:center;margin:6px 0;min-height:2.6em">${esc(m.msg)}</p>`;
+}
+// Redraw just the inside, then put focus back on the same hole so a fast tapper keeps their place.
+function moleDraw(){
+  const x = $('#moleBox'); if (!x || !mole) return; const st = x.querySelector('.mstage');
+  if (!st || st.children.length !== MOLE_CFG[mole.lvl].holes){ x.innerHTML = moleInner(); return; }
+  const tmp = document.createElement('div'); tmp.innerHTML = moleInner();
+  x.querySelector('.bossbars').replaceWith(tmp.querySelector('.bossbars')); x.querySelector('#moleMsg').textContent = mole.msg;
+  const nh = tmp.querySelectorAll('.mhole'); x.querySelectorAll('.mhole').forEach((b, i) => { if (b.className !== nh[i].className || b.getAttribute('aria-label') !== nh[i].getAttribute('aria-label')){ b.className = nh[i].className; b.setAttribute('aria-label', nh[i].getAttribute('aria-label')); b.innerHTML = nh[i].innerHTML; } });
+}
+function moleModal(keepFocus){
+  const m = mole;
+  remodal(`<h2 id="dlgTitle" style="margin-top:0">${ticon(MOLE_ICON)} Mole boss <span class="lvltag">${LEVEL_NAMES[m.lvl]}</span></h2>
+    <div id="moleBox">${moleInner()}</div>
+    ${m.done ? `${m.ph === 'won' ? `<div style="text-align:center">${starsHTML(m.hearts)}${m.best ? '<p class="say" style="margin:0">New best!</p>' : ''}</div>` : ''}
+      <div class="row prow"><button class="btn gold" data-act="gpick" data-g="mole">${icon('undo')} Play again</button><button class="btn" data-act="close">${icon('x')} Close</button></div>`
+    : `<div class="row prow"><button class="btn" data-act="close">${icon('x')} Close</button></div>`}`, keepFocus);
+}
+
+/* ----- 3.0 Picture book: a book of everything this player has won. It only reads saved data, it never changes it. ----- */
+const BOOK_ICON = `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 14 Q20 8 32 16 Q44 8 58 14 V52 Q44 46 32 54 Q20 46 6 52Z" fill="#fff8e1" stroke="#6d4c41" stroke-width="3" stroke-linejoin="round"/><path d="M32 16 V54" stroke="#6d4c41" stroke-width="3"/><path d="M12 22 Q20 19 26 23 M12 30 Q20 27 26 31 M38 23 Q44 19 52 22 M38 31 Q44 27 52 30" stroke="#e57373" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M44 36 l2 4 4.5 .6 -3.3 3.2 .8 4.5 -4 -2.1 -4 2.1 .8 -4.5 -3.3 -3.2 4.5 -.6z" fill="#fbc02d"/></svg>`;
+let book = null;
+const bookHow = h => h.replace(/^Finish /, 'You finished ').replace(/^Learn /, 'You learned ').replace(/^Find /, 'You found ').replace(/^Get /, 'You got ').replace(/^Visit /, 'You visited ') + '!';
+function bookPages(){
+  const e = earnedKeys(), defs = stickerDefs(), got = defs.filter(x => e.has(x.k)), h = heroOf();
+  const tr = TROPHY_GAMES.map(([g, name]) => [g, name, trophyTier(g)]).filter(x => x[2] > 0).sort((a, b) => b[2] - a[2]);
+  const shop = SHOP.filter(x => owns(x.id)), hn = heroName(h);
+  const pages = [{kind: 'cover', say: `This is ${NAME}'s Hero Book. ${got.length} ${got.length === 1 ? 'sticker' : 'stickers'}, ${tr.length} ${tr.length === 1 ? 'trophy' : 'trophies'} and ${coins()} coins. Turn the page!`}];
+  for (const x of got) pages.push({kind: 'sticker', x, say: `${x.name} sticker. ${bookHow(x.how)}`});
+  const TL = ['', 'Bronze! A good start.', 'Silver! Great playing!', 'Gold! You are a champion!'];
+  for (const [g, name, t] of tr) pages.push({kind: 'trophy', g, name, t, say: `${TROPHY_TIERS[t]} trophy for ${name}. ${TL[t]}`});
+  for (let k = 0; k < shop.length; k += 6){ const part = shop.slice(k, k + 6); pages.push({kind: 'shop', shop: part, say: `${hn || 'My hero'}'s things from the shop: ${part.map(x => x.name).join(', ')}.`}); }
+  const ls = defs.length - got.length, lt = TROPHY_GAMES.filter(x => trophyTier(x[0]) < 3).length;
+  pages.push({kind: 'end', ls, lt, say: ls || lt ? `To be continued! Still to find: ${ls} ${ls === 1 ? 'sticker' : 'stickers'}. And ${lt} ${lt === 1 ? 'trophy' : 'trophies'} can still turn gold. Keep going!` : 'You found everything! You are a true hero!'});
+  return pages;
+}
+function bookOpen(){ book = {pages: bookPages(), i: 0, dir: ''}; bookModal(book.pages.length > 1 ? '[data-act=bnext]' : '[data-act=close]'); const p = book.pages[0]; announce(`Page 1 of ${book.pages.length}. ${p.say}`); if (S.settings.autoRead && kidMode()) speak(p.say); }
+function bookGo(d){
+  const b = book; if (!b) return; const n = b.i + d; if (n < 0 || n >= b.pages.length) return;
+  b.i = n; b.dir = d > 0 ? 'fwd' : 'back'; sfx('flip'); bookModal(n === b.pages.length - 1 ? (canSpeak ? '#dlgCard [data-act=say]' : '#dlgCard [data-act=close]') : n === 0 ? '[data-act=bnext]' : d > 0 ? '[data-act=bnext]' : '[data-act=bprev]');
+  announce(`Page ${n + 1} of ${b.pages.length}. ${b.pages[n].say}`);
+  if (S.settings.autoRead && kidMode()) speak(b.pages[n].say);
+}
+function bookPage(p){
+  const h = heroOf();
+  if (p.kind === 'cover') return `<div class="bkcover"><h3>${esc(NAME)}'s <br>Hero Book</h3><div class="bkhero">${heroSVG(h, 150, false, true)}</div>${heroName(h) ? `<p class="bkname">${esc(heroName(h))}</p>` : ''}
+    <p class="bkstats"><span>${icon('sticker')} ${earnedKeys().size}<span class="sr"> stickers,</span></span><span>${trophySVG(3)} ${TROPHY_GAMES.filter(x => trophyTier(x[0]) > 0).length}<span class="sr"> trophies,</span></span><span>${COIN_SVG} ${coins()}<span class="sr"> coins</span></span></p></div>`;
+  if (p.kind === 'sticker') return `<div class="bkitem">${stickerSVG(p.x, true, 170)}<h3>${esc(p.x.name)}</h3><p>${esc(bookHow(p.x.how))}</p></div>`;
+  if (p.kind === 'trophy') return `<div class="bkitem bktr t${p.t}">${trophySVG(p.t)}<h3>${esc(p.name)}</h3><p><b>${TROPHY_TIERS[p.t]} trophy.</b> ${['', 'A good start!', 'Great playing!', 'You are a champion!'][p.t]}</p></div>`;
+  if (p.kind === 'shop') return `<div class="bkitem"><h3>${esc(heroName(h) || 'My hero')}'s things</h3><div class="bkshop">${p.shop.map(it => { const i = HERO[it.k].indexOf(it.v), t = Object.assign({}, h, {[it.k]: i}, it.k === 'pet' ? {} : {pet: 3});
+      return `<span>${it.k === 'eyes' || it.k === 'hat' ? heroSVG(t, 84, true) : it.k === 'pet' ? heroSVG(t, 84, 'pet', false, heroView('pet', it.v)) : heroSVG(t, 84, false, false, heroView(it.k, it.v))}<small>${esc(it.name)}</small></span>`; }).join('')}</div></div>`;
+  return `<div class="bkitem bkend">${heroSVG(h, 120, false, true)}<h3>${p.ls || p.lt ? 'To be continued…' : 'The end!'}</h3><p>${p.ls || p.lt ? `Still to find: <b>${p.ls}</b> ${p.ls === 1 ? 'sticker' : 'stickers'}.<br><b>${p.lt}</b> ${p.lt === 1 ? 'trophy' : 'trophies'} can still turn gold. Keep going!` : 'You found everything! You are a true hero!'}</p></div>`;
+}
+function bookModal(keepFocus){
+  const b = book, p = b.pages[b.i], last = b.pages.length - 1;
+  remodal(`<h2 id="dlgTitle" style="margin-top:0">${ticon(BOOK_ICON)} My picture book</h2>
+    <div class="bkpage ${b.dir ? 'turn-' + b.dir : ''}" id="bkPage" aria-live="off">${bookPage(p)}</div>
+    <p class="bknum">Page ${b.i + 1} of ${b.pages.length}</p>
+    <div class="bknav"><button class="btn" data-act="bprev" ${b.i === 0 ? 'disabled' : ''} aria-label="Back a page">${icon('undo')} Back</button>
+      ${canSpeak ? `<button class="btn blue" data-act="say" data-text="${esc(p.say)}">${icon('speaker')} Read it</button>` : ''}
+      <button class="btn gold" data-act="bnext" ${b.i === last ? 'disabled' : ''} aria-label="Next page">Next ${icon('star')}</button></div>
+    <div class="row prow"><button class="btn" data-act="close">${icon('x')} Close</button></div>`, keepFocus);
+  const pg = $('#bkPage'); if (!pg) return; let x0 = null, y0 = null;
+  pg.addEventListener('touchstart', e => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; }, {passive: true});
+  pg.addEventListener('touchend', e => { if (x0 === null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) bookGo(dx < 0 ? 1 : -1); }, {passive: true});
 }
 
 /* ----- Temple puzzle: push stone blocks onto the gold switches ----- */
@@ -3005,7 +3252,7 @@ function modal(html, cls){
   for (const el of [$('main'), $('#tabs'), $('.top'), $('.toast')]) el && el.setAttribute('inert','');
   const c = $('#dlgCard'); c.scrollTop = 0; const first = $('#askIn'); (first || c).focus({preventScroll:true});
 }
-function closeModal(){ if (!$('#layer').innerHTML) return; if (typeof stopTones === 'function') stopTones(); if (typeof echo !== 'undefined') echo = null; if (typeof dash !== 'undefined'){ if (dash && dash.tick) clearInterval(dash.tick); dash = null; } if (typeof boss !== 'undefined'){ if (boss) clearTimeout(boss.timer); boss = null; } if (typeof push !== 'undefined') push = null; if (typeof dig !== 'undefined') dig = null; if (typeof sling !== 'undefined'){ if (sling) cancelAnimationFrame(sling.raf); sling = null; } if (typeof fish !== 'undefined'){ if (fish) clearTimeout(fish.timer); fish = null; } if (typeof match !== 'undefined'){ if (match) clearTimeout(match.timer); match = null; } if (typeof spot !== 'undefined') spot = null; $('#layer').innerHTML = ''; for (const el of [$('main'), $('#tabs'), $('.top'), $('.toast')]) el && el.removeAttribute('inert'); if (typeof gamesDirty !== 'undefined' && gamesDirty){ gamesDirty = false; if (tab === 'stickers') try { render(); } catch(e){} }
+function closeModal(){ if (!$('#layer').innerHTML) return; if (typeof stopTones === 'function') stopTones(); if (typeof echo !== 'undefined') echo = null; if (typeof dash !== 'undefined'){ if (dash && dash.tick) clearInterval(dash.tick); dash = null; } if (typeof boss !== 'undefined'){ if (boss) clearTimeout(boss.timer); boss = null; } if (typeof push !== 'undefined') push = null; if (typeof dig !== 'undefined') dig = null; if (typeof jelly !== 'undefined'){ if (jelly) clearTimeout(jelly.timer); jelly = null; } if (typeof mole !== 'undefined'){ if (mole) clearTimeout(mole.timer); mole = null; } if (typeof book !== 'undefined') book = null; if (typeof sling !== 'undefined'){ if (sling) cancelAnimationFrame(sling.raf); sling = null; } if (typeof fish !== 'undefined'){ if (fish) clearTimeout(fish.timer); fish = null; } if (typeof match !== 'undefined'){ if (match) clearTimeout(match.timer); match = null; } if (typeof spot !== 'undefined') spot = null; $('#layer').innerHTML = ''; for (const el of [$('main'), $('#tabs'), $('.top'), $('.toast')]) el && el.removeAttribute('inert'); if (typeof gamesDirty !== 'undefined' && gamesDirty){ gamesDirty = false; if (tab === 'stickers') try { render(); } catch(e){} }
   const ds = modalReturn && modalReturn.dataset, back = modalReturn && document.contains(modalReturn) ? modalReturn : (ds && ds.act ? document.querySelector(`[data-act="${ds.act}"]${ds.g ? `[data-g="${ds.g}"]` : ''}`) || document.querySelector(`[data-act="${ds.act}"]`) : null) || $('#nowTitle'); if (back) try { back.focus(); } catch(e){} modalReturn = null; }
 let toastT = null, toastAt = 0, lastDid = 0;
 function toast(msg, actionHTML){
@@ -3038,6 +3285,7 @@ function homeGuide(){
 document.addEventListener('click', async e => {
   coinArmed = true;
   if (e.target.classList && e.target.classList.contains('overlay')){
+    if ((jelly && !jelly.done) || (mole && !mole.done)) return; // a frantic tap next to the game must not close it
     if ($('.hmaker') && heroDraft && (heroHist.length || heroName(heroDraft) !== heroName(heroOf()))){ toast('Tap Save to keep your hero, or Cancel.'); return; }
     if (e.target.classList.contains('celebrate')) closeCelebrate();
     else if (askResolve){ const r = askResolve; askResolve = null; closeModal(); r(false); }
@@ -3135,8 +3383,13 @@ document.addEventListener('click', async e => {
     case 'herorandom': if (heroDraft){ heroHist.push(Object.assign({}, heroDraft)); for (const k of Object.keys(HERO)){ const ok = HERO[k].map((v, i) => i).filter(i => !heroLocked(k, i)); heroDraft[k] = ok[Math.floor(Math.random() * ok.length)]; } heroModal('[data-act=herorandom]'); speak('Ta-da! ' + heroSay(Object.assign({}, heroDraft, {name: ''}))); } break;
     case 'herosave': if (heroDraft){ const inp = $('#heroName'); if (inp) heroDraft.name = heroName({name: inp.value}); const hv = {}; for (const k of Object.keys(HERO)) hv[k] = heroLocked(k, heroDraft[k]) ? 0 : heroDraft[k]; if (heroDraft.name) hv.name = heroDraft.name; setSetting('hero', hv); heroDraft = null; closeModal(); focusNext = '[data-act=heromake]'; render(); heroReveal(); } break;
     case 'echo': echoStart('easy'); break;
-    case 'gpick': if (['echo', 'dash', 'boss', 'sling', 'fish', 'match', 'dig'].includes(b.dataset.g)) pickModal(b.dataset.g); break;
-    case 'gstart': { const g = b.dataset.g, l = ['easy', 'hard', 'hero'].includes(b.dataset.l) ? b.dataset.l : 'easy'; if (g === 'echo') echoStart(l); else if (g === 'dash') dashStart(0, l); else if (g === 'boss') bossStart(l); else if (g === 'sling') slingStart(l); else if (g === 'fish') fishStart(l); else if (g === 'match') matchStart(l); else if (g === 'dig') digStart(l); break; }
+    case 'gpick': if (['echo', 'dash', 'boss', 'sling', 'fish', 'match', 'dig', 'jelly', 'mole'].includes(b.dataset.g)) pickModal(b.dataset.g); break;
+    case 'gstart': { const g = b.dataset.g, l = ['easy', 'hard', 'hero'].includes(b.dataset.l) ? b.dataset.l : 'easy'; if (g === 'echo') echoStart(l); else if (g === 'dash') dashStart(0, l); else if (g === 'boss') bossStart(l); else if (g === 'sling') slingStart(l); else if (g === 'fish') fishStart(l); else if (g === 'match') matchStart(l); else if (g === 'dig') digStart(l); else if (g === 'jelly') jellyStart(l); else if (g === 'mole') moleStart(l); break; }
+    case 'jtap': jellyTap(+b.dataset.i); break;
+    case 'mtap': moleTap(+b.dataset.i); break;
+    case 'book': bookOpen(); break;
+    case 'bprev': bookGo(-1); break;
+    case 'bnext': bookGo(1); break;
     case 'sfire': slingFire(); break;
     case 'fcast': fishCast(); break;
     case 'freel': fishReel(); break;
