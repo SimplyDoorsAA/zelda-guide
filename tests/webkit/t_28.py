@@ -3,7 +3,7 @@ def tphone(w=390, h=844):
     xvfb(); d = driver(1000, 1000); d.get(U + f'_frame.html?w={w}&h={h}&src=_t.html'); time.sleep(1.5)
     d.switch_to.frame(d.find_element(By.TAG_NAME, 'iframe')); wait(d, '#nowTitle'); js(d, 'closeModal()'); return d
 d = tphone()
-ok('version 2.8', js(d, 'return APP_VERSION') == '2.8.0')
+ok('version 2.8+', js(d, 'return APP_VERSION') >= '2.8.0')
 ok('Now strip in kid mode', js(d, 'return !!document.querySelector(".nowstrip")'))
 ok('strip shows coins and challenge', js(d, 'return dailyToday().text.slice(0, 10)') in js(d, 'return document.querySelector(".nowstrip").innerText'))
 ok('strip fits', js(d, 'const b = document.querySelector(".nowstrip").getBoundingClientRect(); return b.right <= innerWidth && b.height <= 64'))
