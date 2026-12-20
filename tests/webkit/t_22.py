@@ -60,7 +60,7 @@ ok('rooms: 1 open 5 locked', js(d, 'return document.querySelectorAll("[data-act=
 click(d, '[data-act=proom][data-i="0"]')
 for mv in ['right', 'right', 'right']: click(d, f'[data-act=pmove][data-d={mv}]')
 ok('room 1 solved', js(d, 'return push.won') and js(d, 'return S.games["push:rooms"].v') == 1)
-click(d, '[data-act=pnext]'); ok('room 2', js(d, 'return push.room') == 1)
+wait(d, '[data-act=pnext]'); click(d, '[data-act=pnext]'); ok('room 2', js(d, 'return push.room') == 1)
 click(d, '[data-act=pmove][data-d=up]'); ok('bump', 'Bump' in ov(d))
 click(d, '[data-act=pmove][data-d=down]'); click(d, '[data-act=pmove][data-d=right]'); ok('pushed block', js(d, 'return push.boxes.includes("2,3")'))
 click(d, '[data-act=pundo]'); ok('undo', js(d, 'return push.boxes.includes("2,2") && push.moves') == 1)
