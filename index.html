@@ -281,6 +281,17 @@ body.night .gamebtn .medal,body.night .lvlbtn .medal{color:#ffd54f}
 .bh-hurt{animation:bhurt .45s}@keyframes bhurt{25%{transform:translateX(-10px);filter:drop-shadow(0 0 6px #e53935)}75%{transform:translateX(4px)}}
 .bh-blocked svg,.bh-open svg{filter:drop-shadow(0 0 7px #64b5f6)}.bh-won{animation:bjump .5s 3}@keyframes bjump{50%{transform:translateY(-14px)}}.bh-lost{transform:rotate(-8deg);opacity:.75}
 @media (prefers-reduced-motion:reduce){.bh-hit,.bh-hurt,.bh-won{animation:none}}
+.nowstrip{display:flex;align-items:center;gap:8px;width:100%;max-width:640px;margin:0 auto 10px;padding:6px 10px;border-radius:999px;border:2px solid #f9a825;background:#fff8e1;color:#3e2723;font:inherit;font-weight:800;text-align:left}
+.nowstrip .nsh{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center;border:2px solid #f9a825}.nowstrip .nsh svg{width:40px;height:auto}
+.nowstrip .nsd{display:flex;align-items:center;gap:6px;min-width:0;font-size:.9em}.nowstrip .nsd>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nowstrip .nsd svg{width:20px;height:20px;flex:none;color:var(--gold)}.nsok{color:#2e7d32}
+body.night .nowstrip{background:#3a3417;color:#fff8e1}
+.fxhero{position:fixed;right:10px;bottom:calc(90px + var(--safeb, 0px));z-index:45;pointer-events:none;animation:fxhero 2.2s ease-out forwards}.fxhero svg{display:block;filter:drop-shadow(0 4px 8px #0005)}
+.fxbub{position:absolute;top:-6px;left:-34px;background:#fff;color:#1e2a33;font-weight:900;border-radius:14px;padding:4px 10px;border:3px solid #f9a825}
+@keyframes fxhero{0%{transform:translateY(140px)}15%{transform:translateY(0)}25%{transform:translateY(-18px)}35%{transform:translateY(0)}45%{transform:translateY(-12px)}55%{transform:translateY(0)}85%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(140px)}}
+.partyhero{display:flex;justify-content:center;margin:-4px 0 0}.partyhero svg{animation:pdance .7s ease-in-out infinite alternate;transform-origin:50% 100%}@keyframes pdance{from{transform:rotate(-7deg) translateY(0)}to{transform:rotate(7deg) translateY(-8px)}}
+.maphero{animation:mbob 1.6s ease-in-out infinite}@keyframes mbob{50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.fxhero{animation:fxheror 2.2s forwards}@keyframes fxheror{0%,85%{opacity:1}100%{opacity:0}}.partyhero svg,.maphero{animation:none}}
+@media (max-height:600px){.partyhero{display:none}}
 .daily{display:flex;gap:10px;align-items:center;background:#fff8e1;border:3px solid #f9a825;border-radius:18px;padding:10px 12px;margin:0 0 10px;color:#3e2723}.daily .dic svg{width:40px;height:40px;display:block}.daily small{font-weight:800;color:#7a4a00}
 .daily.done{background:#e8f5e9;border-color:#43a047}.daily.done .dic{background:#43a047;border-radius:50%;padding:4px}.daily.done .dic svg{width:30px;height:30px}
 body.night .daily{background:#3a3417;color:#fff8e1}body.night .daily small{color:#ffe082}body.night .daily.done{background:#1b3a20}
@@ -505,7 +516,7 @@ const LS_KEY = lsKeyOf(PLAYER), IDB_KEY = idbKeyOf(PLAYER);
 const his = () => PLAYER === 'taner' ? 'his' : NAME + "'s";      // Taner's texts stay as they were
 const He = () => PLAYER === 'taner' ? 'He' : NAME;
 const G = window.GUIDE || {steps:[],collect:{},tips:[],changes:[],maps:[],areas:{}};
-const APP_VERSION = '2.7.0';
+const APP_VERSION = '2.8.0';
 
 /* ================= Icons (original shapes) ================= */
 const IC = {
@@ -855,7 +866,7 @@ function viewNow(){
   // Chapter progress
   const cur = currentStep();
   out += `<div class="prog" aria-hidden="true">${STORY_CH().map(c => `<i class="${chapterDone(c)?'d':(cur && c.steps.includes(cur)?'c':'')}"></i>`).join('')}</div>`;
-  if (kidMode()) out += nextStickerHTML(cur);
+  if (kidMode()) out += nextStickerHTML(cur) + nowStripHTML();
   else out += `<div class="progtxt">${STORY_CH().filter(chapterDone).length} of ${STORY_CH().length} chapters done</div>` + nextStickerHTML(cur);
   if (!STEPS.length){ return out + `<div class="card now"><h2>Guide is loading…</h2><p>If this stays, reload the page.</p></div>`; }
   if (!cur){
@@ -988,7 +999,7 @@ function viewMap(){
     const hx = here && DUNGEON_AT[here] ? hereXY.x + ((G.dungeonOffset&&G.dungeonOffset[here])||[30,-30])[0] : hereXY.x;
     const hy = here && DUNGEON_AT[here] ? hereXY.y + ((G.dungeonOffset&&G.dungeonOffset[here])||[30,-30])[1] : hereXY.y;
     svg += `<circle class="pulse" aria-hidden="true" cx="${hx}" cy="${hy}" r="16" fill="none" stroke="#c8463b" stroke-width="6"/>`;
-    svg += `<g aria-hidden="true" transform="translate(${hx} ${hy - 60})"><path d="M0 46L-18 14a20 20 0 1 1 36 0z" fill="#c8463b" stroke="#fff" stroke-width="4"/><circle cx="0" cy="6" r="7" fill="#fff"/></g>`;
+    svg += `<g aria-hidden="true" transform="translate(${hx} ${hy - 74})"><g class="maphero"><path d="M-12 26 L0 58 L12 26z" fill="#c8463b" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><circle r="34" fill="#fff" stroke="#c8463b" stroke-width="6"/>${heroSVG(heroOf(), 58, true).replace('<svg ', '<svg x="-29" y="-30" ')}</g></g>`;
   }
   if (rt && A[rt[0]]){ const s0 = A[rt[0]]; svg += `<g aria-hidden="true" class="startflag"><rect x="${s0.x - 34}" y="${s0.y - 66}" width="68" height="28" rx="8" fill="#2f9e5b" stroke="#fff" stroke-width="3"/><text x="${s0.x}" y="${s0.y - 46}" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">Start</text></g>`; }
   svg += `<text aria-hidden="true" x="990" y="710" text-anchor="end" font-size="16" fill="#3b2f22" opacity=".7" class="mapnote">Simple drawing, not to scale</text></svg>`;
@@ -1201,14 +1212,16 @@ function celebrate(keys, after){
   const conf = Array.from({length: 30}, (_, i) => `<i style="left:${(i*37)%100}%;background:${ST_COL[i % ST_COL.length]};animation-delay:${(i%10)*90}ms;animation-duration:${1400 + (i%7)*160}ms"></i>`).join('');
   modal(`<div class="confetti" aria-hidden="true">${conf}</div><div style="text-align:center"><h2 id="dlgTitle" style="margin:0 0 8px">New sticker!</h2>
     <div class="newst">${defs.slice(0, 4).map(x => stickerSVG(x, true, defs.length > 1 || tr.length ? 110 : 160)).join('')}${tr.slice(0, 2).map(n => `<span class="treasure-big" role="img" aria-label="${esc(n)}">${icon(TR[n])}</span>`).join('')}</div>
+    <div class="partyhero" aria-hidden="true">${heroSVG(heroOf(), 96, false, true)}</div>
     <p class="say" style="font-size:1.25em">${esc(line)}</p>
     <button class="did" data-act="yay">${icon('star')} Yay!</button></div>`, 'celebrate');
-  announce(line);
+  announce(line); sfx('win'); setTimeout(() => burst($('.newst'), null, 28), 200);
   if (kidMode()) speak(line);
 }
 function closeCelebrate(){
   if (now() < celebrateReady) return; // a second fast tap on "I did it!" must not close it straight away
   closeModal(); const f = celebrateAfter; celebrateAfter = null; f && f();
+  if (coinLater){ const n = coinLater; coinLater = 0; setTimeout(() => coinPop(n), 250); }
 }
 
 /* ================= Play-time timer (its own key, separate from progress) ================= */
@@ -2090,6 +2103,18 @@ function gameDone(k, st){
   if (bonus){ setBest('daily', (gameBest('daily') || 0) + 1); setBest('dailyday', dayNum()); }
   setTimeout(() => { coinArmed = true; coinCheck(); if (bonus){ const m = `Daily challenge done! You got ${DAILY_COINS} bonus coins!`; toast(m); announce(m); setTimeout(() => { if (kidMode()) speak(m); }, 1800); } }, 900);
 }
+// Kid Now page: their hero, coins and today's challenge in one tap-able line
+function nowStripHTML(){
+  if (!kidMode() || couchOn()) return '';
+  const c = dailyToday(), done = dailyDone(), n = coins();
+  return `<button class="nowstrip" data-act="todaily" aria-label="${n} coins. Today's challenge: ${esc(c.text)}${done ? '. Done!' : ''}"><span class="nsh">${heroSVG(heroOf(), 40, true)}</span><span class="coinchip">${COIN_SVG}${n}</span><span class="nsd">${done ? '<b class="nsok">✓</b>' : icon('star')}<span>${done ? 'Challenge done!' : esc(c.text)}</span></span></button>`;
+}
+// a little cheer from their hero after a step is done
+function heroCheer(){
+  if (!kidMode()) return; const old = $('.fxhero'); if (old) old.remove();
+  const el = document.createElement('div'); el.className = 'fxhero'; el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = `<span class="fxbub">Yay!</span>${heroSVG(heroOf(), 92, false, true)}`; document.body.appendChild(el); setTimeout(() => el.remove(), 2200);
+}
 // One challenge a day, the same all day, different for each player. Done = bonus coins.
 const DAILY_COINS = 25;
 const DAILY = [
@@ -2121,10 +2146,12 @@ function coinCheck(){
   let now0; try { now0 = coins(); } catch(e){ return; }
   if (coinSeenFor !== PLAYER){ coinSeenFor = PLAYER; coinSeen = now0; return; }
   const armed = coinArmed; coinArmed = false;
-  if (now0 > coinSeen){ const d = now0 - coinSeen; coinSeen = now0; if (armed) coinPop(d); }
+  if (now0 > coinSeen){ const d = now0 - coinSeen; coinSeen = now0; if (armed) setTimeout(() => coinPop(d), 0); }
 }
 const COIN_SVG = `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#fbc02d" stroke="#e65100" stroke-width="4"/><circle cx="32" cy="32" r="17" fill="none" stroke="#fff59d" stroke-width="3"/><path d="M32 20 l3.5 7.2 7.9 1.1 -5.7 5.6 1.3 7.9 -7 -3.7 -7 3.7 1.3 -7.9 -5.7 -5.6 7.9 -1.1z" fill="#fff8e1"/></svg>`;
+let coinLater = 0;
 function coinPop(d){
+  if ($('.overlay.celebrate')){ coinLater += d; return; } // shown after the sticker party, so it never covers the sticker
   const el = document.createElement('div'); el.className = 'fxcoin'; el.setAttribute('aria-hidden', 'true'); el.innerHTML = `${COIN_SVG}+${d}`;
   document.body.appendChild(el); setTimeout(() => el.remove(), 1700); sfx('coin'); announce(`You earned ${d} ${d === 1 ? 'coin' : 'coins'}!`);
 }
@@ -2961,7 +2988,7 @@ document.addEventListener('click', async e => {
       const nx = currentStep();
       const fresh = [...earnedKeys()].filter(k => !before.has(k));
       const after = () => {
-        toast('Great job!', `<button class="btn small" data-act="undo" data-id="${id}">${icon('undo')} Undo</button>`);
+        toast('Great job!', `<button class="btn small" data-act="undo" data-id="${id}">${icon('undo')} Undo</button>`); if (!fresh.length) heroCheer();
         if (S.settings.autoRead && nx) setTimeout(() => speak(`Great job! Next: ${nx.kidTitle}. ${kidMode() ? nx.kidSay : (nx.detail || nx.kidSay)}`, {queue: true}), 300);
       };
       if (fresh.length) celebrate(fresh, after); else after();
@@ -3031,6 +3058,7 @@ document.addEventListener('click', async e => {
     case 'shopbuy': { const id = b.dataset.id; if (shopFromHero && heroDraft){ const it = SHOP.find(x => x.id === id); if (it && !owns(id) && coins() >= it.price){ setBest('shop:' + id, 1); coinSeen = coins(); heroHist.push(Object.assign({}, heroDraft)); heroDraft[it.k] = HERO[it.k].indexOf(it.v); sfx('win'); speak(`You got the ${it.name}!`); announce(`You got the ${it.name}!`); heroModal(`[data-act=heropick][data-k="${it.k}"][data-i="${heroDraft[it.k]}"]`); burst($('.heroprev'), null, 24); render(); } else heroModal(); } else shopBuy(id); break; }
     case 'shopwear': shopWear(b.dataset.id); break;
     case 'trophy': trophyInfo(b.dataset.g); break;
+    case 'todaily': go('stickers'); setTimeout(() => { const g = $('#games'); if (!g) return; g.scrollIntoView({block: 'start', behavior: smooth()}); const pb = $('.daily button'); (pb || g).focus({preventScroll: true}); }, 60); break;
     case 'herotab': if (heroDraft && HERO_PARTS[b.dataset.t]){ heroTab = b.dataset.t; const c0 = $('#dlgCard'); if (c0) c0.scrollTop = 0; heroModal(`[data-act=herotab][data-t="${heroTab}"]`); const c1 = $('#dlgCard'); if (c1) c1.scrollTop = 0; } break;
     case 'heropick': { const k = b.dataset.k, i = +b.dataset.i; if (heroDraft && HERO[k] && i >= 0 && i < HERO[k].length && heroDraft[k] !== i){ heroHist.push(Object.assign({}, heroDraft)); if (heroHist.length > 50) heroHist.shift(); heroDraft[k] = i; heroModal(`[data-act=heropick][data-k="${k}"][data-i="${i}"]`); sfx('pop' in SFX ? 'pop' : 'tap'); speak(HERO_WORDS[k] ? HERO_WORDS[k][HERO[k][i]] : HERO_NAMES[k][i]); } break; }
     case 'heroundo': if (heroDraft && heroHist.length){ heroDraft = Object.assign(heroHist.pop(), {name: heroDraft.name}); heroModal(heroHist.length ? '[data-act=heroundo]' : '[data-act=herorandom]'); } break;
