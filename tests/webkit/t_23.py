@@ -6,7 +6,7 @@ ov = lambda d: js(d, 'return document.querySelector(".overlay")?.innerText || ""
 d = tphone()
 ok('version 2.3', js(d, 'return APP_VERSION') >= '2.3.0')
 js(d, 'go("stickers")'); time.sleep(0.3)
-ok('9 game tiles', js(d, 'return document.querySelectorAll(".gamebtn").length') == 9)
+ok('game tiles', js(d, 'return document.querySelectorAll(".gamebtn").length') >= 9)
 ok('no sideways scroll', not js(d, 'return document.documentElement.scrollWidth > innerWidth'))
 js(d, 'document.getElementById("games").scrollIntoView()'); time.sleep(0.2); shot(d, 'games-grid')
 # slingshot
